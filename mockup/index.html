@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qadam English Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EEF3F9; --surface:#FFFFFF; --surface-2:#F5F8FC; --ink:#14213D; --ink-2:#4A5772; --line:#DCE3EE;
+  --lapis:#1F3C88; --turq:#0E9F9A; --saffron:#D99429; --pom:#C23B4E; --ok:#14866D; --tile-empty:#E3EAF3;
+  --frame:#14213D;
+  --lv-s:#4FC1B9; --lv-a1:#0E9F9A; --lv-a2:#0F7F9C; --lv-b1:#1F5FB0; --lv-b2:#1F3C88; --lv-c1:#D99429; --lv-c2:#C23B4E;
+  --display:"Unbounded", system-ui, sans-serif; --body:"Manrope", system-ui, sans-serif;
+  --r-sm:8px; --r-md:14px; --r-lg:22px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0B1222; --surface:#141E36; --surface-2:#1A2644; --ink:#E8EEF8; --ink-2:#9DAAC4; --line:#28355A;
+    --lapis:#7D9BEB; --turq:#2CC4BE; --saffron:#F0B65A; --pom:#E8687F; --ok:#3CC79F; --tile-empty:#1F2B4B; --frame:#000;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0B1222; --surface:#141E36; --surface-2:#1A2644; --ink:#E8EEF8; --ink-2:#9DAAC4; --line:#28355A;
+  --lapis:#7D9BEB; --turq:#2CC4BE; --saffron:#F0B65A; --pom:#E8687F; --ok:#3CC79F; --tile-empty:#1F2B4B; --frame:#000;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper); color:var(--ink); font-family:var(--body); font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased}
+button{font:inherit; color:inherit; cursor:pointer}
+:focus-visible{outline:3px solid var(--saffron); outline-offset:2px; border-radius:6px}
+
+/* ---------- stage ---------- */
+.stage{min-height:100vh; display:grid; grid-template-columns:minmax(260px,380px) auto; gap:56px; justify-content:center; align-items:start; padding:48px 24px}
+.guide{position:sticky; top:48px; max-width:380px}
+.brand{display:flex; align-items:center; gap:12px; margin-bottom:20px}
+.brand .star{width:40px; height:40px; background:var(--turq)}
+.brand h1{font-family:var(--display); font-weight:700; font-size:26px; letter-spacing:-.01em; margin:0}
+.brand small{display:block; font-family:var(--body); font-weight:600; font-size:12px; color:var(--ink-2); letter-spacing:0}
+.guide p{color:var(--ink-2); margin:0 0 20px; max-width:34em}
+.guide h2{font-family:var(--display); font-size:15px; font-weight:600; margin:28px 0 10px}
+.screens{display:grid; gap:6px; margin:0; padding:0; list-style:none}
+.screens button{width:100%; text-align:left; background:none; border:1px solid transparent; border-radius:var(--r-md); padding:10px 12px; display:grid; grid-template-columns:28px 1fr; gap:2px 10px}
+.screens button:hover{background:var(--surface)}
+.screens button[aria-current="true"]{background:var(--surface); border-color:var(--line)}
+.screens .ico{grid-row:span 2; font-size:20px; line-height:1.2}
+.screens b{font-weight:700}
+.screens span.d{color:var(--ink-2); font-size:13px}
+.legend{display:grid; grid-template-columns:repeat(3,auto); gap:10px 16px; justify-content:start; font-size:13px; color:var(--ink-2)}
+.legend i{display:inline-block; width:14px; height:14px; border-radius:3px; vertical-align:-2px; margin-right:6px}
+.note{font-size:12.5px; color:var(--ink-2); border-left:3px solid var(--saffron); padding:2px 0 2px 12px; margin-top:24px}
+
+/* ---------- phone ---------- */
+.phone{width:400px; height:840px; border:11px solid var(--frame); border-radius:52px; background:var(--paper); overflow:hidden; display:flex; flex-direction:column; box-shadow:0 30px 60px -30px rgba(20,33,61,.45)}
+.tg-bar{flex:none; display:flex; align-items:center; justify-content:space-between; padding:14px 16px 10px; background:var(--surface); border-bottom:1px solid var(--line); font-weight:700; font-size:14px}
+.tg-bar .t{display:flex; align-items:center; gap:8px}
+.tg-bar .t .star{width:18px; height:18px; background:var(--turq)}
+.tg-bar .x, .tg-bar .m{color:var(--ink-2); font-weight:600; font-size:13px; min-width:56px}
+.tg-bar .m{text-align:right}
+.app-head{flex:none; display:flex; align-items:center; gap:10px; padding:12px 18px 4px; min-height:44px}
+.back{border:none; background:var(--surface); width:34px; height:34px; border-radius:50%; font-size:18px; line-height:1; display:grid; place-items:center; border:1px solid var(--line)}
+.app-head h2{font-family:var(--display); font-size:17px; font-weight:600; margin:0; line-height:1.25}
+.view{flex:1; overflow-y:auto; padding:8px 18px 24px; scroll-behavior:smooth}
+.tabbar{flex:none; display:grid; grid-template-columns:repeat(4,1fr); background:var(--surface); border-top:1px solid var(--line); padding:6px 4px 14px}
+.tabbar button{background:none; border:none; display:grid; justify-items:center; gap:1px; font-size:11px; font-weight:700; color:var(--ink-2); padding:6px 0}
+.tabbar button .i{font-size:19px; filter:grayscale(1); opacity:.7}
+.tabbar button[aria-current="true"]{color:var(--lapis)}
+.tabbar button[aria-current="true"] .i{filter:none; opacity:1}
+
+/* ---------- motif ---------- */
+.star{clip-path:polygon(50% 0%,61% 25%,85% 15%,75% 39%,100% 50%,75% 61%,85% 85%,61% 75%,50% 100%,39% 75%,15% 85%,25% 61%,0% 50%,25% 39%,15% 15%,39% 25%)}
+
+/* ---------- generic blocks ---------- */
+.card{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:16px}
+.stack{display:grid; gap:12px}
+.muted{color:var(--ink-2)}
+.small{font-size:13px}
+.h3{font-family:var(--display); font-weight:600; font-size:15px; margin:18px 0 8px}
+.btn{border:none; background:var(--lapis); color:#fff; font-weight:800; border-radius:var(--r-md); padding:13px 16px; width:100%; font-size:15px}
+.btn.alt{background:var(--surface); color:var(--ink); border:1px solid var(--line)}
+.btn.turq{background:var(--turq)}
+.btn:disabled{opacity:.45; cursor:not-allowed}
+.chips{display:flex; flex-wrap:wrap; gap:6px}
+.chip{background:var(--surface-2); border:1px solid var(--line); border-radius:999px; padding:3px 10px; font-size:12.5px; font-weight:600}
+.pill{display:inline-block; font-size:12px; font-weight:800; padding:2px 9px; border-radius:999px; background:var(--surface-2); border:1px solid var(--line)}
+.uz{background:color-mix(in srgb,var(--turq) 10%,var(--surface)); border:1px solid color-mix(in srgb,var(--turq) 35%,var(--line)); border-radius:var(--r-md); padding:12px 14px; font-size:14px}
+.uz .flag{font-weight:800; font-size:12px; color:var(--turq); display:block; margin-bottom:4px}
+.ex{border-left:3px solid var(--line); padding:2px 0 2px 10px; margin:6px 0; font-size:14px}
+
+/* ---------- today ---------- */
+.hello{display:flex; justify-content:space-between; align-items:flex-end; margin:6px 0 14px}
+.hello h3{font-family:var(--display); font-size:22px; font-weight:700; margin:0; letter-spacing:-.01em}
+.streak{font-family:var(--display); font-weight:700; font-size:18px; color:var(--saffron)}
+.streak small{display:block; font-family:var(--body); font-size:11px; font-weight:700; color:var(--ink-2); text-align:right}
+.lesson-card{background:var(--lapis); color:#fff; border-radius:var(--r-lg); padding:18px; position:relative; overflow:hidden}
+.lesson-card::after{content:""; position:absolute; right:-36px; top:-36px; width:150px; height:150px; background:rgba(255,255,255,.09); clip-path:polygon(50% 0%,61% 25%,85% 15%,75% 39%,100% 50%,75% 61%,85% 85%,61% 75%,50% 100%,39% 75%,15% 85%,25% 61%,0% 50%,25% 39%,15% 15%,39% 25%)}
+.lesson-card .k{font-size:12.5px; font-weight:700; opacity:.8}
+.lesson-card h4{font-family:var(--display); font-size:20px; font-weight:600; margin:4px 0 2px; line-height:1.25}
+.lesson-card p{margin:0 0 14px; opacity:.85; font-size:14px}
+.lesson-card .btn{background:#fff; color:var(--lapis); position:relative; z-index:1}
+.steps{list-style:none; margin:0; padding:0; counter-reset:s}
+.steps li{display:grid; grid-template-columns:30px 1fr auto; gap:10px; align-items:start; padding:10px 0; border-bottom:1px dashed var(--line)}
+.steps li:last-child{border-bottom:none}
+.steps li::before{counter-increment:s; content:counter(s); width:26px; height:26px; border-radius:50%; background:var(--surface-2); border:1px solid var(--line); display:grid; place-items:center; font-weight:800; font-size:12.5px}
+.steps b{display:block; font-size:14px}
+.steps span{font-size:13px; color:var(--ink-2)}
+.steps em{font-style:normal; font-weight:800; font-size:12.5px; color:var(--ink-2); white-space:nowrap}
+.week{display:grid; grid-template-columns:repeat(7,1fr); gap:5px}
+.day{border-radius:var(--r-sm); background:var(--surface); border:1px solid var(--line); padding:7px 2px 6px; text-align:center; font-size:11px; font-weight:700; color:var(--ink-2)}
+.day .e{display:block; font-size:17px; margin-bottom:1px}
+.day.done{background:color-mix(in srgb,var(--ok) 12%,var(--surface)); border-color:color-mix(in srgb,var(--ok) 40%,var(--line)); color:var(--ok)}
+.day.now{border:2px solid var(--lapis); color:var(--lapis)}
+.mini-mosaic{display:grid; grid-template-columns:repeat(22,1fr); gap:2px; margin-top:10px}
+.mini-mosaic i{aspect-ratio:1; border-radius:2px; background:var(--tile-empty)}
+
+/* ---------- path / mosaic ---------- */
+.level{margin:0 0 18px}
+.level-head{display:grid; grid-template-columns:52px 1fr; gap:12px; align-items:center; margin-bottom:10px}
+.level-badge{width:52px; height:52px; display:grid; place-items:center; color:#fff; font-family:var(--display); font-weight:700; font-size:14px}
+.level-head h3{font-family:var(--display); font-size:15px; font-weight:600; margin:0}
+.level-head p{margin:0; font-size:12.5px; color:var(--ink-2)}
+.mosaic{display:grid; grid-template-columns:repeat(8,1fr); gap:5px}
+.tile{aspect-ratio:1; border-radius:7px; border:1.5px solid var(--line); background:var(--tile-empty); position:relative; padding:0; font-size:11px; font-weight:800; color:var(--ink-2)}
+.tile.done{background:var(--c); border-color:var(--c); color:#fff}
+.tile.done::after{content:""; position:absolute; inset:22%; background:rgba(255,255,255,.28); clip-path:polygon(50% 0%,61% 25%,85% 15%,75% 39%,100% 50%,75% 61%,85% 85%,61% 75%,50% 100%,39% 75%,15% 85%,25% 61%,0% 50%,25% 39%,15% 15%,39% 25%)}
+.tile.now{background:var(--surface); border:2.5px solid var(--c); color:var(--c)}
+.tile.cp{border-style:dashed}
+.tile.exam{background:transparent; border:2px dashed var(--c); color:var(--c)}
+.tile.locked{opacity:.75}
+.tile span{position:relative; z-index:1}
+@media (prefers-reduced-motion: no-preference){
+  .mosaic.animate .tile.done{animation:fill .5s both}
+  @keyframes fill{from{transform:scale(.4); opacity:0}to{transform:none; opacity:1}}
+}
+
+/* ---------- unit page ---------- */
+.unit-hero{border-radius:var(--r-lg); padding:16px; color:#fff; background:var(--c)}
+.unit-hero .k{font-size:12.5px; font-weight:700; opacity:.85}
+.unit-hero h3{font-family:var(--display); font-size:21px; font-weight:600; margin:2px 0 8px; line-height:1.2}
+.unit-hero dl{margin:0; display:grid; grid-template-columns:auto 1fr; gap:4px 10px; font-size:13.5px}
+.unit-hero dt{font-weight:800; opacity:.8}
+.unit-hero dd{margin:0}
+details.dayrow{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); margin-bottom:8px}
+details.dayrow summary{list-style:none; display:grid; grid-template-columns:40px 1fr auto; gap:10px; align-items:center; padding:11px 12px; cursor:pointer}
+details.dayrow summary::-webkit-details-marker{display:none}
+details.dayrow summary .e{width:40px; height:40px; border-radius:12px; background:var(--surface-2); display:grid; place-items:center; font-size:19px}
+details.dayrow summary b{display:block; font-size:14px}
+details.dayrow summary span{font-size:12.5px; color:var(--ink-2)}
+details.dayrow summary .chev{color:var(--ink-2); transition:transform .2s}
+details.dayrow[open] summary .chev{transform:rotate(90deg)}
+.daybody{padding:0 14px 14px 62px; font-size:14px}
+.daybody .lbl{font-weight:800; font-size:12.5px; color:var(--ink-2); margin-top:8px}
+.daybody p{margin:2px 0}
+.sample-flag{font-size:12.5px; font-weight:700; color:var(--saffron); margin:14px 0 6px}
+
+/* ---------- lesson ---------- */
+.progress{display:grid; grid-template-columns:repeat(5,1fr); gap:4px; margin:4px 0 14px}
+.progress i{height:6px; border-radius:3px; background:var(--tile-empty)}
+.progress i.on{background:var(--turq)}
+.step-k{font-size:12.5px; font-weight:800; color:var(--turq)}
+.step-t{font-family:var(--display); font-size:19px; font-weight:600; margin:2px 0 12px; line-height:1.25}
+.flash{perspective:900px; height:170px; margin-bottom:12px}
+.flash button{all:unset; display:block; width:100%; height:100%; cursor:pointer}
+.flash .inner{position:relative; width:100%; height:100%; transition:transform .45s; transform-style:preserve-3d}
+.flash.flipped .inner{transform:rotateY(180deg)}
+.flash .face{position:absolute; inset:0; backface-visibility:hidden; border-radius:var(--r-lg); display:grid; place-items:center; text-align:center; padding:16px; border:1px solid var(--line); background:var(--surface)}
+.flash .face.back{transform:rotateY(180deg); background:color-mix(in srgb,var(--turq) 10%,var(--surface))}
+.flash .w{font-family:var(--display); font-size:24px; font-weight:600}
+.flash .s{font-size:13px; color:var(--ink-2)}
+@media (prefers-reduced-motion: reduce){.flash .inner{transition:none}}
+.row2{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.q{font-size:16px; font-weight:600; margin:0 0 10px}
+.opts{display:grid; gap:8px}
+.opt{background:var(--surface); border:1.5px solid var(--line); border-radius:var(--r-md); padding:12px 14px; text-align:left; font-weight:700}
+.opt.sel{border-color:var(--lapis); background:color-mix(in srgb,var(--lapis) 8%,var(--surface))}
+.opt.right{border-color:var(--ok); background:color-mix(in srgb,var(--ok) 12%,var(--surface))}
+.opt.wrong{border-color:var(--pom); background:color-mix(in srgb,var(--pom) 10%,var(--surface))}
+input.type{width:100%; font:inherit; font-size:16px; padding:12px 14px; border-radius:var(--r-md); border:1.5px solid var(--line); background:var(--surface); color:var(--ink)}
+input.type:focus{outline:none; border-color:var(--lapis)}
+.slots{min-height:52px; border-bottom:2px solid var(--line); display:flex; flex-wrap:wrap; gap:6px; padding:6px 0 10px; margin-bottom:12px}
+.word{background:var(--surface); border:1.5px solid var(--line); border-bottom-width:3px; border-radius:10px; padding:7px 12px; font-weight:700}
+.word.used{visibility:hidden}
+.fb{border-radius:var(--r-md); padding:12px 14px; margin-top:12px; font-size:14px}
+.fb b{display:block; font-size:15px}
+.fb.ok{background:color-mix(in srgb,var(--ok) 13%,var(--surface)); border:1px solid color-mix(in srgb,var(--ok) 40%,var(--line))}
+.fb.bad{background:color-mix(in srgb,var(--pom) 11%,var(--surface)); border:1px solid color-mix(in srgb,var(--pom) 40%,var(--line))}
+.fb ul{margin:4px 0 0; padding-left:18px}
+.try{font-size:12.5px; color:var(--ink-2); margin-top:8px}
+.video{aspect-ratio:16/9; border-radius:var(--r-md); background:linear-gradient(135deg,var(--lapis),var(--turq)); color:#fff; display:grid; place-items:center; text-align:center; font-weight:700; font-size:13px; padding:12px}
+.video .play{width:52px; height:52px; border-radius:50%; background:rgba(255,255,255,.95); color:var(--lapis); display:grid; place-items:center; font-size:20px; margin:0 auto 8px}
+.check{list-style:none; padding:0; margin:6px 0 0; font-size:13.5px}
+.check li::before{content:"✔ "; color:var(--ok); font-weight:800}
+.stars{display:flex; gap:6px; margin-top:10px}
+.stars button{flex:1; border:1px solid var(--line); background:var(--surface); border-radius:10px; padding:6px 0; font-weight:800; font-size:13px}
+.stars button.on{background:var(--saffron); border-color:var(--saffron); color:#fff}
+.emojis{display:flex; justify-content:center; gap:14px; margin:8px 0 16px}
+.emojis button{font-size:34px; background:var(--surface); border:2px solid var(--line); border-radius:50%; width:64px; height:64px}
+.emojis button.on{border-color:var(--lapis); transform:scale(1.08)}
+.score{font-family:var(--display); font-size:52px; font-weight:700; text-align:center; color:var(--turq); line-height:1; margin:10px 0 4px}
+
+/* ---------- tracker & chat ---------- */
+.seg{display:grid; grid-template-columns:repeat(3,1fr); background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:3px; margin-bottom:14px}
+.seg button{border:none; background:none; border-radius:9px; padding:7px 4px; font-size:12.5px; font-weight:800; color:var(--ink-2)}
+.seg button[aria-pressed="true"]{background:var(--surface); color:var(--ink); box-shadow:0 1px 2px rgba(20,33,61,.12)}
+.bar{display:grid; grid-template-columns:92px 1fr 40px; align-items:center; gap:10px; font-size:13.5px; font-weight:600; margin:7px 0}
+.bar .track{height:10px; background:var(--tile-empty); border-radius:5px; overflow:hidden}
+.bar .track i{display:block; height:100%; border-radius:5px}
+.bar em{font-style:normal; font-weight:800; text-align:right}
+.kv{display:grid; grid-template-columns:1fr auto; gap:6px; font-size:14px}
+.chat{background:color-mix(in srgb,var(--turq) 6%,var(--paper)); border-radius:var(--r-lg); padding:12px; display:grid; gap:8px}
+.msg{background:var(--surface); border:1px solid var(--line); border-radius:16px 16px 16px 4px; padding:10px 12px; font-size:13.5px; max-width:92%; white-space:pre-line}
+.msg.me{justify-self:end; background:color-mix(in srgb,var(--lapis) 14%,var(--surface)); border-radius:16px 16px 4px 16px}
+.msg .time{display:block; text-align:right; font-size:11px; color:var(--ink-2); margin-top:2px}
+.msg .btns{display:flex; flex-wrap:wrap; gap:5px; margin-top:8px}
+.msg .btns span{flex:1; text-align:center; border:1px solid var(--line); border-radius:8px; padding:5px 6px; font-weight:800; font-size:12.5px; color:var(--lapis); background:var(--surface-2)}
+.voice{display:flex; align-items:center; gap:8px; font-weight:700}
+.voice .wave{flex:1; height:22px; background:repeating-linear-gradient(90deg,var(--lapis) 0 3px,transparent 3px 6px); mask:linear-gradient(90deg,#000 0 70%,rgba(0,0,0,.35) 70%); border-radius:4px; min-width:120px}
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px){
+  .stage{grid-template-columns:1fr; gap:20px; padding:20px 16px}
+  .guide{position:static}
+  .screens{grid-template-columns:1fr 1fr}
+  .guide h2.howto, .guide .legend, .guide .note{display:none}
+  .phone{width:100%; max-width:440px; height:calc(100vh - 40px); min-height:640px; border-width:0; border-radius:var(--r-lg); margin:0 auto; box-shadow:none; border:1px solid var(--line)}
+}
+@media (max-width: 420px){
+  .screens span.d{display:none}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <aside class="guide" aria-label="About this mockup">
+    <div class="brand"><div class="star" aria-hidden="true"></div><h1>Qadam<small>Working name: “qadam” means “step”</small></h1></div>
+    <p>A clickable mockup of the student app as it opens inside Telegram. Every unit from Starter to C2 is in here, with its grammar, words, video, speaking and writing tasks. Every finished unit fills one tile of the mosaic.</p>
+    <h2>Screens</h2>
+    <ul class="screens" id="screens">
+      <li><button data-go="today"><span class="ico">☀️</span><b>Today</b><span class="d">Daily routine and today's lesson</span></button></li>
+      <li><button data-go="path"><span class="ico">🧩</span><b>Path</b><span class="d">All 110 units, Starter to C2</span></button></li>
+      <li><button data-go="lesson"><span class="ico">✏️</span><b>Sample lesson</b><span class="d">Try the exercises and answer checking</span></button></li>
+      <li><button data-go="tracker"><span class="ico">👀</span><b>Tracker + bot</b><span class="d">What the uncle sees and gets</span></button></li>
+    </ul>
+    <h2 class="howto">Mosaic tiles</h2>
+    <div class="legend">
+      <span><i style="background:var(--lv-a1)"></i>Done</span>
+      <span><i style="border:2.5px solid var(--lv-a1); background:var(--surface)"></i>Now</span>
+      <span><i style="background:var(--tile-empty); border:1px solid var(--line)"></i>Locked</span>
+      <span><i style="border:1.5px dashed var(--ink-2)"></i>Checkpoint</span>
+      <span><i style="border:2px dashed var(--lv-c2)"></i>Level exam</span>
+    </div>
+    <p class="note">Mockup only: no backend, no real bot, no saved progress. The demo student is Aziz, on A1 Unit 5. Videos are placeholders until we pick and test real links.</p>
+  </aside>
+
+  <div class="phone" role="application" aria-label="Student app mockup">
+    <div class="tg-bar"><span class="x">✕ Close</span><span class="t"><span class="star" aria-hidden="true"></span>Qadam</span><span class="m">⋯</span></div>
+    <div class="app-head" id="head"></div>
+    <main class="view" id="view"></main>
+    <nav class="tabbar" id="tabbar" aria-label="App sections">
+      <button data-tab="today"><span class="i">☀️</span>Today</button>
+      <button data-tab="path"><span class="i">🧩</span>Path</button>
+      <button data-tab="words"><span class="i">🃏</span>Words</button>
+      <button data-tab="tracker"><span class="i">👀</span>Tracker</button>
+    </nav>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   DATA — every unit from the curriculum files
+   unit: [title, grammar, words, video idea, speaking task, writing task]
+   ========================================================= */
+const LEVELS = [
+ {id:"S", code:"A0", name:"Starter", sub:"First steps", months:"~1 month", uz:"100% Uzbek", speak:"10 sec", write:"copy & fill", color:"var(--lv-s)", cps:[], units:[
+  ["ABC & Sounds","Letters and their sounds","a–z, apple, ball, cat, dog","Alphabet / phonics song","Say the whole alphabet.","Type the letters you hear."],
+  ["Numbers & Colours","It's red. Numbers 1–100","one…twenty, thirty…hundred, red, blue, green","Counting and colours song","Count to 20 and name the colour of 3 things in your room.","Write the numbers as words: 7, 12, 15, 40, 100."],
+  ["Hello, I'm…","My name is… / I'm … years old / I'm from…","hello, name, years old, from, boy, girl","Kids introducing themselves","Introduce yourself: name, age, country.","Fill in: My name is ___. I'm ___ years old. I'm from ___."],
+  ["My World","This is a… / It's a…","pen, book, desk, door, window, mother, bread, water","Classroom words video","Show 5 things in your room and name them.","Label 6 pictures."]]},
+ {id:"A1", code:"A1", name:"Beginner", sub:"Me and my world", months:"6–8 months", uz:"~80% Uzbek", speak:"30–45 sec", write:"25–50 words", color:"var(--lv-a1)", cps:[5,10,15], units:[
+  ["Hello!","to be: I am / you are / he is","greetings, countries, nationalities","People introducing themselves (VOA “Let's Learn English”)","Introduce yourself: name, age, city, country.","Fill a profile card, then write 3 sentences about yourself."],
+  ["My Family","have got / has got, possessive 's","family members","A teen shows family photos","Show a family photo and talk about your family.","Write about your family (4–5 sentences)."],
+  ["My Things","a / an, plurals, this / that / these / those","school things, objects","“What's in my school bag?”","Show your school bag. What's in it?","Write what is on your desk."],
+  ["My Home","there is / there are, in / on / under / next to","rooms, furniture","A house tour","Describe your room.","Describe your dream room."],
+  ["My Day","present simple (I / you / we / they) + time","daily routine, telling the time","A teen's daily routine","Tell me about your school day, from morning to evening.","Write about your Saturday."],
+  ["His Day, Her Day","present simple he / she / it (-s), don't / doesn't","jobs","“A day in the life of a…” (doctor, chef)","Talk about a family member's job and day.","Write about a friend's day (he / she)."],
+  ["Food I Like","like / don't like, some / any","food & drink (plov, non, somsa…)","Kids talk about favourite foods","What food do you like and not like?","Write a menu for your perfect lunch + 3 sentences."],
+  ["At School","do / does questions, always / usually / never","school subjects, days of the week","A school timetable video","Talk about your school week and favourite subject.","Write your timetable and your favourite day."],
+  ["I Can Swim!","can / can't","sports, abilities","“What can you do?” kids video","What can you do? What can't you do?","Write 4 things you can do and 2 you can't."],
+  ["My Free Time","love / like / hate + -ing","hobbies, games, music","Teens talk about hobbies (LearnEnglish Teens)","Talk about your hobbies.","Write a short message to a new friend about your hobbies."],
+  ["Around Town","imperatives, prepositions of place","places in town, directions","Asking for directions","Give directions from your home to a shop.","Write directions from school to your home."],
+  ["What Are You Doing?","present continuous","actions","“What are they doing?” picture video","Look at the picture: what are the people doing?","Write a text message: what are you doing now?"],
+  ["Clothes & Weather","present continuous vs present simple (intro)","clothes, weather, seasons","A weather report for kids","What's the weather like today? What are you wearing?","Write a postcard: weather + clothes."],
+  ["Shopping","How much / How many, numbers to 1,000","shops, money, prices","At the market dialogue","Role-play: buy 3 things at a shop (the bot plays the seller).","Write a shopping list + prices."],
+  ["Animals","adjectives, very / really","animals, colours, sizes","Animal facts for kids","Describe your favourite animal.","Write a short animal fact sheet."],
+  ["Birthdays & Holidays","in / on / at (time), 1st, 2nd, 3rd…","months, dates, Navruz","How people celebrate birthdays","When is your birthday? How do you celebrate Navruz?","Write a birthday invitation."],
+  ["Yesterday","was / were","yesterday, last…, places","“Where were you yesterday?”","Where were you yesterday?","Write where you and your family were last Sunday."],
+  ["What Did You Do?","past simple regular (-ed), did / didn't","activities","A weekend story","What did you do last weekend?","Write a diary entry: last weekend."],
+  ["A Trip to Samarkand","past simple irregular (top 30 verbs)","travel, transport","A travel vlog in slow English","Tell me about a trip.","Write a short trip story (6 sentences)."],
+  ["My Plans","be going to","weekend plans, future time words","Teens talk about summer plans","What are you going to do this summer?","Write your plans for next week."]]},
+ {id:"A2", code:"A2", name:"Elementary", sub:"Describe, compare, tell", months:"6–8 months", uz:"~60% Uzbek", speak:"45–60 sec", write:"50–80 words", color:"var(--lv-a2)", cps:[5,10,15], units:[
+  ["New Friends","present simple vs present continuous","personality adjectives","Teens describe their best friend","Describe your best friend: what is he like, and what is he doing these days?","A message introducing your best friend to a new classmate."],
+  ["City Life","comparatives (-er, more…, than)","city words","Two cities compared","Compare your city with another place.","Email comparing your city and your friend's city."],
+  ["The Best in the World","superlatives (the -est, the most…)","world records, geography","World records for kids","What is the best place in Uzbekistan? The most delicious food? Why?","A “Top 3 places in Uzbekistan” mini-guide."],
+  ["A Strange Day","past continuous + past simple (when / while)","story words","A short animated story","Tell a story: “I was walking home when…”","A short story that starts “It was a strange day…”"],
+  ["Let's Cook!","countable / uncountable, much / many / a few / a little","cooking verbs, ingredients","A simple recipe video","Explain how to cook your favourite dish (e.g. plov) step by step.","A recipe with ingredients and steps."],
+  ["Have You Ever…?","present perfect: ever / never","experiences","Street interview: “Have you ever…?”","Tell me 3 things you have done and 2 you have never done.","A post: “5 things I have never done (but want to)”."],
+  ["The Future","will / won't (predictions)","technology, robots","“What will life be like in 2050?”","What will life be like in 30 years?","Predictions for your life in 10 years."],
+  ["Rules","must / mustn't / have to / don't have to","school & home rules","School rules around the world","What are the rules at your school and at home? Which rule don't you like?","Rules for a new student at your school."],
+  ["Healthy Life","should / shouldn't","illnesses, advice, body","At the doctor dialogue","Your friend has a cold. Give him advice.","A reply to a friend who feels ill."],
+  ["Dream Jobs","want to / would like to, will vs going to","jobs, skills","Teens talk about dream jobs","What do you want to be in the future, and why?","A paragraph about your dream job."],
+  ["Sport","adverbs (quickly, well), too / enough","sports, competitions","Sport highlights with commentary","Describe a sport you play or watch. Who plays it well?","A short report of a match you watched."],
+  ["Films & TV","-ed / -ing adjectives (bored / boring)","film genres","Teens review a film","Tell me about a film you watched. Was it boring or exciting?","A film review (story, actors, opinion, stars)."],
+  ["My Phone & Me","verb + -ing / verb + to","gadgets, internet","“How much time do you spend online?”","How do you use your phone? What do you enjoy doing online?","“My phone: good and bad”."],
+  ["Holiday Plans","present continuous for future plans","travel, hotel, airport","At the airport dialogue","Tell me about your plans for the next holidays.","An email to a hotel asking about prices."],
+  ["Nature","first conditional (If it rains, we'll…)","nature, environment","Saving the planet for kids","“If people don't stop polluting…” Say 3 first conditional sentences.","A poster: “How to save our planet”."],
+  ["Feelings","object & possessive pronouns","emotions","A short story about friendship","Talk about a time you felt very happy, or nervous.","A diary entry about a feeling."],
+  ["Shopping Online","basic phrasal verbs, Could I…?","shopping, delivery","Online shopping dialogue","Role-play: return a jacket to an online shop.","A complaint message to an online shop."],
+  ["People I Admire","relative clauses: who / which / that","describing people","A short biography of a scientist","Describe a person you admire.","A short biography of someone you admire."],
+  ["Celebrations","present perfect: just / already / yet","festivals (Navruz, Hayit, Independence Day)","Festivals around the world","How does your family celebrate Navruz? What have you already prepared?","An invitation to a Navruz celebration."],
+  ["Then and Now","review: past simple vs present perfect","changes, history","“Life 100 years ago”","How is life different now compared to your grandparents' time?","“My grandparents' life and my life”."]]},
+ {id:"B1", code:"B1", name:"Intermediate", sub:"Experiences and opinions", months:"12–14 months", uz:"~40% Uzbek", speak:"1–2 min", write:"100–150 words", color:"var(--lv-b1)", cps:[6,12], units:[
+  ["Life Stories","present perfect vs past simple, for / since","life events","A short biography / interview","Tell the story of your life so far: important moments.","“The most important day of my life” (story)."],
+  ["Changes","used to / would (past habits)","childhood, change","“How my life changed” vlog","How is your life different from when you were 6?","“How I have changed” (personal essay)."],
+  ["Screen Time","present perfect continuous","social media, technology","BBC Learning English: social media","How long have you been using social media? Is it good or bad for teenagers?","“Social media: friend or enemy?” (opinion)."],
+  ["It Had Already Happened","past perfect + narrative tenses","stories, linking words","A short mystery story","Tell a story about a day when something went wrong.","A story ending: “…the door had been open all night.”"],
+  ["If I Were You…","second conditional","dilemmas, money, advice","Street interviews: “What would you do if…?”","What would you do if you won a million? + give advice for a dilemma.","Reply to the advice column (opinion / advice)."],
+  ["Made In…","passive (present & past)","products, inventions","“How it's made” style video","Explain how something from Uzbekistan is made (bread, silk, ceramics).","A product description for an online shop."],
+  ["Our Planet","first vs second conditional, might / will","environment, climate","A short documentary on plastic","What would happen if everyone stopped using plastic?","A letter to your city mayor about the environment."],
+  ["What Did They Say?","reported speech","communication, news","A news story for learners","Tell me about a conversation you had this week.","Report a conversation for a school blog."],
+  ["Mysteries","must / might / can't be","mysteries, evidence","A TED-Ed mystery or riddle","Look at the picture: what do you think is happening?","“The mystery of…” (story)."],
+  ["Money Matters","gerunds & infinitives (stop / remember / try)","money, saving, jobs","“How teenagers earn money”","Should teenagers have a part-time job?","“Should teenagers earn money?” (for & against)."],
+  ["Healthy Mind, Healthy Body","quantifiers, ought to","fitness, sleep, stress","6 Minute English: sleep","Describe your habits. What should you change?","A 1-week plan to be healthier, and why."],
+  ["The News","defining & non-defining relative clauses","media, journalism","“How to spot fake news”","Where do you get your news? How do you know it's true?","A short news article about your school."],
+  ["Travel Problems","narrative tenses review","travel, problems, solutions","A travel story","Tell a travel story with a problem and a solution.","A review of a place you visited."],
+  ["Learning for Life","future forms review","education, exams","Teens talk about school systems","What are your plans after school? What might change?","An email to a university abroad asking for information."],
+  ["Friendship","phrasal verbs (get on with, fall out, make up)","relationships","The English We Speak","Have you ever fallen out with a friend? How did you make up?","“What makes a good friend?” (opinion essay)."],
+  ["Science & Inventions","passive (has been, will be)","science, discovery","TED-Ed: an invention story","Which invention is the most important? Why?","“An invention that changed the world” (article)."],
+  ["Sport & Competition","question tags, so / such…that","sport, fair play","A famous comeback story","Describe a sports moment that you remember.","A story about a competition."],
+  ["Uzbekistan & the World","although / however / despite","culture, tourism, traditions","A travel video about Uzbekistan","A tourist has 3 days in Uzbekistan. What should they see?","A travel guide page: “3 days in Uzbekistan”."]]},
+ {id:"B2", code:"B2", name:"Upper-Intermediate", sub:"Discuss and argue", months:"14–16 months", uz:"~20% (summaries)", speak:"2 min + follow-ups", write:"150–200 words", color:"var(--lv-b2)", cps:[6,12], units:[
+  ["First Impressions","present tenses in depth (stative verbs, keep -ing)","personality, appearance","TED-Ed: psychology of first impressions","Are first impressions usually right? Tell a story where yours was wrong.","“You never get a second chance to make a first impression.” (essay)"],
+  ["Regrets","third conditional, wish / if only (past)","decisions, regret","An animated talk about regret","A decision that changed your life + what would have happened otherwise.","A decision I'm glad I made / regret (article)."],
+  ["Roads Not Taken","mixed conditionals, wish + would","life choices","Interviews: “My biggest decision”","If you had been born in another country, how would your life be different now?","“My life in a parallel universe” (creative)."],
+  ["Crime Scene","must have / might have / can't have","crime, evidence","A TED-Ed detective riddle","Look at this crime scene: what must have happened?","A short detective story with a twist."],
+  ["Getting Things Done","have / get something done","services, repairs","A “life hacks” style video","What do you do yourself, and what do you have done for you?","A complaint email about a bad repair service."],
+  ["Tomorrow's World","future continuous, future perfect","AI, technology","BBC Learning English: the future of AI","Where will you be and what will you have achieved in 10 years?","“Will AI make school unnecessary?” (essay)"],
+  ["The Media Machine","reporting verbs (suggest, warn, deny, admit)","advertising, influence","How advertising tricks us","Describe an advert that works on you. How does it persuade people?","Analyse an advert: target, techniques, effect."],
+  ["Brain Power","gerund vs infinitive (stop / remember / try)","memory, learning","6 Minute English: memory","What's the best way to learn and remember new things?","A study guide: “5 ways to remember anything”."],
+  ["Global Issues","advanced passive (It is said that…)","poverty, climate, migration","National Geographic short","Choose a global problem. Why does it happen and what can be done?","A report on a global issue with recommendations."],
+  ["Work Life","articles in depth, compound nouns","careers, job interviews","Job interview tips","Mock job interview: answer 3 questions from the bot.","A cover letter for a summer job."],
+  ["City vs Nature","advanced relative clauses (whose, whom, in which)","urban life, nature","Cities of the future","Should Tashkent grow bigger or protect its green areas?","A proposal to improve a park in your city."],
+  ["Culture Shock","whereas, even though, nevertheless","customs, culture","Foreigners on life in Central Asia","What might surprise a foreigner in Uzbekistan?","A blog post: “Culture shock: what I learned”."],
+  ["Fair Play","should have / needn't have / didn't need to","sport, ethics","A sports scandal story","Should athletes who cheat get a second chance?","“Should doping mean a lifetime ban?” (for & against)."],
+  ["Startups","word formation, collocations","business, ideas","A young entrepreneur's story","Pitch a business idea for teenagers in 2 minutes.","A business plan summary."],
+  ["Health Myths","emphasis (do / does), so / such","medicine, science","TED-Ed: health myths","Talk about a health “fact” that turned out to be a myth.","Debunk a health myth for a school website."],
+  ["Art & Creativity","participle clauses","art, music, creativity","How a famous painting was made","Describe a piece of art, music or film that moved you.","A review of an exhibition, album or film."],
+  ["The Education Debate","essay linking + hedging (basic)","school systems, exams","Debate: homework yes or no","Should homework be banned? Argue one side, then answer the other.","“Exams are not the best way to measure learning.” (essay)"],
+  ["The Power of Words","review + discourse markers","communication, persuasion","A short TED talk","A 2-minute talk persuading people to learn a foreign language.","A persuasive speech text."]]},
+ {id:"C1", code:"C1", name:"Advanced", sub:"Complex ideas, fluent expression", months:"16–18 months", uz:"glossary only", speak:"2–3 min", write:"220–260 words", color:"var(--lv-c1)", cps:[8,13], units:[
+  ["Identity","advanced narrative tenses","identity, belonging, heritage","TED talk on identity","What shapes identity more: family, country, language or choices?","“Heritage or global culture?” (essay)"],
+  ["Achievement","inversion (Never have I…, Not only…)","success, failure, ambition","Story of a famous comeback","Describe an achievement you're proud of, using inversion naturally.","An inspiring profile of a person who overcame failure."],
+  ["What Really Matters","cleft sentences (What I need is…)","values, happiness","The School of Life: a meaningful life","“Money can't buy happiness.” Discuss with examples.","A reflective essay on what matters most."],
+  ["The Future of Work","hedging (tend to, arguably)","AI, automation, economy","Kurzgesagt: automation","Which jobs will disappear? + a universal basic income debate.","“Automation will create more jobs than it destroys.” (essay)"],
+  ["Mind & Brain","participle clauses, reduced relatives","neuroscience, habits","TED-Ed: how habits form","Explain how a habit forms and how to break a bad one.","A report on students' study habits."],
+  ["Persuasion","advanced modals, speculation","marketing, behavioural economics","Vox: the psychology of prices","Analyse how a shop or app persuades you to spend more.","A proposal for an ethical advertising policy at school."],
+  ["Justice","passive reporting, nominalisation","law, crime, ethics","Debate: punishment or rehabilitation","Should prisons focus on punishment or rehabilitation?","A formal letter to a newspaper about youth crime."],
+  ["Language & Thought","subjunctive, It's (high) time…","linguistics, bilingualism","TED: how language shapes thinking","How does speaking Uzbek, Russian and English change the way you think?","“Every child should learn three languages.” (essay)"],
+  ["Wealth & Inequality","the more…, the more; far / considerably","economics, inequality","CrashCourse Economics extract","Is economic inequality inevitable?","A summary of two opposing articles."],
+  ["Science & Ethics","Should you…, Were I to…, But for…","genetics, ethics","TED-Ed: gene editing","Should parents be allowed to choose their child's genes?","A review of a science documentary."],
+  ["Art & Society","ellipsis and substitution","art, censorship, freedom","Documentary clip on street art","Should governments ever censor art?","“Art should be free from political control.” (essay)"],
+  ["Global Cities","complex noun phrases","urbanisation, infrastructure","National Geographic: megacities","Present a plan to solve one problem of a big city.","A proposal to the city council."],
+  ["History & the Silk Road","future in the past (was going to, was to)","history, trade, empires","Documentary: the Silk Road","What can the Silk Road teach us about globalisation today?","A travel magazine article on the Silk Road today."],
+  ["Risk","fronting & emphatic structures","risk, adventure, safety","Interview with an explorer","Is taking risks necessary for success?","A report on safety in extreme sports."],
+  ["Media & Truth","cohesion, academic style","journalism, misinformation","TED: how fake news spreads","How can young people protect themselves from misinformation?","“Social media companies should be responsible for false information.”"],
+  ["Leadership","review + idioms in context","leadership, decision-making","A famous leadership talk","Are leaders born or made?","A speech for a student leadership event."]]},
+ {id:"C2", code:"C2", name:"Proficiency", sub:"Nuance, style and mastery", months:"18–24 months", uz:"glossary only", speak:"3–4 min", write:"280–350 words", color:"var(--lv-c2)", cps:[7], units:[
+  ["Shades of Meaning","near-synonyms & connotation","thin / slim / skinny / gaunt","Lecture on how words change meaning","Explain the difference between 5 near-synonyms.","Analyse word choice in 3 newspapers' headlines."],
+  ["Register","formal ↔ neutral ↔ informal","register markers","One news story, three styles","Tell the same story to a friend, a teacher and a newspaper.","Rewrite a formal report as a friendly blog post."],
+  ["Idiom & Metaphor","idioms, metaphor, fixed expressions","idioms in context","Talk show extract","Tell a story using 6 idioms naturally.","A short story rich in metaphor."],
+  ["The Art of Persuasion","rhetorical devices","ethos, pathos, logos, rule of three","Famous TED talk (e.g. Ken Robinson)","A persuasive speech + handle a disagreeing audience member.","A speech for or against a 4-day school week."],
+  ["Literature","narrative techniques, reading between the lines","literary terms","Audiobook extract of a classic short story","Interpret the ending of a short story.","A literary analysis of a short story."],
+  ["Humour & Irony","understatement, sarcasm, irony","humour devices","Clean comedy sketch","Explain why a joke works in English vs. Uzbek.","A satirical article (school-appropriate)."],
+  ["Debate","concession & rebuttal (Granted…, That said…)","debate language","Debate extract","Formal debate: opening statement + rebuttal.","A discursive essay with concession and rebuttal."],
+  ["Academic English","summarising, paraphrasing, citing","academic phrases","Open university lecture","Summarise a 10-min lecture in 2 minutes.","Summarise and evaluate 2 academic texts."],
+  ["Philosophy","abstract nouns, complex arguments","philosophy terms","The School of Life","“Is it ever right to lie?”","A philosophical essay."],
+  ["Economics & Society","nominalisation, dense texts","economics","Economics lecture","Explain inflation to a 12-year-old.","A report with data interpretation."],
+  ["Explaining Science","making complex ideas simple","science communication","Kurzgesagt / science communicator","Explain a complex scientific idea simply.","A popular-science article."],
+  ["Cultural Criticism","evaluative language","criticism","A film critic's video essay","Give a critical review of a film or book.","A critical review."],
+  ["Accents of English","understanding varied accents","World Englishes","Interviews from around the world","Summarise 3 speakers with different accents.","A reflection on “World Englishes”."],
+  ["Final Project","presentation + extended essay","his own topic","—","Final presentation (4 min) + questions.","Final extended essay (350 words) on his own topic."]]}
+];
+
+/* Fully worked sample week per level (from the curriculum files) */
+const SAMPLES = {
+ S:{u:0, days:[["Alphabet song A–F, subtitles on","Tap the letter you hear: A / E / I","🍎 → A, ⚽ → B, 🐱 → C"],["Uzbek: Har bir harfning nomi va tovushi bor. “A” — nomi “ey”, “apple” so'zida esa boshqacha o'qiladi."],["Read and tap: cat, bag, red, ten"],["Listen and type: g, j, w, y, h"],["Say “A, B, C, D, E, F” and one word for each letter"],["Copy 6 words: apple, ball, cat, dog, egg, fish"],["Mini test: letters, sounds, first letters"]]},
+ A1:{u:4, days:[
+  ["Video: a teen shows his day, subtitles on","Q: What time does he wake up? (a) 6:30 (b) 7:00 (c) 8:00","New word: get up — o'rnidan turmoq — “I get up at seven o'clock.”"],
+  ["Men soat 7 da turaman → I get up at 7.","I ___ breakfast at 7. (have / has) → have","Fix: “I goes to bed at 10.” → I go to bed at 10."],
+  ["Text: “Bobur's Day” (90 words)","True/False: Bobur goes to school by bus. → False (he walks)","Find the opposite of “early” → late"],
+  ["Dialogue: two friends talk about their mornings","Dictation: “We go to school by bus.”"],
+  ["Sounds: sit / seat, live / leave","Model: “I get up at seven o'clock. I brush my teeth and I have breakfast…”","Uncle checks: 30+ seconds, times with “at”, routine words"],
+  ["Write about your Saturday, 30–50 words","Model: On Saturday I get up at nine o'clock. I have breakfast with my family. Then I help my mother…"],
+  ["___ you have lunch at school? → Do","Word order: at / go / bed / I / ten / to → I go to bed at ten."]]},
+ A2:{u:1, days:[
+  ["Video: two cities compared","New word: crowded — odam ko'p, gavjum"],
+  ["Qisqa sifat + -er: katta → kattaroq, big → bigger","Samarkand is ___ (beautiful) than my town. → more beautiful","good → better, bad → worse"],
+  ["Text: “Tashkent or Samarkand?” (180 words)","Find a word that means “full of people” → crowded"],
+  ["A tourist asks about two cafés and two hotels","Dictation: “The new hotel is more expensive than the old one.”"],
+  ["Sound: weak “than” /ðən/ in “bigger than”","Model: “Tashkent is bigger and more modern than Namangan, but Namangan is quieter and cleaner…”"],
+  ["Email to a friend in London, 50–80 words","AI note: “more big” → bigger (qisqa sifatlarga -er qo'shiladi)"],
+  ["Fix: “My English is more good now.” → better"]]},
+ B1:{u:4, days:[
+  ["Street interviews: “What would you do if you won a million?”","New word: afford — (pulga) qurbi yetmoq"],
+  ["If + past simple, would + verb","If I ___ (be) taller, I would play basketball. → were","Advice: If I were you, I would tell the truth."],
+  ["Advice column: “Would You Tell?” (350 words)","Find a word for “a difficult choice” → dilemma"],
+  ["Two friends play “Would you rather…?”","Dictation: “If I were you, I wouldn't lend him any money.”"],
+  ["Contractions: I'd, you'd, wouldn't","Task: a million dollars + a friend's dilemma, 1–2 min"],
+  ["Reply to the advice column, 100–150 words","AI note: “If I will see this” → If I saw this"],
+  ["Fix: “If I am rich, I would help people.” → were"]]},
+ B2:{u:1, days:[
+  ["Animated talk about regret, 6–8 min","Q: Do people regret more what they did, or what they didn't do?"],
+  ["If + had + past participle, would have + past participle","“I didn't bring my umbrella.” → I wish I had brought my umbrella.","Fix: “If I would have known…” → If I had known…"],
+  ["Story: “The Email I Never Sent” (600 words)","Find: “to stop being upset” → get over"],
+  ["Three people talk about their biggest regrets","Dictation: “If I'd known how much it would cost, I would never have agreed.”"],
+  ["Hearing “would have” as /wʊdəv/","Task: a decision that changed things, 2 min + 2 follow-up questions from the bot"],
+  ["Magazine article, 150–200 words","Upgrade idea: “very sad” → devastated"],
+  ["Transformations, a 300-word reading, a 2-minute listening"]]},
+ C1:{u:3, days:[
+  ["Explainer on automation, 10–12 min, no subtitles first","Q: Find a claim shown as a fact that is really a prediction."],
+  ["“AI will destroy jobs.” → AI is likely to replace some jobs.","Arguably, the biggest change is…","Automation tends to affect routine tasks first."],
+  ["Opinion article, 900 words","Paraphrase one paragraph in 40 words"],
+  ["Two economists disagree, 8 min","Dictation: “Were governments to invest in reskilling, the transition would arguably be far less painful.”"],
+  ["Long turn, 3 min: which jobs will disappear?","Debate: universal basic income, then reply to a counter-argument"],
+  ["Essay, 220–260 words: “Automation will create more jobs than it destroys.”"],
+  ["Key-word transformations, 600-word reading, register rewrite"]]},
+ C2:{u:3, days:[
+  ["A famous TED talk (e.g. Ken Robinson), no subtitles","Find one example each of ethos, pathos and logos"],
+  ["Rule of three: “of the people, by the people, for the people”","Rewrite a flat paragraph using 3 devices"],
+  ["Essay on rhetoric in the social media age, 1,000 words","Summarise it in exactly 60 words"],
+  ["Two speeches, one persuasive, one flat. Which works, and why?"],
+  ["Persuasive speech, 3–4 min, 4+ devices","Then answer a disagreeing audience member"],
+  ["Speech, 300–350 words: for or against a 4-day school week"],
+  ["Collocation, idiom and connotation; rewrite one text for 3 audiences"]]}
+};
+
+const WEEK = [
+ {d:"Mon", e:"🎬", t:"Watch & new words"},
+ {d:"Tue", e:"📐", t:"Grammar"},
+ {d:"Wed", e:"📖", t:"Reading"},
+ {d:"Thu", e:"🎧", t:"Listening"},
+ {d:"Fri", e:"🗣", t:"Speaking"},
+ {d:"Sat", e:"✍️", t:"Writing + review"},
+ {d:"Sun", e:"📝", t:"Unit test"}
+];
+
+/* Demo student progress: Starter done, A1 units 1–4 done, on A1 unit 5 */
+const PROGRESS = {S:4, A1:4};
+const CURRENT = {level:"A1", unit:4};
+const TOTAL = LEVELS.reduce((n,l)=>n+l.units.length,0);
+const DONE = Object.values(PROGRESS).reduce((a,b)=>a+b,0);
+
+/* =========================================================
+   APP
+   ========================================================= */
+const $view = document.getElementById("view");
+const $head = document.getElementById("head");
+let stack = [];   // navigation history inside a tab
+let current = {name:"today"};
+let animatedPath = false;
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function levelById(id){return LEVELS.find(l=>l.id===id)}
+
+function setHead(title){
+  $head.innerHTML = (stack.length ? `<button class="back" aria-label="Back" onclick="back()">‹</button>` : "") + `<h2>${esc(title)}</h2>`;
+}
+function show(view, push=true){
+  if(push && current) stack.push(current);
+  current = view; render();
+}
+function back(){ current = stack.pop() || {name:"today"}; render(); }
+function root(name){ stack=[]; current={name}; render(); }
+
+function render(){
+  const v = current;
+  const tab = ({today:"today",path:"path",unit:"path",lesson:"today",words:"words",tracker:"tracker"})[v.name];
+  document.querySelectorAll("#tabbar button").forEach(b=>b.setAttribute("aria-current", b.dataset.tab===tab));
+  const guideKey = v.name==="unit"?"path":v.name;
+  document.querySelectorAll("#screens button").forEach(b=>b.setAttribute("aria-current", b.dataset.go===guideKey));
+  $view.scrollTop = 0;
+  ({today:renderToday, path:renderPath, unit:renderUnit, lesson:renderLesson, words:renderWords, tracker:renderTracker})[v.name](v);
+}
+
+/* ---------- TODAY ---------- */
+function renderToday(){
+  setHead("Today");
+  const lv = levelById(CURRENT.level), u = lv.units[CURRENT.unit];
+  const tiles = LEVELS.flatMap(l=>l.units.map((_,i)=>{
+    const done = i < (PROGRESS[l.id]||0), now = l.id===CURRENT.level && i===CURRENT.unit;
+    return `<i style="${done?`background:${l.color}`:now?`background:var(--surface);outline:2px solid ${l.color};outline-offset:-2px`:""}"></i>`;
+  })).join("");
+  $view.innerHTML = `
+  <div class="hello"><div><div class="muted small">Salom,</div><h3>Aziz</h3></div><div class="streak">🔥 6<small>days in a row</small></div></div>
+  <div class="lesson-card">
+    <div class="k">${lv.code} · Unit ${CURRENT.unit+1}: ${esc(u[0])} · Tuesday</div>
+    <h4>Grammar: ${esc(u[1])}</h4>
+    <p>About 35 minutes. Explanation in Uzbek, then practice.</p>
+    <button class="btn" onclick="show({name:'lesson', step:0})">Start today's lesson</button>
+  </div>
+
+  <div class="h3">Today's routine</div>
+  <div class="card" style="padding:4px 14px">
+    <ol class="steps">
+      <li><div><b>Warm-up</b><span>10 old words + 3 questions from past mistakes</span></div><em>5 min</em></li>
+      <li><div><b>Learn</b><span>Present simple, explained in Uzbek</span></div><em>10 min</em></li>
+      <li><div><b>Practice</b><span>10–15 exercises, mixed types</span></div><em>12 min</em></li>
+      <li><div><b>Produce</b><span>Write 5 sentences about your day</span></div><em>6 min</em></li>
+      <li><div><b>Finish</b><span>Score, streak, rate the lesson</span></div><em>1 min</em></li>
+    </ol>
+  </div>
+
+  <div class="h3">This week: Unit ${CURRENT.unit+1} “${esc(u[0])}”</div>
+  <div class="week">${WEEK.map((w,i)=>`<div class="day ${i===0?"done":i===1?"now":""}"><span class="e">${i===0?"✅":w.e}</span>${w.d}</div>`).join("")}</div>
+  <p class="small muted" style="margin:8px 0 0">Each day trains one skill. Sunday's test needs 80% to open Unit ${CURRENT.unit+2}.</p>
+
+  <div class="h3">Your mosaic</div>
+  <div class="card">
+    <div class="kv"><b>${DONE} of ${TOTAL} tiles</b><span class="muted small">Starter → C2</span></div>
+    <div class="mini-mosaic" aria-hidden="true">${tiles}</div>
+    <button class="btn alt" style="margin-top:12px" onclick="root('path')">See the whole path</button>
+  </div>
+
+  <div class="h3">Needs work</div>
+  <div class="card small">⚠️ <b>Telling the time</b>: 62% correct. 3 extra questions are added to every warm-up this week.</div>`;
+}
+
+/* ---------- PATH ---------- */
+function renderPath(){
+  setHead("Path: Starter to C2");
+  $view.innerHTML = `<p class="small muted" style="margin:0 0 14px">${TOTAL} units. One unit takes one week. Tap any tile to see what he learns that week.</p>` +
+  LEVELS.map(l=>{
+    const done = PROGRESS[l.id]||0;
+    let cells = [];
+    l.units.forEach((u,i)=>{
+      const st = i<done?"done":(l.id===CURRENT.level&&i===CURRENT.unit)?"now":"locked";
+      cells.push(`<button class="tile ${st}" style="--c:${l.color}" aria-label="${l.code} unit ${i+1}: ${esc(u[0])}" title="${esc(u[0])}" onclick="show({name:'unit', level:'${l.id}', unit:${i}})"><span>${i+1}</span></button>`);
+      if(l.cps.includes(i+1)) cells.push(`<button class="tile cp locked" style="--c:${l.color}" aria-label="Checkpoint: review week" title="Checkpoint: review week" onclick="alert('Checkpoint week: no new material. Review of the last units and his weak spots, then a 30-minute test (75% to pass).')"><span>✓</span></button>`);
+    });
+    cells.push(`<button class="tile exam" style="--c:${l.color}" aria-label="${l.code} level exam" title="Level exam" onclick="alert('${l.code} level exam: listening, reading, grammar & words, writing, speaking. Pass with 70% overall and no part below 50% to get the certificate.')"><span>🎓</span></button>`);
+    return `<section class="level">
+      <div class="level-head"><div class="level-badge star" style="background:${l.color}">${l.code}</div>
+        <div><h3>${l.name}: ${esc(l.sub)}</h3><p>${l.units.length} units · ${l.months} · speaking ${l.speak} · writing ${l.write}</p></div></div>
+      <div class="mosaic ${animatedPath?"":"animate"}">${cells.join("")}</div></section>`;
+  }).join("");
+  if(!animatedPath){
+    $view.querySelectorAll(".mosaic.animate .tile.done").forEach((t,i)=>t.style.animationDelay=(i*60)+"ms");
+    animatedPath = true;
+  }
+}
+
+/* ---------- UNIT ---------- */
+function renderUnit(v){
+  const l = levelById(v.level), u = l.units[v.unit];
+  const [title, gram, words, video, speak, write] = u;
+  const sample = SAMPLES[l.id] && SAMPLES[l.id].u===v.unit ? SAMPLES[l.id] : null;
+  const isNow = l.id===CURRENT.level && v.unit===CURRENT.unit;
+  setHead(`${l.code} · Unit ${v.unit+1}`);
+  const plan = [
+    {learn:`Video: ${video}. Then 10–15 new words with pictures, audio and Uzbek translation.`, produce:"Say 3 sentences with the new words (voice message)."},
+    {learn:`Grammar: ${gram}. Explanation: ${l.uz}.`, produce:"Write 5 sentences using today's grammar."},
+    {learn:`A text about “${title}” that uses this week's words and grammar.`, produce:"Answer 2 questions about the text (voice)."},
+    {learn:"A second video or audio, then a short dictation.", produce:"Type what you hear (spelling counts here)."},
+    {learn:"Pronunciation practice, then he listens to a model answer.", produce:`🎙 Main task (${l.speak}): ${speak} → sent to the tracker.`},
+    {learn:"Mixed review of the whole unit.", produce:`✍️ Main task (${l.write}): ${write}`},
+    {learn:"Unit test: 20–30 questions covering all 4 skills.", produce:"80% opens the next unit. Below 80%: a repair day, then a retry."}
+  ];
+  $view.innerHTML = `
+  <div class="unit-hero" style="--c:${l.color}">
+    <div class="k">${l.name} · ${isNow?"this week":v.unit < (PROGRESS[l.id]||0)?"done ✓":"locked"}</div>
+    <h3>${esc(title)}</h3>
+    <dl><dt>Grammar</dt><dd>${esc(gram)}</dd><dt>Words</dt><dd>${esc(words)}</dd><dt>Video</dt><dd>${esc(video)}</dd></dl>
+  </div>
+  ${sample?`<div class="sample-flag">★ Fully worked sample unit. Open each day to see real examples.</div>`:`<div class="h3">The week</div>`}
+  ${WEEK.map((w,i)=>`
+    <details class="dayrow" ${sample&&i<1?"open":""}>
+      <summary><span class="e">${w.e}</span><div><b>${w.d}: ${w.t}</b><span>${i===4?"Voice message to the tracker":i===5?"Writing task":i===6?"Need 80%":"~35 min lesson"}</span></div><span class="chev">›</span></summary>
+      <div class="daybody">
+        <div class="lbl">Learn</div><p>${esc(plan[i].learn)}</p>
+        <div class="lbl">He does</div><p>${esc(plan[i].produce)}</p>
+        ${sample?`<div class="lbl">Examples</div>${sample.days[i].map(x=>`<div class="ex">${esc(x)}</div>`).join("")}`:""}
+      </div>
+    </details>`).join("")}
+  ${isNow?`<button class="btn turq" style="margin-top:6px" onclick="show({name:'lesson', step:0})">Try Tuesday's lesson</button>`:""}`;
+}
+
+/* ---------- LESSON (A1 Unit 5, Tuesday) ---------- */
+const LESSON = {score:0, total:0, answered:{}};
+const PRACTICE = [
+  {type:"choice", q:"They ___ breakfast at 7 o'clock.", opts:["have","has","having"], a:"have", hint:"I / you / we / they → have. He / she / it → has."},
+  {type:"order", q:"Put the words in order.", words:["When","do","you","get up","?"], a:"When do you get up ?"},
+  {type:"type", q:"Translate into English: “Men soat yettida turaman.”", accepted:["I get up at seven.","I get up at 7.","I wake up at seven.","I wake up at 7.","I get up at seven o'clock.","I wake up at seven o'clock."], keys:["i","get","wake","up","at"], hint:"With I, the verb has no -s: I get up at seven.", tryit:"Try a small typo, like “i get up at sevn”, then a real mistake, like “I gets up at seven”."},
+  {type:"type", q:"Fill the gap: We ___ watch TV in the morning. (not)", accepted:["don't","do not"], keys:["dont","do","not"], hint:"I / you / we / they → don't + verb.", tryit:"This one tests the grammar word itself, so a typo here counts as wrong."}
+];
+
+function norm(s){return s.toLowerCase().replace(/[.,!?;:'"“”‘’]/g,"").replace(/\s+/g," ").trim()}
+function lev(a,b){const m=a.length,n=b.length;const d=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+function checkAnswer(raw, accepted, keys){
+  raw = raw.trim(); if(!raw) return {state:"empty"};
+  const n = norm(raw);
+  const style = [];
+  if(/^[a-z]/.test(raw) && /^[A-Z]/.test(accepted[0])) style.push("Start a sentence with a capital letter.");
+  for(const a of accepted){
+    if(n===norm(a)){
+      if(/[.!?]$/.test(a) && !/[.!?]$/.test(raw)) style.push("Don't forget the full stop at the end.");
+      return {state:"ok", notes:style};
+    }
+  }
+  for(const a of accepted){
+    const iw=n.split(" "), aw=norm(a).split(" ");
+    if(iw.length!==aw.length) continue;
+    let ok=true, fixes=[];
+    for(let i=0;i<aw.length;i++){
+      if(iw[i]===aw[i]) continue;
+      if(keys.includes(aw[i]) || aw[i].length<4 || lev(iw[i],aw[i])>1){ok=false;break}
+      fixes.push(`Spelling: “${iw[i]}” → “${aw[i]}”`);
+    }
+    if(ok) return {state:"ok", notes:[...fixes, ...style]};
+  }
+  return {state:"wrong"};
+}
+
+function lessonFrame(step, kicker, title, body){
+  setHead("A1 · Unit 5 · Tuesday");
+  $view.innerHTML = `<div class="progress" aria-label="Step ${step+1} of 5">${[0,1,2,3,4].map(i=>`<i class="${i<=step?"on":""}"></i>`).join("")}</div>
+  <div class="step-k">${kicker}</div><div class="step-t">${title}</div>${body}`;
+}
+
+function renderLesson(v){
+  const s = v.step;
+  if(s===0) return lessonWarm(v);
+  if(s===1) return lessonLearn();
+  if(s===2) return lessonPractice(v.ex||0);
+  if(s===3) return lessonProduce(v);
+  return lessonFinish();
+}
+function next(step, extra={}){ current = {name:"lesson", step, ...extra}; render(); }
+
+const CARDS = [["get up","o'rnidan turmoq","I get up at seven o'clock."],["have breakfast","nonushta qilmoq","We have breakfast together."],["half past","… yarim","It's half past eight."]];
+function lessonWarm(v){
+  const i = v.card||0, c = CARDS[i];
+  if(i>=CARDS.length){
+    lessonFrame(0,"Step 1 of 5: Warm-up · 5 min","Fix-it question",
+     `<p class="small muted" style="margin-top:-6px">From his past mistakes: telling the time is a weak spot.</p>
+      <p class="q">🕢 What time is it?</p>
+      <div class="opts" id="opts">${["half past seven","half past eight","seven o'clock"].map(o=>`<button class="opt" data-o="${o}">${o}</button>`).join("")}</div>
+      <div id="fb"></div><button class="btn" style="margin-top:14px" id="go" disabled onclick="next(1)">Continue</button>`);
+    wireChoice("half past seven","“Half past seven” = 7:30. The hour comes after “past”.");
+    return;
+  }
+  lessonFrame(0,"Step 1 of 5: Warm-up · 5 min",`Words to review (${i+1} of ${CARDS.length})`,
+   `<div class="flash" id="flash"><button aria-label="Flip card" onclick="document.getElementById('flash').classList.toggle('flipped')"><div class="inner">
+      <div class="face"><div><div class="w">${c[0]}</div><div class="s">Tap to see the meaning</div></div></div>
+      <div class="face back"><div><div class="w">${c[1]}</div><div class="s">${c[2]}</div></div></div></div></button></div>
+    <div class="row2"><button class="btn alt" onclick="next(0,{card:${i+1}})">Not yet: show again tomorrow</button><button class="btn turq" onclick="next(0,{card:${i+1}})">I knew it</button></div>
+    <p class="small muted">Words come back after 1 day → 3 days → 1 week → 3 weeks → 2 months. A wrong answer starts the word again from 1 day.</p>`);
+}
+function lessonLearn(){
+  lessonFrame(1,"Step 2 of 5: Learn · 10 min","Present simple: I / you / we / they",
+  `<div class="video"><div><div class="play">▶</div>Short grammar video (YouTube, plays inside the app)</div></div>
+   <div class="uz" style="margin-top:12px"><span class="flag">🇺🇿 O'zbekcha tushuntirish</span>
+     Present Simple — har kuni, doim bo'ladigan ishlar uchun.<br>
+     <b>I get up at 7.</b> — Men soat 7 da turaman.<br>
+     <b>We go to school.</b> — Biz maktabga boramiz.<br>
+     Inkor: <b>don't</b> + fe'l → <b>I don't watch TV.</b><br>
+     Savol: <b>Do</b> you play football? — Yes, I do. / No, I don't.</div>
+   <div class="h3">Examples</div>
+   <div class="ex">I <b>have</b> breakfast at seven o'clock.</div>
+   <div class="ex">They <b>don't</b> go to school on Sunday.</div>
+   <div class="ex"><b>Do</b> you <b>do</b> your homework in the evening?</div>
+   <button class="btn" style="margin-top:14px" onclick="next(2,{ex:0})">Start practice</button>`);
+}
+function wireChoice(answer, hint, onDone){
+  const btns=[...$view.querySelectorAll(".opt")];
+  btns.forEach(b=>b.onclick=()=>{
+    if($view.querySelector(".opt.right,.opt.wrong")) return;
+    const ok=b.dataset.o===answer;
+    b.classList.add(ok?"right":"wrong");
+    if(!ok) btns.find(x=>x.dataset.o===answer).classList.add("right");
+    document.getElementById("fb").innerHTML = ok?`<div class="fb ok"><b>✅ Correct</b></div>`:`<div class="fb bad"><b>❌ Not quite</b>${hint}</div>`;
+    document.getElementById("go").disabled=false;
+    if(onDone) onDone(ok);
+  });
+}
+function record(ex, ok){ if(!(ex in LESSON.answered)){LESSON.answered[ex]=ok; LESSON.total++; if(ok) LESSON.score++;} }
+
+function lessonPractice(ex){
+  const p = PRACTICE[ex];
+  const nextBtn = `<button class="btn" style="margin-top:14px" id="go" disabled onclick="${ex+1<PRACTICE.length?`next(2,{ex:${ex+1}})`:"next(3)"}">Continue</button>`;
+  const kick = `Step 3 of 5: Practice · exercise ${ex+1} of ${PRACTICE.length}`;
+  if(p.type==="choice"){
+    lessonFrame(2,kick,"Choose the answer",`<p class="q">${p.q}</p><div class="opts">${p.opts.map(o=>`<button class="opt" data-o="${o}">${o}</button>`).join("")}</div><div id="fb"></div>${nextBtn}`);
+    wireChoice(p.a,p.hint,ok=>record(ex,ok));
+  } else if(p.type==="order"){
+    const shuffled=["you","get up","When","?","do"];
+    lessonFrame(2,kick,"Word order",`<p class="q">${p.q}</p><div class="slots" id="slots" aria-live="polite"></div>
+      <div class="chips" id="bank">${shuffled.map((w,i)=>`<button class="word" data-i="${i}">${w}</button>`).join("")}</div>
+      <button class="btn alt" style="margin-top:14px" id="chk" disabled>Check</button><div id="fb"></div>${nextBtn}`);
+    const placed=[];
+    const slots=document.getElementById("slots"), chk=document.getElementById("chk");
+    const draw=()=>{slots.innerHTML=placed.map((i,k)=>`<button class="word" data-k="${k}">${shuffled[i]}</button>`).join("");
+      slots.querySelectorAll(".word").forEach(b=>b.onclick=()=>{const i=placed.splice(+b.dataset.k,1)[0];$view.querySelector(`#bank [data-i="${i}"]`).classList.remove("used");draw()});
+      chk.disabled=placed.length!==shuffled.length;};
+    $view.querySelectorAll("#bank .word").forEach(b=>b.onclick=()=>{if(b.classList.contains("used"))return;b.classList.add("used");placed.push(+b.dataset.i);draw()});
+    chk.onclick=()=>{const ans=placed.map(i=>shuffled[i]).join(" ");const ok=ans===p.a;record(ex,ok);
+      document.getElementById("fb").innerHTML=ok?`<div class="fb ok"><b>✅ Correct</b>When do you get up?</div>`:`<div class="fb bad"><b>❌ Not quite</b>Questions start with the question word, then <b>do</b>: When do you get up?</div>`;
+      document.getElementById("go").disabled=false; chk.disabled=true;};
+  } else {
+    lessonFrame(2,kick,ex===2?"Translate":"Fill the gap",`<p class="q">${p.q}</p>
+      <input class="type" id="inp" autocomplete="off" spellcheck="false" placeholder="Type your answer">
+      <button class="btn alt" style="margin-top:10px" id="chk">Check</button>
+      <p class="try">💡 ${p.tryit}</p><div id="fb"></div>${nextBtn}`);
+    const inp=document.getElementById("inp");
+    const run=()=>{const r=checkAnswer(inp.value,p.accepted,p.keys); if(r.state==="empty"){inp.focus();return}
+      const ok=r.state==="ok"; record(ex,ok);
+      document.getElementById("fb").innerHTML = ok
+        ? `<div class="fb ok"><b>✅ Correct${r.notes.length?", with a small note":""}</b>${r.notes.length?`<ul>${r.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`:""}</div>`
+        : `<div class="fb bad"><b>❌ Not quite</b>${p.hint}<br><span class="muted small">Correct answer: ${esc(p.accepted[0])}</span></div>`;
+      document.getElementById("go").disabled=false;};
+    document.getElementById("chk").onclick=run;
+    inp.addEventListener("keydown",e=>{if(e.key==="Enter")run()});
+  }
+}
+function lessonProduce(v){
+  const sent = v.sent;
+  lessonFrame(3,"Step 4 of 5: Produce · 6 min","Speaking: your morning",
+  `<div class="card"><b>🎙 Task</b><p style="margin:4px 0 0">Tell me about your morning. What time do you get up? What do you do before school? Speak for <b>30–45 seconds</b>. Use at least 4 words from this unit.</p></div>
+   <div class="h3">Model answer</div>
+   <div class="ex">🔊 “I get up at seven o'clock. I brush my teeth and I have breakfast. I go to school at eight…”</div>
+   ${sent?`
+   <div class="h3">In Telegram</div>
+   <div class="chat">
+     <div class="msg">🎙 Task: Tell me about your morning. 30–45 seconds.</div>
+     <div class="msg me"><div class="voice">▶ <span class="wave"></span> 0:38</div><span class="time">16:24 ✓✓</span></div>
+     <div class="msg">Great job! 🔥 Sent to your uncle.</div>
+   </div>
+   <div class="h3">What the uncle receives</div>
+   <div class="chat">
+     <div class="msg">🎙 Aziz: Unit 5 speaking task
+“Tell me about your morning” (30–45 sec)
+<div class="voice">▶ <span class="wave"></span> 0:38</div>
+Nimalarga quloq soling:
+✔ 30 soniyadan ko'p gapirdimi
+✔ vaqtni “at seven” kabi aytdimi
+✔ kundalik ish so'zlarini ishlatdimi
+<div class="btns"><span>⭐1</span><span>⭐2</span><span>⭐3</span><span>⭐4</span><span>⭐5</span></div><div class="btns"><span>🔁 Ask to redo</span></div></div>
+   </div>
+   <button class="btn" style="margin-top:14px" onclick="next(4)">Finish lesson</button>`
+   :`<button class="btn turq" style="margin-top:14px" onclick="next(3,{sent:true})">🎙 Record in Telegram</button>
+     <p class="small muted">The app opens the bot chat. He sends a voice message. The bot forwards it to his uncle with a checklist and rating buttons.</p>`}`);
+}
+function lessonFinish(){
+  const pct = LESSON.total? Math.round(LESSON.score/LESSON.total*100) : 0;
+  lessonFrame(4,"Step 5 of 5: Finish","Lesson done!",
+  `<div class="score">${pct}%</div><p class="muted" style="text-align:center;margin:0">${LESSON.score} of ${LESSON.total} practice answers right · 🔥 streak: 7 days</p>
+   <div class="h3" style="text-align:center">How was today's lesson?</div>
+   <div class="emojis" id="emo">${["😀","😐","😞"].map(e=>`<button aria-label="${e}">${e}</button>`).join("")}</div>
+   <p class="small muted" style="text-align:center">This helps the app learn what he likes, and goes into his uncle's weekly report.</p>
+   <div class="card small"><b>Tomorrow:</b> Wednesday, reading 📖 “Bobur's Day”</div>
+   <button class="btn" style="margin-top:14px" onclick="LESSON.score=0;LESSON.total=0;LESSON.answered={};root('today')">Back to Today</button>`);
+  $view.querySelectorAll("#emo button").forEach(b=>b.onclick=()=>{$view.querySelectorAll("#emo button").forEach(x=>x.classList.remove("on"));b.classList.add("on")});
+}
+
+/* ---------- WORDS ---------- */
+function renderWords(){
+  setHead("My words");
+  const words=[["get up","o'rnidan turmoq","due today"],["have breakfast","nonushta qilmoq","due today"],["half past","… yarim","due today"],["kitchen","oshxona","in 3 days"],["next to","yonida","in 3 days"],["brother","aka / uka","in 1 week"],["pencil case","penal","in 3 weeks"],["grandmother","buvi","in 2 months"]];
+  $view.innerHTML = `<div class="card"><div class="kv"><b>184 words learned</b><span class="muted small">10 due today</span></div></div>
+  <div class="h3">Coming back for review</div>
+  <div class="card" style="padding:4px 14px">${words.map(w=>`<div class="kv" style="padding:9px 0;border-bottom:1px dashed var(--line)"><span><b>${w[0]}</b> <span class="muted">— ${w[1]}</span></span><span class="pill">${w[2]}</span></div>`).join("")}</div>
+  <p class="small muted">Words he knows well come back less and less often. Words he gets wrong come back tomorrow.</p>`;
+}
+
+/* ---------- TRACKER ---------- */
+let trackerTab = "dash";
+function renderTracker(){
+  setHead("Tracker: Uncle's view");
+  const seg = `<div class="seg" role="group" aria-label="Tracker views">${[["dash","Dashboard"],["tracker","Uncle's chat"],["student","Aziz's chat"]].map(([k,t])=>`<button aria-pressed="${trackerTab===k}" onclick="trackerTab='${k}';renderTracker()">${t}</button>`).join("")}</div>`;
+  let body="";
+  if(trackerTab==="dash"){
+    const skills=[["Vocabulary",88,"var(--lv-a1)"],["Reading",82,"var(--lv-b1)"],["Grammar",71,"var(--lv-a2)"],["Writing",74,"var(--lv-b2)"],["Speaking",76,"var(--lv-c1)"],["Listening",58,"var(--lv-c2)"]];
+    body=`
+    <div class="card"><div class="kv"><b>Aziz, 12</b><span class="pill">A1 · Unit 5</span></div><p class="small muted" style="margin:4px 0 0">Started 9 weeks ago · 🔥 6-day streak · 184 words</p></div>
+    <div class="h3">This week</div>
+    <div class="week">${WEEK.map((w,i)=>`<div class="day ${i<2?"done":i===2?"":""}" ${i===2?'style="border-color:var(--pom);color:var(--pom)"':""}><span class="e">${i<2?"✅":i===2?"❌":"·"}</span>${w.d}</div>`).join("")}</div>
+    <p class="small muted" style="margin:8px 0 0">Wednesday missed: reading lesson moved to Thursday.</p>
+    <div class="h3">Skills</div>
+    <div class="card">${skills.map(s=>`<div class="bar"><span>${s[0]}</span><span class="track"><i style="width:${s[1]}%;background:${s[2]}"></i></span><em>${s[1]}%</em></div>`).join("")}</div>
+    <div class="h3">Weak spots</div>
+    <div class="card small stack" style="gap:6px"><div>⚠️ <b>Listening</b>: misses numbers and times in fast audio</div><div>⚠️ <b>Telling the time</b>: mixes up “half past” and “quarter to”</div><div>⚠️ <b>he / she + -s</b>: “he go” instead of “he goes”</div></div>
+    <div class="h3">What he likes</div>
+    <div class="card small">❤️ Video lessons (rates them 😀, finishes fastest)<br>😐 Writing tasks (often finishes them late)</div>
+    <div class="h3">Suggestion for you</div>
+    <div class="card small">👉 Ask him to tell you about his morning in English at dinner. It practises this week's grammar and his weak spot (telling the time).</div>`;
+  } else if(trackerTab==="tracker"){
+    body=`<div class="chat">
+      <div class="msg">📊 Aziz: daily report, Tuesday
+✅ Lesson done: Unit 5 Grammar (score 86%)
+✅ 10 words reviewed
+🎙 New voice message (below)
+⚠️ Weak: telling the time
+<span class="time">21:00</span></div>
+      <div class="msg">🎙 Aziz: Unit 5 speaking task
+“Tell me about your morning” (30–45 sec)
+<div class="voice">▶ <span class="wave"></span> 0:38</div>
+✔ 30+ seconds ✔ times with “at” ✔ routine words
+<div class="btns"><span>⭐1</span><span>⭐2</span><span>⭐3</span><span>⭐4</span><span>⭐5</span></div><div class="btns"><span>🔁 Ask to redo</span></div><span class="time">16:25</span></div>
+      <div class="msg me">⭐4<span class="time">16:40 ✓✓</span></div>
+      <div class="msg">⚠️ Aziz didn't study on Wednesday. If he skips Thursday too, I'll tell you again. Maybe ask him why?
+<span class="time">Wed 21:00</span></div>
+      <div class="msg">📈 Weekly report
+Unit 4 “My Home”: test 84% ✅
+Lessons: 6 of 7 · Time: 3 h 20 min
+💪 Strong: vocabulary, reading
+⚠️ Weak: listening
+❤️ Likes: video lessons
+👉 Push: writing, he leaves it for late evening
+<span class="time">Sun 20:00</span></div>
+    </div>
+    <p class="small muted">In the real app these messages are in Uzbek. They're in English here so the mockup is easy to review.</p>`;
+  } else {
+    body=`<div class="chat">
+      <div class="msg">🔔 Today: Unit 5, Tuesday: Grammar 📐 (~35 min)
+Your streak: 🔥 6
+<div class="btns"><span>Open lesson</span></div><span class="time">16:00</span></div>
+      <div class="msg">🎙 Task: Tell me about your morning. 30–45 seconds.<span class="time">16:23</span></div>
+      <div class="msg me"><div class="voice">▶ <span class="wave"></span> 0:38</div><span class="time">16:24 ✓✓</span></div>
+      <div class="msg">Great job! 86% today. Tomorrow: Reading 📖<span class="time">16:31</span></div>
+      <div class="msg">⭐ Your uncle rated your speaking 4 of 5: “Yaxshi! 👍”<span class="time">16:40</span></div>
+      <div class="msg">⏰ You haven't done today's lesson yet. 35 minutes and your streak is safe!
+<div class="btns"><span>Open lesson</span></div><span class="time">Wed 19:00</span></div>
+      <div class="msg">🎓 Unit 4 finished! You got 84%. Unit 5 “My Day” is open.<span class="time">Sun 18:12</span></div>
+    </div>`;
+  }
+  $view.innerHTML = seg + body;
+}
+
+/* ---------- wiring ---------- */
+document.querySelectorAll("#tabbar button").forEach(b=>b.onclick=()=>root(b.dataset.tab));
+document.querySelectorAll("#screens button").forEach(b=>b.onclick=()=>{
+  const g=b.dataset.go;
+  if(g==="lesson"){ stack=[{name:"today"}]; current={name:"lesson",step:0}; render(); }
+  else root(g);
+});
+render();
+</script>
+</body>
+</html>
