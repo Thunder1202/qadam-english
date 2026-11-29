@@ -2,6 +2,8 @@
 
 An English learning app for Uzbek-speaking students, opened inside Telegram, with a Telegram bot that reminds the student and reports progress to a tracker (parent, uncle, teacher).
 
+**▶ Open the mockup:** https://thunder1202.github.io/qadam-english/mockup/
+
 ## What's here
 
 | | |
