@@ -218,6 +218,7 @@ function render(){
   if(p[0]==="verbs") return renderVerbs();
   if(p[0]==="verbsquiz") return renderVerbsQuiz();
   if(p[0]==="settings") return renderSetup(true);
+  if(p[0]==="help") return renderHelp();
   return renderHome();
 }
 function head(title, sub, backTo){
@@ -271,6 +272,22 @@ function renderSetup(edit){
   };
 }
 
+/* =================== how it works =================== */
+function renderHelp(){
+  const sec=(ico,t,body)=>`<div class="card" style="margin-bottom:10px"><b style="font-size:16px">${ico} ${t}</b><div class="small" style="margin-top:6px;line-height:1.6">${body}</div></div>`;
+  $app.innerHTML = head("How it works", "Qadam English · B1–B2", "#/") +
+  sec("🗺","Levels and units","Choose <b>B1</b> or <b>B2</b> on the home screen. Each level has 18 units. Do them <b>in order</b> – one unit takes 2–4 days, about 30 minutes a day. The little bars under a unit show which of its 4 steps are done.") +
+  sec("🃏","Step 1 · Words","25 useful words with Uzbek meanings and examples. Press 🔊 to hear a word. <b>Study with cards</b>: tap a card to flip it, then “I knew it” or “Again later”. <b>Take the quiz</b>: you see the Uzbek, you type the English. A small spelling slip still counts. Aim for 8/10.") +
+  sec("📐","Step 2 · Grammar","The unit's grammar rule, explained in Uzbek, with 8 sentences. Type the missing words or choose the answer. Each sentence can be answered once – if you're wrong, you see the right answer. “Try again” gives you a fresh go.") +
+  sec("🎧","Step 3 · Listen","A real BBC 6 Minute English episode (about 6 minutes). Press ▶ and listen. The 3 questions open when you've listened to <b>85%</b> – skipping ahead doesn't count. The first question is asked at the start of the episode and answered at the end.") +
+  sec("📝","Step 4 · Writing","An email, story, article, essay, review or report. Follow the plan and use the phrases. You need at least 100 words (B1) or 140 words (B2). <b>Pasting is turned off</b> – write in your own words. Your uncle sees how the text was typed (time, corrections, leaving the app).") +
+  sec("✓","Review tests","After every 3 units there's a review test: 20 questions about the words and grammar of those units. You need 70% to pass. Your mistakes are shown at the end.") +
+  sec("📚","Grammar & Verbs","The third tab on the home screen: 16 core rules (to be, tenses, conditionals, passive…) with exercises, plus a table of irregular verbs and a verbs quiz. Use it whenever a rule is unclear.") +
+  sec("📨","Sending to your uncle","Press <b>Send</b> after writing or a review test. Opened from the bot, it goes straight to your uncle. At the end of a study day, press <b>“Done for today – send my progress”</b> on the home screen. In a normal browser, Telegram opens and you choose your uncle's chat.") +
+  sec("💾","Your progress","Progress is saved on this phone. If you clear the browser or change phones, it starts again – but everything you sent is safe in your uncle's chat.") +
+  `<button class="btn" style="margin-top:6px" onclick="go('#/')">Back to my units</button>`;
+}
+
 /* =================== home =================== */
 const unitSteps = (lv,i) => { const p=getP(lv,i); return [p.quiz!=null, p.grammar!=null, !!p.qDone, !!p.writingSent]; };
 function renderHome(){
@@ -305,6 +322,7 @@ function renderHome(){
   <div class="tabs" role="group" aria-label="Section">${[["B1","B1","Intermediate"],["B2","B2","Upper-Int."],["G","Grammar","& Verbs"]].map(([k,t,s])=>`<button aria-pressed="${k===tab}" data-tab="${k}"><b>${t}</b><span>${s}</span></button>`).join("")}</div>
   ${list}
   ${inTG && !VIEW?`<button class="btn turq" style="margin-top:18px" id="sendProg">✅ Done for today – send my progress</button>`:""}
+  <button class="btn alt" style="margin-top:10px" onclick="go('#/help')">❓ How it works</button>
   ${VIEW?"":`<button class="btn alt" style="margin-top:10px" onclick="go('#/settings')">Settings</button>`}`;
   const sp=document.getElementById("sendProg"); if(sp) sp.onclick=()=>sendToUncle("", {t:"p"});
   $app.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{ store.set("tab", b.dataset.tab); renderHome(); });
@@ -321,6 +339,7 @@ function renderUnit(lv,i){
   ];
   const r=Math.floor(i/UNITS_PER_REVIEW), isLast=(i+1)%UNITS_PER_REVIEW===0;
   $app.innerHTML = head(u.t, `${lv} · Unit ${i+1} of ${L.units.length}`, "#/") + `
+  <p class="small muted" style="margin-top:-6px">Do the 4 steps in order. A step turns green when it's done. Not sure what to do? <a href="#/help">How it works</a></p>
   ${steps.map(s=>`<button class="step" onclick="go('#/unit/${lv}/${i}/${s.k}')"><span class="ico">${s.ico}</span><span><b>${s.t}</b><span>${esc(s.s)}</span></span><span class="st ${s.done?"done":""}">${s.st}</span></button>`).join("")}
   ${isLast?`<button class="item review" style="margin-top:6px" onclick="go('#/review/${lv}/${r}')"><span class="n">✓</span><span><b>Review test: Units ${i-1}–${i+1}</b><span class="small muted">Do it after finishing this unit</span></span><span class="chev">›</span></button>`:""}
   ${i+1<L.units.length?`<button class="btn alt" style="margin-top:12px" onclick="go('#/unit/${lv}/${i+1}')">Next unit ›</button>`:""}`;
