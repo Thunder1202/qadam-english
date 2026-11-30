@@ -3,3 +3,6 @@ bot/.env
 bot/data.json
 bot/data.backup.json
 bot/bot.log
+
+# the whole bot stays on this PC only (token, codes, nephews data)
+bot/

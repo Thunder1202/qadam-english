@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qadam Dashboard</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{
+  --paper:#EEF3F9; --surface:#FFFFFF; --surface-2:#F5F8FC; --ink:#14213D; --ink-2:#4A5772; --line:#DCE3EE;
+  --lapis:#1F3C88; --turq:#0A7F7B; --saffron:#B97A12; --pom:#C23B4E; --ok:#14866D; --empty:#E3EAF3;
+  --b1:#1F5FB0; --b2:#1F3C88; --fire:#D9541E;
+  --display:"Unbounded",system-ui,sans-serif; --body:"Manrope",system-ui,sans-serif;
+  --shadow:0 1px 2px rgba(20,33,61,.06), 0 4px 14px -8px rgba(20,33,61,.18);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0B1222; --surface:#141E36; --surface-2:#1A2644; --ink:#E8EEF8; --ink-2:#A3B0C9; --line:#28355A;
+    --lapis:#7D9BEB; --turq:#2CC4BE; --saffron:#F0B65A; --pom:#E8687F; --ok:#3CC79F; --empty:#22304F;
+    --b1:#5B95E0; --b2:#7D9BEB; --fire:#FF8A50; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0B1222; --surface:#141E36; --surface-2:#1A2644; --ink:#E8EEF8; --ink-2:#A3B0C9; --line:#28355A;
+  --lapis:#7D9BEB; --turq:#2CC4BE; --saffron:#F0B65A; --pom:#E8687F; --ok:#3CC79F; --empty:#22304F;
+  --b1:#5B95E0; --b2:#7D9BEB; --fire:#FF8A50; --shadow:none;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper); color:var(--ink); font-family:var(--body); font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased}
+button{font:inherit; color:inherit; cursor:pointer}
+:focus-visible{outline:3px solid var(--saffron); outline-offset:2px; border-radius:6px}
+.wrap{max-width:600px; margin:0 auto; padding:16px 16px 48px}
+.star{clip-path:polygon(50% 0%,61% 25%,85% 15%,75% 39%,100% 50%,75% 61%,85% 85%,61% 75%,50% 100%,39% 75%,15% 85%,25% 61%,0% 50%,25% 39%,15% 15%,39% 25%)}
+
+header.top{display:flex; align-items:center; gap:12px; margin:4px 0 14px}
+.logo{width:34px; height:34px; background:var(--turq); flex:none}
+header.top h1{font-family:var(--display); font-weight:600; font-size:19px; margin:0; line-height:1.2}
+header.top .sub{font-size:13px; color:var(--ink-2); font-weight:700}
+.lang{margin-left:auto; display:flex; border:1px solid var(--line); border-radius:999px; background:var(--surface); padding:3px}
+.lang button{border:none; background:none; border-radius:999px; padding:4px 10px; font-size:12.5px; font-weight:800; color:var(--ink-2)}
+.lang button[aria-pressed="true"]{background:var(--lapis); color:#fff}
+:root[data-theme="dark"] .lang button[aria-pressed="true"]{color:#0B1222}
+
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px}
+.chip{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:800; padding:5px 10px; border-radius:999px; background:var(--surface); border:1px solid var(--line); color:var(--ink-2)}
+.chip.rest{color:var(--lapis)} .chip.awake{color:var(--saffron)} .chip.old{color:var(--pom); border-color:color-mix(in srgb, var(--pom) 40%, var(--line))}
+
+.sum{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:18px}
+.sum div{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:12px 10px; box-shadow:var(--shadow)}
+.sum b{display:block; font-family:var(--display); font-weight:600; font-size:22px; line-height:1.15; font-variant-numeric:tabular-nums}
+.sum span{display:block; font-size:12px; font-weight:700; color:var(--ink-2); line-height:1.3; margin-top:3px}
+
+.card{background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:16px; box-shadow:var(--shadow); margin-bottom:14px}
+.who{display:flex; align-items:center; gap:12px}
+.av{width:44px; height:44px; border-radius:14px; display:grid; place-items:center; font-family:var(--display); font-weight:600; font-size:18px; color:#fff; flex:none}
+.who h2{font-family:var(--display); font-weight:600; font-size:17px; margin:0; line-height:1.2; overflow-wrap:anywhere}
+.who .slot{font-size:12.5px; font-weight:700; color:var(--ink-2)}
+.streak{margin-left:auto; text-align:right; flex:none}
+.streak b{font-family:var(--display); font-weight:600; font-size:24px; color:var(--fire); line-height:1; font-variant-numeric:tabular-nums}
+.streak span{display:block; font-size:11.5px; font-weight:700; color:var(--ink-2); max-width:84px}
+.today{margin:12px 0 0; font-size:13.5px; font-weight:800; padding:8px 12px; border-radius:12px}
+.today.yes{background:color-mix(in srgb, var(--ok) 14%, transparent); color:var(--ok)}
+.today.no{background:color-mix(in srgb, var(--saffron) 14%, transparent); color:var(--saffron)}
+.today.idle{background:color-mix(in srgb, var(--pom) 12%, transparent); color:var(--pom)}
+
+h3{font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2); margin:18px 0 8px}
+.days{display:grid; grid-template-columns:repeat(14,minmax(0,1fr)); gap:4px}
+.days i{display:block; width:100%; height:auto; aspect-ratio:1; border-radius:6px; background:var(--empty)}
+.days i.on{background:var(--ok)}
+.days i.now{box-shadow:0 0 0 2px var(--surface), 0 0 0 4px var(--saffron)}
+.dlab{display:grid; grid-template-columns:repeat(14,minmax(0,1fr)); gap:4px; margin-top:4px; font-size:10.5px; font-weight:700; color:var(--ink-2); text-align:center}
+
+.lv{margin-top:10px}
+.lvh{display:flex; justify-content:space-between; align-items:baseline; font-size:14px; font-weight:800; margin-bottom:6px}
+.lvh span{font-size:12.5px; color:var(--ink-2); font-weight:700; font-variant-numeric:tabular-nums}
+.units{display:grid; grid-template-columns:repeat(9,1fr); gap:4px}
+.units button{border:none; padding:0; aspect-ratio:1; border-radius:7px; background:var(--empty); position:relative; overflow:hidden; font-size:10.5px; font-weight:800; color:var(--ink-2)}
+.units button .fill{position:absolute; left:0; right:0; bottom:0; background:var(--c); opacity:.35}
+.units button.done{background:var(--c); color:#fff}
+:root[data-theme="dark"] .units button.done{color:#0B1222}
+.units button span{position:relative}
+.units button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--surface), 0 0 0 4px var(--c)}
+.udet{margin-top:8px; font-size:13px; font-weight:700; color:var(--ink-2); min-height:20px}
+.udet .y{color:var(--ok)} .udet .n{opacity:.7}
+.now{margin-top:8px; font-size:13.5px; font-weight:700}
+.now b{color:var(--lapis)}
+
+.stats{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px}
+.stats div{background:var(--surface-2); border-radius:12px; padding:9px 12px}
+.stats b{font-family:var(--display); font-weight:600; font-size:17px; font-variant-numeric:tabular-nums}
+.stats span{display:block; font-size:12px; font-weight:700; color:var(--ink-2)}
+
+.feed{list-style:none; margin:0; padding:0; display:grid; gap:2px}
+.feed li{display:flex; gap:10px; align-items:flex-start; padding:7px 0; border-top:1px solid var(--line); font-size:14px}
+.feed li:first-child{border-top:none}
+.feed .ic{flex:none; width:22px; text-align:center}
+.feed .tx{flex:1; min-width:0; overflow-wrap:anywhere}
+.feed .pc{font-weight:800}
+.feed .pc.ok{color:var(--ok)} .feed .pc.bad{color:var(--pom)}
+.feed time{flex:none; font-size:12px; color:var(--ink-2); font-weight:700; white-space:nowrap}
+
+.empty{text-align:center; padding:28px 18px}
+.empty .big{font-size:40px}
+.empty p{margin:8px 0 0; color:var(--ink-2)}
+.note{font-size:12.5px; color:var(--ink-2); text-align:center; margin-top:18px; line-height:1.5}
+.btn{display:block; width:100%; border:none; border-radius:14px; padding:13px 16px; font-weight:800; font-size:15px; background:var(--lapis); color:#fff; margin-top:14px}
+:root[data-theme="dark"] .btn{color:#0B1222}
+@media (min-width:480px){ .units{grid-template-columns:repeat(18,1fr)} }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* Qadam dashboard – a Telegram Mini App for the uncle and the owner.
+   The bot puts a snapshot of the nephews' progress in the link (#d=…).
+   Nothing is fetched or saved: the data stays inside this page. */
+const TG = window.Telegram && window.Telegram.WebApp;
+const inTG = !!(TG && TG.platform && TG.platform !== "unknown");
+if(inTG){ try{ TG.ready(); TG.expand(); document.documentElement.dataset.theme = TG.colorScheme === "dark" ? "dark" : "light"; }catch(e){} }
+
+const T = {
+  en: { title:"Dashboard", sub:"Qadam English · nephews", updated:"Updated", ago:{m:"min ago", h:"h ago", d:"d ago", now:"just now"},
+    rest:"Night rest", awake:"Awake", old:"Old data – press 📊 Dashboard again",
+    studiedToday:"studied today", bestStreak:"best streak (days)", unitsDone:"units finished",
+    inRow:"days in a row", best:"best", yes:"✅ Studied today", no:"⏳ Not studied yet today", idle:n=>`⚠️ Not active for ${n} days`,
+    last14:"Last 14 days", nephew:"Nephew", units:"units", notStarted:"Not started in the app yet.", tapUnit:"Tap a unit to see its steps.",
+    steps:["words","grammar","listening","writing"], unit:"Unit", now:"Now", todo:"to do", finished:"All units finished 🎉",
+    words:"words studied", reviews:"review tests passed", recent:"Recent activity", noRecent:"Nothing sent yet.",
+    ev:{p:"Studied and sent progress", w:"Writing", r:"Review test", voice:"Voice message", photo:"Photo"},
+    none:"No nephew has joined yet.", noneHint:"Send each nephew his link (owner: /links in the bot).",
+    noData:"Open this page from the Qadam bot", noDataHint:"Press the “📊 Dashboard” button in the bot chat.",
+    note:"This is a snapshot from the bot's last message to you. Press 📊 Dashboard in the chat for the newest data. Nothing here is saved or sent.",
+    close:"Close", wd:"SMTWTFS" },
+  uz: { title:"Kuzatuv paneli", sub:"Qadam English · jiyanlar", updated:"Yangilandi", ago:{m:"daqiqa oldin", h:"soat oldin", d:"kun oldin", now:"hozirgina"},
+    rest:"Tungi dam olish", awake:"Faol", old:"Eski maʼlumot – 📊 Dashboard tugmasini yana bosing",
+    studiedToday:"bugun oʻqidi", bestStreak:"eng uzun seriya (kun)", unitsDone:"unit tugatildi",
+    inRow:"kun ketma-ket", best:"eng yaxshi", yes:"✅ Bugun oʻqidi", no:"⏳ Bugun hali oʻqimadi", idle:n=>`⚠️ ${n} kundan beri faol emas`,
+    last14:"Soʻnggi 14 kun", nephew:"Jiyan", units:"unit", notStarted:"Ilovada hali boshlamagan.", tapUnit:"Bosqichlarni koʻrish uchun unitni bosing.",
+    steps:["soʻzlar","grammatika","tinglash","yozish"], unit:"Unit", now:"Hozir", todo:"qoldi", finished:"Barcha unitlar tugadi 🎉",
+    words:"oʻrganilgan soʻz", reviews:"topshirilgan test", recent:"Soʻnggi harakatlar", noRecent:"Hali hech narsa yubormagan.",
+    ev:{p:"Dars qildi va natija yubordi", w:"Yozma ish", r:"Takrorlash testi", voice:"Ovozli xabar", photo:"Rasm"},
+    none:"Hali hech bir jiyan qoʻshilmagan.", noneHint:"Har bir jiyanga oʻz havolasini yuboring (egasi: botda /links).",
+    noData:"Bu sahifani Qadam botidan oching", noDataHint:"Bot chatidagi “📊 Dashboard” tugmasini bosing.",
+    note:"Bu – botning sizga soʻnggi xabaridagi holat. Eng yangi maʼlumot uchun chatdagi 📊 Dashboard tugmasini bosing. Bu yerda hech narsa saqlanmaydi va yuborilmaydi.",
+    close:"Yopish", wd:"YDSCPJS" }
+};
+const COLORS = ["#1F5FB0", "#0A7F7B", "#B97A12", "#C23B4E"];
+let lang = (() => { try{ const s = localStorage.getItem("qd-lang"); if(s) return s; }catch(e){} const c = inTG && TG.initDataUnsafe && TG.initDataUnsafe.user && TG.initDataUnsafe.user.language_code; return c === "uz" ? "uz" : "en"; })();
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+
+function readData(){
+  const m = location.hash.match(/[#&]d=([A-Za-z0-9_-]+)/);
+  if(!m) return null;
+  try{
+    const b = atob(m[1].replace(/-/g, "+").replace(/_/g, "/"));
+    return JSON.parse(new TextDecoder().decode(Uint8Array.from(b, c => c.charCodeAt(0))));
+  }catch(e){ return null; }
+}
+let D = readData();
+addEventListener("hashchange", () => { D = readData(); render(); });
+
+/* time helpers in the bot's time zone (Tashkent) */
+const tz = () => (D && D.tz != null ? D.tz : 5) * 3600e3;
+const dayKey = ms => new Date(ms + tz()).toISOString().slice(0, 10);
+const hm = ms => new Date(ms + tz()).toISOString().slice(11, 16);
+const toMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + (m || 0); };
+function isRest(ms){ if(!D || !D.rest) return false; const n = toMin(hm(ms)), a = toMin(D.rest[0]), b = toMin(D.rest[1]); return a === b ? false : a < b ? (n >= a && n < b) : (n >= a || n < b); }
+function ago(ms){
+  const L = T[lang].ago, m = Math.round((Date.now() - ms) / 60e3);
+  if(m < 2) return L.now; if(m < 60) return `${m} ${L.m}`; if(m < 1440) return `${Math.round(m / 60)} ${L.h}`; return `${Math.round(m / 1440)} ${L.d}`;
+}
+function when(ms){ return dayKey(ms) === dayKey(D.at) ? hm(ms) : `${dayKey(ms).slice(8)}.${dayKey(ms).slice(5, 7)} ${hm(ms)}`; }
+const bits = hex => [...(hex || "")].map(c => parseInt(c, 16).toString(2).padStart(4, "0"));
+
+const openUnit = {}; // which unit cell is selected, per nephew + level
+
+function levelHTML(st, lv, color){
+  const L = T[lang], units = bits(st.p && st.p[lv]);
+  if(!units.length || units.every(u => u === "0000")) return "";
+  const done = units.filter(u => u === "1111").length;
+  const cells = units.map((u, i) => {
+    const n = [...u].filter(b => b === "1").length, sel = openUnit[st.k + lv] === i;
+    return `<button class="${n === 4 ? "done" : ""}" data-k="${st.k}" data-lv="${lv}" data-i="${i}" aria-pressed="${sel}" aria-label="${L.unit} ${i + 1}: ${n}/4"><i class="fill" style="height:${n * 25}%"></i><span>${i + 1}</span></button>`;
+  }).join("");
+  const sel = openUnit[st.k + lv];
+  const det = sel != null && units[sel]
+    ? `<b>${L.unit} ${sel + 1}:</b> ` + L.steps.map((s, j) => units[sel][j] === "1" ? `<span class="y">✓ ${s}</span>` : `<span class="n">○ ${s}</span>`).join(" · ")
+    : L.tapUnit;
+  const next = units.findIndex(u => u !== "1111");
+  const now = next < 0 ? L.finished : `${L.now}: <b>${lv} ${L.unit} ${next + 1}</b> · ${L.todo}: ${L.steps.filter((_, j) => units[next][j] !== "1").join(", ")}`;
+  return `<div class="lv" style="--c:${color}">
+    <div class="lvh">${lv}<span>${done}/${units.length} ${L.units}</span></div>
+    <div class="units">${cells}</div>
+    <div class="udet">${det}</div>
+    <div class="now">${now}</div></div>`;
+}
+
+function render(){
+  const L = T[lang];
+  document.documentElement.lang = lang === "uz" ? "uz" : "en";
+  const langBtns = `<div class="lang" role="group" aria-label="Language"><button data-lang="en" aria-pressed="${lang === "en"}">EN</button><button data-lang="uz" aria-pressed="${lang === "uz"}">OʻZ</button></div>`;
+  let h = `<header class="top"><div class="logo star"></div><div><h1>${L.title}</h1><div class="sub">${L.sub}</div></div>${langBtns}</header>`;
+
+  if(!D || !Array.isArray(D.s)){
+    h += `<div class="card empty"><div class="big">📊</div><b>${L.noData}</b><p>${L.noDataHint}</p></div>`;
+    document.getElementById("app").innerHTML = h; return wire();
+  }
+
+  const rest = isRest(Date.now()), oldData = Date.now() - D.at > 6 * 3600e3, today = dayKey(D.at);
+  h += `<div class="chips"><span class="chip">${L.updated} ${hm(D.at)} · ${ago(D.at)}</span>
+    <span class="chip ${rest ? "rest" : "awake"}">${rest ? "🌙 " + L.rest + " " + D.rest.join("–") : "☀️ " + L.awake}</span>
+    ${oldData ? `<span class="chip old">${L.old}</span>` : ""}</div>`;
+
+  if(!D.s.length){
+    h += `<div class="card empty"><div class="big">👦</div><b>${L.none}</b><p>${L.noneHint}</p></div>`;
+  } else {
+    const studied = D.s.filter(s => s.d && s.d.endsWith("1")).length;
+    const bestSt = Math.max(0, ...D.s.map(s => Math.max(s.st || 0, s.b || 0)));
+    const units = D.s.reduce((a, s) => a + ["B1", "B2"].reduce((b, lv) => b + bits(s.p && s.p[lv]).filter(u => u === "1111").length, 0), 0);
+    h += `<div class="sum"><div><b>${studied}/${D.s.length}</b><span>${L.studiedToday}</span></div><div><b>🔥 ${bestSt}</b><span>${L.bestStreak}</span></div><div><b>${units}</b><span>${L.unitsDone}</span></div></div>`;
+
+    const labels = [...Array(14)].map((_, i) => L.wd[new Date(Date.parse(today + "T00:00:00Z") + (i - 13) * 86400e3).getUTCDay()]);
+    for(const st of D.s){
+      const color = COLORS[(st.k - 1) % COLORS.length];
+      const days = (st.d || "").padStart(14, "0");
+      const idleDays = st.la ? Math.floor((D.at - st.la * 60e3) / 86400e3) : 0;
+      const todayCls = days.endsWith("1") ? ["yes", L.yes] : idleDays >= 2 ? ["idle", L.idle(idleDays)] : ["no", L.no];
+      const levels = ["B1", "B2"].map((lv, j) => levelHTML(st, lv, j ? "var(--b2)" : "var(--b1)")).join("");
+      const ev = (st.e || []).map(([t, title, pct, atMin]) => {
+        const icon = { p:"✅", w:"📝", r:"📋", voice:"🎙", photo:"📷" }[t] || "•";
+        const pc = pct != null && pct !== "" ? ` <span class="pc ${pct >= 70 ? "ok" : "bad"}">${esc(pct)}%</span>` : "";
+        return `<li><span class="ic">${icon}</span><span class="tx">${esc(L.ev[t] || t)}${title ? ": " + esc(title) : ""}${pc}</span><time>${when(atMin * 60e3)}</time></li>`;
+      }).join("");
+      h += `<section class="card" aria-label="${esc(st.n)}">
+        <div class="who"><div class="av" style="background:${color}">${esc((st.n || "?").trim()[0] || "?").toUpperCase()}</div>
+          <div><h2>${esc(st.n)}</h2><div class="slot">${L.nephew} ${st.k}</div></div>
+          <div class="streak"><b>🔥 ${st.st || 0}</b><span>${L.inRow}${st.b > st.st ? ` · ${L.best} ${st.b}` : ""}</span></div></div>
+        <div class="today ${todayCls[0]}">${todayCls[1]}</div>
+        <h3>${L.last14}</h3>
+        <div class="days">${[...days].map((b, i) => `<i class="${b === "1" ? "on" : ""} ${i === 13 ? "now" : ""}" title="${labels[i]}"></i>`).join("")}</div>
+        <div class="dlab">${labels.map(l => `<span>${l}</span>`).join("")}</div>
+        ${levels || `<p class="muted small" style="margin:14px 0 0;color:var(--ink-2)">${L.notStarted}</p>`}
+        ${st.p ? `<div class="stats"><div><b>${st.p.w || 0}</b><span>${L.words}</span></div><div><b>${st.p.r || 0}</b><span>${L.reviews}</span></div></div>` : ""}
+        <h3>${L.recent}</h3>
+        ${ev ? `<ul class="feed">${ev}</ul>` : `<p style="margin:0;color:var(--ink-2);font-size:14px">${L.noRecent}</p>`}
+      </section>`;
+    }
+  }
+  h += `<p class="note">${L.note}</p>`;
+  if(inTG) h += `<button class="btn" id="close">${L.close}</button>`;
+  document.getElementById("app").innerHTML = h;
+  wire();
+}
+
+function wire(){
+  document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => { lang = b.dataset.lang; try{ localStorage.setItem("qd-lang", lang); }catch(e){} render(); });
+  document.querySelectorAll(".units button").forEach(b => b.onclick = () => {
+    const key = b.dataset.k + b.dataset.lv, i = Number(b.dataset.i);
+    openUnit[key] = openUnit[key] === i ? null : i;
+    try{ TG && TG.HapticFeedback && TG.HapticFeedback.selectionChanged(); }catch(e){}
+    const y = window.scrollY; render(); window.scrollTo(0, y);
+  });
+  const c = document.getElementById("close"); if(c) c.onclick = () => TG.close();
+}
+render();
+</script>
+</body>
+</html>
