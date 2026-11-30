@@ -139,6 +139,7 @@ table.vt td:last-child{color:var(--turq); font-weight:700; font-size:13.5px}
 <body>
 <div class="wrap" id="app"></div>
 
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="data/b1.js"></script>
 <script src="data/b2.js"></script>
 <script src="data/grammar.js"></script>
@@ -214,7 +215,27 @@ function head(title, sub, backTo){
   return `<header class="top">${backTo!==undefined?`<button class="back" aria-label="Back" onclick="go('${backTo}')">‹</button>`:`<span class="logo star" aria-hidden="true"></span>`}
     <div><h1>${esc(title)}</h1>${sub?`<div class="sub">${esc(sub)}</div>`:""}</div></header>`;
 }
-function sendToUncle(text){
+/* Inside the Qadam bot (opened from its "Open my lessons" button) results go straight to the bot,
+   which passes them to the uncle. In a normal browser we fall back to Telegram's share screen. */
+const TGWA = window.Telegram && window.Telegram.WebApp;
+const inTG = !!(TGWA && TGWA.platform && TGWA.platform !== "unknown");
+if(inTG){ try{ TGWA.ready(); TGWA.expand(); document.documentElement.dataset.theme = TGWA.colorScheme==="dark" ? "dark" : "light"; }catch(e){} }
+function snapshot(){
+  const s={words:0, reviews:0};
+  ["B1","B2"].forEach(k=>{
+    s[k]=LEVELS[k].units.map((u,i)=>unitSteps(k,i).map(b=>b?1:0).join("")).join(" ");
+    LEVELS[k].units.forEach((u,i)=>{ if(getP(k,i).quiz!=null) s.words+=25; });
+    for(let r=0;r<LEVELS[k].units.length/UNITS_PER_REVIEW;r++){ const b=store.get(`r:${k}:${r}`,null); if(b && b.pct>=70) s.reviews++; }
+  });
+  return s;
+}
+function sendToUncle(text, meta={}){
+  if(inTG){
+    const bytes=s=>new TextEncoder().encode(s).length;
+    let m=text, payload;
+    do { payload=JSON.stringify({...meta, m, snap:snapshot()}); if(bytes(payload)>4000) m=m.slice(0, Math.floor(m.length*0.85))+" …(cut – too long)"; } while(bytes(payload)>4000);
+    try{ TGWA.sendData(payload); return; }catch(e){ toast("Couldn't send from here – use Copy instead."); return; }
+  }
   const url=location.href.split("#")[0];
   window.open(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`, "_blank", "noopener");
   toast("Telegram is opening. Choose your uncle's chat and press send.");
@@ -275,7 +296,9 @@ function renderHome(){
   <h2>Choose</h2>
   <div class="tabs" role="group" aria-label="Section">${[["B1","B1","Intermediate"],["B2","B2","Upper-Int."],["G","Grammar","& Verbs"]].map(([k,t,s])=>`<button aria-pressed="${k===tab}" data-tab="${k}"><b>${t}</b><span>${s}</span></button>`).join("")}</div>
   ${list}
-  <button class="btn alt" style="margin-top:18px" onclick="go('#/settings')">Settings</button>`;
+  ${inTG?`<button class="btn turq" style="margin-top:18px" id="sendProg">✅ Done for today – send my progress</button>`:""}
+  <button class="btn alt" style="margin-top:10px" onclick="go('#/settings')">Settings</button>`;
+  const sp=document.getElementById("sendProg"); if(sp) sp.onclick=()=>sendToUncle("", {t:"p"});
   $app.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{ store.set("tab", b.dataset.tab); renderHome(); });
 }
 
@@ -555,7 +578,7 @@ function renderWriting(lv,i){
   tx.addEventListener("paste", e=>{ e.preventDefault(); });
   tx.addEventListener("drop", e=>{ e.preventDefault(); });
   tx.addEventListener("input", ()=>{ const d=tx.value.length-prevLen; if(st && d>25){ st.big++; st.maxBig=Math.max(st.maxBig,d); } prevLen=tx.value.length; save(); update(); });
-  leaveHandler=()=>{ if(document.hidden && st){ st.leaves++; save(); update(); } };
+  leaveHandler=()=>{ if(!document.body.contains(tx)) return; if(document.hidden && st){ st.leaves++; save(); update(); } };
   document.addEventListener("visibilitychange", leaveHandler);
   function update(){
     const t=tx.value, n=wordCount(t); store.set(draftKey,t);
@@ -585,7 +608,7 @@ function renderWriting(lv,i){
       t.trim()
     ].join("\n");
   }
-  document.getElementById("send").onclick=()=>{ const m=message(); setP(lv,i,{writingSent:true}); sendToUncle(m); setTimeout(()=>{ if(location.hash.endsWith("/writing")) renderWriting(lv,i); }, 600); };
+  document.getElementById("send").onclick=()=>{ const m=message(); setP(lv,i,{writingSent:true}); sendToUncle(m, {t:"w", title:`${lv} Unit ${i+1}: ${u.t}`}); setTimeout(()=>{ if(location.hash.endsWith("/writing")) renderWriting(lv,i); }, 600); };
   document.getElementById("copy").onclick=()=>copyText(message());
 }
 
@@ -632,7 +655,7 @@ function renderReview(lv, r){
     <div class="card" style="text-align:center"><div class="big" style="color:${pass?"var(--ok)":"var(--pom)"}">${pct}%</div><p style="margin:4px 0 0;font-weight:700">${score} of ${order.length} right · ${pass?"Passed ✅":"70% needed – review the words and try again"}</p></div>
     ${missed.length?`<h2>Your mistakes</h2><div class="card"><ul class="plan">${missed.map(m=>`<li>${esc(m)}</li>`).join("")}</ul></div>`:""}
     <div class="stack" style="margin-top:14px"><button class="btn turq" id="send">Send result to ${esc(profile().uncle||"uncle")}</button><button class="btn alt" id="again">Try a new review test</button><button class="btn alt" onclick="go('#/')">Back to units</button></div>`;
-    document.getElementById("send").onclick=()=>sendToUncle(msg);
+    document.getElementById("send").onclick=()=>sendToUncle(msg, {t:"r", title, pct});
     document.getElementById("again").onclick=()=>renderReview(lv,r);
   }
   $app.innerHTML = head(title, `${units.map(u=>u.t).join(" · ")}`, "#/") + `

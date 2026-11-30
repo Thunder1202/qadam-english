@@ -1,1 +1,3 @@
 .claude/
+bot/.env
+bot/data.json
