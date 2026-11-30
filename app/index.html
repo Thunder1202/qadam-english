@@ -260,15 +260,13 @@ function renderSetup(edit){
     <p style="margin-top:0">Every unit has 4 steps: <b>25 words</b>, <b>grammar</b>, a <b>listening episode</b> with questions and a <b>writing task</b>. After every ${UNITS_PER_REVIEW} units there is a <b>review test</b>. Your results go to your uncle in Telegram.</p>
     <label class="f" for="nm">Your name</label>
     <input class="t" id="nm" value="${esc(p.name)}" placeholder="e.g. Aziz" autocomplete="given-name">
-    <label class="f" for="un">Who checks your work?</label>
-    <input class="t" id="un" value="${esc(p.uncle)}" placeholder="e.g. Uncle Bobur">
     <p class="note">When you press <b>Send to uncle</b>, Telegram opens with your work and scores ready. Choose your uncle's chat and press send.</p>
     <button class="btn" id="save">${edit?"Save":"Start"}</button>
   </div>`;
   document.getElementById("save").onclick = () => {
     const name = document.getElementById("nm").value.trim();
     if(!name){ document.getElementById("nm").focus(); toast("Please write your name."); return; }
-    store.set("profile", {name, uncle: document.getElementById("un").value.trim()});
+    store.set("profile", {name, uncle: ""});
     go("#/"); render();
   };
 }
