@@ -132,6 +132,17 @@ table.vt td{padding:8px 6px; border-bottom:1px dashed var(--line)}
 table.vt td:first-child{font-weight:800}
 table.vt td:last-child{color:var(--turq); font-weight:700; font-size:13.5px}
 .big{font-family:var(--display); font-size:52px; font-weight:700; line-height:1.1; color:var(--turq); text-align:center}
+.lsec{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:14px 16px; margin-top:10px; box-shadow:var(--shadow)}
+.lt{font-weight:800; font-size:15px; margin-bottom:8px}
+.lu{margin:0; padding-left:18px; font-size:14.5px} .lu li{margin:5px 0; line-height:1.5}
+table.ft{width:100%; border-collapse:collapse}
+table.ft th{text-align:left; vertical-align:top; font-size:12.5px; color:var(--turq); font-weight:800; padding:7px 10px 7px 0; width:32%; border-bottom:1px dashed var(--line)}
+table.ft td{font-size:14.5px; padding:7px 0; border-bottom:1px dashed var(--line); line-height:1.5}
+table.ft tr:last-child th, table.ft tr:last-child td{border-bottom:none}
+.mis{padding:9px 0; border-bottom:1px dashed var(--line); font-size:14.5px; line-height:1.5}
+.mis:last-child{border-bottom:none}
+.mis .bad{color:var(--pom); font-weight:700} .mis .good{color:var(--ok); font-weight:700}
+.mis .why{font-size:13px; color:var(--ink-2); margin-top:2px}
 .viewbar{background:color-mix(in srgb,var(--saffron) 16%,var(--surface)); border:1px solid color-mix(in srgb,var(--saffron) 50%,var(--line)); color:var(--ink); border-radius:12px; padding:8px 12px; font-size:13.5px; font-weight:700; text-align:center; margin-bottom:12px}
 .toast{position:fixed; left:50%; bottom:22px; transform:translateX(-50%); background:var(--ink); color:var(--paper); padding:11px 16px; border-radius:12px; font-weight:700; font-size:14px; z-index:9; max-width:92vw; text-align:center; box-shadow:0 8px 24px rgba(0,0,0,.25)}
 @media (max-width:380px){ .tabs button span{font-size:10.5px} .stat b{font-size:18px} }
@@ -141,9 +152,9 @@ table.vt td:last-child{color:var(--turq); font-weight:700; font-size:13.5px}
 <div class="wrap" id="app"></div>
 
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="data/b1.js"></script>
-<script src="data/b2.js"></script>
-<script src="data/grammar.js"></script>
+<script src="data/b1.js?v=202611301623"></script>
+<script src="data/b2.js?v=202611301623"></script>
+<script src="data/grammar.js?v=202611301623"></script>
 <script>
 /* =================== basics =================== */
 /* View-only mode (?view=1): for the uncle and the owner to look around.
@@ -160,6 +171,8 @@ const store = VIEW ? {
 if(VIEW) store.set("profile", {name:"Viewer", uncle:"uncle"});
 const BBC = "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_";
 const MP3 = "https://downloads.bbc.co.uk/learningenglish/features/6min/";
+/* each unit's grammar is the lesson with the same number (grammar goes from easy to hard) */
+["B1","B2"].forEach(k=>LEVELS[k].units.forEach((u,i)=>{ u.g = GRAMMAR[k][i]; }));
 const $app = document.getElementById("app");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const profile = () => store.get("profile", null);
@@ -214,7 +227,7 @@ function render(){
     return ({words:renderWords, quiz:renderQuiz, grammar:renderUnitGrammar, listen:renderListen, writing:renderWriting}[p[3]] || renderUnit)(lv,i);
   }
   if(p[0]==="review" && LEVELS[p[1]]) return renderReview(p[1], +p[2]);
-  if(p[0]==="g" && GRAMMAR[+p[1]]) return renderBasic(+p[1]);
+  if(p[0]==="g" && GRAMMAR[p[1]] && GRAMMAR[p[1]][+p[2]]) return renderLesson(p[1], +p[2], false);
   if(p[0]==="verbs") return renderVerbs();
   if(p[0]==="verbsquiz") return renderVerbsQuiz();
   if(p[0]==="settings") return renderSetup(true);
@@ -278,11 +291,11 @@ function renderHelp(){
   $app.innerHTML = head("How it works", "Qadam English · B1–B2", "#/") +
   sec("🗺","Levels and units","Choose <b>B1</b> or <b>B2</b> on the home screen. Each level has 18 units. Do them <b>in order</b> – one unit takes 2–4 days, about 30 minutes a day. The little bars under a unit show which of its 4 steps are done.") +
   sec("🃏","Step 1 · Words","25 useful words with Uzbek meanings and examples. Press 🔊 to hear a word. <b>Study with cards</b>: tap a card to flip it, then “I knew it” or “Again later”. <b>Take the quiz</b>: you see the Uzbek, you type the English. A small spelling slip still counts. Aim for 8/10.") +
-  sec("📐","Step 2 · Grammar","The unit's grammar rule, explained in Uzbek, with 8 sentences. Type the missing words or choose the answer. Each sentence can be answered once – if you're wrong, you see the right answer. “Try again” gives you a fresh go.") +
+  sec("📐","Step 2 · Grammar","A full grammar lesson: <b>when to use it</b>, <b>how to make it</b> (positive, negative, question), <b>mistakes to avoid</b>, signal words, an explanation in Uzbek and examples. Then 10 questions – only about what you just learned. The lessons go from easy to hard: Unit 1 is <i>to be</i>, Unit 2 is the present simple, and so on.") +
   sec("🎧","Step 3 · Listen","A real BBC 6 Minute English episode (about 6 minutes). Press ▶ and listen. The 3 questions open when you've listened to <b>85%</b> – skipping ahead doesn't count. The first question is asked at the start of the episode and answered at the end.") +
   sec("📝","Step 4 · Writing","An email, story, article, essay, review or report. Follow the plan and use the phrases. You need at least 100 words (B1) or 140 words (B2). <b>Pasting is turned off</b> – write in your own words. Your uncle sees how the text was typed (time, corrections, leaving the app).") +
   sec("✓","Review tests","After every 3 units there's a review test: 20 questions about the words and grammar of those units. You need 70% to pass. Your mistakes are shown at the end.") +
-  sec("📚","Grammar & Verbs","The third tab on the home screen: 16 core rules (to be, tenses, conditionals, passive…) with exercises, plus a table of irregular verbs and a verbs quiz. Use it whenever a rule is unclear.") +
+  sec("📚","Grammar & Verbs","The third tab on the home screen: all 36 grammar lessons in order (18 for B1, 18 for B2) – the same lessons as in the units – plus a table of irregular verbs and a verbs quiz. Use it to repeat a rule whenever it's unclear.") +
   sec("📨","Sending to your uncle","Press <b>Send</b> after writing or a review test. Opened from the bot, it goes straight to your uncle. At the end of a study day, press <b>“Done for today – send my progress”</b> on the home screen. In a normal browser, Telegram opens and you choose your uncle's chat.") +
   sec("💾","Your progress","Progress is saved on this phone. If you clear the browser or change phones, it starts again – but everything you sent is safe in your uncle's chat.") +
   `<button class="btn" style="margin-top:6px" onclick="go('#/')">Back to my units</button>`;
@@ -299,8 +312,7 @@ function renderHome(){
     list = `<p class="small muted" style="margin-top:-4px">The core rules of English, explained in Uzbek with exercises. Come back here whenever a rule is unclear.</p>
     <button class="item" style="--lv:var(--saffron)" onclick="go('#/verbs')"><span class="n star">V</span><span><b>Irregular verbs table</b><span class="small muted">${VERBS.length} verbs · base, past, past participle + Uzbek</span></span><span class="chev">›</span></button>
     <button class="item" style="--lv:var(--saffron)" onclick="go('#/verbsquiz')"><span class="n star">?</span><span><b>Verbs quiz</b><span class="small muted">10 random irregular verbs${store.get("verbsBest",null)!=null?` · best ${store.get("verbsBest")}/10`:""}</span></span><span class="chev">›</span></button>
-    <h2>Grammar rules</h2>
-    ${GRAMMAR.map((g,i)=>{ const s=store.get(`g:${i}`,null); return `<button class="item" style="--lv:var(--gr)" onclick="go('#/g/${i}')"><span class="n star ${s!=null?"":"todo"}">${i+1}</span><span><b>${esc(g.t)}</b><span class="small muted">${g.x.length} exercises${s!=null?` · best ${s}/${g.x.length}`:""}</span></span><span class="chev">›</span></button>`; }).join("")}`;
+    ${["B1","B2"].map(k=>`<h2>${k} grammar · ${GRAMMAR[k].length} lessons</h2>`+GRAMMAR[k].map((g,i)=>{ const s=getP(k,i).grammar; return `<button class="item" style="--lv:var(--${k.toLowerCase()})" onclick="go('#/g/${k}/${i}')"><span class="n star ${s!=null?"":"todo"}">${i+1}</span><span><b>${esc(g.n)}</b><span class="small muted">Used in ${k} Unit ${i+1} · ${g.x.length} questions${s!=null?` · best ${s}/${g.x.length}`:""}</span></span><span class="chev">›</span></button>`; }).join("")).join("")}`;
   } else {
     const L=LEVELS[tab];
     list = `<p class="small muted" style="margin-top:-4px">Writing: at least ${L.min} words. Do the units in order – one unit takes 2–4 days.</p>`;
@@ -333,7 +345,7 @@ function renderUnit(lv,i){
   const u=LEVELS[lv].units[i], p=getP(lv,i), L=LEVELS[lv];
   const steps=[
     {k:"words",   ico:"🃏", t:"1. Words",   s:"25 words · cards and a quiz", st:p.quiz!=null?`Quiz ${p.quiz}/10`:"To do", done:p.quiz!=null},
-    {k:"grammar", ico:"📐", t:"2. Grammar", s:`${u.g.n} · ${u.g.x.length} exercises`, st:p.grammar!=null?`${p.grammar}/${u.g.x.length}`:"To do", done:p.grammar!=null},
+    {k:"grammar", ico:"📐", t:"2. Grammar", s:`${u.g.n} · ${u.g.x.length} questions`, st:p.grammar!=null?`${p.grammar}/${u.g.x.length}`:"To do", done:p.grammar!=null},
     {k:"listen",  ico:"🎧", t:"3. Listen",  s:`BBC 6 Minute English: “${u.v.title}”`, st:p.qDone?`${p.qScore}/${p.qTotal} right`:"To do", done:!!p.qDone},
     {k:"writing", ico:"📝", t:"4. Writing", s:`${TYPES[u.wr.type].name} · ${L.min}+ words`, st:p.writingSent?"Sent ✓":"To do", done:!!p.writingSent}
   ];
@@ -433,33 +445,32 @@ function wireExercises(root, xs, onDone){
     }
   });
 }
-function ruleCard(g){
-  return `<div class="gram"><b>${esc(g.n||g.t)}</b><div class="uz"><span class="uzl">Oʻzbekcha</span> ${esc(g.uz)}</div>
-    ${g.rules?`<ul>${g.rules.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:""}
-    ${(g.ex||[]).map(e=>`<div class="ex">${esc(e)}</div>`).join("")}</div>`;
+/* a full grammar lesson: when to use it, how to make it, mistakes to avoid, Uzbek, examples */
+function lessonHTML(g){
+  const card=(t,body)=>`<div class="lsec"><div class="lt">${t}</div>${body}</div>`;
+  return `<div class="gram"><b>${esc(g.n)}</b><div class="small muted" style="margin-top:4px">Read the whole lesson first, then answer the 10 questions below.</div></div>`
+  + card("✅ When to use it", `<ul class="lu">${g.use.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`)
+  + card("🔧 How to make it", `<table class="ft"><tbody>${g.form.map(([a,b])=>`<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join("")}</tbody></table>`)
+  + card("⛔ Don't do this", g.not.map(([w,r,why])=>`<div class="mis"><div><span class="bad">❌ ${esc(w)}</span></div><div><span class="good">✅ ${esc(r)}</span></div><div class="why">${esc(why)}</div></div>`).join(""))
+  + (g.signal?card("🔎 Signal words", `<div class="small">${esc(g.signal)}</div>`):"")
+  + card(`<span class="uzl">Oʻzbekcha</span> Tushuntirish`, `<div class="small" style="line-height:1.65">${esc(g.uz)}</div>`)
+  + card("💬 Examples", g.ex.map(e=>`<div class="ex">${esc(e)}</div>`).join(""));
 }
-function renderUnitGrammar(lv,i){
-  const u=LEVELS[lv].units[i], g=u.g, prev=getP(lv,i).grammar;
-  $app.innerHTML = head("Grammar", `${lv} · Unit ${i+1}: ${u.t}`, `#/unit/${lv}/${i}`) + ruleCard(g) + `
-  <h2>Exercises</h2><p class="small muted" style="margin-top:-4px">Type the missing words or choose the answer. Each one can be answered once.${prev!=null?` Your best: ${prev}/${g.x.length}.`:""}</p>
+function renderUnitGrammar(lv,i){ renderLesson(lv,i,true); }
+function renderLesson(lv,i,fromUnit){
+  const g=GRAMMAR[lv][i], u=LEVELS[lv].units[i], prev=getP(lv,i).grammar, n=GRAMMAR[lv].length;
+  const back = fromUnit ? `#/unit/${lv}/${i}` : "#/";
+  const sub = fromUnit ? `${lv} · Unit ${i+1}: ${u.t}` : `${lv} grammar · lesson ${i+1} of ${n}`;
+  $app.innerHTML = head(fromUnit?"Grammar":g.n, sub, back) + lessonHTML(g) + `
+  <h2>Questions</h2><p class="small muted" style="margin-top:-4px">Only about this lesson (and earlier ones). Type the missing words or choose the answer. Each one can be answered once.${prev!=null?` Your best: ${prev}/${g.x.length}.`:""}</p>
   <div id="exs">${g.x.map(exerciseHTML).join("")}</div><div id="done"></div>`;
   wireExercises(document.getElementById("exs"), g.x, score=>{
     setP(lv,i,{grammar:Math.max(score, prev||0)});
-    document.getElementById("done").innerHTML=`<div class="fb ${score>=g.x.length*0.75?"ok":"bad"}"><b>${score}/${g.x.length} right.</b> ${score>=g.x.length*0.75?"Well done!":"Read the rule again and retry."}</div>
-      <div class="stack" style="margin-top:10px"><button class="btn" onclick="go('#/unit/${lv}/${i}/listen')">Next: Listen ›</button><button class="btn alt" onclick="renderUnitGrammar('${lv}',${i})">Try again</button></div>`;
-    document.getElementById("done").scrollIntoView({behavior:"smooth", block:"center"});
-  });
-}
-function renderBasic(i){
-  const g=GRAMMAR[i], prev=store.get(`g:${i}`,null);
-  $app.innerHTML = head(g.t, `Grammar rule ${i+1} of ${GRAMMAR.length}`, "#/") + ruleCard(g) + `
-  ${i===GRAMMAR.length-1?`<button class="btn alt" style="margin-top:10px" onclick="go('#/verbs')">Open the irregular verbs table</button>`:""}
-  <h2>Exercises</h2><p class="small muted" style="margin-top:-4px">${g.x.length} sentences.${prev!=null?` Your best: ${prev}/${g.x.length}.`:""}</p>
-  <div id="exs">${g.x.map(exerciseHTML).join("")}</div><div id="done"></div>`;
-  wireExercises(document.getElementById("exs"), g.x, score=>{
-    store.set(`g:${i}`, Math.max(score, prev||0));
-    document.getElementById("done").innerHTML=`<div class="fb ${score>=8?"ok":"bad"}"><b>${score}/${g.x.length} right.</b></div>
-      <div class="stack" style="margin-top:10px">${i+1<GRAMMAR.length?`<button class="btn" onclick="go('#/g/${i+1}')">Next rule: ${esc(GRAMMAR[i+1].t)} ›</button>`:""}<button class="btn alt" onclick="renderBasic(${i})">Try again</button></div>`;
+    const good = score>=g.x.length*0.8;
+    const next = fromUnit ? `<button class="btn" onclick="go('#/unit/${lv}/${i}/listen')">Next: Listen ›</button>`
+      : (i+1<n ? `<button class="btn" onclick="go('#/g/${lv}/${i+1}')">Next lesson: ${esc(GRAMMAR[lv][i+1].n)} ›</button>` : (lv==="B1" ? `<button class="btn" onclick="go('#/g/B2/0')">Next: B2 lesson 1 ›</button>` : ""));
+    document.getElementById("done").innerHTML=`<div class="fb ${good?"ok":"bad"}"><b>${score}/${g.x.length} right.</b> ${good?"Well done!":"Read the lesson again – especially “Don't do this” – and try again."}</div>
+      <div class="stack" style="margin-top:10px">${next}<button class="btn alt" onclick="renderLesson('${lv}',${i},${fromUnit})">Try again</button></div>`;
     document.getElementById("done").scrollIntoView({behavior:"smooth", block:"center"});
   });
 }

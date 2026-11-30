@@ -43,8 +43,8 @@ A determined student can still read an AI answer on another device and type it i
 ## The 4 steps of each unit
 
 1. 🃏 **Words:** 25 words with Uzbek meanings, cards and a typing quiz (score out of 10)
-2. 📐 **Grammar:** the unit's rule, explained in Uzbek, with 8 exercises
+2. 📐 **Grammar:** a full lesson (when to use it, how to make it, mistakes to avoid, Uzbek explanation, examples) and 10 questions. The grammar goes from easy to hard: B1 Unit 1 is *to be*, Unit 2 the present simple, and so on
 3. 🎧 **Listen:** a BBC 6 Minute English episode. The questions only open after he has listened to 85% of it, and skipping ahead doesn't count.
 4. 📝 **Writing:** an email, story, article, essay, review or report (B1: 100+ words, B2: 140+)
 
-There's also a **Grammar & Verbs** section with 16 core rules (to be, present simple, past tenses, future…) and an irregular verbs table and quiz.
+There's also a **Grammar & Verbs** section with all 36 grammar lessons in order (the same ones as in the units), plus an irregular verbs table and quiz.
