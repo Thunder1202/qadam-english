@@ -1,0 +1,50 @@
+# Guide for the Uncle (Tracker)
+
+## What you receive in Telegram
+
+**After each unit's writing task:**
+```
+📝 Aziz — B1 Unit 3: Screen Time
+Opinion essay · 132 words
+⌨️ Typing: 24 min active · 812 keys · 61 corrections · left the app 0× · paste blocked 0×
+✅ Looks like his own typing
+
+🃏 Words quiz: 9/10 · 📐 Grammar: 7/8
+🎧 “Keeping kids off smartphones”: 96% listened in the app · questions 3/3
+📚 Unit words used (6): addiction, screen time, harmful, …
+❓ Task: …
+(his text)
+```
+
+**After every 3 units:** a review test result (score, pass/fail at 70%, and his mistakes).
+
+## How the app stops AI and copy-paste
+
+| Check | What it catches |
+|---|---|
+| **Pasting is blocked** in the writing box | Copying a ChatGPT answer and pasting it |
+| **Big jumps** (25+ letters appearing at once) | Voice dictation, autofill, tricks to get around the paste block |
+| **Leaving the app** while writing is counted | Switching to ChatGPT or Google Translate |
+| **Typing speed** (words per minute while active) | Copying text too fast to be his own thinking |
+| **Corrections** (backspaces) | Real writing has mistakes and fixes. Copying a finished text has almost none. |
+
+If any of these look wrong, the message says **⚠️ Please check:** and gives the reason.
+
+## What the app can't stop, and what you can do
+
+A determined student can still read an AI answer on another device and type it in by hand. No app can fully stop that. The best protection is **you**:
+
+1. **Ask 2 quick questions about his text**, by voice or face to face: *“What did you mean by this sentence?”* or *“Why did you choose this example?”* If he wrote it, he can answer straight away.
+2. **Ask him what one hard word means.** If he used *“unprecedented”* but can't explain it, that's a sign.
+3. **Compare with his level.** Real B1 writing has small mistakes: *a/the*, *he/she*, word order. A perfect text with advanced words is suspicious.
+4. **Sometimes ask for it handwritten:** a photo of the text on paper.
+5. **Praise honest work, even with mistakes.** He needs to know that mistakes are fine but copying isn't.
+
+## The 4 steps of each unit
+
+1. 🃏 **Words:** 25 words with Uzbek meanings, cards and a typing quiz (score out of 10)
+2. 📐 **Grammar:** the unit's rule, explained in Uzbek, with 8 exercises
+3. 🎧 **Listen:** a BBC 6 Minute English episode. The questions only open after he has listened to 85% of it, and skipping ahead doesn't count.
+4. 📝 **Writing:** an email, story, article, essay, review or report (B1: 100+ words, B2: 140+)
+
+There's also a **Grammar & Verbs** section with 16 core rules (to be, present simple, past tenses, future…) and an irregular verbs table and quiz.

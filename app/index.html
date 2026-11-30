@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qadam English B1–B2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EEF3F9; --surface:#FFFFFF; --surface-2:#F5F8FC; --ink:#14213D; --ink-2:#4A5772; --line:#DCE3EE;
+  --lapis:#1F3C88; --turq:#0A7F7B; --saffron:#B97A12; --pom:#C23B4E; --ok:#14866D; --empty:#E3EAF3;
+  --b1:#1F5FB0; --b2:#1F3C88; --gr:#0E9F9A;
+  --display:"Unbounded",system-ui,sans-serif; --body:"Manrope",system-ui,sans-serif;
+  --shadow:0 1px 2px rgba(20,33,61,.06), 0 4px 14px -8px rgba(20,33,61,.18);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0B1222; --surface:#141E36; --surface-2:#1A2644; --ink:#E8EEF8; --ink-2:#A3B0C9; --line:#28355A;
+    --lapis:#7D9BEB; --turq:#2CC4BE; --saffron:#F0B65A; --pom:#E8687F; --ok:#3CC79F; --empty:#22304F;
+    --b1:#5B95E0; --b2:#7D9BEB; --gr:#2CC4BE; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0B1222; --surface:#141E36; --surface-2:#1A2644; --ink:#E8EEF8; --ink-2:#A3B0C9; --line:#28355A;
+  --lapis:#7D9BEB; --turq:#2CC4BE; --saffron:#F0B65A; --pom:#E8687F; --ok:#3CC79F; --empty:#22304F;
+  --b1:#5B95E0; --b2:#7D9BEB; --gr:#2CC4BE; --shadow:none;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper); color:var(--ink); font-family:var(--body); font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit; color:inherit}
+button{cursor:pointer}
+a{color:var(--lapis)}
+:focus-visible{outline:3px solid var(--saffron); outline-offset:2px; border-radius:6px}
+.wrap{max-width:600px; margin:0 auto; padding:16px 16px 56px}
+.star{clip-path:polygon(50% 0%,61% 25%,85% 15%,75% 39%,100% 50%,75% 61%,85% 85%,61% 75%,50% 100%,39% 75%,15% 85%,25% 61%,0% 50%,25% 39%,15% 15%,39% 25%)}
+header.top{display:flex; align-items:center; gap:12px; margin:4px 0 18px; min-height:42px}
+.back{width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--surface); font-size:22px; line-height:1; display:grid; place-items:center; flex:none; box-shadow:var(--shadow)}
+header.top h1{font-family:var(--display); font-weight:600; font-size:19px; margin:0; line-height:1.25}
+header.top .sub{font-size:13px; color:var(--ink-2); font-weight:700; margin-top:2px}
+.logo{width:34px; height:34px; background:var(--turq); flex:none}
+h2{font-family:var(--display); font-weight:600; font-size:16px; margin:26px 0 10px}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:16px; box-shadow:var(--shadow)}
+.muted{color:var(--ink-2)} .small{font-size:13.5px}
+.btn{display:block; width:100%; border:none; border-radius:14px; padding:14px 16px; font-weight:800; font-size:15.5px; background:var(--lapis); color:#fff; text-align:center; text-decoration:none}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .btn:not(.alt){color:#0B1222} }
+:root[data-theme="dark"] .btn:not(.alt){color:#0B1222}
+.btn.turq{background:var(--turq)} .btn.alt{background:var(--surface); color:var(--ink); border:1px solid var(--line)}
+.btn:disabled{opacity:.45; cursor:not-allowed}
+.row{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.stack{display:grid; gap:10px}
+label.f{display:block; font-weight:700; font-size:14px; margin:14px 0 6px}
+input.t,textarea.t{width:100%; padding:12px 14px; border-radius:12px; border:1.5px solid var(--line); background:var(--surface); font-size:16px}
+input.t:focus,textarea.t:focus{outline:none; border-color:var(--lapis)}
+textarea.t{min-height:260px; resize:vertical; line-height:1.6}
+.tabs{display:grid; grid-template-columns:repeat(3,1fr); gap:4px; background:var(--surface-2); border:1px solid var(--line); border-radius:14px; padding:4px; margin-bottom:14px}
+.tabs button{border:none; background:none; border-radius:10px; padding:8px 4px; color:var(--ink-2); display:grid; gap:1px; justify-items:center}
+.tabs button b{font-family:var(--display); font-weight:600; font-size:15px}
+.tabs button span{font-size:11.5px; font-weight:700; line-height:1.2}
+.tabs button[aria-pressed="true"]{background:var(--surface); color:var(--ink); box-shadow:0 1px 3px rgba(20,33,61,.18)}
+.item{display:grid; grid-template-columns:46px 1fr auto; gap:12px; align-items:center; width:100%; text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:12px; margin-bottom:8px; box-shadow:var(--shadow)}
+.item:hover{border-color:color-mix(in srgb,var(--lv,var(--lapis)) 45%,var(--line))}
+.item .n{width:46px; height:46px; display:grid; place-items:center; color:#fff; font-family:var(--display); font-weight:700; font-size:14px; background:var(--lv)}
+.item .n.todo{background:var(--empty); color:var(--ink-2)}
+.item b{display:block; font-size:15px; line-height:1.3}
+.item .dots{display:flex; gap:4px; margin-top:6px}
+.item .dots i{width:24px; height:6px; border-radius:3px; background:var(--empty)}
+.item .dots i.on{background:var(--ok)}
+.item .chev{color:var(--ink-2); font-size:22px}
+.item.review{background:color-mix(in srgb,var(--saffron) 9%,var(--surface)); border-style:dashed; border-color:color-mix(in srgb,var(--saffron) 55%,var(--line))}
+.item.review .n{background:var(--saffron); border-radius:12px; font-size:18px}
+.tag{display:inline-block; font-size:12px; font-weight:800; border-radius:999px; padding:1px 8px; margin-left:4px; vertical-align:1px}
+.tag.ok{background:color-mix(in srgb,var(--ok) 15%,var(--surface)); color:var(--ok)}
+.tag.bad{background:color-mix(in srgb,var(--pom) 13%,var(--surface)); color:var(--pom)}
+.gram{background:color-mix(in srgb,var(--turq) 9%,var(--surface)); border:1px solid color-mix(in srgb,var(--turq) 35%,var(--line)); border-radius:16px; padding:14px 16px}
+.gram b{display:block; font-size:16px} .gram .uz{font-size:14.5px; margin:6px 0} .gram .ex{font-size:14.5px; border-left:3px solid var(--turq); padding-left:10px; margin-top:6px}
+.gram .uzl{display:inline-block; font-size:11.5px; font-weight:800; color:var(--turq); border:1px solid color-mix(in srgb,var(--turq) 45%,var(--line)); border-radius:999px; padding:0 8px; margin-right:4px; vertical-align:1px}
+.gram ul{margin:8px 0 0; padding-left:18px; font-size:14.5px} .gram li{margin:3px 0}
+.step{display:grid; grid-template-columns:44px 1fr auto; gap:12px; align-items:center; width:100%; text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:14px; margin-bottom:8px; box-shadow:var(--shadow)}
+.step .ico{width:44px; height:44px; border-radius:12px; background:var(--surface-2); display:grid; place-items:center; font-size:21px}
+.step b{display:block} .step span{font-size:13px; color:var(--ink-2)}
+.step .st{font-size:12.5px; font-weight:800; color:var(--ink-2); white-space:nowrap}
+.step .st.done{color:var(--ok)}
+.wl{list-style:none; padding:0; margin:0}
+.wl li{display:grid; grid-template-columns:1fr auto; gap:2px 10px; padding:11px 0; border-bottom:1px dashed var(--line)}
+.wl li:last-child{border-bottom:none}
+.wl .en{font-weight:800} .wl .uz{color:var(--turq); font-weight:700} .wl .ex{grid-column:1/-1; font-size:14px; color:var(--ink-2); font-style:italic}
+.say{border:1px solid var(--line); background:var(--surface-2); border-radius:10px; padding:4px 10px; font-size:14px; align-self:start}
+.flash{perspective:900px; height:210px; margin:6px 0 12px}
+.flash button{all:unset; display:block; width:100%; height:100%; cursor:pointer}
+.flash .inner{position:relative; width:100%; height:100%; transition:transform .45s; transform-style:preserve-3d}
+.flash.flipped .inner{transform:rotateY(180deg)}
+.flash .face{position:absolute; inset:0; backface-visibility:hidden; border-radius:18px; border:1px solid var(--line); background:var(--surface); display:grid; place-items:center; text-align:center; padding:18px; box-shadow:var(--shadow)}
+.flash .face.back{transform:rotateY(180deg); background:color-mix(in srgb,var(--turq) 10%,var(--surface))}
+.flash .w{font-family:var(--display); font-weight:600; font-size:23px; line-height:1.3}
+@media (prefers-reduced-motion: reduce){.flash .inner{transition:none}}
+.q{font-weight:700; font-size:17px; margin:0 0 10px; line-height:1.4}
+.opts{display:grid; gap:8px}
+.opt{text-align:left; background:var(--surface); border:1.5px solid var(--line); border-radius:14px; padding:12px 14px; font-weight:700}
+.opt:hover:not([disabled]){border-color:var(--lapis)}
+.opt.right{border-color:var(--ok); background:color-mix(in srgb,var(--ok) 12%,var(--surface))}
+.opt.wrong{border-color:var(--pom); background:color-mix(in srgb,var(--pom) 10%,var(--surface))}
+.ex-item{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:14px; margin-bottom:10px; box-shadow:var(--shadow)}
+.ex-item .num{font-size:12.5px; font-weight:800; color:var(--ink-2)}
+.ex-item .sent{font-size:16.5px; font-weight:600; margin:2px 0 10px; line-height:1.45}
+.ex-item .inrow{display:grid; grid-template-columns:1fr auto; gap:8px}
+.ex-item .inrow .btn{width:auto; padding:10px 16px}
+.fb{border-radius:14px; padding:11px 14px; margin-top:10px; font-size:15px}
+.fb.ok{background:color-mix(in srgb,var(--ok) 13%,var(--surface)); border:1px solid color-mix(in srgb,var(--ok) 40%,var(--line))}
+.fb.bad{background:color-mix(in srgb,var(--pom) 11%,var(--surface)); border:1px solid color-mix(in srgb,var(--pom) 40%,var(--line))}
+.prog{height:10px; border-radius:5px; background:var(--empty); overflow:hidden; margin:8px 0 4px}
+.prog i{display:block; height:100%; background:var(--turq); width:0; transition:width .3s}
+audio{width:100%; margin-top:10px}
+.chips{display:flex; flex-wrap:wrap; gap:6px}
+.chip{border:1px solid var(--line); background:var(--surface-2); border-radius:999px; padding:4px 10px; font-size:13px; font-weight:700}
+.chip.on{background:color-mix(in srgb,var(--ok) 15%,var(--surface)); border-color:color-mix(in srgb,var(--ok) 45%,var(--line)); color:var(--ok)}
+.count{display:flex; justify-content:space-between; align-items:center; font-weight:800; font-size:14px; margin:8px 0}
+.count .bad{color:var(--pom)} .count .good{color:var(--ok)}
+.note{font-size:13.5px; color:var(--ink-2); border-left:3px solid var(--saffron); padding:2px 0 2px 10px; margin:12px 0}
+.stat{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
+.stat div{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:12px 6px; text-align:center; box-shadow:var(--shadow)}
+.stat b{display:block; font-family:var(--display); font-size:21px}
+.stat span{font-size:12px; color:var(--ink-2); font-weight:700}
+.plan{margin:0; padding-left:20px; font-size:14.5px} .plan li{margin:4px 0}
+.typeTag{display:inline-block; background:color-mix(in srgb,var(--lapis) 12%,var(--surface)); color:var(--lapis); font-weight:800; font-size:12.5px; border-radius:999px; padding:3px 10px; margin-bottom:8px}
+.track{display:flex; flex-wrap:wrap; gap:6px 14px; font-size:13px; color:var(--ink-2); font-weight:700; margin:6px 0 0}
+table.vt{width:100%; border-collapse:collapse; font-size:14.5px}
+table.vt th{text-align:left; font-size:12.5px; color:var(--ink-2); padding:8px 6px; border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--surface)}
+table.vt td{padding:8px 6px; border-bottom:1px dashed var(--line)}
+table.vt td:first-child{font-weight:800}
+table.vt td:last-child{color:var(--turq); font-weight:700; font-size:13.5px}
+.big{font-family:var(--display); font-size:52px; font-weight:700; line-height:1.1; color:var(--turq); text-align:center}
+.toast{position:fixed; left:50%; bottom:22px; transform:translateX(-50%); background:var(--ink); color:var(--paper); padding:11px 16px; border-radius:12px; font-weight:700; font-size:14px; z-index:9; max-width:92vw; text-align:center; box-shadow:0 8px 24px rgba(0,0,0,.25)}
+@media (max-width:380px){ .tabs button span{font-size:10.5px} .stat b{font-size:18px} }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script src="data/b1.js"></script>
+<script src="data/b2.js"></script>
+<script src="data/grammar.js"></script>
+<script>
+/* =================== basics =================== */
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem("qadam:"+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem("qadam:"+k, JSON.stringify(v)); }catch(e){} }
+};
+const BBC = "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_";
+const MP3 = "https://downloads.bbc.co.uk/learningenglish/features/6min/";
+const $app = document.getElementById("app");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const profile = () => store.get("profile", null);
+const getP = (lv,i) => store.get(`p:${lv}:${i}`, {});
+const setP = (lv,i,patch) => store.set(`p:${lv}:${i}`, Object.assign(getP(lv,i), patch));
+function toast(msg){ document.querySelectorAll(".toast").forEach(t=>t.remove()); const t=document.createElement("div"); t.className="toast"; t.setAttribute("role","status"); t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(), 2800); }
+function speak(text){ try{ const u=new SpeechSynthesisUtterance(text); u.lang="en-GB"; u.rate=.9; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){ toast("Sound isn't available on this device"); } }
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function wordCount(t){ return (t.trim().match(/[A-Za-z'’-]+/g) || []).length; }
+const baseWord = en => en.replace(/\(.*?\)/g,"").replace(/…/g,"").replace(/\s+/g," ").trim();
+function norm(s){ return String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?;:"“”…]/g,"").replace(/\s+/g," ").trim(); }
+function lev(a,b){ const m=a.length,n=b.length; const d=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]); for(let j=1;j<=n;j++)d[0][j]=j; for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)); return d[m][n]; }
+/* word quiz: small spelling slips in long words are forgiven */
+function checkWord(input, en){
+  const n = norm(input); if(!n) return {state:"empty"};
+  const answers = baseWord(en).split("/").map(norm).filter(Boolean);
+  if(answers.includes(n)) return {state:"ok"};
+  for(const a of answers){ if(a.length>=6 && lev(n,a)===1) return {state:"almost", fix:a}; }
+  return {state:"wrong"};
+}
+/* grammar: the form is what's tested, so only case and punctuation are forgiven */
+function checkGrammar(input, answer){
+  const n = norm(input); if(!n) return {state:"empty"};
+  const ok = answer.split("|").map(norm).includes(n);
+  return {state: ok ? "ok" : "wrong"};
+}
+/* put the answer into the gap and drop the "(hint)" that follows it */
+const fillBlank = (sentence, ans) => /___\s*\([^)]*\)/.test(sentence) ? sentence.replace(/___\s*\([^)]*\)/, ans) : sentence.replace("___", ans);
+const UNITS_PER_REVIEW = 3;
+const TYPES = {
+  email:  {name:"Email to a friend", plan:["Greeting and why you're writing","Answer every point in the task – one paragraph each","Ask a question or suggest something","Friendly ending (Best wishes, …)"], phrases:["Thanks for your email!","Guess what?","Anyway, …","Write back soon!"]},
+  formal: {name:"Formal email", plan:["Dear Sir or Madam,","First sentence: why you are writing","Details, questions or the problem","What you want them to do","I look forward to hearing from you. Yours faithfully, + your name"], phrases:["I am writing to…","I would be grateful if…","Could you please let me know…?","Thank you for your time."]},
+  story:  {name:"Story", plan:["Set the scene: who, where, when","Something happens – a problem or surprise","What happened next (2–3 events)","The ending and how the character felt"], phrases:["Suddenly, …","At first …, but then …","After that, …","In the end, …"]},
+  article:{name:"Article", plan:["A catchy title","Opening: ask the reader a question","Two paragraphs with ideas and examples","Ending: speak to the reader directly"], phrases:["Have you ever …?","Let me tell you …","The best thing is …","So why not try …?"]},
+  essay:  {name:"Opinion essay", plan:["Introduction: the topic and your opinion","Reason 1 with an example","Reason 2 with an example","The other view – and why you disagree","Conclusion: your opinion again, in new words"], phrases:["In my opinion, …","Firstly, … / Secondly, …","For example, …","On the other hand, …","In conclusion, …"]},
+  review: {name:"Review", plan:["What it is (name, type, where)","What is good about it","What is not so good","Your recommendation (and stars ⭐)"], phrases:["It's well worth …","The best part is …","However, …","I'd recommend it to …"]},
+  report: {name:"Report", plan:["Title + Introduction: the aim of the report","Heading: the situation or problems","Heading: what people think / the effects","Recommendations"], phrases:["The aim of this report is to …","It was found that …","I would recommend that …","To sum up, …"]}
+};
+
+/* =================== router =================== */
+function go(h){ location.hash = h; }
+window.addEventListener("hashchange", render);
+let leaveHandler = null;
+function render(){
+  if(leaveHandler){ document.removeEventListener("visibilitychange", leaveHandler); leaveHandler=null; }
+  try{ speechSynthesis.cancel(); }catch(e){}
+  window.scrollTo(0,0);
+  if(!profile()) return renderSetup();
+  const p = location.hash.replace(/^#\/?/,"").split("/").filter(Boolean);
+  if(p[0]==="unit" && LEVELS[p[1]] && LEVELS[p[1]].units[+p[2]]){
+    const lv=p[1], i=+p[2];
+    return ({words:renderWords, quiz:renderQuiz, grammar:renderUnitGrammar, listen:renderListen, writing:renderWriting}[p[3]] || renderUnit)(lv,i);
+  }
+  if(p[0]==="review" && LEVELS[p[1]]) return renderReview(p[1], +p[2]);
+  if(p[0]==="g" && GRAMMAR[+p[1]]) return renderBasic(+p[1]);
+  if(p[0]==="verbs") return renderVerbs();
+  if(p[0]==="verbsquiz") return renderVerbsQuiz();
+  if(p[0]==="settings") return renderSetup(true);
+  return renderHome();
+}
+function head(title, sub, backTo){
+  return `<header class="top">${backTo!==undefined?`<button class="back" aria-label="Back" onclick="go('${backTo}')">‹</button>`:`<span class="logo star" aria-hidden="true"></span>`}
+    <div><h1>${esc(title)}</h1>${sub?`<div class="sub">${esc(sub)}</div>`:""}</div></header>`;
+}
+function sendToUncle(text){
+  const url=location.href.split("#")[0];
+  window.open(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`, "_blank", "noopener");
+  toast("Telegram is opening. Choose your uncle's chat and press send.");
+}
+async function copyText(text){ try{ await navigator.clipboard.writeText(text); toast("Copied! Paste it in your uncle's chat."); }catch(e){ toast("Copy didn't work on this device."); } }
+
+/* =================== setup =================== */
+function renderSetup(edit){
+  const p = profile() || {name:"", uncle:""};
+  $app.innerHTML = head(edit?"Settings":"Welcome to Qadam", "English B1–B2", edit?"#/":undefined) + `
+  <div class="card">
+    <p style="margin-top:0">Every unit has 4 steps: <b>25 words</b>, <b>grammar</b>, a <b>listening episode</b> with questions and a <b>writing task</b>. After every ${UNITS_PER_REVIEW} units there is a <b>review test</b>. Your results go to your uncle in Telegram.</p>
+    <label class="f" for="nm">Your name</label>
+    <input class="t" id="nm" value="${esc(p.name)}" placeholder="e.g. Aziz" autocomplete="given-name">
+    <label class="f" for="un">Who checks your work?</label>
+    <input class="t" id="un" value="${esc(p.uncle)}" placeholder="e.g. Uncle Bobur">
+    <p class="note">When you press <b>Send to uncle</b>, Telegram opens with your work and scores ready. Choose your uncle's chat and press send.</p>
+    <button class="btn" id="save">${edit?"Save":"Start"}</button>
+  </div>`;
+  document.getElementById("save").onclick = () => {
+    const name = document.getElementById("nm").value.trim();
+    if(!name){ document.getElementById("nm").focus(); toast("Please write your name."); return; }
+    store.set("profile", {name, uncle: document.getElementById("un").value.trim()});
+    go("#/"); render();
+  };
+}
+
+/* =================== home =================== */
+const unitSteps = (lv,i) => { const p=getP(lv,i); return [p.quiz!=null, p.grammar!=null, !!p.qDone, !!p.writingSent]; };
+function renderHome(){
+  const tab = store.get("tab","B1");
+  let words=0, units=0, reviews=0;
+  ["B1","B2"].forEach(k=>{ LEVELS[k].units.forEach((u,i)=>{ const d=unitSteps(k,i); if(d[0]) words+=25; if(d.every(Boolean)) units++; }); for(let r=0;r<LEVELS[k].units.length/UNITS_PER_REVIEW;r++){ const b=store.get(`r:${k}:${r}`,null); if(b && b.pct>=70) reviews++; } });
+  let list="";
+  if(tab==="G"){
+    list = `<p class="small muted" style="margin-top:-4px">The core rules of English, explained in Uzbek with exercises. Come back here whenever a rule is unclear.</p>
+    <button class="item" style="--lv:var(--saffron)" onclick="go('#/verbs')"><span class="n star">V</span><span><b>Irregular verbs table</b><span class="small muted">${VERBS.length} verbs · base, past, past participle + Uzbek</span></span><span class="chev">›</span></button>
+    <button class="item" style="--lv:var(--saffron)" onclick="go('#/verbsquiz')"><span class="n star">?</span><span><b>Verbs quiz</b><span class="small muted">10 random irregular verbs${store.get("verbsBest",null)!=null?` · best ${store.get("verbsBest")}/10`:""}</span></span><span class="chev">›</span></button>
+    <h2>Grammar rules</h2>
+    ${GRAMMAR.map((g,i)=>{ const s=store.get(`g:${i}`,null); return `<button class="item" style="--lv:var(--gr)" onclick="go('#/g/${i}')"><span class="n star ${s!=null?"":"todo"}">${i+1}</span><span><b>${esc(g.t)}</b><span class="small muted">${g.x.length} exercises${s!=null?` · best ${s}/${g.x.length}`:""}</span></span><span class="chev">›</span></button>`; }).join("")}`;
+  } else {
+    const L=LEVELS[tab];
+    list = `<p class="small muted" style="margin-top:-4px">Writing: at least ${L.min} words. Do the units in order – one unit takes 2–4 days.</p>`;
+    L.units.forEach((u,i)=>{
+      const d=unitSteps(tab,i), all=d.every(Boolean);
+      list += `<button class="item" style="--lv:var(--${tab.toLowerCase()})" onclick="go('#/unit/${tab}/${i}')">
+        <span class="n star ${all?"":"todo"}">${i+1}</span>
+        <span><b>${esc(u.t)}</b><span class="small muted">${esc(u.g.n)}</span><span class="dots" aria-label="${d.filter(Boolean).length} of 4 steps done">${d.map(x=>`<i class="${x?"on":""}"></i>`).join("")}</span></span>
+        <span class="chev">›</span></button>`;
+      if((i+1)%UNITS_PER_REVIEW===0){
+        const r=(i+1)/UNITS_PER_REVIEW-1, b=store.get(`r:${tab}:${r}`,null);
+        list += `<button class="item review" onclick="go('#/review/${tab}/${r}')"><span class="n">✓</span><span><b>Review test: Units ${i-1}–${i+1}</b><span class="small muted">20 questions · words + grammar${b?` <span class="tag ${b.pct>=70?"ok":"bad"}">best ${b.pct}%</span>`:""}</span></span><span class="chev">›</span></button>`;
+      }
+    });
+  }
+  $app.innerHTML = head(`Salom, ${profile().name}!`, "Qadam English · B1–B2") + `
+  <div class="stat"><div><b>${units}</b><span>units done</span></div><div><b>${words}</b><span>words studied</span></div><div><b>${reviews}</b><span>reviews passed</span></div></div>
+  <h2>Choose</h2>
+  <div class="tabs" role="group" aria-label="Section">${[["B1","B1","Intermediate"],["B2","B2","Upper-Int."],["G","Grammar","& Verbs"]].map(([k,t,s])=>`<button aria-pressed="${k===tab}" data-tab="${k}"><b>${t}</b><span>${s}</span></button>`).join("")}</div>
+  ${list}
+  <button class="btn alt" style="margin-top:18px" onclick="go('#/settings')">Settings</button>`;
+  $app.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{ store.set("tab", b.dataset.tab); renderHome(); });
+}
+
+/* =================== unit =================== */
+function renderUnit(lv,i){
+  const u=LEVELS[lv].units[i], p=getP(lv,i), L=LEVELS[lv];
+  const steps=[
+    {k:"words",   ico:"🃏", t:"1. Words",   s:"25 words · cards and a quiz", st:p.quiz!=null?`Quiz ${p.quiz}/10`:"To do", done:p.quiz!=null},
+    {k:"grammar", ico:"📐", t:"2. Grammar", s:`${u.g.n} · ${u.g.x.length} exercises`, st:p.grammar!=null?`${p.grammar}/${u.g.x.length}`:"To do", done:p.grammar!=null},
+    {k:"listen",  ico:"🎧", t:"3. Listen",  s:`BBC 6 Minute English: “${u.v.title}”`, st:p.qDone?`${p.qScore}/${p.qTotal} right`:"To do", done:!!p.qDone},
+    {k:"writing", ico:"📝", t:"4. Writing", s:`${TYPES[u.wr.type].name} · ${L.min}+ words`, st:p.writingSent?"Sent ✓":"To do", done:!!p.writingSent}
+  ];
+  const r=Math.floor(i/UNITS_PER_REVIEW), isLast=(i+1)%UNITS_PER_REVIEW===0;
+  $app.innerHTML = head(u.t, `${lv} · Unit ${i+1} of ${L.units.length}`, "#/") + `
+  ${steps.map(s=>`<button class="step" onclick="go('#/unit/${lv}/${i}/${s.k}')"><span class="ico">${s.ico}</span><span><b>${s.t}</b><span>${esc(s.s)}</span></span><span class="st ${s.done?"done":""}">${s.st}</span></button>`).join("")}
+  ${isLast?`<button class="item review" style="margin-top:6px" onclick="go('#/review/${lv}/${r}')"><span class="n">✓</span><span><b>Review test: Units ${i-1}–${i+1}</b><span class="small muted">Do it after finishing this unit</span></span><span class="chev">›</span></button>`:""}
+  ${i+1<L.units.length?`<button class="btn alt" style="margin-top:12px" onclick="go('#/unit/${lv}/${i+1}')">Next unit ›</button>`:""}`;
+}
+
+/* =================== words =================== */
+function renderWords(lv,i){
+  const u=LEVELS[lv].units[i];
+  $app.innerHTML = head("Words", `${lv} · Unit ${i+1}: ${u.t}`, `#/unit/${lv}/${i}`) + `
+  <p class="muted small" style="margin-top:0">Read each word, press 🔊 and say the example out loud. Then study the cards and take the quiz.</p>
+  <div class="row"><button class="btn turq" id="cards">Study with cards</button><button class="btn" onclick="go('#/unit/${lv}/${i}/quiz')">Take the quiz</button></div>
+  <div id="cardzone"></div>
+  <h2>All 25 words</h2>
+  <div class="card" style="padding:4px 16px"><ul class="wl">${u.w.map((w,k)=>`<li><span><span class="en">${esc(w[0])}</span> — <span class="uz">${esc(w[1])}</span></span><button class="say" aria-label="Listen to ${esc(w[0])}" data-say="${k}">🔊</button><span class="ex">${esc(w[2])}</span></li>`).join("")}</ul></div>`;
+  $app.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>{ const w=u.w[+b.dataset.say]; speak(baseWord(w[0])+". "+w[2]); });
+  let order=[], k=0;
+  document.getElementById("cards").onclick=()=>{ k=0; order=shuffle(u.w); drawCard(); document.getElementById("cardzone").scrollIntoView({behavior:"smooth", block:"center"}); };
+  function drawCard(){
+    const z=document.getElementById("cardzone");
+    if(k>=order.length){ z.innerHTML=`<div class="fb ok" style="margin-top:12px"><b>All cards done!</b> Now take the quiz.</div>`; return; }
+    const w=order[k];
+    z.innerHTML=`<p class="small muted" style="margin:14px 0 0">Card ${k+1} of ${order.length} · tap the card to flip it</p>
+      <div class="flash" id="fl"><button aria-label="Flip card"><div class="inner"><div class="face"><div><div class="w">${esc(w[1])}</div><div class="small muted">What is it in English?</div></div></div>
+      <div class="face back"><div><div class="w">${esc(w[0])}</div><div class="small muted">${esc(w[2])}</div></div></div></div></button></div>
+      <div class="row"><button class="btn alt" id="again">Again later</button><button class="btn turq" id="knew">I knew it</button></div>`;
+    document.querySelector("#fl button").onclick=()=>{ const f=document.getElementById("fl"); f.classList.toggle("flipped"); if(f.classList.contains("flipped")) speak(baseWord(w[0])); };
+    document.getElementById("again").onclick=()=>{ order.push(w); k++; drawCard(); };
+    document.getElementById("knew").onclick=()=>{ k++; drawCard(); };
+  }
+}
+function renderQuiz(lv,i){
+  const u=LEVELS[lv].units[i]; const items=shuffle(u.w).slice(0,10); let k=0, score=0; const missed=[];
+  function draw(){
+    if(k>=items.length){
+      const p=getP(lv,i); setP(lv,i,{quiz:Math.max(score, p.quiz||0)});
+      $app.innerHTML = head("Quiz result", `${lv} · Unit ${i+1}: ${u.t}`, `#/unit/${lv}/${i}`) + `
+      <div class="card" style="text-align:center"><div class="big">${score}/10</div><p class="muted" style="margin-bottom:0">${score>=8?"Great! You know these words.":"Study the cards again, then retry. Aim for 8 or more."}</p></div>
+      ${missed.length?`<h2>Review these</h2><div class="card" style="padding:4px 16px"><ul class="wl">${missed.map(w=>`<li><span><span class="en">${esc(w[0])}</span> — <span class="uz">${esc(w[1])}</span></span><span></span><span class="ex">${esc(w[2])}</span></li>`).join("")}</ul></div>`:""}
+      <div class="stack" style="margin-top:14px"><button class="btn" onclick="go('#/unit/${lv}/${i}/grammar')">Next: Grammar ›</button><button class="btn alt" id="retry">Try the quiz again</button></div>`;
+      document.getElementById("retry").onclick=()=>renderQuiz(lv,i);
+      return;
+    }
+    const w=items[k], bw=baseWord(w[0]).split("/")[0].trim();
+    $app.innerHTML = head(`Words quiz ${k+1}/10`, `${lv} · Unit ${i+1}: ${u.t}`, `#/unit/${lv}/${i}`) + `
+    <div class="prog" aria-hidden="true"><i style="width:${k*10}%"></i></div>
+    <div class="card"><p class="small muted" style="margin:0">Write it in English:</p><p class="q" style="font-size:22px;margin:6px 0 4px">${esc(w[1])}</p>
+    <p class="small muted" style="margin:0 0 12px">Hint: starts with “${esc(bw[0])}”, ${bw.split(" ").length>1?`${bw.split(" ").length} words`:"one word"}</p>
+    <input class="t" id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type the English">
+    <button class="btn" style="margin-top:10px" id="chk">Check</button><div id="fb" aria-live="polite"></div></div>`;
+    const inp=document.getElementById("ans"); inp.focus();
+    const next=()=>{ k++; draw(); };
+    const run=()=>{ const r=checkWord(inp.value,w[0]); if(r.state==="empty"){ inp.focus(); return; }
+      const fb=document.getElementById("fb");
+      if(r.state==="ok"){ score++; fb.innerHTML=`<div class="fb ok"><b>✅ Correct!</b> ${esc(w[2])}</div>`; }
+      else if(r.state==="almost"){ score++; fb.innerHTML=`<div class="fb ok"><b>✅ Almost – check the spelling: ${esc(r.fix)}</b></div>`; }
+      else { missed.push(w); fb.innerHTML=`<div class="fb bad"><b>❌ The answer is: ${esc(baseWord(w[0]))}</b><br>${esc(w[2])}</div>`; }
+      speak(baseWord(w[0])); inp.disabled=true; const b=document.getElementById("chk"); b.textContent="Next ›"; b.onclick=next; b.focus();
+    };
+    document.getElementById("chk").onclick=run;
+    inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); run(); } });
+  }
+  draw();
+}
+
+/* =================== grammar exercises (shared) =================== */
+function exerciseHTML(x, k, all){
+  const total = all ? all.length : "";
+  const isChoice = Array.isArray(x[1]);
+  return `<div class="ex-item" data-k="${k}"><div class="num">${k+1} / ${total}</div><div class="sent">${esc(x[0]).replace("___","<b>_____</b>")}</div>
+    ${isChoice?`<div class="opts">${shuffle(x[1]).map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`
+    :`<div class="inrow"><input class="t" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type the missing words" aria-label="Answer for sentence ${k+1}"><button class="btn">Check</button></div>`}
+    <div class="res" aria-live="polite"></div></div>`;
+}
+function wireExercises(root, xs, onDone){
+  let answered=0, score=0;
+  root.querySelectorAll(".ex-item").forEach(el=>{
+    const x=xs[+el.dataset.k], res=el.querySelector(".res");
+    const finish=(ok, shown)=>{ answered++; if(ok) score++;
+      res.innerHTML = ok?`<div class="fb ok"><b>✅ Correct</b></div>`:`<div class="fb bad"><b>❌ Correct answer: ${esc(shown)}</b><br><span class="small">${esc(fillBlank(x[0], shown))}</span></div>`;
+      if(answered===xs.length) onDone(score); };
+    if(Array.isArray(x[1])){
+      el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ if(el.dataset.done) return; el.dataset.done=1;
+        const ok=b.dataset.o===x[1][0]; b.classList.add(ok?"right":"wrong");
+        el.querySelectorAll(".opt").forEach(o=>{ o.disabled=true; if(o.dataset.o===x[1][0]) o.classList.add("right"); });
+        finish(ok, x[1][0]); });
+    } else {
+      const inp=el.querySelector("input"), btn=el.querySelector("button");
+      const run=()=>{ if(el.dataset.done) return; const r=checkGrammar(inp.value, x[1]); if(r.state==="empty"){ inp.focus(); return; }
+        el.dataset.done=1; inp.disabled=true; btn.disabled=true; finish(r.state==="ok", x[1].split("|")[0]); };
+      btn.onclick=run; inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); run(); } });
+    }
+  });
+}
+function ruleCard(g){
+  return `<div class="gram"><b>${esc(g.n||g.t)}</b><div class="uz"><span class="uzl">Oʻzbekcha</span> ${esc(g.uz)}</div>
+    ${g.rules?`<ul>${g.rules.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:""}
+    ${(g.ex||[]).map(e=>`<div class="ex">${esc(e)}</div>`).join("")}</div>`;
+}
+function renderUnitGrammar(lv,i){
+  const u=LEVELS[lv].units[i], g=u.g, prev=getP(lv,i).grammar;
+  $app.innerHTML = head("Grammar", `${lv} · Unit ${i+1}: ${u.t}`, `#/unit/${lv}/${i}`) + ruleCard(g) + `
+  <h2>Exercises</h2><p class="small muted" style="margin-top:-4px">Type the missing words or choose the answer. Each one can be answered once.${prev!=null?` Your best: ${prev}/${g.x.length}.`:""}</p>
+  <div id="exs">${g.x.map(exerciseHTML).join("")}</div><div id="done"></div>`;
+  wireExercises(document.getElementById("exs"), g.x, score=>{
+    setP(lv,i,{grammar:Math.max(score, prev||0)});
+    document.getElementById("done").innerHTML=`<div class="fb ${score>=g.x.length*0.75?"ok":"bad"}"><b>${score}/${g.x.length} right.</b> ${score>=g.x.length*0.75?"Well done!":"Read the rule again and retry."}</div>
+      <div class="stack" style="margin-top:10px"><button class="btn" onclick="go('#/unit/${lv}/${i}/listen')">Next: Listen ›</button><button class="btn alt" onclick="renderUnitGrammar('${lv}',${i})">Try again</button></div>`;
+    document.getElementById("done").scrollIntoView({behavior:"smooth", block:"center"});
+  });
+}
+function renderBasic(i){
+  const g=GRAMMAR[i], prev=store.get(`g:${i}`,null);
+  $app.innerHTML = head(g.t, `Grammar rule ${i+1} of ${GRAMMAR.length}`, "#/") + ruleCard(g) + `
+  ${i===GRAMMAR.length-1?`<button class="btn alt" style="margin-top:10px" onclick="go('#/verbs')">Open the irregular verbs table</button>`:""}
+  <h2>Exercises</h2><p class="small muted" style="margin-top:-4px">${g.x.length} sentences.${prev!=null?` Your best: ${prev}/${g.x.length}.`:""}</p>
+  <div id="exs">${g.x.map(exerciseHTML).join("")}</div><div id="done"></div>`;
+  wireExercises(document.getElementById("exs"), g.x, score=>{
+    store.set(`g:${i}`, Math.max(score, prev||0));
+    document.getElementById("done").innerHTML=`<div class="fb ${score>=8?"ok":"bad"}"><b>${score}/${g.x.length} right.</b></div>
+      <div class="stack" style="margin-top:10px">${i+1<GRAMMAR.length?`<button class="btn" onclick="go('#/g/${i+1}')">Next rule: ${esc(GRAMMAR[i+1].t)} ›</button>`:""}<button class="btn alt" onclick="renderBasic(${i})">Try again</button></div>`;
+    document.getElementById("done").scrollIntoView({behavior:"smooth", block:"center"});
+  });
+}
+function renderVerbs(){
+  $app.innerHTML = head("Irregular verbs", `${VERBS.length} verbs`, "#/") + `
+  <input class="t" id="vs" placeholder="Search a verb (English or Uzbek)" autocomplete="off" aria-label="Search verbs">
+  <button class="btn turq" style="margin:10px 0 14px" onclick="go('#/verbsquiz')">Take the verbs quiz</button>
+  <div class="card" style="padding:6px 10px; max-height:none"><table class="vt"><thead><tr><th>Verb</th><th>Past</th><th>Past participle</th><th>Uzbek</th></tr></thead><tbody id="vb"></tbody></table></div>`;
+  const draw=q=>{ q=norm(q); document.getElementById("vb").innerHTML=VERBS.filter(v=>!q||v.some(c=>norm(c).includes(q))).map(v=>`<tr><td>${esc(v[0])}</td><td>${esc(v[1])}</td><td>${esc(v[2])}</td><td>${esc(v[3])}</td></tr>`).join("") || `<tr><td colspan="4" class="muted">No verb found.</td></tr>`; };
+  draw(""); document.getElementById("vs").oninput=e=>draw(e.target.value);
+}
+function renderVerbsQuiz(){
+  const items=shuffle(VERBS).slice(0,10).map(v=>({v, form:Math.random()<.5?1:2})); let k=0, score=0; const missed=[];
+  function draw(){
+    if(k>=items.length){
+      store.set("verbsBest", Math.max(score, store.get("verbsBest",0)));
+      $app.innerHTML = head("Verbs quiz result", "Irregular verbs", "#/") + `<div class="card" style="text-align:center"><div class="big">${score}/10</div></div>
+      ${missed.length?`<h2>Learn these</h2><div class="card" style="padding:6px 10px"><table class="vt"><tbody>${missed.map(v=>`<tr><td>${esc(v[0])}</td><td>${esc(v[1])}</td><td>${esc(v[2])}</td><td>${esc(v[3])}</td></tr>`).join("")}</tbody></table></div>`:""}
+      <div class="stack" style="margin-top:14px"><button class="btn" onclick="renderVerbsQuiz()">New quiz</button><button class="btn alt" onclick="go('#/verbs')">Open the table</button></div>`;
+      return;
+    }
+    const it=items[k], label=it.form===1?"past simple":"past participle (3rd form)";
+    $app.innerHTML = head(`Verbs quiz ${k+1}/10`, "Irregular verbs", "#/") + `
+    <div class="prog" aria-hidden="true"><i style="width:${k*10}%"></i></div>
+    <div class="card"><p class="small muted" style="margin:0">Write the <b>${label}</b> of:</p><p class="q" style="font-size:26px;margin:6px 0 2px">${esc(it.v[0])}</p><p class="small muted" style="margin:0 0 12px">${esc(it.v[3])}</p>
+    <input class="t" id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type the ${label}">
+    <button class="btn" style="margin-top:10px" id="chk">Check</button><div id="fb" aria-live="polite"></div></div>`;
+    const inp=document.getElementById("ans"); inp.focus();
+    const run=()=>{ if(!inp.value.trim()){ inp.focus(); return; } const answers=it.v[it.form].split("/").map(norm); const ok=answers.includes(norm(inp.value));
+      if(ok) score++; else missed.push(it.v);
+      document.getElementById("fb").innerHTML= ok?`<div class="fb ok"><b>✅ Correct!</b> ${esc(it.v.slice(0,3).join(" – "))}</div>`:`<div class="fb bad"><b>❌ ${esc(it.v[it.form])}</b><br>${esc(it.v.slice(0,3).join(" – "))}</div>`;
+      inp.disabled=true; const b=document.getElementById("chk"); b.textContent="Next ›"; b.onclick=()=>{ k++; draw(); }; b.focus(); };
+    document.getElementById("chk").onclick=run; inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); run(); } });
+  }
+  draw();
+}
+
+/* =================== listen =================== */
+function renderListen(lv,i){
+  const u=LEVELS[lv].units[i], v=u.v, p=getP(lv,i), page=BBC+v.ep, need=85; let pct=p.listenPct||0;
+  $app.innerHTML = head("Listen", `${lv} · Unit ${i+1}: ${u.t}`, `#/unit/${lv}/${i}`) + `
+  <div class="card"><b>Before you listen: words from the episode</b>
+    <div class="chips" style="margin-top:10px">${v.vw.map(x=>`<span class="chip">${esc(x[0])} — ${esc(x[1])}</span>`).join("")}</div></div>
+  <h2>“${esc(v.title)}”</h2>
+  <div class="card">
+    <p class="small muted" style="margin-top:0">BBC Learning English · 6 Minute English · about 6 minutes. The presenters ask a quiz question at the start, and the answer comes at the end – so listen to the whole episode.</p>
+    ${v.mp3?`<audio id="au" controls preload="metadata" src="${MP3+v.mp3}"></audio>
+      <div class="prog"><i id="bar" style="width:${pct}%"></i></div><div class="small muted" id="pt">Listened: ${Math.round(pct)}% · the questions open at ${need}%</div>
+      <p class="note">Skipping ahead doesn't count. Want subtitles? <a href="${page}" target="_blank" rel="noopener">Watch the video on BBC</a> – but don't read the transcript before you answer.</p>`
+    :`<a class="btn turq" href="${page}" target="_blank" rel="noopener">Watch the episode on BBC ↗</a>
+      <p class="note">This episode plays on the BBC website. Watch all of it, then come back. Your uncle will see that it was watched outside the app.</p>
+      <label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" id="done" ${p.listenExt?"checked":""} style="width:20px;height:20px"> I watched the whole episode</label>`}
+  </div>
+  <h2>Questions</h2><div id="qz"></div>`;
+  const qz=document.getElementById("qz");
+  const unlocked=()=> v.mp3 ? pct>=need : !!getP(lv,i).listenExt;
+  function drawQ(){
+    if(!unlocked()){ qz.innerHTML=`<div class="card muted small">🔒 The questions open after you listen to the episode.</div>`; return; }
+    const pp=getP(lv,i);
+    if(pp.qDone){ qz.innerHTML=`<div class="fb ok"><b>Done: ${pp.qScore}/${pp.qTotal} right.</b></div><button class="btn" style="margin-top:10px" onclick="go('#/unit/${lv}/${i}/writing')">Next: Writing ›</button>`; return; }
+    let score=0, answered=0;
+    qz.innerHTML = v.q.map((q,qi)=>`<div class="ex-item" data-q="${qi}"><div class="num">${qi+1}</div><p class="q">${esc(q[0])}</p><div class="opts">${shuffle(q[1]).map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div></div>`).join("") + `<div id="qres"></div>`;
+    qz.querySelectorAll("[data-q]").forEach(card=>{ const q=v.q[+card.dataset.q];
+      card.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ if(card.dataset.done) return; card.dataset.done=1; answered++;
+        const ok=b.dataset.o===q[1][0]; if(ok) score++; b.classList.add(ok?"right":"wrong");
+        card.querySelectorAll(".opt").forEach(x=>{ x.disabled=true; if(x.dataset.o===q[1][0]) x.classList.add("right"); });
+        if(answered===v.q.length){ setP(lv,i,{qDone:true,qScore:score,qTotal:v.q.length});
+          document.getElementById("qres").innerHTML=`<div class="fb ${score===v.q.length?"ok":"bad"}"><b>${score}/${v.q.length} right.</b> ${score===v.q.length?"You really listened!":"Your uncle will see this score."}</div><button class="btn" style="margin-top:10px" onclick="go('#/unit/${lv}/${i}/writing')">Next: Writing ›</button>`; }
+      }); });
+  }
+  drawQ();
+  if(v.mp3){
+    const au=document.getElementById("au"); let last=null, covered=(p.cov||"").split("").map(Number);
+    au.addEventListener("loadedmetadata",()=>{ const n=Math.ceil(au.duration||0); if(covered.length!==n) covered=Array.from({length:n},(_,k)=>covered[k]||0); });
+    au.addEventListener("timeupdate",()=>{ const t=au.currentTime; if(last!==null){ const d=t-last; if(d>0 && d<1.5){ for(let s=Math.floor(last); s<=Math.floor(t); s++) if(s<covered.length) covered[s]=1; } } last=t;
+      if(!covered.length) return; const np=covered.reduce((a,b)=>a+b,0)/covered.length*100;
+      if(np>pct+0.5 || (np>=99.5 && pct<100)){ const was=pct; pct=Math.min(100,np); setP(lv,i,{listenPct:pct, cov:covered.join("")});
+        document.getElementById("bar").style.width=pct+"%"; document.getElementById("pt").textContent=`Listened: ${Math.round(pct)}% · the questions open at ${need}%`;
+        if(was<need && pct>=need){ drawQ(); toast("The questions are open now!"); } } });
+    au.addEventListener("seeking",()=>{ last=null; });
+    au.addEventListener("error",()=>{ document.getElementById("pt").innerHTML=`The audio didn't load. <a href="${page}" target="_blank" rel="noopener">Open the episode on BBC</a>.`; });
+  } else {
+    document.getElementById("done").onchange=e=>{ setP(lv,i,{listenExt:e.target.checked}); drawQ(); };
+  }
+}
+
+/* =================== writing + typing tracker =================== */
+function typingReport(s, words){
+  if(!s) return {line:"⌨️ Typing: not tracked (text written before tracking)", ok:false, flags:["not tracked"]};
+  const mins=s.ms/60000, flags=[];
+  if(s.pastes>0) flags.push(`tried to paste ${s.pastes}×`);
+  if(s.big>0) flags.push(`${s.big}× a big piece of text appeared at once (up to ${s.maxBig} letters)`);
+  if(s.leaves>=3) flags.push(`left the app ${s.leaves}× while writing`);
+  if(mins>0.5 && words/mins>40) flags.push(`very fast: ${Math.round(words/mins)} words per minute`);
+  if(words>=60 && s.dels < words*0.04) flags.push("almost no corrections");
+  const ok = flags.length===0;
+  const line = `⌨️ Typing: ${Math.max(1,Math.round(mins))} min active · ${s.keys} keys · ${s.dels} corrections · left the app ${s.leaves}× · paste blocked ${s.pastes}×\n${ok?"✅ Looks like his own typing":"⚠️ Please check: "+flags.join("; ")}`;
+  return {line, ok, flags};
+}
+function renderWriting(lv,i){
+  const u=LEVELS[lv].units[i], L=LEVELS[lv], p=getP(lv,i), min=L.min, T=TYPES[u.wr.type];
+  const draftKey=`d:${lv}:${i}`, statKey=`ts:${lv}:${i}`;
+  const draft=store.get(draftKey,"");
+  let st=store.get(statKey, null);
+  if(!st && !draft) st={ms:0, keys:0, dels:0, big:0, maxBig:0, pastes:0, leaves:0};
+  const words=u.w.map(w=>baseWord(w[0]).split("/")[0].trim()).filter(Boolean);
+  $app.innerHTML = head("Writing", `${lv} · Unit ${i+1}: ${u.t}`, `#/unit/${lv}/${i}`) + `
+  <div class="card"><span class="typeTag">${esc(T.name)}</span><p style="margin:0;font-size:16.5px;font-weight:600;line-height:1.5">${esc(u.wr.p)}</p>
+    <p class="small muted" style="margin:10px 0 0">At least <b>${min} words</b>. Use this unit's grammar (<b>${esc(u.g.n)}</b>) and at least 5 words from the unit.</p></div>
+  <h2>How to write it</h2>
+  <div class="card"><ol class="plan">${T.plan.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+    <p class="small muted" style="margin:10px 0 6px">Useful phrases:</p><div class="chips">${T.phrases.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div></div>
+  <label class="f" for="tx">Your text</label>
+  <textarea class="t" id="tx" placeholder="Start writing here…" spellcheck="false" autocorrect="off" autocomplete="off" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false">${esc(draft)}</textarea>
+  <div class="count"><span id="wc">0 words</span><span id="need"></span></div>
+  <div class="track" id="trk"></div>
+  <p class="note">✋ Pasting is turned off. Write in your own words – your uncle sees how this text was typed.</p>
+  <div class="small muted" style="margin:12px 0 6px">Unit words you used:</div>
+  <div class="chips" id="used"></div>
+  <div class="stack" style="margin-top:16px">
+    <button class="btn turq" id="send">Send to ${esc(profile().uncle || "uncle")} in Telegram</button>
+    <button class="btn alt" id="copy">Copy everything</button>
+  </div>
+  ${p.writingSent?`<div class="fb ok"><b>Sent ✓</b> You can send it again after changes.</div>`:""}`;
+  const tx=document.getElementById("tx");
+  const rx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  function usedWords(t){
+    const low=" "+t.toLowerCase().replace(/[’]/g,"'")+" ";
+    return words.filter(w=>{ const ww=w.toLowerCase().replace(/…/g,"").trim(); if(!ww) return false;
+      if(!ww.includes(" ")) return new RegExp("\\b"+rx(ww)+"(s|es|ed|d|ing)?\\b").test(low);
+      const [first,...rest]=ww.split(" ");
+      const headRx = first==="be" ? "(?:be|am|is|are|was|were|been|being)" : rx(first.slice(0,Math.max(2,first.length-2)))+"\\w*";
+      return low.includes(ww) || new RegExp("\\b"+headRx+"\\s+"+rx(rest.join(" "))+"\\b").test(low); });
+  }
+  let last=null, prevLen=tx.value.length;
+  const save=()=>{ if(st) store.set(statKey, st); };
+  tx.addEventListener("beforeinput", e=>{
+    if(/insertFromPaste|insertFromDrop|insertFromYank|insertFromPasteAsQuotation/.test(e.inputType)){ e.preventDefault(); if(st){ st.pastes++; save(); } toast("Pasting is turned off – type your own words."); update(); return; }
+    if(!st) return;
+    const now=Date.now(); if(last && now-last<30000) st.ms += now-last; last=now;
+    if(e.inputType.startsWith("delete")) st.dels++; else st.keys++;
+  });
+  tx.addEventListener("paste", e=>{ e.preventDefault(); });
+  tx.addEventListener("drop", e=>{ e.preventDefault(); });
+  tx.addEventListener("input", ()=>{ const d=tx.value.length-prevLen; if(st && d>25){ st.big++; st.maxBig=Math.max(st.maxBig,d); } prevLen=tx.value.length; save(); update(); });
+  leaveHandler=()=>{ if(document.hidden && st){ st.leaves++; save(); update(); } };
+  document.addEventListener("visibilitychange", leaveHandler);
+  function update(){
+    const t=tx.value, n=wordCount(t); store.set(draftKey,t);
+    document.getElementById("wc").textContent=`${n} words`;
+    document.getElementById("need").innerHTML = n>=min?`<span class="good">✓ Minimum reached</span>`:`<span class="bad">${min-n} more to go</span>`;
+    const used=usedWords(t);
+    document.getElementById("used").innerHTML = used.length?used.map(w=>`<span class="chip on">${esc(w)}</span>`).join(""):`<span class="small muted">none yet</span>`;
+    document.getElementById("trk").innerHTML = st?`<span>⏱ ${Math.round(st.ms/60000)} min writing</span><span>⌨️ ${st.keys} keys</span><span>⌫ ${st.dels} corrections</span><span>↩︎ left ${st.leaves}×</span>`:`<span>Typing tracking starts with a new text.</span>`;
+    document.getElementById("send").disabled = n<min;
+    return {t,n,used};
+  }
+  update();
+  function message(){
+    const {t,n,used}=update(), pp=getP(lv,i), pr=profile(), rep=typingReport(st,n);
+    const listen = u.v.mp3 ? `${Math.round(pp.listenPct||0)}% listened in the app` : (pp.listenExt?"watched on BBC (not tracked)":"not watched yet");
+    return [
+      `📝 ${pr.name} — ${lv} Unit ${i+1}: ${u.t}`,
+      `${T.name} · ${n} words`,
+      rep.line,
+      ``,
+      `🃏 Words quiz: ${pp.quiz!=null?pp.quiz+"/10":"not done"} · 📐 Grammar: ${pp.grammar!=null?pp.grammar+"/"+u.g.x.length:"not done"}`,
+      `🎧 “${u.v.title}”: ${listen}${pp.qDone?` · questions ${pp.qScore}/${pp.qTotal}`:""}`,
+      `📚 Unit words used (${used.length}): ${used.join(", ")||"–"}`,
+      ``,
+      `❓ Task: ${u.wr.p}`,
+      ``,
+      t.trim()
+    ].join("\n");
+  }
+  document.getElementById("send").onclick=()=>{ const m=message(); setP(lv,i,{writingSent:true}); sendToUncle(m); setTimeout(()=>{ if(location.hash.endsWith("/writing")) renderWriting(lv,i); }, 600); };
+  document.getElementById("copy").onclick=()=>copyText(message());
+}
+
+/* =================== review test (every 3 units) =================== */
+function renderReview(lv, r){
+  const L=LEVELS[lv], from=r*UNITS_PER_REVIEW, units=L.units.slice(from, from+UNITS_PER_REVIEW);
+  if(!units.length) return renderHome();
+  const pool=units.flatMap((u,k)=>u.w.map(w=>({w, unit:from+k})));
+  const pick=shuffle(pool).slice(0,12);
+  const qs=[];
+  pick.slice(0,6).forEach(o=>qs.push({kind:"type", w:o.w}));
+  pick.slice(6,12).forEach(o=>{ const wrong=shuffle(pool.filter(p=>p.w[1]!==o.w[1])).slice(0,2).map(p=>p.w[1]); qs.push({kind:"meaning", w:o.w, opts:shuffle([o.w[1],...wrong])}); });
+  shuffle(units.flatMap(u=>u.g.x)).slice(0,8).forEach(x=>qs.push({kind:"grammar", x}));
+  const order=shuffle(qs); let k=0, score=0; const missed=[];
+  const title=`Review: ${lv} Units ${from+1}–${from+units.length}`;
+  function draw(){
+    if(k>=order.length) return result();
+    const q=order[k];
+    let body="";
+    if(q.kind==="type") body=`<p class="small muted" style="margin:0">Write it in English:</p><p class="q" style="font-size:21px;margin:6px 0 12px">${esc(q.w[1])}</p>
+      <input class="t" id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type the English"><button class="btn" style="margin-top:10px" id="chk">Check</button>`;
+    if(q.kind==="meaning") body=`<p class="small muted" style="margin:0">What does it mean?</p><p class="q" style="font-size:21px;margin:6px 0 12px">${esc(q.w[0])}</p><div class="opts">${q.opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+    if(q.kind==="grammar") body=`<p class="small muted" style="margin:0">Grammar</p><p class="q" style="margin:6px 0 12px">${esc(q.x[0]).replace("___","<b>_____</b>")}</p>`+(Array.isArray(q.x[1])?`<div class="opts">${shuffle(q.x[1]).map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`:`<input class="t" id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type the missing words"><button class="btn" style="margin-top:10px" id="chk">Check</button>`);
+    $app.innerHTML = head(`Question ${k+1}/${order.length}`, title, "#/") + `<div class="prog" aria-hidden="true"><i style="width:${k/order.length*100}%"></i></div><div class="card">${body}<div id="fb" aria-live="polite"></div></div>`;
+    const done=(ok, correct)=>{ if(ok) score++; else missed.push(correct);
+      document.getElementById("fb").innerHTML = ok?`<div class="fb ok"><b>✅ Correct</b></div>`:`<div class="fb bad"><b>❌ ${esc(correct)}</b></div>`;
+      const nb=document.createElement("button"); nb.className="btn"; nb.style.marginTop="10px"; nb.textContent=k+1<order.length?"Next ›":"See my result"; nb.onclick=()=>{ k++; draw(); }; document.getElementById("fb").appendChild(nb); nb.focus(); };
+    const correctOpt = q.kind==="meaning" ? q.w[1] : (q.kind==="grammar" && Array.isArray(q.x[1]) ? q.x[1][0] : null);
+    $app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ if($app.querySelector(".opt[disabled]")) return; const ok=b.dataset.o===correctOpt; b.classList.add(ok?"right":"wrong");
+      $app.querySelectorAll(".opt").forEach(o=>{ o.disabled=true; if(o.dataset.o===correctOpt) o.classList.add("right"); });
+      done(ok, q.kind==="meaning" ? `${q.w[0]} = ${q.w[1]}` : fillBlank(q.x[0], correctOpt)); });
+    const inp=document.getElementById("ans");
+    if(inp){ inp.focus(); const run=()=>{ if(inp.disabled) return; if(!inp.value.trim()){ inp.focus(); return; } let ok, correct;
+        if(q.kind==="type"){ const r=checkWord(inp.value,q.w[0]); ok=r.state!=="wrong"; correct=`${baseWord(q.w[0])} = ${q.w[1]}`; }
+        else { ok=checkGrammar(inp.value,q.x[1]).state==="ok"; correct=fillBlank(q.x[0], q.x[1].split("|")[0]); }
+        inp.disabled=true; document.getElementById("chk").remove(); done(ok, correct); };
+      document.getElementById("chk").onclick=run; inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); run(); } }); }
+  }
+  function result(){
+    const pct=Math.round(score/order.length*100), pass=pct>=70, key=`r:${lv}:${r}`, best=store.get(key,null);
+    store.set(key, {pct:Math.max(pct, best?best.pct:0), last:pct, at:Date.now()});
+    const msg=[`📋 ${profile().name} — ${title}`, `Score: ${score}/${order.length} (${pct}%) ${pass?"✅ passed":"❌ not passed yet (70% needed)"}`, `(12 word questions + 8 grammar questions)`, missed.length?`\nMistakes:\n• ${missed.join("\n• ")}`:"\nNo mistakes! 🎉"].join("\n");
+    $app.innerHTML = head("Review result", title, "#/") + `
+    <div class="card" style="text-align:center"><div class="big" style="color:${pass?"var(--ok)":"var(--pom)"}">${pct}%</div><p style="margin:4px 0 0;font-weight:700">${score} of ${order.length} right · ${pass?"Passed ✅":"70% needed – review the words and try again"}</p></div>
+    ${missed.length?`<h2>Your mistakes</h2><div class="card"><ul class="plan">${missed.map(m=>`<li>${esc(m)}</li>`).join("")}</ul></div>`:""}
+    <div class="stack" style="margin-top:14px"><button class="btn turq" id="send">Send result to ${esc(profile().uncle||"uncle")}</button><button class="btn alt" id="again">Try a new review test</button><button class="btn alt" onclick="go('#/')">Back to units</button></div>`;
+    document.getElementById("send").onclick=()=>sendToUncle(msg);
+    document.getElementById("again").onclick=()=>renderReview(lv,r);
+  }
+  $app.innerHTML = head(title, `${units.map(u=>u.t).join(" · ")}`, "#/") + `
+  <div class="card"><p style="margin-top:0">This test checks if you still remember the last ${units.length} units:</p>
+  <ul class="plan"><li><b>6</b> words: Uzbek → write the English</li><li><b>6</b> words: choose the meaning</li><li><b>8</b> grammar sentences</li></ul>
+  <p class="small muted">You need <b>70%</b> to pass. The result goes to your uncle.</p>
+  <button class="btn" id="start">Start the test</button></div>`;
+  document.getElementById("start").onclick=draw;
+}
+
+render();
+</script>
+</body>
+</html>
