@@ -132,6 +132,7 @@ table.vt td{padding:8px 6px; border-bottom:1px dashed var(--line)}
 table.vt td:first-child{font-weight:800}
 table.vt td:last-child{color:var(--turq); font-weight:700; font-size:13.5px}
 .big{font-family:var(--display); font-size:52px; font-weight:700; line-height:1.1; color:var(--turq); text-align:center}
+.viewbar{background:color-mix(in srgb,var(--saffron) 16%,var(--surface)); border:1px solid color-mix(in srgb,var(--saffron) 50%,var(--line)); color:var(--ink); border-radius:12px; padding:8px 12px; font-size:13.5px; font-weight:700; text-align:center; margin-bottom:12px}
 .toast{position:fixed; left:50%; bottom:22px; transform:translateX(-50%); background:var(--ink); color:var(--paper); padding:11px 16px; border-radius:12px; font-weight:700; font-size:14px; z-index:9; max-width:92vw; text-align:center; box-shadow:0 8px 24px rgba(0,0,0,.25)}
 @media (max-width:380px){ .tabs button span{font-size:10.5px} .stat b{font-size:18px} }
 </style>
@@ -145,10 +146,18 @@ table.vt td:last-child{color:var(--turq); font-weight:700; font-size:13.5px}
 <script src="data/grammar.js"></script>
 <script>
 /* =================== basics =================== */
-const store = {
+/* View-only mode (?view=1): for the uncle and the owner to look around.
+   No name needed, nothing is kept after closing, nothing is sent. */
+const VIEW = new URLSearchParams(location.search).has("view");
+const memory = {};
+const store = VIEW ? {
+  get(k, d){ return k in memory ? JSON.parse(memory[k]) : d; },
+  set(k, v){ memory[k] = JSON.stringify(v); }
+} : {
   get(k, d){ try{ const v = localStorage.getItem("qadam:"+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem("qadam:"+k, JSON.stringify(v)); }catch(e){} }
 };
+if(VIEW) store.set("profile", {name:"Viewer", uncle:"uncle"});
 const BBC = "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_";
 const MP3 = "https://downloads.bbc.co.uk/learningenglish/features/6min/";
 const $app = document.getElementById("app");
@@ -212,7 +221,7 @@ function render(){
   return renderHome();
 }
 function head(title, sub, backTo){
-  return `<header class="top">${backTo!==undefined?`<button class="back" aria-label="Back" onclick="go('${backTo}')">‹</button>`:`<span class="logo star" aria-hidden="true"></span>`}
+  return (VIEW?`<div class="viewbar" role="note">👀 View only – nothing is saved or sent</div>`:"") + `<header class="top">${backTo!==undefined?`<button class="back" aria-label="Back" onclick="go('${backTo}')">‹</button>`:`<span class="logo star" aria-hidden="true"></span>`}
     <div><h1>${esc(title)}</h1>${sub?`<div class="sub">${esc(sub)}</div>`:""}</div></header>`;
 }
 /* Inside the Qadam bot (opened from its "Open my lessons" button) results go straight to the bot,
@@ -230,6 +239,7 @@ function snapshot(){
   return s;
 }
 function sendToUncle(text, meta={}){
+  if(VIEW){ toast("👀 View only – nothing is sent."); return; }
   if(inTG){
     const bytes=s=>new TextEncoder().encode(s).length;
     let m=text, payload;
@@ -291,13 +301,13 @@ function renderHome(){
       }
     });
   }
-  $app.innerHTML = head(`Salom, ${profile().name}!`, "Qadam English · B1–B2") + `
+  $app.innerHTML = head(VIEW ? "Qadam English" : `Salom, ${profile().name}!`, VIEW ? "Look at any unit, word list, exercise or test" : "Qadam English · B1–B2") + `
   <div class="stat"><div><b>${units}</b><span>units done</span></div><div><b>${words}</b><span>words studied</span></div><div><b>${reviews}</b><span>reviews passed</span></div></div>
   <h2>Choose</h2>
   <div class="tabs" role="group" aria-label="Section">${[["B1","B1","Intermediate"],["B2","B2","Upper-Int."],["G","Grammar","& Verbs"]].map(([k,t,s])=>`<button aria-pressed="${k===tab}" data-tab="${k}"><b>${t}</b><span>${s}</span></button>`).join("")}</div>
   ${list}
-  ${inTG?`<button class="btn turq" style="margin-top:18px" id="sendProg">✅ Done for today – send my progress</button>`:""}
-  <button class="btn alt" style="margin-top:10px" onclick="go('#/settings')">Settings</button>`;
+  ${inTG && !VIEW?`<button class="btn turq" style="margin-top:18px" id="sendProg">✅ Done for today – send my progress</button>`:""}
+  ${VIEW?"":`<button class="btn alt" style="margin-top:10px" onclick="go('#/settings')">Settings</button>`}`;
   const sp=document.getElementById("sendProg"); if(sp) sp.onclick=()=>sendToUncle("", {t:"p"});
   $app.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{ store.set("tab", b.dataset.tab); renderHome(); });
 }
