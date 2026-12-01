@@ -6,7 +6,9 @@
 <title>Qadam English B1–B2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<!-- fonts load in the background: a slow connection must never keep the page white -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   --paper:#EEF3F9; --surface:#FFFFFF; --surface-2:#F5F8FC; --ink:#14213D; --ink-2:#4A5772; --line:#DCE3EE;
@@ -90,9 +92,9 @@ textarea.t{min-height:260px; resize:vertical; line-height:1.6}
 .say{border:1px solid var(--line); background:var(--surface-2); border-radius:10px; padding:4px 10px; font-size:14px; align-self:start}
 .flash{perspective:900px; height:210px; margin:6px 0 12px}
 .flash button{all:unset; display:block; width:100%; height:100%; cursor:pointer}
-.flash .inner{position:relative; width:100%; height:100%; transition:transform .45s; transform-style:preserve-3d}
+.flash .inner{position:relative; width:100%; height:100%; transition:transform .45s; -webkit-transform-style:preserve-3d; transform-style:preserve-3d}
 .flash.flipped .inner{transform:rotateY(180deg)}
-.flash .face{position:absolute; inset:0; backface-visibility:hidden; border-radius:18px; border:1px solid var(--line); background:var(--surface); display:grid; place-items:center; text-align:center; padding:18px; box-shadow:var(--shadow)}
+.flash .face{position:absolute; top:0; right:0; bottom:0; left:0; -webkit-backface-visibility:hidden; backface-visibility:hidden; border-radius:18px; border:1px solid var(--line); background:var(--surface); display:grid; place-items:center; text-align:center; padding:18px; box-shadow:var(--shadow)}
 .flash .face.back{transform:rotateY(180deg); background:color-mix(in srgb,var(--turq) 10%,var(--surface))}
 .flash .w{font-family:var(--display); font-weight:600; font-size:23px; line-height:1.3}
 @media (prefers-reduced-motion: reduce){.flash .inner{transition:none}}
@@ -146,10 +148,42 @@ table.ft tr:last-child th, table.ft tr:last-child td{border-bottom:none}
 .viewbar{background:color-mix(in srgb,var(--saffron) 16%,var(--surface)); border:1px solid color-mix(in srgb,var(--saffron) 50%,var(--line)); color:var(--ink); border-radius:12px; padding:8px 12px; font-size:13.5px; font-weight:700; text-align:center; margin-bottom:12px}
 .toast{position:fixed; left:50%; bottom:22px; transform:translateX(-50%); background:var(--ink); color:var(--paper); padding:11px 16px; border-radius:12px; font-weight:700; font-size:14px; z-index:9; max-width:92vw; text-align:center; box-shadow:0 8px 24px rgba(0,0,0,.25)}
 @media (max-width:380px){ .tabs button span{font-size:10.5px} .stat b{font-size:18px} }
+/* locked units: open one by one */
+.item.locked{opacity:.62; box-shadow:none}
+.item.locked .n{background:var(--empty); color:var(--ink-2); font-size:17px}
+.item .lockwhy{display:block; font-size:12.5px; font-weight:700; color:var(--ink-2); margin-top:4px}
+.item .lockwhy i{display:block; font-style:normal; color:var(--turq)}
+/* older iPhones (iOS 15 and earlier) don't know color-mix(): plain colours instead */
+@supports not (color: color-mix(in srgb, red 50%, blue)){
+  .item.review{background:rgba(185,122,18,.09); border-color:rgba(185,122,18,.55)}
+  .tag.ok,.chip.on{background:rgba(20,134,109,.15)} .tag.bad{background:rgba(194,59,78,.13)}
+  .gram{background:rgba(10,127,123,.09); border-color:rgba(10,127,123,.35)} .gram .uzl{border-color:rgba(10,127,123,.45)}
+  .flash .face.back{background:#E3F2F1}
+  .opt.right,.fb.ok{background:rgba(20,134,109,.13)} .fb.ok{border-color:rgba(20,134,109,.4)}
+  .opt.wrong,.fb.bad{background:rgba(194,59,78,.11)} .fb.bad{border-color:rgba(194,59,78,.4)}
+  .typeTag{background:rgba(31,60,136,.12)} .viewbar{background:rgba(185,122,18,.16); border-color:rgba(185,122,18,.5)}
+}
 </style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
+<script>
+/* If the app can't start on a phone, show what went wrong instead of a white page,
+   so the student can send a screenshot. (Plain old JavaScript on purpose: it must run everywhere.) */
+window.qadamFail = function(msg){
+  var a = document.getElementById("app"); if(!a) return;
+  a.innerHTML = '<div class="card" style="margin-top:24px"><b style="font-size:17px">😕 The app couldn\'t open</b>'
+    + '<p class="small" style="margin:8px 0">Ilova ochilmadi. Close it and open it again. If it still doesn\'t work, take a screenshot of this page and send it to your uncle.</p>'
+    + '<p class="small muted" style="word-break:break-word;margin:0 0 12px">' + String(msg).replace(/[&<>]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]; })
+    + '<br>' + navigator.userAgent.replace(/[&<>]/g, "") + '</p>'
+    + '<button class="btn" onclick="location.reload()">Try again</button></div>';
+};
+window.addEventListener("error", function(e){
+  if(window.qadamReady) return;
+  if(!e.filename || e.message === "Script error.") return; /* other sites' scripts (Telegram) can't stop the app */
+  window.qadamFail((e.message || "Error") + " · " + e.filename.split("/").pop() + ":" + (e.lineno || ""));
+});
+</script>
 
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="data/b1.js?v=202611301623"></script>
@@ -220,14 +254,23 @@ function render(){
   if(leaveHandler){ document.removeEventListener("visibilitychange", leaveHandler); leaveHandler=null; }
   try{ speechSynthesis.cancel(); }catch(e){}
   window.scrollTo(0,0);
+  /* a broken page shows an error card with a way home, never a white screen */
+  try{ route(); }catch(e){
+    $app.innerHTML = head("Something went wrong", "Xatolik yuz berdi", "#/") + `<div class="card"><p style="margin-top:0">This page couldn't open. Go back and try again. If it keeps happening, send a screenshot to your uncle.</p><p class="small muted" style="word-break:break-word">${esc(e && e.message || e)} · ${esc(location.hash.slice(0,60))}</p><button class="btn" onclick="go('#/')">Back to my units</button></div>`;
+  }
+}
+/* a closed unit, review test or lesson: go home and say why */
+function blocked(lock){ history.replaceState(null, "", location.pathname + location.search + "#/"); renderHome(); toast(`🔒 ${lock.en} · ${lock.uz}`); }
+function route(){
   if(!profile()) return renderSetup();
   const p = location.hash.replace(/^#\/?/,"").split("/").filter(Boolean);
   if(p[0]==="unit" && LEVELS[p[1]] && LEVELS[p[1]].units[+p[2]]){
-    const lv=p[1], i=+p[2];
+    const lv=p[1], i=+p[2], lock=unitLock(lv,i);
+    if(lock) return blocked(lock);
     return ({words:renderWords, quiz:renderQuiz, grammar:renderUnitGrammar, listen:renderListen, writing:renderWriting}[p[3]] || renderUnit)(lv,i);
   }
-  if(p[0]==="review" && LEVELS[p[1]]) return renderReview(p[1], +p[2]);
-  if(p[0]==="g" && GRAMMAR[p[1]] && GRAMMAR[p[1]][+p[2]]) return renderLesson(p[1], +p[2], false);
+  if(p[0]==="review" && LEVELS[p[1]] && +p[2]>=0 && +p[2]<reviewCount(p[1])){ const lock=reviewLock(p[1], +p[2]); return lock ? blocked(lock) : renderReview(p[1], +p[2]); }
+  if(p[0]==="g" && GRAMMAR[p[1]] && GRAMMAR[p[1]][+p[2]]){ const lock=unitLock(p[1], +p[2]); return lock ? blocked(lock) : renderLesson(p[1], +p[2], false); }
   if(p[0]==="verbs") return renderVerbs();
   if(p[0]==="verbsquiz") return renderVerbsQuiz();
   if(p[0]==="settings") return renderSetup(true);
@@ -257,7 +300,7 @@ function sendToUncle(text, meta={}){
   if(inTG){
     const bytes=s=>new TextEncoder().encode(s).length;
     let m=text, payload;
-    do { payload=JSON.stringify({...meta, m, snap:snapshot()}); if(bytes(payload)>4000) m=m.slice(0, Math.floor(m.length*0.85))+" …(cut – too long)"; } while(bytes(payload)>4000);
+    do { payload=JSON.stringify(Object.assign({}, meta, {m, snap:snapshot()})); if(bytes(payload)>4000) m=m.slice(0, Math.floor(m.length*0.85))+" …(cut – too long)"; } while(bytes(payload)>4000);
     try{ TGWA.sendData(payload); return; }catch(e){ toast("Couldn't send from here – use Copy instead."); return; }
   }
   const url=location.href.split("#")[0];
@@ -289,13 +332,13 @@ function renderSetup(edit){
 function renderHelp(){
   const sec=(ico,t,body)=>`<div class="card" style="margin-bottom:10px"><b style="font-size:16px">${ico} ${t}</b><div class="small" style="margin-top:6px;line-height:1.6">${body}</div></div>`;
   $app.innerHTML = head("How it works", "Qadam English · B1–B2", "#/") +
-  sec("🗺","Levels and units","Choose <b>B1</b> or <b>B2</b> on the home screen. Each level has 18 units. Do them <b>in order</b> – one unit takes 2–4 days, about 30 minutes a day. The little bars under a unit show which of its 4 steps are done.") +
+  sec("🗺","Levels and units","Choose <b>B1</b> or <b>B2</b> on the home screen. Each level has 18 units. They open <b>one by one</b>: when all 4 steps of a unit are done, the next unit opens (🔒 means not open yet). One unit takes 2–4 days, about 30 minutes a day. The little bars under a unit show which of its 4 steps are done.<br><span style=\"color:var(--turq);font-weight:700\">Unitlar ketma-ket ochiladi: bitta unitning 4 bosqichini tugatsangiz, keyingisi ochiladi.</span>") +
   sec("🃏","Step 1 · Words","25 useful words with Uzbek meanings and examples. Press 🔊 to hear a word. <b>Study with cards</b>: tap a card to flip it, then “I knew it” or “Again later”. <b>Take the quiz</b>: you see the Uzbek, you type the English. A small spelling slip still counts. Aim for 8/10.") +
   sec("📐","Step 2 · Grammar","A full grammar lesson: <b>when to use it</b>, <b>how to make it</b> (positive, negative, question), <b>mistakes to avoid</b>, signal words, an explanation in Uzbek and examples. Then 10 questions – only about what you just learned. The lessons go from easy to hard: Unit 1 is <i>to be</i>, Unit 2 is the present simple, and so on.") +
   sec("🎧","Step 3 · Listen","A real BBC 6 Minute English episode (about 6 minutes). Press ▶ and listen. The 3 questions open when you've listened to <b>85%</b> – skipping ahead doesn't count. The first question is asked at the start of the episode and answered at the end.") +
   sec("📝","Step 4 · Writing","An email, story, article, essay, review or report. Follow the plan and use the phrases. You need at least 100 words (B1) or 140 words (B2). <b>Pasting is turned off</b> – write in your own words. Your uncle sees how the text was typed (time, corrections, leaving the app).") +
-  sec("✓","Review tests","After every 3 units there's a review test: 20 questions about the words and grammar of those units. You need 70% to pass. Your mistakes are shown at the end.") +
-  sec("📚","Grammar & Verbs","The third tab on the home screen: all 36 grammar lessons in order (18 for B1, 18 for B2) – the same lessons as in the units – plus a table of irregular verbs and a verbs quiz. Use it to repeat a rule whenever it's unclear.") +
+  sec("✓","Review tests","After every 3 units there's a review test: 20 questions about the words and grammar of those units. You need 70% to pass – the next unit opens only after you pass. You can try again as many times as you need. Your mistakes are shown at the end.") +
+  sec("📚","Grammar & Verbs","The third tab on the home screen: all 36 grammar lessons in order (18 for B1, 18 for B2) – the same lessons as in the units – plus a table of irregular verbs and a verbs quiz. A lesson opens together with its unit. Use it to repeat a rule whenever it's unclear.") +
   sec("📨","Sending to your uncle","Press <b>Send</b> after writing or a review test. Opened from the bot, it goes straight to your uncle. At the end of a study day, press <b>“Done for today – send my progress”</b> on the home screen. In a normal browser, Telegram opens and you choose your uncle's chat.") +
   sec("💾","Your progress","Progress is saved on this phone. If you clear the browser or change phones, it starts again – but everything you sent is safe in your uncle's chat.") +
   `<button class="btn" style="margin-top:6px" onclick="go('#/')">Back to my units</button>`;
@@ -303,6 +346,37 @@ function renderHelp(){
 
 /* =================== home =================== */
 const unitSteps = (lv,i) => { const p=getP(lv,i); return [p.quiz!=null, p.grammar!=null, !!p.qDone, !!p.writingSent]; };
+/* ---- units open one by one ----
+   Unit N+1 opens when all 4 steps of Unit N are done. After every 3 units the review test
+   must be passed (70%) before the next unit opens. View-only mode (uncle, owner) sees everything. */
+const unitDone = (lv,i) => unitSteps(lv,i).every(Boolean);
+const reviewPassed = (lv,r) => { const b=store.get(`r:${lv}:${r}`,null); return !!(b && b.pct>=70); };
+const reviewCount = lv => Math.ceil(LEVELS[lv].units.length/UNITS_PER_REVIEW);
+/* the furthest unit the student may open */
+function frontier(lv){
+  const n=LEVELS[lv].units.length;
+  if(VIEW) return n-1;
+  for(let i=0;i<n;i++){
+    if(!unitDone(lv,i)) return i;
+    if((i+1)%UNITS_PER_REVIEW===0 && i+1<n && !reviewPassed(lv,(i+1)/UNITS_PER_REVIEW-1)) return i;
+  }
+  return n-1;
+}
+/* null = open; otherwise why it is closed, in English and Uzbek */
+function unitLock(lv,i){
+  const f=frontier(lv); if(i<=f) return null;
+  if(unitDone(lv,f)){ const a=f-UNITS_PER_REVIEW+2, b=f+1;
+    return {en:`Pass the review test for Units ${a}–${b} first (70%)`, uz:`Avval ${a}–${b}-unitlar testidan oʻting (70%)`}; }
+  return {en:`Finish all 4 steps of Unit ${f+1} first`, uz:`Avval ${f+1}-unitning 4 bosqichini tugating`};
+}
+function reviewLock(lv,r){
+  if(VIEW) return null;
+  const a=r*UNITS_PER_REVIEW, b=Math.min(a+UNITS_PER_REVIEW, LEVELS[lv].units.length)-1, f=frontier(lv);
+  if(f>b || (f===b && unitDone(lv,b))) return null;
+  return {en:`Finish Units ${a+1}–${b+1} first`, uz:`Avval ${a+1}–${b+1}-unitlarni tugating`};
+}
+const lockHTML = lock => `<span class="lockwhy">🔒 ${esc(lock.en)}<i>${esc(lock.uz)}</i></span>`;
+const lockClick = lock => `toast(${esc(JSON.stringify("🔒 "+lock.en+" · "+lock.uz))})`;
 function renderHome(){
   const tab = store.get("tab","B1");
   let words=0, units=0, reviews=0;
@@ -312,19 +386,27 @@ function renderHome(){
     list = `<p class="small muted" style="margin-top:-4px">The core rules of English, explained in Uzbek with exercises. Come back here whenever a rule is unclear.</p>
     <button class="item" style="--lv:var(--saffron)" onclick="go('#/verbs')"><span class="n star">V</span><span><b>Irregular verbs table</b><span class="small muted">${VERBS.length} verbs · base, past, past participle + Uzbek</span></span><span class="chev">›</span></button>
     <button class="item" style="--lv:var(--saffron)" onclick="go('#/verbsquiz')"><span class="n star">?</span><span><b>Verbs quiz</b><span class="small muted">10 random irregular verbs${store.get("verbsBest",null)!=null?` · best ${store.get("verbsBest")}/10`:""}</span></span><span class="chev">›</span></button>
-    ${["B1","B2"].map(k=>`<h2>${k} grammar · ${GRAMMAR[k].length} lessons</h2>`+GRAMMAR[k].map((g,i)=>{ const s=getP(k,i).grammar; return `<button class="item" style="--lv:var(--${k.toLowerCase()})" onclick="go('#/g/${k}/${i}')"><span class="n star ${s!=null?"":"todo"}">${i+1}</span><span><b>${esc(g.n)}</b><span class="small muted">Used in ${k} Unit ${i+1} · ${g.x.length} questions${s!=null?` · best ${s}/${g.x.length}`:""}</span></span><span class="chev">›</span></button>`; }).join("")).join("")}`;
+    ${["B1","B2"].map(k=>`<h2>${k} grammar · ${GRAMMAR[k].length} lessons</h2>`+GRAMMAR[k].map((g,i)=>{ const s=getP(k,i).grammar, lock=unitLock(k,i);
+      if(lock) return `<button class="item locked" style="--lv:var(--${k.toLowerCase()})" onclick="${lockClick({en:`Lesson ${i+1} opens with ${k} Unit ${i+1}`, uz:`${i+1}-dars ${k} ${i+1}-unit bilan ochiladi`})}"><span class="n star">🔒</span><span><b>${esc(g.n)}</b><span class="small muted">Opens with ${k} Unit ${i+1} · ${k} ${i+1}-unit bilan ochiladi</span></span><span class="chev"></span></button>`;
+      return `<button class="item" style="--lv:var(--${k.toLowerCase()})" onclick="go('#/g/${k}/${i}')"><span class="n star ${s!=null?"":"todo"}">${i+1}</span><span><b>${esc(g.n)}</b><span class="small muted">Used in ${k} Unit ${i+1} · ${g.x.length} questions${s!=null?` · best ${s}/${g.x.length}`:""}</span></span><span class="chev">›</span></button>`; }).join("")).join("")}`;
   } else {
     const L=LEVELS[tab];
-    list = `<p class="small muted" style="margin-top:-4px">Writing: at least ${L.min} words. Do the units in order – one unit takes 2–4 days.</p>`;
+    list = `<p class="small muted" style="margin-top:-4px">Writing: at least ${L.min} words. Units open one by one: finish all 4 steps of a unit to open the next one. After every ${UNITS_PER_REVIEW} units, pass the review test (70%).</p>
+    <p class="small" style="margin:-4px 0 12px;color:var(--turq);font-weight:700">Unitlar ketma-ket ochiladi: keyingi unit ochilishi uchun 4 bosqichni tugating. Har ${UNITS_PER_REVIEW} unitdan keyin testdan oʻting (70%).</p>`;
     L.units.forEach((u,i)=>{
-      const d=unitSteps(tab,i), all=d.every(Boolean);
-      list += `<button class="item" style="--lv:var(--${tab.toLowerCase()})" onclick="go('#/unit/${tab}/${i}')">
+      const d=unitSteps(tab,i), all=d.every(Boolean), lock=unitLock(tab,i);
+      list += lock ? `<button class="item locked" style="--lv:var(--${tab.toLowerCase()})" onclick="${lockClick(lock)}">
+        <span class="n star">🔒</span>
+        <span><b>${esc(u.t)}</b><span class="small muted">${esc(u.g.n)}</span>${i===frontier(tab)+1?lockHTML(lock):""}</span>
+        <span class="chev"></span></button>`
+      : `<button class="item" style="--lv:var(--${tab.toLowerCase()})" onclick="go('#/unit/${tab}/${i}')">
         <span class="n star ${all?"":"todo"}">${i+1}</span>
         <span><b>${esc(u.t)}</b><span class="small muted">${esc(u.g.n)}</span><span class="dots" aria-label="${d.filter(Boolean).length} of 4 steps done">${d.map(x=>`<i class="${x?"on":""}"></i>`).join("")}</span></span>
         <span class="chev">›</span></button>`;
       if((i+1)%UNITS_PER_REVIEW===0){
-        const r=(i+1)/UNITS_PER_REVIEW-1, b=store.get(`r:${tab}:${r}`,null);
-        list += `<button class="item review" onclick="go('#/review/${tab}/${r}')"><span class="n">✓</span><span><b>Review test: Units ${i-1}–${i+1}</b><span class="small muted">20 questions · words + grammar${b?` <span class="tag ${b.pct>=70?"ok":"bad"}">best ${b.pct}%</span>`:""}</span></span><span class="chev">›</span></button>`;
+        const r=(i+1)/UNITS_PER_REVIEW-1, b=store.get(`r:${tab}:${r}`,null), rl=reviewLock(tab,r);
+        list += rl ? `<button class="item review locked" onclick="${lockClick(rl)}"><span class="n">🔒</span><span><b>Review test: Units ${i-1}–${i+1}</b><span class="small muted">Opens after Units ${i-1}–${i+1} · ${i-1}–${i+1}-unitlardan keyin ochiladi</span></span><span class="chev"></span></button>`
+        : `<button class="item review" onclick="go('#/review/${tab}/${r}')"><span class="n">✓</span><span><b>Review test: Units ${i-1}–${i+1}</b><span class="small muted">20 questions · words + grammar${b?` <span class="tag ${b.pct>=70?"ok":"bad"}">best ${b.pct}%</span>`:""}${(!b||b.pct<70) && i+1<L.units.length?` · <b style="display:inline;color:var(--saffron)">pass it to open Unit ${i+2}</b>`:""}</span></span><span class="chev">›</span></button>`;
       }
     });
   }
@@ -353,8 +435,10 @@ function renderUnit(lv,i){
   $app.innerHTML = head(u.t, `${lv} · Unit ${i+1} of ${L.units.length}`, "#/") + `
   <p class="small muted" style="margin-top:-6px">Do the 4 steps in order. A step turns green when it's done. Not sure what to do? <a href="#/help">How it works</a></p>
   ${steps.map(s=>`<button class="step" onclick="go('#/unit/${lv}/${i}/${s.k}')"><span class="ico">${s.ico}</span><span><b>${s.t}</b><span>${esc(s.s)}</span></span><span class="st ${s.done?"done":""}">${s.st}</span></button>`).join("")}
-  ${isLast?`<button class="item review" style="margin-top:6px" onclick="go('#/review/${lv}/${r}')"><span class="n">✓</span><span><b>Review test: Units ${i-1}–${i+1}</b><span class="small muted">Do it after finishing this unit</span></span><span class="chev">›</span></button>`:""}
-  ${i+1<L.units.length?`<button class="btn alt" style="margin-top:12px" onclick="go('#/unit/${lv}/${i+1}')">Next unit ›</button>`:""}`;
+  ${isLast?(reviewLock(lv,r)?`<button class="item review locked" style="margin-top:6px" onclick="${lockClick(reviewLock(lv,r))}"><span class="n">🔒</span><span><b>Review test: Units ${i-1}–${i+1}</b>${lockHTML(reviewLock(lv,r))}</span><span class="chev"></span></button>`
+    :`<button class="item review" style="margin-top:6px" onclick="go('#/review/${lv}/${r}')"><span class="n">✓</span><span><b>Review test: Units ${i-1}–${i+1}</b><span class="small muted">${reviewPassed(lv,r)?"Passed ✓":"Open now – pass it (70%) to open the next unit"}</span></span><span class="chev">›</span></button>`):""}
+  ${i+1<L.units.length?(unitLock(lv,i+1)?`<button class="btn alt" style="margin-top:12px;opacity:.7" onclick="${lockClick(unitLock(lv,i+1))}">🔒 Next unit</button><p class="small muted" style="text-align:center;margin:6px 0 0">${esc(unitLock(lv,i+1).en)}<br><span style="color:var(--turq);font-weight:700">${esc(unitLock(lv,i+1).uz)}</span></p>`
+    :`<button class="btn ${p.writingSent?"":"alt"}" style="margin-top:12px" onclick="go('#/unit/${lv}/${i+1}')">Next unit ›</button>`):""}`;
 }
 
 /* =================== words =================== */
@@ -468,7 +552,7 @@ function renderLesson(lv,i,fromUnit){
     setP(lv,i,{grammar:Math.max(score, prev||0)});
     const good = score>=g.x.length*0.8;
     const next = fromUnit ? `<button class="btn" onclick="go('#/unit/${lv}/${i}/listen')">Next: Listen ›</button>`
-      : (i+1<n ? `<button class="btn" onclick="go('#/g/${lv}/${i+1}')">Next lesson: ${esc(GRAMMAR[lv][i+1].n)} ›</button>` : (lv==="B1" ? `<button class="btn" onclick="go('#/g/B2/0')">Next: B2 lesson 1 ›</button>` : ""));
+      : (i+1<n ? (unitLock(lv,i+1) ? `<p class="small muted" style="margin:0">🔒 The next lesson opens with ${lv} Unit ${i+2}. · Keyingi dars ${lv} ${i+2}-unit bilan ochiladi.</p>` : `<button class="btn" onclick="go('#/g/${lv}/${i+1}')">Next lesson: ${esc(GRAMMAR[lv][i+1].n)} ›</button>`) : (lv==="B1" ? `<button class="btn" onclick="go('#/g/B2/0')">Next: B2 lesson 1 ›</button>` : ""));
     document.getElementById("done").innerHTML=`<div class="fb ${good?"ok":"bad"}"><b>${score}/${g.x.length} right.</b> ${good?"Well done!":"Read the lesson again – especially “Don't do this” – and try again."}</div>
       <div class="stack" style="margin-top:10px">${next}<button class="btn alt" onclick="renderLesson('${lv}',${i},${fromUnit})">Try again</button></div>`;
     document.getElementById("done").scrollIntoView({behavior:"smooth", block:"center"});
@@ -594,7 +678,8 @@ function renderWriting(lv,i){
     <button class="btn turq" id="send">Send to ${esc(profile().uncle || "uncle")} in Telegram</button>
     <button class="btn alt" id="copy">Copy everything</button>
   </div>
-  ${p.writingSent?`<div class="fb ok"><b>Sent ✓</b> You can send it again after changes.</div>`:""}`;
+  ${p.writingSent?`<div class="fb ok"><b>Sent ✓</b> You can send it again after changes.${unitDone(lv,i) && i+1<L.units.length && !unitLock(lv,i+1)?` <br>🔓 <b>Unit ${i+2} is open now!</b> · ${i+2}-unit ochildi!`:""}</div>
+    <button class="btn" style="margin-top:10px" onclick="go('#/unit/${lv}/${i}')">Back to the unit ›</button>`:""}`;
   const tx=document.getElementById("tx");
   const rx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
   function usedWords(t){
@@ -692,7 +777,9 @@ function renderReview(lv, r){
     $app.innerHTML = head("Review result", title, "#/") + `
     <div class="card" style="text-align:center"><div class="big" style="color:${pass?"var(--ok)":"var(--pom)"}">${pct}%</div><p style="margin:4px 0 0;font-weight:700">${score} of ${order.length} right · ${pass?"Passed ✅":"70% needed – review the words and try again"}</p></div>
     ${missed.length?`<h2>Your mistakes</h2><div class="card"><ul class="plan">${missed.map(m=>`<li>${esc(m)}</li>`).join("")}</ul></div>`:""}
-    <div class="stack" style="margin-top:14px"><button class="btn turq" id="send">Send result to ${esc(profile().uncle||"uncle")}</button><button class="btn alt" id="again">Try a new review test</button><button class="btn alt" onclick="go('#/')">Back to units</button></div>`;
+    ${pass && from+UNITS_PER_REVIEW<L.units.length?`<div class="fb ok">🔓 <b>Unit ${from+UNITS_PER_REVIEW+1} is open now!</b> · ${from+UNITS_PER_REVIEW+1}-unit ochildi!</div>`:""}
+    ${!pass && from+UNITS_PER_REVIEW<L.units.length?`<p class="note">🔒 Unit ${from+UNITS_PER_REVIEW+1} opens when you pass this test. · ${from+UNITS_PER_REVIEW+1}-unit bu testdan oʻtganingizda ochiladi.</p>`:""}
+    <div class="stack" style="margin-top:14px"><button class="btn turq" id="send">Send result to ${esc(profile().uncle||"uncle")}</button>${pass && from+UNITS_PER_REVIEW<L.units.length?`<button class="btn" onclick="go('#/unit/${lv}/${from+UNITS_PER_REVIEW}')">Next: Unit ${from+UNITS_PER_REVIEW+1} ›</button>`:""}<button class="btn alt" id="again">Try a new review test</button><button class="btn alt" onclick="go('#/')">Back to units</button></div>`;
     document.getElementById("send").onclick=()=>sendToUncle(msg, {t:"r", title, pct});
     document.getElementById("again").onclick=()=>renderReview(lv,r);
   }
@@ -705,6 +792,7 @@ function renderReview(lv, r){
 }
 
 render();
+window.qadamReady = true;
 </script>
 </body>
 </html>
