@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EEF3F9">
 <title>Qadam English B1–B2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,155 +15,215 @@
   --paper:#EEF3F9; --surface:#FFFFFF; --surface-2:#F5F8FC; --ink:#14213D; --ink-2:#4A5772; --line:#DCE3EE;
   --lapis:#1F3C88; --turq:#0A7F7B; --saffron:#B97A12; --pom:#C23B4E; --ok:#14866D; --empty:#E3EAF3;
   --b1:#1F5FB0; --b2:#1F3C88; --gr:#0E9F9A;
-  --display:"Unbounded",system-ui,sans-serif; --body:"Manrope",system-ui,sans-serif;
-  --shadow:0 1px 2px rgba(20,33,61,.06), 0 4px 14px -8px rgba(20,33,61,.18);
+  --hero:#1F3C88; --hero-2:#16306F; --hero-ink:#FFFFFF; --hero-accent:#5FE0D6;
+  --okbg:#E3F3EE; --badbg:#FBE9EC; --warnbg:#FBF1E0; --turqbg:#E2F2F1; --lapisbg:#E6ECF8;
+  --display:"Unbounded",system-ui,sans-serif; --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --shadow:0 1px 2px rgba(20,33,61,.06), 0 6px 18px -10px rgba(20,33,61,.22);
+  --star:polygon(50% 0%,61% 25%,85% 15%,75% 39%,100% 50%,75% 61%,85% 85%,61% 75%,50% 100%,39% 75%,15% 85%,25% 61%,0% 50%,25% 39%,15% 15%,39% 25%);
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --paper:#0B1222; --surface:#141E36; --surface-2:#1A2644; --ink:#E8EEF8; --ink-2:#A3B0C9; --line:#28355A;
     --lapis:#7D9BEB; --turq:#2CC4BE; --saffron:#F0B65A; --pom:#E8687F; --ok:#3CC79F; --empty:#22304F;
     --b1:#5B95E0; --b2:#7D9BEB; --gr:#2CC4BE; --shadow:none;
+    --hero:#1C2F66; --hero-2:#15244F; --okbg:#12302B; --badbg:#3A1C26; --warnbg:#3A2C12; --turqbg:#10302F; --lapisbg:#1B2A52;
   }
 }
 :root[data-theme="dark"]{
   --paper:#0B1222; --surface:#141E36; --surface-2:#1A2644; --ink:#E8EEF8; --ink-2:#A3B0C9; --line:#28355A;
   --lapis:#7D9BEB; --turq:#2CC4BE; --saffron:#F0B65A; --pom:#E8687F; --ok:#3CC79F; --empty:#22304F;
   --b1:#5B95E0; --b2:#7D9BEB; --gr:#2CC4BE; --shadow:none;
+  --hero:#1C2F66; --hero-2:#15244F; --okbg:#12302B; --badbg:#3A1C26; --warnbg:#3A2C12; --turqbg:#10302F; --lapisbg:#1B2A52;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--paper); color:var(--ink); font-family:var(--body); font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased}
+body{background:var(--paper); color:var(--ink); font-family:var(--body); font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:100%; -webkit-tap-highlight-color:transparent}
 button,input,textarea{font:inherit; color:inherit}
-button{cursor:pointer}
+button{cursor:pointer; touch-action:manipulation}
 a{color:var(--lapis)}
-:focus-visible{outline:3px solid var(--saffron); outline-offset:2px; border-radius:6px}
-.wrap{max-width:600px; margin:0 auto; padding:16px 16px 56px}
-.star{clip-path:polygon(50% 0%,61% 25%,85% 15%,75% 39%,100% 50%,75% 61%,85% 85%,61% 75%,50% 100%,39% 75%,15% 85%,25% 61%,0% 50%,25% 39%,15% 15%,39% 25%)}
-header.top{display:flex; align-items:center; gap:12px; margin:4px 0 18px; min-height:42px}
-.back{width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--surface); font-size:22px; line-height:1; display:grid; place-items:center; flex:none; box-shadow:var(--shadow)}
-header.top h1{font-family:var(--display); font-weight:600; font-size:19px; margin:0; line-height:1.25}
-header.top .sub{font-size:13px; color:var(--ink-2); font-weight:700; margin-top:2px}
-.logo{width:34px; height:34px; background:var(--turq); flex:none}
-h2{font-family:var(--display); font-weight:600; font-size:16px; margin:26px 0 10px}
-.card{background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:16px; box-shadow:var(--shadow)}
+:focus-visible{outline:3px solid var(--saffron); outline-offset:2px; border-radius:8px}
+.wrap{max-width:620px; margin:0 auto; padding:14px 16px calc(56px + env(safe-area-inset-bottom))}
+.star{clip-path:var(--star)}
 .muted{color:var(--ink-2)} .small{font-size:13.5px}
-.btn{display:block; width:100%; border:none; border-radius:14px; padding:14px 16px; font-weight:800; font-size:15.5px; background:var(--lapis); color:#fff; text-align:center; text-decoration:none}
+
+/* header */
+header.top{display:flex; align-items:center; gap:12px; margin:4px 0 16px; min-height:44px}
+.back{width:42px; height:42px; border-radius:50%; border:1px solid var(--line); background:var(--surface); font-size:24px; line-height:1; display:grid; place-items:center; flex:none; box-shadow:var(--shadow); padding:0 0 3px}
+header.top h1{font-family:var(--display); font-weight:600; font-size:19px; margin:0; line-height:1.25; letter-spacing:-.01em}
+header.top .sub{font-size:13px; color:var(--ink-2); font-weight:700; margin-top:2px}
+.logo{width:36px; height:36px; background:var(--turq); flex:none}
+h2{font-family:var(--display); font-weight:600; font-size:16px; margin:26px 0 10px; letter-spacing:-.01em}
+.viewbar{background:var(--warnbg); border:1px solid var(--saffron); color:var(--ink); border-radius:12px; padding:8px 12px; font-size:13.5px; font-weight:700; text-align:center; margin-bottom:12px}
+
+/* basic blocks */
+.card{background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:16px; box-shadow:var(--shadow)}
+.btn{display:block; width:100%; border:none; border-radius:14px; padding:14px 16px; font-weight:800; font-size:15.5px; background:var(--lapis); color:#fff; text-align:center; text-decoration:none; transition:transform .08s}
+.btn:active{transform:scale(.985)}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .btn:not(.alt){color:#0B1222} }
 :root[data-theme="dark"] .btn:not(.alt){color:#0B1222}
-.btn.turq{background:var(--turq)} .btn.alt{background:var(--surface); color:var(--ink); border:1px solid var(--line)}
+.btn.turq{background:var(--turq)} .btn.alt{background:var(--surface); color:var(--ink); border:1.5px solid var(--line)}
+.btn.off{opacity:.5}
 .btn:disabled{opacity:.45; cursor:not-allowed}
 .row{display:grid; grid-template-columns:1fr 1fr; gap:8px}
 .stack{display:grid; gap:10px}
-label.f{display:block; font-weight:700; font-size:14px; margin:14px 0 6px}
+label.f{display:block; font-weight:800; font-size:14px; margin:16px 0 6px}
 input.t,textarea.t{width:100%; padding:12px 14px; border-radius:12px; border:1.5px solid var(--line); background:var(--surface); font-size:16px}
 input.t:focus,textarea.t:focus{outline:none; border-color:var(--lapis)}
 textarea.t{min-height:260px; resize:vertical; line-height:1.6}
-.tabs{display:grid; grid-template-columns:repeat(3,1fr); gap:4px; background:var(--surface-2); border:1px solid var(--line); border-radius:14px; padding:4px; margin-bottom:14px}
+.note{font-size:13.5px; color:var(--ink-2); border-left:3px solid var(--saffron); padding:2px 0 2px 10px; margin:12px 0}
+.uzline{display:block; color:var(--turq); font-weight:600; font-size:.92em; margin-top:2px}
+.pill{display:inline-block; font-size:12.5px; font-weight:800; border-radius:999px; padding:3px 10px; white-space:nowrap; background:var(--surface-2); color:var(--ink-2); border:1px solid var(--line)}
+.pill.ok{background:var(--okbg); color:var(--ok); border-color:transparent}
+.pill.bad{background:var(--badbg); color:var(--pom); border-color:transparent}
+.pill.go{background:var(--lapis); color:#fff; border-color:transparent}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .pill.go{color:#0B1222} }
+:root[data-theme="dark"] .pill.go{color:#0B1222}
+.toast{position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom)); transform:translateX(-50%); background:var(--ink); color:var(--paper); padding:11px 16px; border-radius:12px; font-weight:700; font-size:14px; z-index:9; width:max-content; max-width:92vw; text-align:center; box-shadow:0 8px 24px rgba(0,0,0,.25); pointer-events:none}
+
+/* home: next step */
+.hero{position:relative; overflow:hidden; background:linear-gradient(160deg,var(--hero),var(--hero-2)); color:var(--hero-ink); border-radius:22px; padding:18px 18px 16px; margin:2px 0 18px; box-shadow:0 10px 30px -14px rgba(20,33,61,.55)}
+.hero::after{content:""; position:absolute; right:-46px; top:-46px; width:190px; height:190px; background:var(--hero-accent); opacity:.16; clip-path:var(--star)}
+.hero .k{position:relative; font-size:13px; font-weight:700; opacity:.85}
+.hero .t{position:relative; font-family:var(--display); font-weight:600; font-size:20px; line-height:1.3; margin:6px 0 4px; max-width:88%}
+.hero .s{position:relative; font-size:14.5px; opacity:.92}
+.hero .seg{position:relative; display:grid; grid-template-columns:repeat(4,1fr); gap:5px; margin:14px 0}
+.hero .seg i{height:6px; border-radius:3px; background:rgba(255,255,255,.22)}
+.hero .seg i.on{background:var(--hero-accent)} .hero .seg i.now{background:#fff}
+.hero .btn{position:relative; background:#fff; color:#16306F !important}
+.hero.fin{background:linear-gradient(160deg,var(--turq),#076662)}
+.stats{display:grid; grid-template-columns:repeat(3,1fr); font-size:12.5px; color:var(--ink-2); font-weight:700; margin:0 0 2px; line-height:1.25}
+.stats span{padding:0 10px; border-left:1px solid var(--line)} .stats span:first-child{border-left:none; padding-left:4px}
+.stats b{display:block; font-family:var(--display); font-size:20px; font-weight:600; color:var(--ink); margin-bottom:2px}
+
+/* tabs */
+.tabs{display:grid; grid-template-columns:repeat(3,1fr); gap:4px; background:var(--surface-2); border:1px solid var(--line); border-radius:14px; padding:4px; margin:16px 0 14px}
 .tabs button{border:none; background:none; border-radius:10px; padding:8px 4px; color:var(--ink-2); display:grid; gap:1px; justify-items:center}
 .tabs button b{font-family:var(--display); font-weight:600; font-size:15px}
 .tabs button span{font-size:11.5px; font-weight:700; line-height:1.2}
 .tabs button[aria-pressed="true"]{background:var(--surface); color:var(--ink); box-shadow:0 1px 3px rgba(20,33,61,.18)}
-.item{display:grid; grid-template-columns:46px 1fr auto; gap:12px; align-items:center; width:100%; text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:12px; margin-bottom:8px; box-shadow:var(--shadow)}
-.item:hover{border-color:color-mix(in srgb,var(--lv,var(--lapis)) 45%,var(--line))}
-.item .n{width:46px; height:46px; display:grid; place-items:center; color:#fff; font-family:var(--display); font-weight:700; font-size:14px; background:var(--lv)}
-.item .n.todo{background:var(--empty); color:var(--ink-2)}
-.item b{display:block; font-size:15px; line-height:1.3}
-.item .dots{display:flex; gap:4px; margin-top:6px}
-.item .dots i{width:24px; height:6px; border-radius:3px; background:var(--empty)}
-.item .dots i.on{background:var(--ok)}
-.item .chev{color:var(--ink-2); font-size:22px}
-.item.review{background:color-mix(in srgb,var(--saffron) 9%,var(--surface)); border-style:dashed; border-color:color-mix(in srgb,var(--saffron) 55%,var(--line))}
-.item.review .n{background:var(--saffron); border-radius:12px; font-size:18px}
-.tag{display:inline-block; font-size:12px; font-weight:800; border-radius:999px; padding:1px 8px; margin-left:4px; vertical-align:1px}
-.tag.ok{background:color-mix(in srgb,var(--ok) 15%,var(--surface)); color:var(--ok)}
-.tag.bad{background:color-mix(in srgb,var(--pom) 13%,var(--surface)); color:var(--pom)}
-.gram{background:color-mix(in srgb,var(--turq) 9%,var(--surface)); border:1px solid color-mix(in srgb,var(--turq) 35%,var(--line)); border-radius:16px; padding:14px 16px}
-.gram b{display:block; font-size:16px} .gram .uz{font-size:14.5px; margin:6px 0} .gram .ex{font-size:14.5px; border-left:3px solid var(--turq); padding-left:10px; margin-top:6px}
-.gram .uzl{display:inline-block; font-size:11.5px; font-weight:800; color:var(--turq); border:1px solid color-mix(in srgb,var(--turq) 45%,var(--line)); border-radius:999px; padding:0 8px; margin-right:4px; vertical-align:1px}
-.gram ul{margin:8px 0 0; padding-left:18px; font-size:14.5px} .gram li{margin:3px 0}
-.step{display:grid; grid-template-columns:44px 1fr auto; gap:12px; align-items:center; width:100%; text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:14px; margin-bottom:8px; box-shadow:var(--shadow)}
-.step .ico{width:44px; height:44px; border-radius:12px; background:var(--surface-2); display:grid; place-items:center; font-size:21px}
-.step b{display:block} .step span{font-size:13px; color:var(--ink-2)}
-.step .st{font-size:12.5px; font-weight:800; color:var(--ink-2); white-space:nowrap}
-.step .st.done{color:var(--ok)}
+.rules{font-size:13.5px; color:var(--ink-2); margin:-2px 2px 12px}
+
+/* the path of units */
+.path{position:relative}
+.node{position:relative; display:grid; grid-template-columns:52px 1fr auto; gap:12px; align-items:center; width:100%; text-align:left; background:none; border:1.5px solid transparent; border-radius:18px; padding:8px 10px 8px 4px; margin-bottom:6px}
+.path .node:not(:last-child)::after{content:""; position:absolute; left:28.5px; top:50%; height:calc(100% + 6px); width:3px; border-radius:2px; background:var(--line)}
+.path .node.done:not(:last-child)::after{background:var(--ok)}
+.node .mk{position:relative; z-index:1; width:52px; height:52px; display:grid; place-items:center; background:var(--paper); border-radius:50%}
+.node .st{width:44px; height:44px; display:grid; place-items:center; clip-path:var(--star); background:var(--empty); color:var(--ink-2); font-family:var(--display); font-weight:700; font-size:14px}
+.node.done .st{background:var(--ok); color:#fff}
+.node.open .st{background:var(--lv,var(--lapis)); color:#fff}
+.node.cur{background:var(--surface); border-color:var(--lv,var(--lapis)); box-shadow:var(--shadow)}
+.node.cur .mk{background:var(--surface)}
+.node.cur .st{width:50px; height:50px; background:var(--lv,var(--lapis)); color:#fff; font-size:15px}
+.node.locked .tx{opacity:.6}
+.node .tx b{display:block; font-size:15px; line-height:1.3}
+.node .tx small{display:block; font-size:13px; color:var(--ink-2); margin-top:1px}
+.node .dots{display:flex; gap:4px; margin-top:6px}
+.node .dots i{width:22px; height:5px; border-radius:3px; background:var(--empty)}
+.node .dots i.on{background:var(--ok)}
+.node .end{font-size:20px; color:var(--ink-2)}
+.node .lockwhy{display:block; font-size:12.5px; font-weight:700; color:var(--ink-2); margin-top:4px}
+.node .lockwhy i{display:block; font-style:normal; color:var(--turq)}
+.node.rv .st{clip-path:none; border-radius:10px; transform:rotate(45deg); width:34px; height:34px; background:var(--empty)}
+.node.rv .st span{transform:rotate(-45deg)}
+.node.rv.open .st,.node.rv.cur .st{background:var(--saffron); color:#fff}
+.node.rv.done .st{background:var(--ok)}
+.node.rv.cur{border-color:var(--saffron); border-style:dashed}
+.plain .node{background:var(--surface); border-color:var(--line); box-shadow:var(--shadow)}
+.plain .node .mk{background:none}
+.banner{background:var(--warnbg); border:1px solid var(--saffron); border-radius:16px; padding:12px 14px; font-size:14px; font-weight:700; margin-bottom:12px}
+.banner i{display:block; font-style:normal; color:var(--turq); margin-top:2px}
+
+/* unit page: the 4 steps */
+.steps{position:relative; margin-top:6px}
+.srow{position:relative; display:grid; grid-template-columns:42px 1fr auto; gap:12px; align-items:center; width:100%; text-align:left; background:var(--surface); border:1.5px solid var(--line); border-radius:18px; padding:14px 12px; margin-bottom:10px; box-shadow:var(--shadow)}
+.srow:not(:last-child)::after{content:""; position:absolute; left:32px; bottom:-12px; height:12px; width:3px; background:var(--line)}
+.srow .m{width:42px; height:42px; border-radius:50%; display:grid; place-items:center; font-family:var(--display); font-weight:700; font-size:15px; background:var(--surface-2); color:var(--ink-2); border:1.5px solid var(--line)}
+.srow b{display:block; font-size:15.5px}
+.srow .d{display:block; font-size:13px; color:var(--ink-2); line-height:1.35; margin-top:1px}
+.srow .need{display:block; font-size:12.5px; font-weight:700; color:var(--ink-2); margin-top:5px}
+.srow.done .m{background:var(--ok); border-color:var(--ok); color:#fff}
+.srow.cur{border-color:var(--lapis)}
+.srow.cur .m{background:var(--lapis); border-color:var(--lapis); color:#fff}
+.srow.locked{box-shadow:none; background:var(--surface-2)}
+.srow.locked .txt{opacity:.62}
+
+/* words */
 .wl{list-style:none; padding:0; margin:0}
 .wl li{display:grid; grid-template-columns:1fr auto; gap:2px 10px; padding:11px 0; border-bottom:1px dashed var(--line)}
 .wl li:last-child{border-bottom:none}
 .wl .en{font-weight:800} .wl .uz{color:var(--turq); font-weight:700} .wl .ex{grid-column:1/-1; font-size:14px; color:var(--ink-2); font-style:italic}
-.say{border:1px solid var(--line); background:var(--surface-2); border-radius:10px; padding:4px 10px; font-size:14px; align-self:start}
-.flash{perspective:900px; height:210px; margin:6px 0 12px}
+.say{border:1px solid var(--line); background:var(--surface-2); border-radius:10px; padding:5px 11px; font-size:14px; align-self:start}
+.flash{perspective:900px; -webkit-perspective:900px; height:210px; margin:6px 0 12px}
 .flash button{all:unset; display:block; width:100%; height:100%; cursor:pointer}
 .flash .inner{position:relative; width:100%; height:100%; transition:transform .45s; -webkit-transform-style:preserve-3d; transform-style:preserve-3d}
 .flash.flipped .inner{transform:rotateY(180deg)}
 .flash .face{position:absolute; top:0; right:0; bottom:0; left:0; -webkit-backface-visibility:hidden; backface-visibility:hidden; border-radius:18px; border:1px solid var(--line); background:var(--surface); display:grid; place-items:center; text-align:center; padding:18px; box-shadow:var(--shadow)}
-.flash .face.back{transform:rotateY(180deg); background:color-mix(in srgb,var(--turq) 10%,var(--surface))}
+.flash .face.back{transform:rotateY(180deg); background:var(--turqbg)}
 .flash .w{font-family:var(--display); font-weight:600; font-size:23px; line-height:1.3}
-@media (prefers-reduced-motion: reduce){.flash .inner{transition:none}}
+@media (prefers-reduced-motion: reduce){.flash .inner{transition:none} .btn{transition:none}}
+
+/* questions */
 .q{font-weight:700; font-size:17px; margin:0 0 10px; line-height:1.4}
 .opts{display:grid; gap:8px}
 .opt{text-align:left; background:var(--surface); border:1.5px solid var(--line); border-radius:14px; padding:12px 14px; font-weight:700}
-.opt:hover:not([disabled]){border-color:var(--lapis)}
-.opt.right{border-color:var(--ok); background:color-mix(in srgb,var(--ok) 12%,var(--surface))}
-.opt.wrong{border-color:var(--pom); background:color-mix(in srgb,var(--pom) 10%,var(--surface))}
+.opt.right{border-color:var(--ok); background:var(--okbg)}
+.opt.wrong{border-color:var(--pom); background:var(--badbg)}
 .ex-item{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:14px; margin-bottom:10px; box-shadow:var(--shadow)}
-.ex-item .num{font-size:12.5px; font-weight:800; color:var(--ink-2)}
-.ex-item .sent{font-size:16.5px; font-weight:600; margin:2px 0 10px; line-height:1.45}
+.ex-item .num{display:flex; justify-content:space-between; align-items:center; font-size:12.5px; font-weight:800; color:var(--ink-2)}
+.ex-item .sent{font-size:16.5px; font-weight:600; margin:4px 0 10px; line-height:1.45}
 .ex-item .inrow{display:grid; grid-template-columns:1fr auto; gap:8px}
 .ex-item .inrow .btn{width:auto; padding:10px 16px}
+.trb{border:1px solid var(--line); background:var(--surface-2); color:var(--turq); border-radius:999px; font-size:12px; font-weight:800; padding:2px 10px}
+.tr{font-size:14px; color:var(--turq); font-weight:600; margin:-4px 0 10px}
+.parth{font-weight:800; font-size:15px; margin:20px 2px 8px}
 .fb{border-radius:14px; padding:11px 14px; margin-top:10px; font-size:15px}
-.fb.ok{background:color-mix(in srgb,var(--ok) 13%,var(--surface)); border:1px solid color-mix(in srgb,var(--ok) 40%,var(--line))}
-.fb.bad{background:color-mix(in srgb,var(--pom) 11%,var(--surface)); border:1px solid color-mix(in srgb,var(--pom) 40%,var(--line))}
-.prog{height:10px; border-radius:5px; background:var(--empty); overflow:hidden; margin:8px 0 4px}
+.fb.ok{background:var(--okbg); border:1px solid var(--ok)}
+.fb.bad{background:var(--badbg); border:1px solid var(--pom)}
+.prog{height:8px; border-radius:4px; background:var(--empty); overflow:hidden; margin:8px 0 12px}
 .prog i{display:block; height:100%; background:var(--turq); width:0; transition:width .3s}
+.result{text-align:center; padding:22px 16px}
+.result .big{font-family:var(--display); font-size:52px; font-weight:700; line-height:1.1}
+.result .big.ok{color:var(--ok)} .result .big.bad{color:var(--pom)}
+.result p{margin:8px 0 0; font-weight:700}
+.result .uz{color:var(--turq); font-weight:600; font-size:14px; margin-top:4px}
+
+/* lesson */
+.gram{background:var(--turqbg); border:1px solid var(--turq); border-radius:18px; padding:16px}
+.gram b{display:block; font-family:var(--display); font-weight:600; font-size:17px; line-height:1.35}
+.gram p{margin:8px 0 0; font-size:15px; line-height:1.55}
+.uzl{display:inline-block; font-size:11.5px; font-weight:800; color:var(--turq); border:1px solid var(--turq); border-radius:999px; padding:0 8px; margin-right:4px; vertical-align:1px}
+.lsec{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:14px 16px; margin-top:10px; box-shadow:var(--shadow)}
+.lt{font-weight:800; font-size:15px; margin-bottom:8px}
+.lu{margin:0; padding-left:18px; font-size:15px} .lu li{margin:7px 0; line-height:1.5}
+table.ft{width:100%; border-collapse:collapse}
+table.ft th{text-align:left; vertical-align:top; font-size:12.5px; color:var(--turq); font-weight:800; padding:8px 10px 8px 0; width:34%; border-bottom:1px dashed var(--line)}
+table.ft th .uzline{color:var(--ink-2); font-weight:600}
+table.ft td{font-size:14.5px; padding:8px 0; border-bottom:1px dashed var(--line); line-height:1.5}
+table.ft tr:last-child th, table.ft tr:last-child td{border-bottom:none}
+.mis{padding:10px 0; border-bottom:1px dashed var(--line); font-size:15px; line-height:1.5}
+.mis:last-child{border-bottom:none}
+.mis .bad{color:var(--pom); font-weight:700} .mis .good{color:var(--ok); font-weight:700}
+.mis .why{font-size:13.5px; color:var(--ink-2); margin-top:3px}
+.exl{font-size:15px; border-left:3px solid var(--turq); padding-left:10px; margin:10px 0 0}
+
+/* listen, writing, misc */
 audio{width:100%; margin-top:10px}
 .chips{display:flex; flex-wrap:wrap; gap:6px}
-.chip{border:1px solid var(--line); background:var(--surface-2); border-radius:999px; padding:4px 10px; font-size:13px; font-weight:700}
-.chip.on{background:color-mix(in srgb,var(--ok) 15%,var(--surface)); border-color:color-mix(in srgb,var(--ok) 45%,var(--line)); color:var(--ok)}
-.count{display:flex; justify-content:space-between; align-items:center; font-weight:800; font-size:14px; margin:8px 0}
-.count .bad{color:var(--pom)} .count .good{color:var(--ok)}
-.note{font-size:13.5px; color:var(--ink-2); border-left:3px solid var(--saffron); padding:2px 0 2px 10px; margin:12px 0}
-.stat{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
-.stat div{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:12px 6px; text-align:center; box-shadow:var(--shadow)}
-.stat b{display:block; font-family:var(--display); font-size:21px}
-.stat span{font-size:12px; color:var(--ink-2); font-weight:700}
+.chip{border:1px solid var(--line); background:var(--surface-2); border-radius:999px; padding:4px 10px; font-size:13px; font-weight:700; margin:0 6px 6px 0}
+.chips .chip{margin:0}
+.chip.on{background:var(--okbg); border-color:var(--ok); color:var(--ok)}
+.count{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; font-weight:800; font-size:14px; margin:8px 0}
+.bad-t{color:var(--pom)} .good-t{color:var(--ok)}
 .plan{margin:0; padding-left:20px; font-size:14.5px} .plan li{margin:4px 0}
-.typeTag{display:inline-block; background:color-mix(in srgb,var(--lapis) 12%,var(--surface)); color:var(--lapis); font-weight:800; font-size:12.5px; border-radius:999px; padding:3px 10px; margin-bottom:8px}
+.typeTag{display:inline-block; background:var(--lapisbg); color:var(--lapis); font-weight:800; font-size:12.5px; border-radius:999px; padding:3px 10px; margin-bottom:8px}
 .track{display:flex; flex-wrap:wrap; gap:6px 14px; font-size:13px; color:var(--ink-2); font-weight:700; margin:6px 0 0}
 table.vt{width:100%; border-collapse:collapse; font-size:14.5px}
 table.vt th{text-align:left; font-size:12.5px; color:var(--ink-2); padding:8px 6px; border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--surface)}
 table.vt td{padding:8px 6px; border-bottom:1px dashed var(--line)}
 table.vt td:first-child{font-weight:800}
 table.vt td:last-child{color:var(--turq); font-weight:700; font-size:13.5px}
-.big{font-family:var(--display); font-size:52px; font-weight:700; line-height:1.1; color:var(--turq); text-align:center}
-.lsec{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:14px 16px; margin-top:10px; box-shadow:var(--shadow)}
-.lt{font-weight:800; font-size:15px; margin-bottom:8px}
-.lu{margin:0; padding-left:18px; font-size:14.5px} .lu li{margin:5px 0; line-height:1.5}
-table.ft{width:100%; border-collapse:collapse}
-table.ft th{text-align:left; vertical-align:top; font-size:12.5px; color:var(--turq); font-weight:800; padding:7px 10px 7px 0; width:32%; border-bottom:1px dashed var(--line)}
-table.ft td{font-size:14.5px; padding:7px 0; border-bottom:1px dashed var(--line); line-height:1.5}
-table.ft tr:last-child th, table.ft tr:last-child td{border-bottom:none}
-.mis{padding:9px 0; border-bottom:1px dashed var(--line); font-size:14.5px; line-height:1.5}
-.mis:last-child{border-bottom:none}
-.mis .bad{color:var(--pom); font-weight:700} .mis .good{color:var(--ok); font-weight:700}
-.mis .why{font-size:13px; color:var(--ink-2); margin-top:2px}
-.viewbar{background:color-mix(in srgb,var(--saffron) 16%,var(--surface)); border:1px solid color-mix(in srgb,var(--saffron) 50%,var(--line)); color:var(--ink); border-radius:12px; padding:8px 12px; font-size:13.5px; font-weight:700; text-align:center; margin-bottom:12px}
-.toast{position:fixed; left:50%; bottom:22px; transform:translateX(-50%); background:var(--ink); color:var(--paper); padding:11px 16px; border-radius:12px; font-weight:700; font-size:14px; z-index:9; max-width:92vw; text-align:center; box-shadow:0 8px 24px rgba(0,0,0,.25)}
-@media (max-width:380px){ .tabs button span{font-size:10.5px} .stat b{font-size:18px} }
-/* locked units: open one by one */
-.item.locked{opacity:.62; box-shadow:none}
-.item.locked .n{background:var(--empty); color:var(--ink-2); font-size:17px}
-.item .lockwhy{display:block; font-size:12.5px; font-weight:700; color:var(--ink-2); margin-top:4px}
-.item .lockwhy i{display:block; font-style:normal; color:var(--turq)}
-/* older iPhones (iOS 15 and earlier) don't know color-mix(): plain colours instead */
-@supports not (color: color-mix(in srgb, red 50%, blue)){
-  .item.review{background:rgba(185,122,18,.09); border-color:rgba(185,122,18,.55)}
-  .tag.ok,.chip.on{background:rgba(20,134,109,.15)} .tag.bad{background:rgba(194,59,78,.13)}
-  .gram{background:rgba(10,127,123,.09); border-color:rgba(10,127,123,.35)} .gram .uzl{border-color:rgba(10,127,123,.45)}
-  .flash .face.back{background:#E3F2F1}
-  .opt.right,.fb.ok{background:rgba(20,134,109,.13)} .fb.ok{border-color:rgba(20,134,109,.4)}
-  .opt.wrong,.fb.bad{background:rgba(194,59,78,.11)} .fb.bad{border-color:rgba(194,59,78,.4)}
-  .typeTag{background:rgba(31,60,136,.12)} .viewbar{background:rgba(185,122,18,.16); border-color:rgba(185,122,18,.5)}
-}
+@media (max-width:380px){ .tabs button span{font-size:10.5px} .node{grid-template-columns:46px 1fr auto; gap:10px} .node .mk{width:46px; height:46px} .path .node:not(:last-child)::after{left:25.5px} }
 </style>
 </head>
 <body>
@@ -186,13 +247,13 @@ window.addEventListener("error", function(e){
 </script>
 
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="data/b1.js?v=202611301623"></script>
-<script src="data/b2.js?v=202611301623"></script>
-<script src="data/grammar.js?v=202611301623"></script>
+<script src="data/b1.js?v=202612011200"></script>
+<script src="data/b2.js?v=202612011200"></script>
+<script src="data/grammar.js?v=202612011200"></script>
 <script>
 /* =================== basics =================== */
 /* View-only mode (?view=1): for the uncle and the owner to look around.
-   No name needed, nothing is kept after closing, nothing is sent. */
+   No name needed, nothing is kept after closing, nothing is sent, nothing is locked. */
 const VIEW = new URLSearchParams(location.search).has("view");
 const memory = {};
 const store = VIEW ? {
@@ -205,20 +266,41 @@ const store = VIEW ? {
 if(VIEW) store.set("profile", {name:"Viewer", uncle:"uncle"});
 const BBC = "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_";
 const MP3 = "https://downloads.bbc.co.uk/learningenglish/features/6min/";
+
+/* Pass marks: only excellent results open the next step – at most one small mistake in ten. */
+const PASS = 0.9;
+const QN = 10;                 /* questions in one grammar round */
+const MIN_UNIT_WORDS = 5;      /* unit words a text must use */
+const UNITS_PER_REVIEW = 3;
+const needOf = n => Math.ceil(n*PASS - 1e-9);   /* 10 → 9 · 20 → 18 · 3 → 3 */
+
+/* Lessons in the new format have 4 parts × 5 questions; g.x is the whole pool (each item knows its part). */
+["B1","B2"].forEach(k=>GRAMMAR[k].forEach(g=>{ if(g.parts){ g.x=[]; g.parts.forEach((p,pi)=>p.items.forEach(it=>{ it.part=pi; g.x.push(it); })); } }));
 /* each unit's grammar is the lesson with the same number (grammar goes from easy to hard) */
 ["B1","B2"].forEach(k=>LEVELS[k].units.forEach((u,i)=>{ u.g = GRAMMAR[k][i]; }));
+
 const $app = document.getElementById("app");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const profile = () => store.get("profile", null);
 const getP = (lv,i) => store.get(`p:${lv}:${i}`, {});
 const setP = (lv,i,patch) => store.set(`p:${lv}:${i}`, Object.assign(getP(lv,i), patch));
-function toast(msg){ document.querySelectorAll(".toast").forEach(t=>t.remove()); const t=document.createElement("div"); t.className="toast"; t.setAttribute("role","status"); t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(), 2800); }
-function speak(text){ try{ const u=new SpeechSynthesisUtterance(text); u.lang="en-GB"; u.rate=.9; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){ toast("Sound isn't available on this device"); } }
+function toast(msg){ document.querySelectorAll(".toast").forEach(t=>t.remove()); const t=document.createElement("div"); t.className="toast"; t.setAttribute("role","status"); t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(), 3400); }
+/* say a word out loud. quiet = called automatically, so no message if sound can't play */
+function speak(text, quiet){
+  const s = window.speechSynthesis, NO = "🔇 This phone can't read words aloud here. Open Qadam in Safari or Chrome to hear them.";
+  if(!s || typeof SpeechSynthesisUtterance === "undefined"){ if(!quiet) toast(NO); return; }
+  try{
+    const u = new SpeechSynthesisUtterance(text); u.lang = "en-GB"; u.rate = .9;
+    const vs = s.getVoices ? s.getVoices() : [], v = vs.find(x=>/^en[-_]GB/i.test(x.lang)) || vs.find(x=>/^en/i.test(x.lang)); if(v) u.voice = v;
+    u.onerror = e => { if(!quiet && e.error!=="interrupted" && e.error!=="canceled") toast(NO); };
+    s.cancel(); s.speak(u);
+  }catch(e){ if(!quiet) toast(NO); }
+}
 function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function wordCount(t){ return (t.trim().match(/[A-Za-z'’-]+/g) || []).length; }
 const baseWord = en => en.replace(/\(.*?\)/g,"").replace(/…/g,"").replace(/\s+/g," ").trim();
 function norm(s){ return String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?;:"“”…]/g,"").replace(/\s+/g," ").trim(); }
-function lev(a,b){ const m=a.length,n=b.length; const d=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]); for(let j=1;j<=n;j++)d[0][j]=j; for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)); return d[m][n]; }
+function lev(a,b){ const m=a.length,n=b.length; const d=Array.from({length:m+1},(_,i)=>[i].concat(Array(n).fill(0))); for(let j=1;j<=n;j++)d[0][j]=j; for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)); return d[m][n]; }
 /* word quiz: small spelling slips in long words are forgiven */
 function checkWord(input, en){
   const n = norm(input); if(!n) return {state:"empty"};
@@ -234,8 +316,21 @@ function checkGrammar(input, answer){
   return {state: ok ? "ok" : "wrong"};
 }
 /* put the answer into the gap and drop the "(hint)" that follows it */
-const fillBlank = (sentence, ans) => /___\s*\([^)]*\)/.test(sentence) ? sentence.replace(/___\s*\([^)]*\)/, ans) : sentence.replace("___", ans);
-const UNITS_PER_REVIEW = 3;
+const fillBlank = (sentence, ans) => /^Which is correct\?\s*___\s*$/.test(sentence) ? ans : /___\s*\([^)]*\)/.test(sentence) ? sentence.replace(/___\s*\([^)]*\)/, ans) : sentence.replace("___", ans);
+/* Choose n questions from a pool. Questions the student hasn't seen come first, so every new round
+   brings new questions. `again` = how many earlier mistakes to mix back in first. */
+function pickQuestions(total, n, key, again){
+  const st=store.get(key,{seen:[],wrong:[]}), seen=new Set(st.seen), wrong=new Set(st.wrong), ids=Array.from({length:total},(_,k)=>k);
+  const W=shuffle(ids.filter(k=>wrong.has(k))), U=shuffle(ids.filter(k=>!seen.has(k))), R=shuffle(ids.filter(k=>seen.has(k)&&!wrong.has(k)));
+  const out=[]; const add=k=>{ if(out.length<n && out.indexOf(k)<0) out.push(k); };
+  W.slice(0,again).forEach(add); U.forEach(add); W.forEach(add); R.forEach(add);
+  return out;
+}
+function recordAnswer(key, k, ok){
+  const st=store.get(key,{seen:[],wrong:[]}); const seen=new Set(st.seen), wrong=new Set(st.wrong);
+  seen.add(k); if(ok) wrong.delete(k); else wrong.add(k);
+  store.set(key,{seen:[...seen], wrong:[...wrong]});
+}
 const TYPES = {
   email:  {name:"Email to a friend", plan:["Greeting and why you're writing","Answer every point in the task – one paragraph each","Ask a question or suggest something","Friendly ending (Best wishes, …)"], phrases:["Thanks for your email!","Guess what?","Anyway, …","Write back soon!"]},
   formal: {name:"Formal email", plan:["Dear Sir or Madam,","First sentence: why you are writing","Details, questions or the problem","What you want them to do","I look forward to hearing from you. Yours faithfully, + your name"], phrases:["I am writing to…","I would be grateful if…","Could you please let me know…?","Thank you for your time."]},
@@ -246,8 +341,128 @@ const TYPES = {
   report: {name:"Report", plan:["Title + Introduction: the aim of the report","Heading: the situation or problems","Heading: what people think / the effects","Recommendations"], phrases:["The aim of this report is to …","It was found that …","I would recommend that …","To sum up, …"]}
 };
 
+/* =================== progress and locks =================== */
+const STEPS = [
+  {k:"words",   ico:"🃏", en:"Words",   uz:"Soʻzlar",     rule:[`Score ${needOf(10)}/10 or more in the words quiz`, `Soʻz testida kamida ${needOf(10)}/10 oling`]},
+  {k:"grammar", ico:"📐", en:"Grammar", uz:"Grammatika",  rule:[`Score ${needOf(QN)}/${QN} or more in grammar`, `Grammatikada kamida ${needOf(QN)}/${QN} oling`]},
+  {k:"listen",  ico:"🎧", en:"Listen",  uz:"Tinglash",    rule:["Answer every listening question correctly", "Tinglash savollarining hammasiga toʻgʻri javob bering"]},
+  {k:"writing", ico:"📝", en:"Writing", uz:"Yozish",      rule:["Write your text and send it to your uncle", "Matnni yozib, amakingizga yuboring"]}
+];
+/* which steps of a unit are passed */
+const unitSteps = (lv,i) => { const p=getP(lv,i); return [(p.quiz||0)>=needOf(10), (p.grammar||0)>=needOf(QN), !!(p.qPass || (p.qDone && p.qTotal && p.qScore===p.qTotal)), !!p.writingSent]; };
+const unitDone = (lv,i) => unitSteps(lv,i).every(Boolean);
+const reviewPct = (lv,r) => { const b=store.get(`r:${lv}:${r}`,null); return b ? b.pct : null; };
+const reviewPassed = (lv,r) => (reviewPct(lv,r)||0) >= PASS*100;
+const reviewCount = lv => Math.ceil(LEVELS[lv].units.length/UNITS_PER_REVIEW);
+const levelDone = lv => LEVELS[lv].units.every((u,i)=>unitDone(lv,i)) && Array.from({length:reviewCount(lv)},(_,r)=>r).every(r=>reviewPassed(lv,r));
+/* the furthest unit the student may open (-1 = the whole level is closed) */
+function frontier(lv){
+  const n=LEVELS[lv].units.length;
+  if(VIEW) return n-1;
+  if(lv==="B2" && !levelDone("B1")) return -1;
+  for(let i=0;i<n;i++){
+    if(!unitDone(lv,i)) return i;
+    if((i+1)%UNITS_PER_REVIEW===0 && i+1<n && !reviewPassed(lv,(i+1)/UNITS_PER_REVIEW-1)) return i;
+  }
+  return n-1;
+}
+/* null = open; otherwise why it is closed, in English and Uzbek */
+function unitLock(lv,i){
+  const f=frontier(lv); if(i<=f) return null;
+  if(f<0) return {en:"B2 opens when all of B1 is finished, including the last review test", uz:"B2 butun B1 tugagach ochiladi (oxirgi takrorlash testi bilan)"};
+  if(unitDone(lv,f)){ const a=f-UNITS_PER_REVIEW+2, b=f+1;
+    return {en:`Pass the review test for Units ${a}–${b} first (${PASS*100}%)`, uz:`Avval ${a}–${b}-unitlar testidan oʻting (${PASS*100}%)`}; }
+  return {en:`Finish all 4 steps of Unit ${f+1} first`, uz:`Avval ${f+1}-unitning 4 bosqichini tugating`};
+}
+/* a step opens when every step before it is passed */
+function stepLock(lv,i,k){
+  const u=unitLock(lv,i); if(u) return u;
+  if(VIEW) return null;
+  const s=unitSteps(lv,i);
+  for(let j=0;j<k;j++) if(!s[j]) return {en:`First pass step ${j+1} (${STEPS[j].en}): ${STEPS[j].rule[0].toLowerCase()}`, uz:`Avval ${j+1}-bosqichdan (${STEPS[j].uz}) oʻting: ${STEPS[j].rule[1].toLowerCase()}`};
+  return null;
+}
+function reviewLock(lv,r){
+  if(VIEW) return null;
+  const a=r*UNITS_PER_REVIEW, b=Math.min(a+UNITS_PER_REVIEW, LEVELS[lv].units.length)-1, f=frontier(lv);
+  if(f>b || (f===b && unitDone(lv,b))) return null;
+  return {en:`Finish Units ${a+1}–${b+1} first`, uz:`Avval ${a+1}–${b+1}-unitlarni tugating`};
+}
+/* where the student should go next */
+function nextStep(){
+  for(const lv of ["B1","B2"]){
+    const f=frontier(lv); if(f<0) return null;
+    if(!unitDone(lv,f)) return {lv, i:f, k:unitSteps(lv,f).findIndex(x=>!x)};
+    const r=Math.floor(f/UNITS_PER_REVIEW);
+    if((f+1)%UNITS_PER_REVIEW===0 || f===LEVELS[lv].units.length-1){ if(!reviewPassed(lv,r)) return {lv, i:f, review:r}; }
+  }
+  return null;
+}
+const lockText = lock => `🔒 ${lock.en} · ${lock.uz}`;
+const lockHTML = lock => `<span class="lockwhy">🔒 ${esc(lock.en)}<i>${esc(lock.uz)}</i></span>`;
+const lockClick = lock => `toast(${esc(JSON.stringify(lockText(lock)))})`;
+
+/* =================== Telegram =================== */
+/* Inside the Qadam bot (opened from its "Open my lessons" button) results go straight to the bot,
+   which passes them to the uncle. Opened any other way, Telegram's share screen is used instead. */
+const TGWA = window.Telegram && window.Telegram.WebApp;
+const inTG = !!(TGWA && TGWA.platform && TGWA.platform !== "unknown");
+/* sendData only works when the app was opened from a keyboard button (no query_id) */
+const canSendData = inTG && !(TGWA.initDataUnsafe && TGWA.initDataUnsafe.query_id);
+let backTarget = null;
+if(inTG){ try{
+  TGWA.ready(); TGWA.expand();
+  document.documentElement.dataset.theme = TGWA.colorScheme==="dark" ? "dark" : "light";
+  if(TGWA.BackButton) TGWA.BackButton.onClick(()=>{ if(backTarget) go(backTarget); });
+}catch(e){} }
+/* links to other sites: inside Telegram they must open through Telegram, or nothing happens */
+function openLink(url){
+  if(inTG){ try{ if(/^https:\/\/t\.me\//.test(url) && TGWA.openTelegramLink){ TGWA.openTelegramLink(url); return; } if(TGWA.openLink){ TGWA.openLink(url); return; } }catch(e){} }
+  const w = window.open(url, "_blank", "noopener"); if(!w) location.href = url;
+}
+document.addEventListener("click", e=>{
+  const a = e.target.closest && e.target.closest('a[target="_blank"]');
+  if(a && inTG){ e.preventDefault(); openLink(a.href); }
+});
+function snapshot(){
+  const s={words:0, reviews:0};
+  ["B1","B2"].forEach(k=>{
+    s[k]=LEVELS[k].units.map((u,i)=>unitSteps(k,i).map(b=>b?1:0).join("")).join(" ");
+    LEVELS[k].units.forEach((u,i)=>{ if(unitSteps(k,i)[0]) s.words+=25; });
+    for(let r=0;r<reviewCount(k);r++) if(reviewPassed(k,r)) s.reviews++;
+  });
+  return s;
+}
+function progressText(){
+  const pr=profile(), s=nextStep(), lines=[`📊 ${pr.name} — Qadam English progress`];
+  ["B1","B2"].forEach(lv=>{ const n=LEVELS[lv].units.length, d=LEVELS[lv].units.filter((u,i)=>unitDone(lv,i)).length; if(d || lv==="B1") lines.push(`${lv}: ${d}/${n} units finished`); });
+  if(s) lines.push(s.review!=null ? `Now: ${s.lv} review test, Units ${s.review*UNITS_PER_REVIEW+1}–${s.i+1}` : `Now: ${s.lv} Unit ${s.i+1}, step ${s.k+1} (${STEPS[s.k].en})`);
+  return lines.join("\n");
+}
+function sendToUncle(text, meta={}){
+  if(VIEW){ toast("👀 View only – nothing is sent."); return; }
+  if(canSendData){
+    const bytes=s=>new TextEncoder().encode(s).length;
+    let m=text, payload;
+    do { payload=JSON.stringify(Object.assign({}, meta, {m, snap:snapshot()})); if(bytes(payload)>4000) m=m.slice(0, Math.floor(m.length*0.85))+" …(cut – too long)"; } while(bytes(payload)>4000);
+    try{ TGWA.sendData(payload); return; }catch(e){}
+  }
+  const url=location.href.split("#")[0].split("?")[0];
+  openLink(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text || progressText())}`);
+  toast("Telegram is opening. Choose your uncle's chat and press send.");
+}
+async function copyText(text){
+  try{ await navigator.clipboard.writeText(text); toast("Copied! Paste it in your uncle's chat."); return; }catch(e){}
+  try{ /* older phones and Telegram: copy through a hidden text box */
+    const ta=document.createElement("textarea"); ta.value=text; ta.setAttribute("readonly",""); ta.style.cssText="position:fixed;top:0;left:0;opacity:0";
+    document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+    const ok=document.execCommand("copy"); ta.remove(); if(ok){ toast("Copied! Paste it in your uncle's chat."); return; }
+  }catch(e){}
+  toast("This phone doesn't allow copying here. Use the Send button instead.");
+}
+
 /* =================== router =================== */
-function go(h){ location.hash = h; }
+function go(h){ if(location.hash===h) render(); else location.hash = h; }
 window.addEventListener("hashchange", render);
 let leaveHandler = null;
 function render(){
@@ -259,18 +474,19 @@ function render(){
     $app.innerHTML = head("Something went wrong", "Xatolik yuz berdi", "#/") + `<div class="card"><p style="margin-top:0">This page couldn't open. Go back and try again. If it keeps happening, send a screenshot to your uncle.</p><p class="small muted" style="word-break:break-word">${esc(e && e.message || e)} · ${esc(location.hash.slice(0,60))}</p><button class="btn" onclick="go('#/')">Back to my units</button></div>`;
   }
 }
-/* a closed unit, review test or lesson: go home and say why */
-function blocked(lock){ history.replaceState(null, "", location.pathname + location.search + "#/"); renderHome(); toast(`🔒 ${lock.en} · ${lock.uz}`); }
+/* a closed unit, step, review test or lesson: go home and say why */
+function blocked(lock){ history.replaceState(null, "", location.pathname + location.search + "#/"); renderHome(); toast(lockText(lock)); }
 function route(){
   if(!profile()) return renderSetup();
   const p = location.hash.replace(/^#\/?/,"").split("/").filter(Boolean);
   if(p[0]==="unit" && LEVELS[p[1]] && LEVELS[p[1]].units[+p[2]]){
-    const lv=p[1], i=+p[2], lock=unitLock(lv,i);
+    const lv=p[1], i=+p[2], page={words:0, quiz:0, grammar:1, listen:2, writing:3}[p[3]];
+    const lock = page==null ? unitLock(lv,i) : stepLock(lv,i,page);
     if(lock) return blocked(lock);
     return ({words:renderWords, quiz:renderQuiz, grammar:renderUnitGrammar, listen:renderListen, writing:renderWriting}[p[3]] || renderUnit)(lv,i);
   }
   if(p[0]==="review" && LEVELS[p[1]] && +p[2]>=0 && +p[2]<reviewCount(p[1])){ const lock=reviewLock(p[1], +p[2]); return lock ? blocked(lock) : renderReview(p[1], +p[2]); }
-  if(p[0]==="g" && GRAMMAR[p[1]] && GRAMMAR[p[1]][+p[2]]){ const lock=unitLock(p[1], +p[2]); return lock ? blocked(lock) : renderLesson(p[1], +p[2], false); }
+  if(p[0]==="g" && GRAMMAR[p[1]] && GRAMMAR[p[1]][+p[2]]){ const lock=stepLock(p[1], +p[2], 1); return lock ? blocked(lock) : renderLesson(p[1], +p[2], false); }
   if(p[0]==="verbs") return renderVerbs();
   if(p[0]==="verbsquiz") return renderVerbsQuiz();
   if(p[0]==="settings") return renderSetup(true);
@@ -278,178 +494,161 @@ function route(){
   return renderHome();
 }
 function head(title, sub, backTo){
-  return (VIEW?`<div class="viewbar" role="note">👀 View only – nothing is saved or sent</div>`:"") + `<header class="top">${backTo!==undefined?`<button class="back" aria-label="Back" onclick="go('${backTo}')">‹</button>`:`<span class="logo star" aria-hidden="true"></span>`}
+  backTarget = backTo===undefined ? null : backTo;
+  if(inTG){ try{ if(TGWA.BackButton){ if(backTarget) TGWA.BackButton.show(); else TGWA.BackButton.hide(); } }catch(e){} }
+  return (VIEW?`<div class="viewbar" role="note">👀 View only – nothing is saved or sent, everything is open</div>`:"") + `<header class="top">${backTo!==undefined?`<button class="back" aria-label="Back" onclick="go('${backTo}')">‹</button>`:`<span class="logo star" aria-hidden="true"></span>`}
     <div><h1>${esc(title)}</h1>${sub?`<div class="sub">${esc(sub)}</div>`:""}</div></header>`;
 }
-/* Inside the Qadam bot (opened from its "Open my lessons" button) results go straight to the bot,
-   which passes them to the uncle. In a normal browser we fall back to Telegram's share screen. */
-const TGWA = window.Telegram && window.Telegram.WebApp;
-const inTG = !!(TGWA && TGWA.platform && TGWA.platform !== "unknown");
-if(inTG){ try{ TGWA.ready(); TGWA.expand(); document.documentElement.dataset.theme = TGWA.colorScheme==="dark" ? "dark" : "light"; }catch(e){} }
-function snapshot(){
-  const s={words:0, reviews:0};
-  ["B1","B2"].forEach(k=>{
-    s[k]=LEVELS[k].units.map((u,i)=>unitSteps(k,i).map(b=>b?1:0).join("")).join(" ");
-    LEVELS[k].units.forEach((u,i)=>{ if(getP(k,i).quiz!=null) s.words+=25; });
-    for(let r=0;r<LEVELS[k].units.length/UNITS_PER_REVIEW;r++){ const b=store.get(`r:${k}:${r}`,null); if(b && b.pct>=70) s.reviews++; }
-  });
-  return s;
-}
-function sendToUncle(text, meta={}){
-  if(VIEW){ toast("👀 View only – nothing is sent."); return; }
-  if(inTG){
-    const bytes=s=>new TextEncoder().encode(s).length;
-    let m=text, payload;
-    do { payload=JSON.stringify(Object.assign({}, meta, {m, snap:snapshot()})); if(bytes(payload)>4000) m=m.slice(0, Math.floor(m.length*0.85))+" …(cut – too long)"; } while(bytes(payload)>4000);
-    try{ TGWA.sendData(payload); return; }catch(e){ toast("Couldn't send from here – use Copy instead."); return; }
-  }
-  const url=location.href.split("#")[0];
-  window.open(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`, "_blank", "noopener");
-  toast("Telegram is opening. Choose your uncle's chat and press send.");
-}
-async function copyText(text){ try{ await navigator.clipboard.writeText(text); toast("Copied! Paste it in your uncle's chat."); }catch(e){ toast("Copy didn't work on this device."); } }
+const resultHTML = (score, total, pass, en, uz) => `<div class="card result"><div class="big ${pass?"ok":"bad"}">${score}/${total}</div><p>${en}</p><div class="uz">${uz}</div></div>`;
 
 /* =================== setup =================== */
 function renderSetup(edit){
   const p = profile() || {name:"", uncle:""};
   $app.innerHTML = head(edit?"Settings":"Welcome to Qadam", "English B1–B2", edit?"#/":undefined) + `
   <div class="card">
-    <p style="margin-top:0">Every unit has 4 steps: <b>25 words</b>, <b>grammar</b>, a <b>listening episode</b> with questions and a <b>writing task</b>. After every ${UNITS_PER_REVIEW} units there is a <b>review test</b>. Your results go to your uncle in Telegram.</p>
-    <label class="f" for="nm">Your name</label>
+    <p style="margin-top:0">Every unit has 4 steps: <b>25 words</b>, <b>grammar</b>, a <b>listening episode</b> and a <b>writing task</b>. Steps and units open one by one – only excellent results (at most one small mistake in ten) open the next one. Your results go to your uncle in Telegram.</p>
+    <p class="small" style="color:var(--turq);font-weight:600;margin-top:-4px">Har bir unitda 4 bosqich bor. Keyingisi faqat aʼlo natijadan keyin ochiladi.</p>
+    <label class="f" for="nm">Your name · Ismingiz</label>
     <input class="t" id="nm" value="${esc(p.name)}" placeholder="e.g. Aziz" autocomplete="given-name">
-    <p class="note">When you press <b>Send to uncle</b>, Telegram opens with your work and scores ready. Choose your uncle's chat and press send.</p>
-    <button class="btn" id="save">${edit?"Save":"Start"}</button>
+    <button class="btn" id="save" style="margin-top:14px">${edit?"Save":"Start learning"}</button>
   </div>`;
   document.getElementById("save").onclick = () => {
     const name = document.getElementById("nm").value.trim();
-    if(!name){ document.getElementById("nm").focus(); toast("Please write your name."); return; }
+    if(!name){ document.getElementById("nm").focus(); toast("Please write your name · Ismingizni yozing"); return; }
     store.set("profile", {name, uncle: ""});
-    go("#/"); render();
+    if(edit) toast("Saved ✓");
+    go("#/");
   };
+  document.getElementById("nm").addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); document.getElementById("save").click(); } });
 }
 
 /* =================== how it works =================== */
 function renderHelp(){
-  const sec=(ico,t,body)=>`<div class="card" style="margin-bottom:10px"><b style="font-size:16px">${ico} ${t}</b><div class="small" style="margin-top:6px;line-height:1.6">${body}</div></div>`;
+  const sec=(ico,t,body,uz)=>`<div class="card" style="margin-bottom:10px"><b style="font-size:16px">${ico} ${t}</b><div class="small" style="margin-top:6px;line-height:1.6">${body}</div>${uz?`<div class="small" style="margin-top:6px;color:var(--turq);font-weight:600;line-height:1.55">${uz}</div>`:""}</div>`;
   $app.innerHTML = head("How it works", "Qadam English · B1–B2", "#/") +
-  sec("🗺","Levels and units","Choose <b>B1</b> or <b>B2</b> on the home screen. Each level has 18 units. They open <b>one by one</b>: when all 4 steps of a unit are done, the next unit opens (🔒 means not open yet). One unit takes 2–4 days, about 30 minutes a day. The little bars under a unit show which of its 4 steps are done.<br><span style=\"color:var(--turq);font-weight:700\">Unitlar ketma-ket ochiladi: bitta unitning 4 bosqichini tugatsangiz, keyingisi ochiladi.</span>") +
-  sec("🃏","Step 1 · Words","25 useful words with Uzbek meanings and examples. Press 🔊 to hear a word. <b>Study with cards</b>: tap a card to flip it, then “I knew it” or “Again later”. <b>Take the quiz</b>: you see the Uzbek, you type the English. A small spelling slip still counts. Aim for 8/10.") +
-  sec("📐","Step 2 · Grammar","A full grammar lesson: <b>when to use it</b>, <b>how to make it</b> (positive, negative, question), <b>mistakes to avoid</b>, signal words, an explanation in Uzbek and examples. Then 10 questions – only about what you just learned. The lessons go from easy to hard: Unit 1 is <i>to be</i>, Unit 2 is the present simple, and so on.") +
-  sec("🎧","Step 3 · Listen","A real BBC 6 Minute English episode (about 6 minutes). Press ▶ and listen. The 3 questions open when you've listened to <b>85%</b> – skipping ahead doesn't count. The first question is asked at the start of the episode and answered at the end.") +
-  sec("📝","Step 4 · Writing","An email, story, article, essay, review or report. Follow the plan and use the phrases. You need at least 100 words (B1) or 140 words (B2). <b>Pasting is turned off</b> – write in your own words. Your uncle sees how the text was typed (time, corrections, leaving the app).") +
-  sec("✓","Review tests","After every 3 units there's a review test: 20 questions about the words and grammar of those units. You need 70% to pass – the next unit opens only after you pass. You can try again as many times as you need. Your mistakes are shown at the end.") +
-  sec("📚","Grammar & Verbs","The third tab on the home screen: all 36 grammar lessons in order (18 for B1, 18 for B2) – the same lessons as in the units – plus a table of irregular verbs and a verbs quiz. A lesson opens together with its unit. Use it to repeat a rule whenever it's unclear.") +
-  sec("📨","Sending to your uncle","Press <b>Send</b> after writing or a review test. Opened from the bot, it goes straight to your uncle. At the end of a study day, press <b>“Done for today – send my progress”</b> on the home screen. In a normal browser, Telegram opens and you choose your uncle's chat.") +
+  sec("🗺","Everything opens step by step","B1 has 18 units, then B2 has 18 more. Inside a unit, the 4 steps open one after another, and the next unit opens when all 4 are passed. After every 3 units there's a review test. B2 opens when all of B1 is finished. 🔒 means not open yet – tap it to see what's missing.","Hammasi ketma-ket ochiladi: bosqichlar, unitlar, testlar. B2 – butun B1 tugagach.") +
+  sec("⭐","Only excellent results pass",`Words quiz: ${needOf(10)}/10 or more · Grammar: ${needOf(QN)}/${QN} or more · Listening: every question right · Review test: ${PASS*100}% or more. If you don't pass, try again – <b>each new round brings new questions</b>, plus the words you got wrong.`,`Faqat aʼlo natija oʻtadi. Oʻtmasangiz, qayta urinib koʻring – har safar yangi savollar beriladi.`) +
+  sec("🃏","Step 1 · Words","25 useful words with Uzbek meanings and examples. Press 🔊 to hear a word. <b>Study with cards</b>: tap a card to flip it. <b>Take the quiz</b>: you see the Uzbek, you type the English. A small spelling slip in a long word still counts.") +
+  sec("📐","Step 2 · Grammar","A full lesson in English and Uzbek: when to use it, how to make it, mistakes to avoid, signal words and examples. Then 10 questions from a bank of 20. Press <b>Tarjima</b> under a question to see it in Uzbek.") +
+  sec("🎧","Step 3 · Listen","A real BBC 6 Minute English episode. The questions open when you've listened to <b>85%</b> – skipping ahead doesn't count.") +
+  sec("📝","Step 4 · Writing",`An email, story, article, essay, review or report: at least 100 words (B1) or 140 words (B2) and at least ${MIN_UNIT_WORDS} words from the unit. <b>Pasting is turned off</b> – your uncle sees how the text was typed.`) +
+  sec("📨","Sending to your uncle","Press <b>Send</b> after writing or a review test. Opened from the bot's “Open my lessons” button, it goes straight to your uncle. Otherwise Telegram opens and you choose your uncle's chat.") +
   sec("💾","Your progress","Progress is saved on this phone. If you clear the browser or change phones, it starts again – but everything you sent is safe in your uncle's chat.") +
   `<button class="btn" style="margin-top:6px" onclick="go('#/')">Back to my units</button>`;
 }
 
 /* =================== home =================== */
-const unitSteps = (lv,i) => { const p=getP(lv,i); return [p.quiz!=null, p.grammar!=null, !!p.qDone, !!p.writingSent]; };
-/* ---- units open one by one ----
-   Unit N+1 opens when all 4 steps of Unit N are done. After every 3 units the review test
-   must be passed (70%) before the next unit opens. View-only mode (uncle, owner) sees everything. */
-const unitDone = (lv,i) => unitSteps(lv,i).every(Boolean);
-const reviewPassed = (lv,r) => { const b=store.get(`r:${lv}:${r}`,null); return !!(b && b.pct>=70); };
-const reviewCount = lv => Math.ceil(LEVELS[lv].units.length/UNITS_PER_REVIEW);
-/* the furthest unit the student may open */
-function frontier(lv){
-  const n=LEVELS[lv].units.length;
-  if(VIEW) return n-1;
-  for(let i=0;i<n;i++){
-    if(!unitDone(lv,i)) return i;
-    if((i+1)%UNITS_PER_REVIEW===0 && i+1<n && !reviewPassed(lv,(i+1)/UNITS_PER_REVIEW-1)) return i;
+function heroHTML(){
+  if(VIEW) return "";
+  const s=nextStep();
+  if(!s) return `<div class="hero fin"><div class="k">Qadam English</div><div class="t">Everything is finished 🎉</div><div class="s">All 36 units and every review test. Barakalla!</div></div>`;
+  const u=LEVELS[s.lv].units[s.i], n=LEVELS[s.lv].units.length;
+  if(s.review!=null){
+    const a=s.review*UNITS_PER_REVIEW+1, b=s.i+1, pct=reviewPct(s.lv,s.review);
+    return `<div class="hero"><div class="k">Your next step · Keyingi qadam</div><div class="t">Review test: ${s.lv} Units ${a}–${b}</div>
+      <div class="s">${pct!=null?`Best so far ${pct}%. `:""}Pass with ${PASS*100}% to open ${b<n?`Unit ${b+1}`:s.lv==="B1"?"B2":"the end"}.</div>
+      <div class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="now"></i></div>
+      <button class="btn" onclick="go('#/review/${s.lv}/${s.review}')">Start the review test</button></div>`;
   }
-  return n-1;
+  const d=unitSteps(s.lv,s.i), S=STEPS[s.k], route=s.k===0?"words":S.k;
+  return `<div class="hero"><div class="k">Your next step · Keyingi qadam</div><div class="t">${s.lv} Unit ${s.i+1}: ${esc(u.t)}</div>
+    <div class="s">Step ${s.k+1} of 4 · ${S.en}${s.k===1?`: ${esc(u.g.n)}`:""}</div>
+    <div class="seg">${d.map((x,k)=>`<i class="${x?"on":k===s.k?"now":""}"></i>`).join("")}</div>
+    <button class="btn" onclick="go('#/unit/${s.lv}/${s.i}/${route}')">Continue · Davom etish</button></div>`;
 }
-/* null = open; otherwise why it is closed, in English and Uzbek */
-function unitLock(lv,i){
-  const f=frontier(lv); if(i<=f) return null;
-  if(unitDone(lv,f)){ const a=f-UNITS_PER_REVIEW+2, b=f+1;
-    return {en:`Pass the review test for Units ${a}–${b} first (70%)`, uz:`Avval ${a}–${b}-unitlar testidan oʻting (70%)`}; }
-  return {en:`Finish all 4 steps of Unit ${f+1} first`, uz:`Avval ${f+1}-unitning 4 bosqichini tugating`};
+function unitNode(lv,i,cur){
+  const u=LEVELS[lv].units[i], d=unitSteps(lv,i), all=d.every(Boolean), lock=unitLock(lv,i);
+  const cls = all ? "done" : lock ? "locked" : cur ? "cur" : "open";
+  const near = lock && i===Math.max(0,frontier(lv)+1);
+  return `<button class="node ${cls}" style="--lv:var(--${lv.toLowerCase()})" onclick="${lock?lockClick(lock):`go('#/unit/${lv}/${i}')`}" aria-label="Unit ${i+1}: ${esc(u.t)}${lock?" – locked":all?" – finished":""}">
+    <span class="mk"><span class="st">${all?"✓":i+1}</span></span>
+    <span class="tx"><b>${esc(u.t)}</b><small>Unit ${i+1} · ${esc(u.g.n)}</small>${lock?(near?lockHTML(lock):""):`<span class="dots" aria-hidden="true">${d.map(x=>`<i class="${x?"on":""}"></i>`).join("")}</span>`}</span>
+    <span class="end" aria-hidden="true">${lock?"🔒":"›"}</span></button>`;
 }
-function reviewLock(lv,r){
-  if(VIEW) return null;
-  const a=r*UNITS_PER_REVIEW, b=Math.min(a+UNITS_PER_REVIEW, LEVELS[lv].units.length)-1, f=frontier(lv);
-  if(f>b || (f===b && unitDone(lv,b))) return null;
-  return {en:`Finish Units ${a+1}–${b+1} first`, uz:`Avval ${a+1}–${b+1}-unitlarni tugating`};
+function reviewNode(lv,r,cur){
+  const a=r*UNITS_PER_REVIEW+1, b=Math.min(a+UNITS_PER_REVIEW-1, LEVELS[lv].units.length), lock=reviewLock(lv,r), pct=reviewPct(lv,r), pass=reviewPassed(lv,r);
+  const cls = pass ? "done" : lock ? "locked" : cur ? "cur" : "open";
+  return `<button class="node rv ${cls}" onclick="${lock?lockClick(lock):`go('#/review/${lv}/${r}')`}">
+    <span class="mk"><span class="st"><span>${pass?"✓":"★"}</span></span></span>
+    <span class="tx"><b>Review test: Units ${a}–${b}</b><small>20 questions · pass with ${PASS*100}%${pct!=null?` · best ${pct}%`:""}</small>${cur?`<span class="lockwhy" style="color:var(--saffron)">Pass it to go on · Davom etish uchun testdan oʻting</span>`:""}</span>
+    <span class="end" aria-hidden="true">${lock?"🔒":"›"}</span></button>`;
 }
-const lockHTML = lock => `<span class="lockwhy">🔒 ${esc(lock.en)}<i>${esc(lock.uz)}</i></span>`;
-const lockClick = lock => `toast(${esc(JSON.stringify("🔒 "+lock.en+" · "+lock.uz))})`;
 function renderHome(){
   const tab = store.get("tab","B1");
-  let words=0, units=0, reviews=0;
-  ["B1","B2"].forEach(k=>{ LEVELS[k].units.forEach((u,i)=>{ const d=unitSteps(k,i); if(d[0]) words+=25; if(d.every(Boolean)) units++; }); for(let r=0;r<LEVELS[k].units.length/UNITS_PER_REVIEW;r++){ const b=store.get(`r:${k}:${r}`,null); if(b && b.pct>=70) reviews++; } });
+  let units=0, words=0, reviews=0;
+  ["B1","B2"].forEach(k=>{ LEVELS[k].units.forEach((u,i)=>{ const d=unitSteps(k,i); if(d[0]) words+=25; if(d.every(Boolean)) units++; }); for(let r=0;r<reviewCount(k);r++) if(reviewPassed(k,r)) reviews++; });
+  const nx=nextStep();
   let list="";
   if(tab==="G"){
-    list = `<p class="small muted" style="margin-top:-4px">The core rules of English, explained in Uzbek with exercises. Come back here whenever a rule is unclear.</p>
-    <button class="item" style="--lv:var(--saffron)" onclick="go('#/verbs')"><span class="n star">V</span><span><b>Irregular verbs table</b><span class="small muted">${VERBS.length} verbs · base, past, past participle + Uzbek</span></span><span class="chev">›</span></button>
-    <button class="item" style="--lv:var(--saffron)" onclick="go('#/verbsquiz')"><span class="n star">?</span><span><b>Verbs quiz</b><span class="small muted">10 random irregular verbs${store.get("verbsBest",null)!=null?` · best ${store.get("verbsBest")}/10`:""}</span></span><span class="chev">›</span></button>
-    ${["B1","B2"].map(k=>`<h2>${k} grammar · ${GRAMMAR[k].length} lessons</h2>`+GRAMMAR[k].map((g,i)=>{ const s=getP(k,i).grammar, lock=unitLock(k,i);
-      if(lock) return `<button class="item locked" style="--lv:var(--${k.toLowerCase()})" onclick="${lockClick({en:`Lesson ${i+1} opens with ${k} Unit ${i+1}`, uz:`${i+1}-dars ${k} ${i+1}-unit bilan ochiladi`})}"><span class="n star">🔒</span><span><b>${esc(g.n)}</b><span class="small muted">Opens with ${k} Unit ${i+1} · ${k} ${i+1}-unit bilan ochiladi</span></span><span class="chev"></span></button>`;
-      return `<button class="item" style="--lv:var(--${k.toLowerCase()})" onclick="go('#/g/${k}/${i}')"><span class="n star ${s!=null?"":"todo"}">${i+1}</span><span><b>${esc(g.n)}</b><span class="small muted">Used in ${k} Unit ${i+1} · ${g.x.length} questions${s!=null?` · best ${s}/${g.x.length}`:""}</span></span><span class="chev">›</span></button>`; }).join("")).join("")}`;
+    list = `<p class="rules">Every grammar lesson in order, in English and Uzbek. A lesson opens together with the grammar step of its unit – come back here to repeat a rule.</p><div class="plain">
+    <button class="node open" style="--lv:var(--saffron)" onclick="go('#/verbs')"><span class="mk"><span class="st">V</span></span><span class="tx"><b>Irregular verbs table</b><small>${VERBS.length} verbs · base, past, past participle + Uzbek</small></span><span class="end">›</span></button>
+    <button class="node open" style="--lv:var(--saffron)" onclick="go('#/verbsquiz')"><span class="mk"><span class="st">?</span></span><span class="tx"><b>Verbs quiz</b><small>10 random irregular verbs${store.get("verbsBest",null)!=null?` · best ${store.get("verbsBest")}/10`:""}</small></span><span class="end">›</span></button></div>
+    ${["B1","B2"].map(k=>`<h2>${k} grammar · ${GRAMMAR[k].length} lessons</h2><div class="plain">`+GRAMMAR[k].map((g,i)=>{ const s=getP(k,i).grammar, lock=stepLock(k,i,1), pass=(s||0)>=needOf(QN);
+      if(lock) return `<button class="node locked" onclick="${lockClick({en:`Lesson ${i+1} opens with the grammar step of ${k} Unit ${i+1}`, uz:`${i+1}-dars ${k} ${i+1}-unitning grammatika bosqichi bilan ochiladi`})}"><span class="mk"><span class="st">${i+1}</span></span><span class="tx"><b>${esc(g.n)}</b><small>Opens with ${k} Unit ${i+1}</small></span><span class="end">🔒</span></button>`;
+      return `<button class="node ${pass?"done":"open"}" style="--lv:var(--${k.toLowerCase()})" onclick="go('#/g/${k}/${i}')"><span class="mk"><span class="st">${pass?"✓":i+1}</span></span><span class="tx"><b>${esc(g.n)}</b><small>${k} Unit ${i+1} · ${g.x.length} questions${s!=null?` · best ${s}/${QN}`:""}</small></span><span class="end">›</span></button>`; }).join("")+`</div>`).join("")}`;
   } else {
-    const L=LEVELS[tab];
-    list = `<p class="small muted" style="margin-top:-4px">Writing: at least ${L.min} words. Units open one by one: finish all 4 steps of a unit to open the next one. After every ${UNITS_PER_REVIEW} units, pass the review test (70%).</p>
-    <p class="small" style="margin:-4px 0 12px;color:var(--turq);font-weight:700">Unitlar ketma-ket ochiladi: keyingi unit ochilishi uchun 4 bosqichni tugating. Har ${UNITS_PER_REVIEW} unitdan keyin testdan oʻting (70%).</p>`;
+    const L=LEVELS[tab], f=frontier(tab);
+    list = `<p class="rules">Units open one by one. Pass all 4 steps to open the next unit, and the review test (${PASS*100}%) after every ${UNITS_PER_REVIEW} units.<span class="uzline">Unitlar ketma-ket ochiladi: 4 bosqichdan oʻting, har 3 unitdan keyin testdan oʻting.</span></p>`;
+    if(f<0) list += `<div class="banner">🔒 ${esc(unitLock(tab,0).en)}<i>${esc(unitLock(tab,0).uz)}</i></div>`;
+    list += `<div class="path">`;
     L.units.forEach((u,i)=>{
-      const d=unitSteps(tab,i), all=d.every(Boolean), lock=unitLock(tab,i);
-      list += lock ? `<button class="item locked" style="--lv:var(--${tab.toLowerCase()})" onclick="${lockClick(lock)}">
-        <span class="n star">🔒</span>
-        <span><b>${esc(u.t)}</b><span class="small muted">${esc(u.g.n)}</span>${i===frontier(tab)+1?lockHTML(lock):""}</span>
-        <span class="chev"></span></button>`
-      : `<button class="item" style="--lv:var(--${tab.toLowerCase()})" onclick="go('#/unit/${tab}/${i}')">
-        <span class="n star ${all?"":"todo"}">${i+1}</span>
-        <span><b>${esc(u.t)}</b><span class="small muted">${esc(u.g.n)}</span><span class="dots" aria-label="${d.filter(Boolean).length} of 4 steps done">${d.map(x=>`<i class="${x?"on":""}"></i>`).join("")}</span></span>
-        <span class="chev">›</span></button>`;
-      if((i+1)%UNITS_PER_REVIEW===0){
-        const r=(i+1)/UNITS_PER_REVIEW-1, b=store.get(`r:${tab}:${r}`,null), rl=reviewLock(tab,r);
-        list += rl ? `<button class="item review locked" onclick="${lockClick(rl)}"><span class="n">🔒</span><span><b>Review test: Units ${i-1}–${i+1}</b><span class="small muted">Opens after Units ${i-1}–${i+1} · ${i-1}–${i+1}-unitlardan keyin ochiladi</span></span><span class="chev"></span></button>`
-        : `<button class="item review" onclick="go('#/review/${tab}/${r}')"><span class="n">✓</span><span><b>Review test: Units ${i-1}–${i+1}</b><span class="small muted">20 questions · words + grammar${b?` <span class="tag ${b.pct>=70?"ok":"bad"}">best ${b.pct}%</span>`:""}${(!b||b.pct<70) && i+1<L.units.length?` · <b style="display:inline;color:var(--saffron)">pass it to open Unit ${i+2}</b>`:""}</span></span><span class="chev">›</span></button>`;
-      }
+      list += unitNode(tab, i, nx && nx.lv===tab && nx.review==null && nx.i===i);
+      if((i+1)%UNITS_PER_REVIEW===0 || i===L.units.length-1){ const r=Math.floor(i/UNITS_PER_REVIEW); list += reviewNode(tab, r, nx && nx.lv===tab && nx.review===r); }
     });
+    list += `</div>`;
   }
-  $app.innerHTML = head(VIEW ? "Qadam English" : `Salom, ${profile().name}!`, VIEW ? "Look at any unit, word list, exercise or test" : "Qadam English · B1–B2") + `
-  <div class="stat"><div><b>${units}</b><span>units done</span></div><div><b>${words}</b><span>words studied</span></div><div><b>${reviews}</b><span>reviews passed</span></div></div>
-  <h2>Choose</h2>
-  <div class="tabs" role="group" aria-label="Section">${[["B1","B1","Intermediate"],["B2","B2","Upper-Int."],["G","Grammar","& Verbs"]].map(([k,t,s])=>`<button aria-pressed="${k===tab}" data-tab="${k}"><b>${t}</b><span>${s}</span></button>`).join("")}</div>
+  const b2lock = !VIEW && !levelDone("B1");
+  $app.innerHTML = head(VIEW ? "Qadam English" : `Salom, ${profile().name}!`, VIEW ? "Look at any unit, word list, exercise or test" : "Qadam English · B1–B2") + heroHTML() + `
+  <div class="stats"><span><b>${units}</b>units finished</span><span><b>${words}</b>words learned</span><span><b>${reviews}</b>reviews passed</span></div>
+  <div class="tabs" role="group" aria-label="Section">${[["B1","B1","Intermediate"],["B2","B2",b2lock?"🔒 after B1":"Upper-Int."],["G","Grammar","& Verbs"]].map(([k,t,s])=>`<button aria-pressed="${k===tab}" data-tab="${k}"><b>${t}</b><span>${s}</span></button>`).join("")}</div>
   ${list}
-  ${inTG && !VIEW?`<button class="btn turq" style="margin-top:18px" id="sendProg">✅ Done for today – send my progress</button>`:""}
+  ${VIEW?"":`<button class="btn turq" style="margin-top:18px" id="sendProg">✅ Done for today – send my progress</button>`}
   <button class="btn alt" style="margin-top:10px" onclick="go('#/help')">❓ How it works</button>
-  ${VIEW?"":`<button class="btn alt" style="margin-top:10px" onclick="go('#/settings')">Settings</button>`}`;
-  const sp=document.getElementById("sendProg"); if(sp) sp.onclick=()=>sendToUncle("", {t:"p"});
+  ${VIEW?"":`<button class="btn alt" style="margin-top:10px" onclick="go('#/settings')">⚙️ Settings</button>`}`;
+  const sp=document.getElementById("sendProg"); if(sp) sp.onclick=()=>sendToUncle(canSendData?"":progressText(), {t:"p"});
   $app.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{ store.set("tab", b.dataset.tab); renderHome(); });
+  const cur=$app.querySelector(".path .node.cur"); if(cur && !heroHTML()) cur.scrollIntoView({block:"center"});
 }
 
 /* =================== unit =================== */
+function stepStatus(lv,i,k){
+  const p=getP(lv,i), d=unitSteps(lv,i);
+  if(k===0) return p.quiz!=null ? (d[0]?`<span class="pill ok">✓ ${p.quiz}/10</span>`:`<span class="pill bad">${p.quiz}/10 · need ${needOf(10)}</span>`) : null;
+  if(k===1) return p.grammar!=null ? (d[1]?`<span class="pill ok">✓ ${p.grammar}/${QN}</span>`:`<span class="pill bad">${p.grammar}/${QN} · need ${needOf(QN)}</span>`) : null;
+  if(k===2) return p.qDone ? (d[2]?`<span class="pill ok">✓ ${p.qTotal}/${p.qTotal}</span>`:`<span class="pill bad">${p.qScore}/${p.qTotal} · need all</span>`) : null;
+  return d[3] ? `<span class="pill ok">✓ Sent</span>` : null;
+}
 function renderUnit(lv,i){
-  const u=LEVELS[lv].units[i], p=getP(lv,i), L=LEVELS[lv];
-  const steps=[
-    {k:"words",   ico:"🃏", t:"1. Words",   s:"25 words · cards and a quiz", st:p.quiz!=null?`Quiz ${p.quiz}/10`:"To do", done:p.quiz!=null},
-    {k:"grammar", ico:"📐", t:"2. Grammar", s:`${u.g.n} · ${u.g.x.length} questions`, st:p.grammar!=null?`${p.grammar}/${u.g.x.length}`:"To do", done:p.grammar!=null},
-    {k:"listen",  ico:"🎧", t:"3. Listen",  s:`BBC 6 Minute English: “${u.v.title}”`, st:p.qDone?`${p.qScore}/${p.qTotal} right`:"To do", done:!!p.qDone},
-    {k:"writing", ico:"📝", t:"4. Writing", s:`${TYPES[u.wr.type].name} · ${L.min}+ words`, st:p.writingSent?"Sent ✓":"To do", done:!!p.writingSent}
-  ];
-  const r=Math.floor(i/UNITS_PER_REVIEW), isLast=(i+1)%UNITS_PER_REVIEW===0;
+  const u=LEVELS[lv].units[i], L=LEVELS[lv], d=unitSteps(lv,i);
+  const desc=["25 words · cards and a quiz", u.g.n, `BBC 6 Minute English: “${u.v.title}”`, `${TYPES[u.wr.type].name} · ${L.min}+ words`];
+  const curK=d.findIndex(x=>!x);
+  const rows=STEPS.map((S,k)=>{
+    const lock=stepLock(lv,i,k), st=stepStatus(lv,i,k), cls = d[k] ? "done" : lock ? "locked" : k===curK ? "cur" : "";
+    return `<button class="srow ${cls}" onclick="${lock?lockClick(lock):`go('#/unit/${lv}/${i}/${S.k}')`}">
+      <span class="m" aria-hidden="true">${d[k]?"✓":lock?"🔒":k+1}</span>
+      <span class="txt"><b>${S.ico} ${S.en} <span class="muted" style="font-weight:600">· ${S.uz}</span></b><span class="d">${esc(desc[k])}</span>${d[k]?"":`<span class="need">To pass: ${S.rule[0].charAt(0).toLowerCase()+S.rule[0].slice(1)}</span>`}</span>
+      <span>${st || (lock?"":k===curK?`<span class="pill go">Start</span>`:"")}</span></button>`;
+  }).join("");
+  const r=Math.floor(i/UNITS_PER_REVIEW), isLast=(i+1)%UNITS_PER_REVIEW===0 || i===L.units.length-1;
+  const nextLock = i+1<L.units.length ? unitLock(lv,i+1) : null;
   $app.innerHTML = head(u.t, `${lv} · Unit ${i+1} of ${L.units.length}`, "#/") + `
-  <p class="small muted" style="margin-top:-6px">Do the 4 steps in order. A step turns green when it's done. Not sure what to do? <a href="#/help">How it works</a></p>
-  ${steps.map(s=>`<button class="step" onclick="go('#/unit/${lv}/${i}/${s.k}')"><span class="ico">${s.ico}</span><span><b>${s.t}</b><span>${esc(s.s)}</span></span><span class="st ${s.done?"done":""}">${s.st}</span></button>`).join("")}
-  ${isLast?(reviewLock(lv,r)?`<button class="item review locked" style="margin-top:6px" onclick="${lockClick(reviewLock(lv,r))}"><span class="n">🔒</span><span><b>Review test: Units ${i-1}–${i+1}</b>${lockHTML(reviewLock(lv,r))}</span><span class="chev"></span></button>`
-    :`<button class="item review" style="margin-top:6px" onclick="go('#/review/${lv}/${r}')"><span class="n">✓</span><span><b>Review test: Units ${i-1}–${i+1}</b><span class="small muted">${reviewPassed(lv,r)?"Passed ✓":"Open now – pass it (70%) to open the next unit"}</span></span><span class="chev">›</span></button>`):""}
-  ${i+1<L.units.length?(unitLock(lv,i+1)?`<button class="btn alt" style="margin-top:12px;opacity:.7" onclick="${lockClick(unitLock(lv,i+1))}">🔒 Next unit</button><p class="small muted" style="text-align:center;margin:6px 0 0">${esc(unitLock(lv,i+1).en)}<br><span style="color:var(--turq);font-weight:700">${esc(unitLock(lv,i+1).uz)}</span></p>`
-    :`<button class="btn ${p.writingSent?"":"alt"}" style="margin-top:12px" onclick="go('#/unit/${lv}/${i+1}')">Next unit ›</button>`):""}`;
+  <p class="small muted" style="margin-top:-6px">Pass the 4 steps in order – each one opens the next. <a href="#/help">How it works</a><span class="uzline">4 bosqichdan ketma-ket oʻting – har biri keyingisini ochadi.</span></p>
+  <div class="steps">${rows}</div>
+  ${isLast?`<div class="path" style="margin-top:4px">${reviewNode(lv,r,unitDone(lv,i) && !reviewPassed(lv,r))}</div>`:""}
+  ${i+1<L.units.length?(nextLock?`<p class="small muted" style="text-align:center;margin:14px 0 0">🔒 Next unit: ${esc(nextLock.en)}<span class="uzline">${esc(nextLock.uz)}</span></p>`
+    :`<button class="btn" style="margin-top:12px" onclick="go('#/unit/${lv}/${i+1}')">Next unit: ${esc(L.units[i+1].t)} ›</button>`):""}`;
 }
 
 /* =================== words =================== */
 function renderWords(lv,i){
-  const u=LEVELS[lv].units[i];
+  const u=LEVELS[lv].units[i], p=getP(lv,i);
   $app.innerHTML = head("Words", `${lv} · Unit ${i+1}: ${u.t}`, `#/unit/${lv}/${i}`) + `
-  <p class="muted small" style="margin-top:0">Read each word, press 🔊 and say the example out loud. Then study the cards and take the quiz.</p>
-  <div class="row"><button class="btn turq" id="cards">Study with cards</button><button class="btn" onclick="go('#/unit/${lv}/${i}/quiz')">Take the quiz</button></div>
+  <p class="muted small" style="margin-top:0">Read each word, press 🔊 and say the example out loud. Then study the cards and take the quiz – you need ${needOf(10)}/10 to pass.<span class="uzline">Soʻzlarni oʻqing, kartochkalar bilan mashq qiling, keyin testni topshiring (kamida ${needOf(10)}/10).</span></p>
+  <div class="row"><button class="btn turq" id="cards">Study with cards</button><button class="btn" onclick="go('#/unit/${lv}/${i}/quiz')">${p.quiz!=null?"Take a new quiz":"Take the quiz"}</button></div>
   <div id="cardzone"></div>
   <h2>All 25 words</h2>
-  <div class="card" style="padding:4px 16px"><ul class="wl">${u.w.map((w,k)=>`<li><span><span class="en">${esc(w[0])}</span> — <span class="uz">${esc(w[1])}</span></span><button class="say" aria-label="Listen to ${esc(w[0])}" data-say="${k}">🔊</button><span class="ex">${esc(w[2])}</span></li>`).join("")}</ul></div>`;
+  <div class="card" style="padding:4px 16px"><ul class="wl">${u.w.map((w,k)=>`<li><span><span class="en">${esc(w[0])}</span> — <span class="uz">${esc(w[1])}</span></span><button class="say" aria-label="Listen to ${esc(w[0])}" data-say="${k}">🔊</button><span class="ex">${esc(w[2])}</span></li>`).join("")}</ul></div>
+  <button class="btn" style="margin-top:14px" onclick="go('#/unit/${lv}/${i}/quiz')">${p.quiz!=null?"Take a new quiz":"Take the quiz"} ›</button>`;
   $app.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>{ const w=u.w[+b.dataset.say]; speak(baseWord(w[0])+". "+w[2]); });
   let order=[], k=0;
   document.getElementById("cards").onclick=()=>{ k=0; order=shuffle(u.w); drawCard(); document.getElementById("cardzone").scrollIntoView({behavior:"smooth", block:"center"}); };
@@ -461,60 +660,68 @@ function renderWords(lv,i){
       <div class="flash" id="fl"><button aria-label="Flip card"><div class="inner"><div class="face"><div><div class="w">${esc(w[1])}</div><div class="small muted">What is it in English?</div></div></div>
       <div class="face back"><div><div class="w">${esc(w[0])}</div><div class="small muted">${esc(w[2])}</div></div></div></div></button></div>
       <div class="row"><button class="btn alt" id="again">Again later</button><button class="btn turq" id="knew">I knew it</button></div>`;
-    document.querySelector("#fl button").onclick=()=>{ const f=document.getElementById("fl"); f.classList.toggle("flipped"); if(f.classList.contains("flipped")) speak(baseWord(w[0])); };
+    document.querySelector("#fl button").onclick=()=>{ const f=document.getElementById("fl"); f.classList.toggle("flipped"); if(f.classList.contains("flipped")) speak(baseWord(w[0]), true); };
     document.getElementById("again").onclick=()=>{ order.push(w); k++; drawCard(); };
     document.getElementById("knew").onclick=()=>{ k++; drawCard(); };
   }
 }
 function renderQuiz(lv,i){
-  const u=LEVELS[lv].units[i]; const items=shuffle(u.w).slice(0,10); let k=0, score=0; const missed=[];
+  const u=LEVELS[lv].units[i], key=`wq:${lv}:${i}`;
+  const picks=pickQuestions(u.w.length, 10, key, 4), items=picks.map(k=>u.w[k]);
+  let k=0, score=0; const missed=[];
   function draw(){
     if(k>=items.length){
-      const p=getP(lv,i); setP(lv,i,{quiz:Math.max(score, p.quiz||0)});
-      $app.innerHTML = head("Quiz result", `${lv} · Unit ${i+1}: ${u.t}`, `#/unit/${lv}/${i}`) + `
-      <div class="card" style="text-align:center"><div class="big">${score}/10</div><p class="muted" style="margin-bottom:0">${score>=8?"Great! You know these words.":"Study the cards again, then retry. Aim for 8 or more."}</p></div>
-      ${missed.length?`<h2>Review these</h2><div class="card" style="padding:4px 16px"><ul class="wl">${missed.map(w=>`<li><span><span class="en">${esc(w[0])}</span> — <span class="uz">${esc(w[1])}</span></span><span></span><span class="ex">${esc(w[2])}</span></li>`).join("")}</ul></div>`:""}
-      <div class="stack" style="margin-top:14px"><button class="btn" onclick="go('#/unit/${lv}/${i}/grammar')">Next: Grammar ›</button><button class="btn alt" id="retry">Try the quiz again</button></div>`;
+      const p=getP(lv,i), tries=(p.quizTries||0)+1, pass=score>=needOf(10);
+      setP(lv,i,{quiz:Math.max(score, p.quiz||0), quizTries:tries, quizLast:score});
+      $app.innerHTML = head("Quiz result", `${lv} · Unit ${i+1}: ${u.t}`, `#/unit/${lv}/${i}`) +
+      resultHTML(score, 10, pass, pass?"Excellent! Step 2 (Grammar) is open.":`You need ${needOf(10)} of 10 to pass. Study the words, then try a new quiz.`, pass?"Aʼlo! Grammatika ochildi.":`Oʻtish uchun kamida ${needOf(10)}/10 kerak. Soʻzlarni takrorlab, yangi testni topshiring.`) + `
+      ${missed.length?`<h2>Learn these again</h2><div class="card" style="padding:4px 16px"><ul class="wl">${missed.map(w=>`<li><span><span class="en">${esc(w[0])}</span> — <span class="uz">${esc(w[1])}</span></span><span></span><span class="ex">${esc(w[2])}</span></li>`).join("")}</ul></div>`:""}
+      <div class="stack" style="margin-top:14px">${pass?`<button class="btn" onclick="go('#/unit/${lv}/${i}/grammar')">Next: Grammar ›</button><button class="btn alt" id="retry">Take a new quiz anyway</button>`
+        :`<button class="btn" id="retry">Try a new quiz (new words + your mistakes)</button><button class="btn alt" onclick="go('#/unit/${lv}/${i}/words')">Study the words first</button>`}</div>`;
       document.getElementById("retry").onclick=()=>renderQuiz(lv,i);
       return;
     }
     const w=items[k], bw=baseWord(w[0]).split("/")[0].trim();
     $app.innerHTML = head(`Words quiz ${k+1}/10`, `${lv} · Unit ${i+1}: ${u.t}`, `#/unit/${lv}/${i}`) + `
     <div class="prog" aria-hidden="true"><i style="width:${k*10}%"></i></div>
-    <div class="card"><p class="small muted" style="margin:0">Write it in English:</p><p class="q" style="font-size:22px;margin:6px 0 4px">${esc(w[1])}</p>
+    <div class="card"><p class="small muted" style="margin:0">Write it in English · Inglizcha yozing:</p><p class="q" style="font-size:22px;margin:6px 0 4px">${esc(w[1])}</p>
     <p class="small muted" style="margin:0 0 12px">Hint: starts with “${esc(bw[0])}”, ${bw.split(" ").length>1?`${bw.split(" ").length} words`:"one word"}</p>
     <input class="t" id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type the English">
     <button class="btn" style="margin-top:10px" id="chk">Check</button><div id="fb" aria-live="polite"></div></div>`;
     const inp=document.getElementById("ans"); inp.focus();
     const next=()=>{ k++; draw(); };
-    const run=()=>{ const r=checkWord(inp.value,w[0]); if(r.state==="empty"){ inp.focus(); return; }
-      const fb=document.getElementById("fb");
+    const run=()=>{ const r=checkWord(inp.value,w[0]); if(r.state==="empty"){ inp.focus(); toast("Type your answer first · Avval javobni yozing"); return; }
+      const fb=document.getElementById("fb"), ok=r.state!=="wrong";
       if(r.state==="ok"){ score++; fb.innerHTML=`<div class="fb ok"><b>✅ Correct!</b> ${esc(w[2])}</div>`; }
       else if(r.state==="almost"){ score++; fb.innerHTML=`<div class="fb ok"><b>✅ Almost – check the spelling: ${esc(r.fix)}</b></div>`; }
       else { missed.push(w); fb.innerHTML=`<div class="fb bad"><b>❌ The answer is: ${esc(baseWord(w[0]))}</b><br>${esc(w[2])}</div>`; }
-      speak(baseWord(w[0])); inp.disabled=true; const b=document.getElementById("chk"); b.textContent="Next ›"; b.onclick=next; b.focus();
+      recordAnswer(key, picks[k], ok);
+      speak(baseWord(w[0]), true); inp.disabled=true; const b=document.getElementById("chk"); b.textContent=k+1<items.length?"Next ›":"See my result"; b.onclick=next; b.focus();
     };
     document.getElementById("chk").onclick=run;
-    inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); run(); } });
+    inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); if(inp.disabled) next(); else run(); } });
   }
   draw();
 }
 
 /* =================== grammar exercises (shared) =================== */
 function exerciseHTML(x, k, all){
-  const total = all ? all.length : "";
   const isChoice = Array.isArray(x[1]);
-  return `<div class="ex-item" data-k="${k}"><div class="num">${k+1} / ${total}</div><div class="sent">${esc(x[0]).replace("___","<b>_____</b>")}</div>
+  return `<div class="ex-item" data-k="${k}"><div class="num"><span>${k+1} / ${all.length}</span>${x[2]?`<button class="trb" type="button" aria-expanded="false">Tarjima</button>`:""}</div>
+    <div class="sent">${esc(x[0]).replace("___","<b>_____</b>")}</div>${x[2]?`<div class="tr" hidden>${esc(x[2])}</div>`:""}
     ${isChoice?`<div class="opts">${shuffle(x[1]).map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`
-    :`<div class="inrow"><input class="t" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type the missing words" aria-label="Answer for sentence ${k+1}"><button class="btn">Check</button></div>`}
+    :`<div class="inrow"><input class="t" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type the missing words" aria-label="Answer for sentence ${k+1}"><button class="btn chk">Check</button></div>`}
     <div class="res" aria-live="polite"></div></div>`;
 }
-function wireExercises(root, xs, onDone){
+/* onEach(k, ok) after every answer · onDone(score) after the last one */
+function wireExercises(root, xs, onDone, onEach){
   let answered=0, score=0;
   root.querySelectorAll(".ex-item").forEach(el=>{
-    const x=xs[+el.dataset.k], res=el.querySelector(".res");
-    const finish=(ok, shown)=>{ answered++; if(ok) score++;
-      res.innerHTML = ok?`<div class="fb ok"><b>✅ Correct</b></div>`:`<div class="fb bad"><b>❌ Correct answer: ${esc(shown)}</b><br><span class="small">${esc(fillBlank(x[0], shown))}</span></div>`;
+    const k=+el.dataset.k, x=xs[k], res=el.querySelector(".res");
+    const tb=el.querySelector(".trb"); if(tb) tb.onclick=()=>{ const t=el.querySelector(".tr"); t.hidden=!t.hidden; tb.setAttribute("aria-expanded", String(!t.hidden)); };
+    const finish=(ok, shown)=>{ answered++; if(ok) score++; if(onEach) onEach(k, ok);
+      const full=fillBlank(x[0], shown);
+      res.innerHTML = ok?`<div class="fb ok"><b>✅ Correct</b></div>`:`<div class="fb bad"><b>❌ Correct answer: ${esc(shown)}</b>${full!==shown?`<br><span class="small">${esc(full)}</span>`:""}</div>`;
       if(answered===xs.length) onDone(score); };
     if(Array.isArray(x[1])){
       el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ if(el.dataset.done) return; el.dataset.done=1;
@@ -522,8 +729,8 @@ function wireExercises(root, xs, onDone){
         el.querySelectorAll(".opt").forEach(o=>{ o.disabled=true; if(o.dataset.o===x[1][0]) o.classList.add("right"); });
         finish(ok, x[1][0]); });
     } else {
-      const inp=el.querySelector("input"), btn=el.querySelector("button");
-      const run=()=>{ if(el.dataset.done) return; const r=checkGrammar(inp.value, x[1]); if(r.state==="empty"){ inp.focus(); return; }
+      const inp=el.querySelector("input"), btn=el.querySelector(".chk");
+      const run=()=>{ if(el.dataset.done) return; const r=checkGrammar(inp.value, x[1]); if(r.state==="empty"){ inp.focus(); toast("Type your answer first · Avval javobni yozing"); return; }
         el.dataset.done=1; inp.disabled=true; btn.disabled=true; finish(r.state==="ok", x[1].split("|")[0]); };
       btn.onclick=run; inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); run(); } });
     }
@@ -532,37 +739,56 @@ function wireExercises(root, xs, onDone){
 /* a full grammar lesson: when to use it, how to make it, mistakes to avoid, Uzbek, examples */
 function lessonHTML(g){
   const card=(t,body)=>`<div class="lsec"><div class="lt">${t}</div>${body}</div>`;
-  return `<div class="gram"><b>${esc(g.n)}</b><div class="small muted" style="margin-top:4px">Read the whole lesson first, then answer the 10 questions below.</div></div>`
+  const uz=s=>s?`<span class="uzline">${esc(s)}</span>`:"";
+  if(g.bi) return `<div class="gram"><b>${esc(g.n)}</b><p>${esc(g.intro[0])}</p><p style="color:var(--turq);font-weight:600">${esc(g.intro[1])}</p></div>`
+  + card("✅ When to use it · Qachon ishlatiladi", `<ul class="lu">${g.use.map(x=>`<li>${esc(x[0])}${uz(x[1])}</li>`).join("")}</ul>`)
+  + card("🔧 How to make it · Qanday tuziladi", `<table class="ft"><tbody>${g.form.map(f=>`<tr><th>${esc(f[0])}${uz(f[2])}</th><td>${esc(f[1])}</td></tr>`).join("")}</tbody></table>`)
+  + card("⛔ Don't do this · Bunday qilmang", g.not.map(m=>`<div class="mis"><div class="bad">❌ ${esc(m[0])}</div><div class="good">✅ ${esc(m[1])}</div><div class="why">${esc(m[2])}${uz(m[3])}</div></div>`).join(""))
+  + (g.signal?card("🔎 Signal words · Belgi soʻzlar", `<div style="font-size:15px">${esc(g.signal[0])}${uz(g.signal[1])}</div>`):"")
+  + card(`<span class="uzl">Oʻzbekcha</span> Qisqacha tushuntirish`, `<div style="font-size:15px;line-height:1.65">${esc(g.uz)}</div>`)
+  + card("💬 Examples · Misollar", g.ex.map(e=>`<div class="exl">${esc(e[0])}${uz(e[1])}</div>`).join(""));
+  return `<div class="gram"><b>${esc(g.n)}</b></div>`
   + card("✅ When to use it", `<ul class="lu">${g.use.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`)
   + card("🔧 How to make it", `<table class="ft"><tbody>${g.form.map(([a,b])=>`<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join("")}</tbody></table>`)
-  + card("⛔ Don't do this", g.not.map(([w,r,why])=>`<div class="mis"><div><span class="bad">❌ ${esc(w)}</span></div><div><span class="good">✅ ${esc(r)}</span></div><div class="why">${esc(why)}</div></div>`).join(""))
-  + (g.signal?card("🔎 Signal words", `<div class="small">${esc(g.signal)}</div>`):"")
-  + card(`<span class="uzl">Oʻzbekcha</span> Tushuntirish`, `<div class="small" style="line-height:1.65">${esc(g.uz)}</div>`)
-  + card("💬 Examples", g.ex.map(e=>`<div class="ex">${esc(e)}</div>`).join(""));
+  + card("⛔ Don't do this", g.not.map(([w,r,why])=>`<div class="mis"><div class="bad">❌ ${esc(w)}</div><div class="good">✅ ${esc(r)}</div><div class="why">${esc(why)}</div></div>`).join(""))
+  + (g.signal?card("🔎 Signal words", `<div style="font-size:15px">${esc(g.signal)}</div>`):"")
+  + card(`<span class="uzl">Oʻzbekcha</span> Tushuntirish`, `<div style="font-size:15px;line-height:1.65">${esc(g.uz)}</div>`)
+  + card("💬 Examples", g.ex.map(e=>`<div class="exl">${esc(e)}</div>`).join(""));
 }
 function renderUnitGrammar(lv,i){ renderLesson(lv,i,true); }
 function renderLesson(lv,i,fromUnit){
-  const g=GRAMMAR[lv][i], u=LEVELS[lv].units[i], prev=getP(lv,i).grammar, n=GRAMMAR[lv].length;
+  const g=GRAMMAR[lv][i], u=LEVELS[lv].units[i], p=getP(lv,i), n=GRAMMAR[lv].length, key=`gq:${lv}:${i}`;
+  const qn=Math.min(QN, g.x.length), round=(p.gTries||0)+1;
+  const picks=pickQuestions(g.x.length, qn, key, 0).sort((a,b)=>a-b), xs=picks.map(k=>g.x[k]);
   const back = fromUnit ? `#/unit/${lv}/${i}` : "#/";
   const sub = fromUnit ? `${lv} · Unit ${i+1}: ${u.t}` : `${lv} grammar · lesson ${i+1} of ${n}`;
+  let qs="", lastPart=null;
+  xs.forEach((x,k)=>{ if(x.part!=null && x.part!==lastPart){ lastPart=x.part; const t=g.parts[x.part].t; qs+=`<div class="parth">${esc(t[0])}<span class="uzline">${esc(t[1])}</span></div>`; } qs+=exerciseHTML(x,k,xs); });
   $app.innerHTML = head(fromUnit?"Grammar":g.n, sub, back) + lessonHTML(g) + `
-  <h2>Questions</h2><p class="small muted" style="margin-top:-4px">Only about this lesson (and earlier ones). Type the missing words or choose the answer. Each one can be answered once.${prev!=null?` Your best: ${prev}/${g.x.length}.`:""}</p>
-  <div id="exs">${g.x.map(exerciseHTML).join("")}</div><div id="done"></div>`;
-  wireExercises(document.getElementById("exs"), g.x, score=>{
-    setP(lv,i,{grammar:Math.max(score, prev||0)});
-    const good = score>=g.x.length*0.8;
-    const next = fromUnit ? `<button class="btn" onclick="go('#/unit/${lv}/${i}/listen')">Next: Listen ›</button>`
-      : (i+1<n ? (unitLock(lv,i+1) ? `<p class="small muted" style="margin:0">🔒 The next lesson opens with ${lv} Unit ${i+2}. · Keyingi dars ${lv} ${i+2}-unit bilan ochiladi.</p>` : `<button class="btn" onclick="go('#/g/${lv}/${i+1}')">Next lesson: ${esc(GRAMMAR[lv][i+1].n)} ›</button>`) : (lv==="B1" ? `<button class="btn" onclick="go('#/g/B2/0')">Next: B2 lesson 1 ›</button>` : ""));
-    document.getElementById("done").innerHTML=`<div class="fb ${good?"ok":"bad"}"><b>${score}/${g.x.length} right.</b> ${good?"Well done!":"Read the lesson again – especially “Don't do this” – and try again."}</div>
-      <div class="stack" style="margin-top:10px">${next}<button class="btn alt" onclick="renderLesson('${lv}',${i},${fromUnit})">Try again</button></div>`;
+  <h2 id="practice">Practice${round>1?` · round ${round}`:""}</h2>
+  <p class="small muted" style="margin-top:-4px">${qn} questions${g.x.length>qn?` from a bank of ${g.x.length}${round>1?" – new ones first":""}`:""}. You need <b>${needOf(qn)} of ${qn}</b> to pass. Each one can be answered once.${p.grammar!=null?` Your best: ${p.grammar}/${QN}.`:""}
+  <span class="uzline">${qn} ta savol. Oʻtish uchun kamida ${needOf(qn)} ta toʻgʻri javob kerak. “Tarjima” – gapning oʻzbekchasi.</span></p>
+  <div id="exs">${qs}</div><div id="done"></div>`;
+  wireExercises(document.getElementById("exs"), xs, score=>{
+    const pass=score>=needOf(qn), pp=getP(lv,i);
+    setP(lv,i,{grammar:Math.max(score, pp.grammar||0), gTries:(pp.gTries||0)+1, gLast:score});
+    let next="";
+    if(pass){
+      if(fromUnit) next=`<button class="btn" onclick="go('#/unit/${lv}/${i}/listen')">Next: Listen ›</button>`;
+      else if(i+1<n) next = stepLock(lv,i+1,1) ? `<p class="small muted" style="margin:0">🔒 The next lesson opens with the grammar step of ${lv} Unit ${i+2}.<span class="uzline">Keyingi dars ${lv} ${i+2}-unit bilan ochiladi.</span></p>` : `<button class="btn" onclick="go('#/g/${lv}/${i+1}')">Next lesson: ${esc(GRAMMAR[lv][i+1].n)} ›</button>`;
+    }
+    document.getElementById("done").innerHTML = resultHTML(score, qn, pass, pass?(fromUnit?"Excellent! Step 3 (Listen) is open.":"Excellent!"):`You need ${needOf(qn)} of ${qn}. Read “Don't do this” again, then try ${qn} new questions.`, pass?(fromUnit?"Aʼlo! Tinglash bosqichi ochildi.":"Aʼlo!"):`Kamida ${needOf(qn)} ta kerak. “Bunday qilmang” qismini qayta oʻqing va yangi savollarni yeching.`) + `
+      <div class="stack" style="margin-top:10px">${next}<button class="btn ${pass?"alt":""}" id="again">${pass?"Practise more (new questions)":`Try ${qn} new questions`}</button><button class="btn alt" id="reread">Read the lesson again</button></div>`;
+    document.getElementById("again").onclick=()=>renderLesson(lv,i,fromUnit);
+    document.getElementById("reread").onclick=()=>window.scrollTo({top:0, behavior:"smooth"});
     document.getElementById("done").scrollIntoView({behavior:"smooth", block:"center"});
-  });
+  }, (k,ok)=>recordAnswer(key, picks[k], ok));
 }
 function renderVerbs(){
   $app.innerHTML = head("Irregular verbs", `${VERBS.length} verbs`, "#/") + `
   <input class="t" id="vs" placeholder="Search a verb (English or Uzbek)" autocomplete="off" aria-label="Search verbs">
   <button class="btn turq" style="margin:10px 0 14px" onclick="go('#/verbsquiz')">Take the verbs quiz</button>
-  <div class="card" style="padding:6px 10px; max-height:none"><table class="vt"><thead><tr><th>Verb</th><th>Past</th><th>Past participle</th><th>Uzbek</th></tr></thead><tbody id="vb"></tbody></table></div>`;
+  <div class="card" style="padding:6px 10px"><table class="vt"><thead><tr><th>Verb</th><th>Past</th><th>Past participle</th><th>Uzbek</th></tr></thead><tbody id="vb"></tbody></table></div>`;
   const draw=q=>{ q=norm(q); document.getElementById("vb").innerHTML=VERBS.filter(v=>!q||v.some(c=>norm(c).includes(q))).map(v=>`<tr><td>${esc(v[0])}</td><td>${esc(v[1])}</td><td>${esc(v[2])}</td><td>${esc(v[3])}</td></tr>`).join("") || `<tr><td colspan="4" class="muted">No verb found.</td></tr>`; };
   draw(""); document.getElementById("vs").oninput=e=>draw(e.target.value);
 }
@@ -571,9 +797,10 @@ function renderVerbsQuiz(){
   function draw(){
     if(k>=items.length){
       store.set("verbsBest", Math.max(score, store.get("verbsBest",0)));
-      $app.innerHTML = head("Verbs quiz result", "Irregular verbs", "#/") + `<div class="card" style="text-align:center"><div class="big">${score}/10</div></div>
+      $app.innerHTML = head("Verbs quiz result", "Irregular verbs", "#/") + resultHTML(score, 10, score>=needOf(10), score>=needOf(10)?"Excellent!":"Learn the verbs below, then try again.", score>=needOf(10)?"Aʼlo!":"Quyidagi feʼllarni oʻrganing va qayta urinib koʻring.") + `
       ${missed.length?`<h2>Learn these</h2><div class="card" style="padding:6px 10px"><table class="vt"><tbody>${missed.map(v=>`<tr><td>${esc(v[0])}</td><td>${esc(v[1])}</td><td>${esc(v[2])}</td><td>${esc(v[3])}</td></tr>`).join("")}</tbody></table></div>`:""}
-      <div class="stack" style="margin-top:14px"><button class="btn" onclick="renderVerbsQuiz()">New quiz</button><button class="btn alt" onclick="go('#/verbs')">Open the table</button></div>`;
+      <div class="stack" style="margin-top:14px"><button class="btn" id="newq">New quiz</button><button class="btn alt" onclick="go('#/verbs')">Open the table</button></div>`;
+      document.getElementById("newq").onclick=renderVerbsQuiz;
       return;
     }
     const it=items[k], label=it.form===1?"past simple":"past participle (3rd form)";
@@ -583,11 +810,12 @@ function renderVerbsQuiz(){
     <input class="t" id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type the ${label}">
     <button class="btn" style="margin-top:10px" id="chk">Check</button><div id="fb" aria-live="polite"></div></div>`;
     const inp=document.getElementById("ans"); inp.focus();
-    const run=()=>{ if(!inp.value.trim()){ inp.focus(); return; } const answers=it.v[it.form].split("/").map(norm); const ok=answers.includes(norm(inp.value));
+    const next=()=>{ k++; draw(); };
+    const run=()=>{ if(!inp.value.trim()){ inp.focus(); toast("Type your answer first · Avval javobni yozing"); return; } const answers=it.v[it.form].split("/").map(norm); const ok=answers.includes(norm(inp.value));
       if(ok) score++; else missed.push(it.v);
       document.getElementById("fb").innerHTML= ok?`<div class="fb ok"><b>✅ Correct!</b> ${esc(it.v.slice(0,3).join(" – "))}</div>`:`<div class="fb bad"><b>❌ ${esc(it.v[it.form])}</b><br>${esc(it.v.slice(0,3).join(" – "))}</div>`;
-      inp.disabled=true; const b=document.getElementById("chk"); b.textContent="Next ›"; b.onclick=()=>{ k++; draw(); }; b.focus(); };
-    document.getElementById("chk").onclick=run; inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); run(); } });
+      inp.disabled=true; const b=document.getElementById("chk"); b.textContent=k+1<items.length?"Next ›":"See my result"; b.onclick=next; b.focus(); };
+    document.getElementById("chk").onclick=run; inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); if(inp.disabled) next(); else run(); } });
   }
   draw();
 }
@@ -600,29 +828,36 @@ function renderListen(lv,i){
     <div class="chips" style="margin-top:10px">${v.vw.map(x=>`<span class="chip">${esc(x[0])} — ${esc(x[1])}</span>`).join("")}</div></div>
   <h2>“${esc(v.title)}”</h2>
   <div class="card">
-    <p class="small muted" style="margin-top:0">BBC Learning English · 6 Minute English · about 6 minutes. The presenters ask a quiz question at the start, and the answer comes at the end – so listen to the whole episode.</p>
-    ${v.mp3?`<audio id="au" controls preload="metadata" src="${MP3+v.mp3}"></audio>
+    <p class="small muted" style="margin-top:0">BBC Learning English · 6 Minute English · about 6 minutes. The presenters ask a quiz question at the start, and the answer comes at the end – so listen to the whole episode.<span class="uzline">Butun epizodni tinglang – savollar 85% tinglangandan keyin ochiladi.</span></p>
+    ${v.mp3?`<audio id="au" controls preload="metadata" playsinline src="${MP3+v.mp3}"></audio>
       <div class="prog"><i id="bar" style="width:${pct}%"></i></div><div class="small muted" id="pt">Listened: ${Math.round(pct)}% · the questions open at ${need}%</div>
       <p class="note">Skipping ahead doesn't count. Want subtitles? <a href="${page}" target="_blank" rel="noopener">Watch the video on BBC</a> – but don't read the transcript before you answer.</p>`
     :`<a class="btn turq" href="${page}" target="_blank" rel="noopener">Watch the episode on BBC ↗</a>
       <p class="note">This episode plays on the BBC website. Watch all of it, then come back. Your uncle will see that it was watched outside the app.</p>
-      <label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" id="done" ${p.listenExt?"checked":""} style="width:20px;height:20px"> I watched the whole episode</label>`}
+      <label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" id="done" ${p.listenExt?"checked":""} style="width:22px;height:22px"> I watched the whole episode</label>`}
   </div>
   <h2>Questions</h2><div id="qz"></div>`;
   const qz=document.getElementById("qz");
   const unlocked=()=> v.mp3 ? pct>=need : !!getP(lv,i).listenExt;
   function drawQ(){
-    if(!unlocked()){ qz.innerHTML=`<div class="card muted small">🔒 The questions open after you listen to the episode.</div>`; return; }
+    if(!unlocked()){ qz.innerHTML=`<div class="card muted small">🔒 The questions open after you listen to the episode.<span class="uzline">Savollar epizodni tinglaganingizdan keyin ochiladi.</span></div>`; return; }
     const pp=getP(lv,i);
-    if(pp.qDone){ qz.innerHTML=`<div class="fb ok"><b>Done: ${pp.qScore}/${pp.qTotal} right.</b></div><button class="btn" style="margin-top:10px" onclick="go('#/unit/${lv}/${i}/writing')">Next: Writing ›</button>`; return; }
+    if(unitSteps(lv,i)[2]){ qz.innerHTML=`<div class="fb ok"><b>✓ Passed: every question right.</b> Step 4 (Writing) is open.</div><button class="btn" style="margin-top:10px" onclick="go('#/unit/${lv}/${i}/writing')">Next: Writing ›</button>`; return; }
     let score=0, answered=0;
-    qz.innerHTML = v.q.map((q,qi)=>`<div class="ex-item" data-q="${qi}"><div class="num">${qi+1}</div><p class="q">${esc(q[0])}</p><div class="opts">${shuffle(q[1]).map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div></div>`).join("") + `<div id="qres"></div>`;
+    qz.innerHTML = (pp.qDone?`<p class="small muted" style="margin-top:0">Try ${(pp.qTries||1)+1}. You need every answer right. Wrong answers are marked, but the right one isn't shown – listen again if you're not sure.</p>`:`<p class="small muted" style="margin-top:0">You need every answer right to pass.<span class="uzline">Oʻtish uchun hamma javob toʻgʻri boʻlishi kerak.</span></p>`)
+      + v.q.map((q,qi)=>`<div class="ex-item" data-q="${qi}"><div class="num"><span>${qi+1} / ${v.q.length}</span></div><p class="q">${esc(q[0])}</p><div class="opts">${shuffle(q[1]).map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div></div>`).join("") + `<div id="qres"></div>`;
     qz.querySelectorAll("[data-q]").forEach(card=>{ const q=v.q[+card.dataset.q];
       card.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ if(card.dataset.done) return; card.dataset.done=1; answered++;
         const ok=b.dataset.o===q[1][0]; if(ok) score++; b.classList.add(ok?"right":"wrong");
-        card.querySelectorAll(".opt").forEach(x=>{ x.disabled=true; if(x.dataset.o===q[1][0]) x.classList.add("right"); });
-        if(answered===v.q.length){ setP(lv,i,{qDone:true,qScore:score,qTotal:v.q.length});
-          document.getElementById("qres").innerHTML=`<div class="fb ${score===v.q.length?"ok":"bad"}"><b>${score}/${v.q.length} right.</b> ${score===v.q.length?"You really listened!":"Your uncle will see this score."}</div><button class="btn" style="margin-top:10px" onclick="go('#/unit/${lv}/${i}/writing')">Next: Writing ›</button>`; }
+        card.querySelectorAll(".opt").forEach(x=>{ x.disabled=true; });
+        if(answered===v.q.length){
+          const p2=getP(lv,i), pass=score===v.q.length;
+          setP(lv,i,{qDone:true, qScore:Math.max(score, p2.qScore||0), qTotal:v.q.length, qTries:(p2.qTries||0)+1, qLast:score, qPass:pass||!!p2.qPass});
+          document.getElementById("qres").innerHTML = pass
+            ? `<div class="fb ok"><b>${score}/${v.q.length} – you really listened!</b> Step 4 (Writing) is open.</div><button class="btn" style="margin-top:10px" onclick="go('#/unit/${lv}/${i}/writing')">Next: Writing ›</button>`
+            : `<div class="fb bad"><b>${score}/${v.q.length} right.</b> You need all ${v.q.length}. Listen again to the part you missed, then try again.<span class="uzline">Hammasi toʻgʻri boʻlishi kerak. Qayta tinglab, yana urinib koʻring.</span></div><button class="btn" style="margin-top:10px" id="qagain">Try the questions again</button>`;
+          const qa=document.getElementById("qagain"); if(qa) qa.onclick=()=>{ drawQ(); qz.scrollIntoView({behavior:"smooth"}); };
+        }
       }); });
   }
   drawQ();
@@ -633,7 +868,7 @@ function renderListen(lv,i){
       if(!covered.length) return; const np=covered.reduce((a,b)=>a+b,0)/covered.length*100;
       if(np>pct+0.5 || (np>=99.5 && pct<100)){ const was=pct; pct=Math.min(100,np); setP(lv,i,{listenPct:pct, cov:covered.join("")});
         document.getElementById("bar").style.width=pct+"%"; document.getElementById("pt").textContent=`Listened: ${Math.round(pct)}% · the questions open at ${need}%`;
-        if(was<need && pct>=need){ drawQ(); toast("The questions are open now!"); } } });
+        if(was<need && pct>=need){ drawQ(); toast("The questions are open now! · Savollar ochildi!"); } } });
     au.addEventListener("seeking",()=>{ last=null; });
     au.addEventListener("error",()=>{ document.getElementById("pt").innerHTML=`The audio didn't load. <a href="${page}" target="_blank" rel="noopener">Open the episode on BBC</a>.`; });
   } else {
@@ -661,24 +896,25 @@ function renderWriting(lv,i){
   let st=store.get(statKey, null);
   if(!st && !draft) st={ms:0, keys:0, dels:0, big:0, maxBig:0, pastes:0, leaves:0};
   const words=u.w.map(w=>baseWord(w[0]).split("/")[0].trim()).filter(Boolean);
+  const nextLock = i+1<L.units.length ? unitLock(lv,i+1) : null;
   $app.innerHTML = head("Writing", `${lv} · Unit ${i+1}: ${u.t}`, `#/unit/${lv}/${i}`) + `
   <div class="card"><span class="typeTag">${esc(T.name)}</span><p style="margin:0;font-size:16.5px;font-weight:600;line-height:1.5">${esc(u.wr.p)}</p>
-    <p class="small muted" style="margin:10px 0 0">At least <b>${min} words</b>. Use this unit's grammar (<b>${esc(u.g.n)}</b>) and at least 5 words from the unit.</p></div>
+    <p class="small muted" style="margin:10px 0 0">At least <b>${min} words</b> and at least <b>${MIN_UNIT_WORDS} words from this unit</b>. Use this unit's grammar (<b>${esc(u.g.n)}</b>).<span class="uzline">Kamida ${min} ta soʻz va unitdagi kamida ${MIN_UNIT_WORDS} ta soʻzni ishlating.</span></p></div>
   <h2>How to write it</h2>
   <div class="card"><ol class="plan">${T.plan.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
     <p class="small muted" style="margin:10px 0 6px">Useful phrases:</p><div class="chips">${T.phrases.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div></div>
-  <label class="f" for="tx">Your text</label>
+  <label class="f" for="tx">Your text · Matningiz</label>
   <textarea class="t" id="tx" placeholder="Start writing here…" spellcheck="false" autocorrect="off" autocomplete="off" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false">${esc(draft)}</textarea>
   <div class="count"><span id="wc">0 words</span><span id="need"></span></div>
   <div class="track" id="trk"></div>
   <p class="note">✋ Pasting is turned off. Write in your own words – your uncle sees how this text was typed.</p>
-  <div class="small muted" style="margin:12px 0 6px">Unit words you used:</div>
+  <div class="small muted" style="margin:12px 0 6px" id="usedh">Unit words you used:</div>
   <div class="chips" id="used"></div>
   <div class="stack" style="margin-top:16px">
     <button class="btn turq" id="send">Send to ${esc(profile().uncle || "uncle")} in Telegram</button>
     <button class="btn alt" id="copy">Copy everything</button>
   </div>
-  ${p.writingSent?`<div class="fb ok"><b>Sent ✓</b> You can send it again after changes.${unitDone(lv,i) && i+1<L.units.length && !unitLock(lv,i+1)?` <br>🔓 <b>Unit ${i+2} is open now!</b> · ${i+2}-unit ochildi!`:""}</div>
+  ${p.writingSent?`<div class="fb ok"><b>Sent ✓</b> You can send it again after changes.${unitDone(lv,i) && i+1<L.units.length && !nextLock?` <br>🔓 <b>Unit ${i+2} is open now!</b> · ${i+2}-unit ochildi!`:""}</div>
     <button class="btn" style="margin-top:10px" onclick="go('#/unit/${lv}/${i}')">Back to the unit ›</button>`:""}`;
   const tx=document.getElementById("tx");
   const rx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
@@ -686,7 +922,7 @@ function renderWriting(lv,i){
     const low=" "+t.toLowerCase().replace(/[’]/g,"'")+" ";
     return words.filter(w=>{ const ww=w.toLowerCase().replace(/…/g,"").trim(); if(!ww) return false;
       if(!ww.includes(" ")) return new RegExp("\\b"+rx(ww)+"(s|es|ed|d|ing)?\\b").test(low);
-      const [first,...rest]=ww.split(" ");
+      const parts=ww.split(" "), first=parts[0], rest=parts.slice(1);
       const headRx = first==="be" ? "(?:be|am|is|are|was|were|been|being)" : rx(first.slice(0,Math.max(2,first.length-2)))+"\\w*";
       return low.includes(ww) || new RegExp("\\b"+headRx+"\\s+"+rx(rest.join(" "))+"\\b").test(low); });
   }
@@ -703,27 +939,31 @@ function renderWriting(lv,i){
   tx.addEventListener("input", ()=>{ const d=tx.value.length-prevLen; if(st && d>25){ st.big++; st.maxBig=Math.max(st.maxBig,d); } prevLen=tx.value.length; save(); update(); });
   leaveHandler=()=>{ if(!document.body.contains(tx)) return; if(document.hidden && st){ st.leaves++; save(); update(); } };
   document.addEventListener("visibilitychange", leaveHandler);
+  let ready=false, why="";
   function update(){
     const t=tx.value, n=wordCount(t); store.set(draftKey,t);
-    document.getElementById("wc").textContent=`${n} words`;
-    document.getElementById("need").innerHTML = n>=min?`<span class="good">✓ Minimum reached</span>`:`<span class="bad">${min-n} more to go</span>`;
     const used=usedWords(t);
+    document.getElementById("wc").innerHTML=`<span class="${n>=min?"good-t":"bad-t"}">${n}/${min} words</span>`;
+    document.getElementById("need").innerHTML=`<span class="${used.length>=MIN_UNIT_WORDS?"good-t":"bad-t"}">${Math.min(used.length,99)}/${MIN_UNIT_WORDS} unit words</span>`;
     document.getElementById("used").innerHTML = used.length?used.map(w=>`<span class="chip on">${esc(w)}</span>`).join(""):`<span class="small muted">none yet</span>`;
     document.getElementById("trk").innerHTML = st?`<span>⏱ ${Math.round(st.ms/60000)} min writing</span><span>⌨️ ${st.keys} keys</span><span>⌫ ${st.dels} corrections</span><span>↩︎ left ${st.leaves}×</span>`:`<span>Typing tracking starts with a new text.</span>`;
-    document.getElementById("send").disabled = n<min;
+    ready = n>=min && used.length>=MIN_UNIT_WORDS;
+    why = n<min ? `Write ${min-n} more words first · Yana ${min-n} ta soʻz yozing` : `Use ${MIN_UNIT_WORDS-used.length} more words from this unit · Unitdan yana ${MIN_UNIT_WORDS-used.length} ta soʻz ishlating`;
+    document.getElementById("send").classList.toggle("off", !ready);
     return {t,n,used};
   }
   update();
   function message(){
     const {t,n,used}=update(), pp=getP(lv,i), pr=profile(), rep=typingReport(st,n);
     const listen = u.v.mp3 ? `${Math.round(pp.listenPct||0)}% listened in the app` : (pp.listenExt?"watched on BBC (not tracked)":"not watched yet");
+    const tries = x => x>1 ? ` (${x} tries)` : "";
     return [
       `📝 ${pr.name} — ${lv} Unit ${i+1}: ${u.t}`,
       `${T.name} · ${n} words`,
       rep.line,
       ``,
-      `🃏 Words quiz: ${pp.quiz!=null?pp.quiz+"/10":"not done"} · 📐 Grammar: ${pp.grammar!=null?pp.grammar+"/"+u.g.x.length:"not done"}`,
-      `🎧 “${u.v.title}”: ${listen}${pp.qDone?` · questions ${pp.qScore}/${pp.qTotal}`:""}`,
+      `🃏 Words quiz: ${pp.quiz!=null?pp.quiz+"/10"+tries(pp.quizTries):"not done"} · 📐 Grammar: ${pp.grammar!=null?pp.grammar+"/"+QN+tries(pp.gTries):"not done"}`,
+      `🎧 “${u.v.title}”: ${listen}${pp.qDone?` · questions ${pp.qScore}/${pp.qTotal}${tries(pp.qTries)}`:""}`,
       `📚 Unit words used (${used.length}): ${used.join(", ")||"–"}`,
       ``,
       `❓ Task: ${u.wr.p}`,
@@ -731,7 +971,7 @@ function renderWriting(lv,i){
       t.trim()
     ].join("\n");
   }
-  document.getElementById("send").onclick=()=>{ const m=message(); setP(lv,i,{writingSent:true}); sendToUncle(m, {t:"w", title:`${lv} Unit ${i+1}: ${u.t}`}); setTimeout(()=>{ if(location.hash.endsWith("/writing")) renderWriting(lv,i); }, 600); };
+  document.getElementById("send").onclick=()=>{ update(); if(!ready){ toast(why); return; } const m=message(); setP(lv,i,{writingSent:true}); sendToUncle(m, {t:"w", title:`${lv} Unit ${i+1}: ${u.t}`}); setTimeout(()=>{ if(location.hash.endsWith("/writing")) renderWriting(lv,i); }, 600); };
   document.getElementById("copy").onclick=()=>copyText(message());
 }
 
@@ -743,18 +983,18 @@ function renderReview(lv, r){
   const pick=shuffle(pool).slice(0,12);
   const qs=[];
   pick.slice(0,6).forEach(o=>qs.push({kind:"type", w:o.w}));
-  pick.slice(6,12).forEach(o=>{ const wrong=shuffle(pool.filter(p=>p.w[1]!==o.w[1])).slice(0,2).map(p=>p.w[1]); qs.push({kind:"meaning", w:o.w, opts:shuffle([o.w[1],...wrong])}); });
+  pick.slice(6,12).forEach(o=>{ const wrong=shuffle(pool.filter(p=>p.w[1]!==o.w[1])).slice(0,2).map(p=>p.w[1]); qs.push({kind:"meaning", w:o.w, opts:shuffle([o.w[1]].concat(wrong))}); });
   shuffle(units.flatMap(u=>u.g.x)).slice(0,8).forEach(x=>qs.push({kind:"grammar", x}));
   const order=shuffle(qs); let k=0, score=0; const missed=[];
-  const title=`Review: ${lv} Units ${from+1}–${from+units.length}`;
+  const title=`Review: ${lv} Units ${from+1}–${from+units.length}`, need=Math.ceil(order.length*PASS-1e-9);
   function draw(){
     if(k>=order.length) return result();
     const q=order[k];
     let body="";
-    if(q.kind==="type") body=`<p class="small muted" style="margin:0">Write it in English:</p><p class="q" style="font-size:21px;margin:6px 0 12px">${esc(q.w[1])}</p>
+    if(q.kind==="type") body=`<p class="small muted" style="margin:0">Write it in English · Inglizcha yozing:</p><p class="q" style="font-size:21px;margin:6px 0 12px">${esc(q.w[1])}</p>
       <input class="t" id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type the English"><button class="btn" style="margin-top:10px" id="chk">Check</button>`;
-    if(q.kind==="meaning") body=`<p class="small muted" style="margin:0">What does it mean?</p><p class="q" style="font-size:21px;margin:6px 0 12px">${esc(q.w[0])}</p><div class="opts">${q.opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
-    if(q.kind==="grammar") body=`<p class="small muted" style="margin:0">Grammar</p><p class="q" style="margin:6px 0 12px">${esc(q.x[0]).replace("___","<b>_____</b>")}</p>`+(Array.isArray(q.x[1])?`<div class="opts">${shuffle(q.x[1]).map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`:`<input class="t" id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type the missing words"><button class="btn" style="margin-top:10px" id="chk">Check</button>`);
+    if(q.kind==="meaning") body=`<p class="small muted" style="margin:0">What does it mean? · Maʼnosi nima?</p><p class="q" style="font-size:21px;margin:6px 0 12px">${esc(q.w[0])}</p><div class="opts">${q.opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+    if(q.kind==="grammar") body=`<p class="small muted" style="margin:0">Grammar · Grammatika</p><p class="q" style="margin:6px 0 12px">${esc(q.x[0]).replace("___","<b>_____</b>")}</p>`+(Array.isArray(q.x[1])?`<div class="opts">${shuffle(q.x[1]).map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`:`<input class="t" id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type the missing words"><button class="btn" style="margin-top:10px" id="chk">Check</button>`);
     $app.innerHTML = head(`Question ${k+1}/${order.length}`, title, "#/") + `<div class="prog" aria-hidden="true"><i style="width:${k/order.length*100}%"></i></div><div class="card">${body}<div id="fb" aria-live="polite"></div></div>`;
     const done=(ok, correct)=>{ if(ok) score++; else missed.push(correct);
       document.getElementById("fb").innerHTML = ok?`<div class="fb ok"><b>✅ Correct</b></div>`:`<div class="fb bad"><b>❌ ${esc(correct)}</b></div>`;
@@ -764,29 +1004,31 @@ function renderReview(lv, r){
       $app.querySelectorAll(".opt").forEach(o=>{ o.disabled=true; if(o.dataset.o===correctOpt) o.classList.add("right"); });
       done(ok, q.kind==="meaning" ? `${q.w[0]} = ${q.w[1]}` : fillBlank(q.x[0], correctOpt)); });
     const inp=document.getElementById("ans");
-    if(inp){ inp.focus(); const run=()=>{ if(inp.disabled) return; if(!inp.value.trim()){ inp.focus(); return; } let ok, correct;
+    if(inp){ inp.focus(); const run=()=>{ if(inp.disabled) return; if(!inp.value.trim()){ inp.focus(); toast("Type your answer first · Avval javobni yozing"); return; } let ok, correct;
         if(q.kind==="type"){ const r=checkWord(inp.value,q.w[0]); ok=r.state!=="wrong"; correct=`${baseWord(q.w[0])} = ${q.w[1]}`; }
         else { ok=checkGrammar(inp.value,q.x[1]).state==="ok"; correct=fillBlank(q.x[0], q.x[1].split("|")[0]); }
         inp.disabled=true; document.getElementById("chk").remove(); done(ok, correct); };
       document.getElementById("chk").onclick=run; inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); run(); } }); }
   }
   function result(){
-    const pct=Math.round(score/order.length*100), pass=pct>=70, key=`r:${lv}:${r}`, best=store.get(key,null);
-    store.set(key, {pct:Math.max(pct, best?best.pct:0), last:pct, at:Date.now()});
-    const msg=[`📋 ${profile().name} — ${title}`, `Score: ${score}/${order.length} (${pct}%) ${pass?"✅ passed":"❌ not passed yet (70% needed)"}`, `(12 word questions + 8 grammar questions)`, missed.length?`\nMistakes:\n• ${missed.join("\n• ")}`:"\nNo mistakes! 🎉"].join("\n");
-    $app.innerHTML = head("Review result", title, "#/") + `
-    <div class="card" style="text-align:center"><div class="big" style="color:${pass?"var(--ok)":"var(--pom)"}">${pct}%</div><p style="margin:4px 0 0;font-weight:700">${score} of ${order.length} right · ${pass?"Passed ✅":"70% needed – review the words and try again"}</p></div>
+    const pct=Math.round(score/order.length*100), pass=score>=need, key=`r:${lv}:${r}`, best=store.get(key,null);
+    store.set(key, {pct:Math.max(pct, best?best.pct:0), last:pct, at:Date.now(), tries:((best&&best.tries)||0)+1});
+    const lastOfLevel = from+UNITS_PER_REVIEW>=L.units.length, nextName = lastOfLevel ? (lv==="B1"?"B2":"") : `Unit ${from+UNITS_PER_REVIEW+1}`;
+    const msg=[`📋 ${profile().name} — ${title}`, `Score: ${score}/${order.length} (${pct}%) ${pass?"✅ passed":`❌ not passed yet (${PASS*100}% needed)`}`, `(12 word questions + 8 grammar questions)`, missed.length?`\nMistakes:\n• ${missed.join("\n• ")}`:"\nNo mistakes! 🎉"].join("\n");
+    $app.innerHTML = head("Review result", title, "#/") +
+    resultHTML(score, order.length, pass, pass?`Passed ✅ ${nextName?`${nextName} is open now!`:""}`:`You need ${need} of ${order.length} (${PASS*100}%). Every new test has new questions.`, pass?(nextName?`Testdan oʻtdingiz! ${nextName} ochildi.`:"Testdan oʻtdingiz!"):`Kamida ${need} ta toʻgʻri javob kerak. Har bir yangi testda yangi savollar.`) + `
     ${missed.length?`<h2>Your mistakes</h2><div class="card"><ul class="plan">${missed.map(m=>`<li>${esc(m)}</li>`).join("")}</ul></div>`:""}
-    ${pass && from+UNITS_PER_REVIEW<L.units.length?`<div class="fb ok">🔓 <b>Unit ${from+UNITS_PER_REVIEW+1} is open now!</b> · ${from+UNITS_PER_REVIEW+1}-unit ochildi!</div>`:""}
-    ${!pass && from+UNITS_PER_REVIEW<L.units.length?`<p class="note">🔒 Unit ${from+UNITS_PER_REVIEW+1} opens when you pass this test. · ${from+UNITS_PER_REVIEW+1}-unit bu testdan oʻtganingizda ochiladi.</p>`:""}
-    <div class="stack" style="margin-top:14px"><button class="btn turq" id="send">Send result to ${esc(profile().uncle||"uncle")}</button>${pass && from+UNITS_PER_REVIEW<L.units.length?`<button class="btn" onclick="go('#/unit/${lv}/${from+UNITS_PER_REVIEW}')">Next: Unit ${from+UNITS_PER_REVIEW+1} ›</button>`:""}<button class="btn alt" id="again">Try a new review test</button><button class="btn alt" onclick="go('#/')">Back to units</button></div>`;
+    <div class="stack" style="margin-top:14px"><button class="btn turq" id="send">Send result to ${esc(profile().uncle||"uncle")}</button>
+    ${pass && nextName?`<button class="btn" onclick="go('${lastOfLevel?"#/":`#/unit/${lv}/${from+UNITS_PER_REVIEW}`}')">Next: ${nextName} ›</button>`:""}
+    <button class="btn alt" id="again">${pass?"Take a new review test":"Try a new review test"}</button><button class="btn alt" onclick="go('#/')">Back to units</button></div>`;
+    if(pass && lastOfLevel && lv==="B1") store.set("tab","B2");
     document.getElementById("send").onclick=()=>sendToUncle(msg, {t:"r", title, pct});
     document.getElementById("again").onclick=()=>renderReview(lv,r);
   }
   $app.innerHTML = head(title, `${units.map(u=>u.t).join(" · ")}`, "#/") + `
   <div class="card"><p style="margin-top:0">This test checks if you still remember the last ${units.length} units:</p>
   <ul class="plan"><li><b>6</b> words: Uzbek → write the English</li><li><b>6</b> words: choose the meaning</li><li><b>8</b> grammar sentences</li></ul>
-  <p class="small muted">You need <b>70%</b> to pass. The result goes to your uncle.</p>
+  <p class="small muted">You need <b>${need} of ${order.length} (${PASS*100}%)</b> to pass. The result goes to your uncle.<span class="uzline">Oʻtish uchun kamida ${need} ta toʻgʻri javob kerak.</span></p>
   <button class="btn" id="start">Start the test</button></div>`;
   document.getElementById("start").onclick=draw;
 }

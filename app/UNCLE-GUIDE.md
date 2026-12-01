@@ -9,14 +9,31 @@ Opinion essay · 132 words
 ⌨️ Typing: 24 min active · 812 keys · 61 corrections · left the app 0× · paste blocked 0×
 ✅ Looks like his own typing
 
-🃏 Words quiz: 9/10 · 📐 Grammar: 7/8
+🃏 Words quiz: 9/10 (2 tries) · 📐 Grammar: 10/10 (3 tries)
 🎧 “Keeping kids off smartphones”: 96% listened in the app · questions 3/3
 📚 Unit words used (6): addiction, screen time, harmful, …
 ❓ Task: …
 (his text)
 ```
 
-**After every 3 units:** a review test result (score, pass/fail at 70%, and his mistakes).
+**After every 3 units:** a review test result (score, pass/fail at 90%, and his mistakes).
+
+“(3 tries)” means he needed three rounds to pass that step. Each new round has new questions, so he can't just remember the answers.
+
+## Nothing can be skipped
+
+Everything opens one by one, and only excellent results open the next thing:
+
+| To open… | he must… |
+|---|---|
+| Grammar | score at least 9/10 in the words quiz |
+| Listening | score at least 9/10 in grammar |
+| Writing | answer every listening question correctly |
+| The next unit | send the writing (at least 100/140 words and 5 words from the unit) |
+| The unit after every 3rd unit | pass the review test with 90% |
+| B2 | finish all of B1, including the last review test |
+
+If he fails, he tries again with new questions (grammar has 20 per lesson; the words quiz brings back the words he got wrong). In view-only mode you can still open everything.
 
 ## How the app stops AI and copy-paste
 
@@ -43,7 +60,7 @@ A determined student can still read an AI answer on another device and type it i
 ## The 4 steps of each unit
 
 1. 🃏 **Words:** 25 words with Uzbek meanings, cards and a typing quiz (score out of 10)
-2. 📐 **Grammar:** a full lesson (when to use it, how to make it, mistakes to avoid, Uzbek explanation, examples) and 10 questions. The grammar goes from easy to hard: B1 Unit 1 is *to be*, Unit 2 the present simple, and so on
+2. 📐 **Grammar:** a full lesson (when to use it, how to make it, mistakes to avoid, signal words, examples – all in English and Uzbek) and 10 questions per round from a bank of 20. The grammar goes from easy to hard: B1 Unit 1 is *to be*, Unit 2 the present simple, and so on
 3. 🎧 **Listen:** a BBC 6 Minute English episode. The questions only open after he has listened to 85% of it, and skipping ahead doesn't count.
 4. 📝 **Writing:** an email, story, article, essay, review or report (B1: 100+ words, B2: 140+)
 
