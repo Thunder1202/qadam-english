@@ -1,3 +1,16 @@
+/* SELF-REPAIR – keep this at the very top of every data file.
+   Telegram on iPhone can keep an old copy of index.html for days. An old copy cannot read these data files,
+   so if the page that loaded this file is older than build 3, it reloads itself once from a new address
+   (a new address is never in the cache). Plain old JavaScript on purpose. */
+(function(){
+  if((window.QADAM_BUILD || 0) >= 3 || window.__qadamHeal) return;
+  window.__qadamHeal = 1;
+  try{
+    if(/[?&]qh=/.test(location.search)) return; /* tried once already – don't loop */
+    location.replace(location.pathname + (location.search ? location.search + '&' : '?') + 'qh=' + new Date().getTime() + location.hash);
+  }catch(e){}
+})();
+
 /* B2 — Upper-Intermediate. 18 units. Same format as b1.js (grammar comes from GRAMMAR.B2[unit]).
    Words: B2 / low-C1 level, many verbs, phrasal verbs and fixed expressions.
    Quiz answers checked against the BBC transcripts. Uzbek must be checked by a native speaker. */

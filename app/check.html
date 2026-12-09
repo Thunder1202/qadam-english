@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qadam phone check</title>
+<style>
+  :root{ --paper:#EEF3F9; --surface:#fff; --ink:#14213D; --ink-2:#4A5772; --line:#DCE3EE; --ok:#14866D; --bad:#C23B4E; --warn:#B97A12; --lapis:#1F3C88; }
+  @media (prefers-color-scheme: dark){ :root{ --paper:#0B1222; --surface:#141E36; --ink:#E8EEF8; --ink-2:#A3B0C9; --line:#28355A; --ok:#3CC79F; --bad:#E8687F; --warn:#F0B65A; --lapis:#7D9BEB; } }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--paper); color:var(--ink); font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+  .wrap{max-width:620px; margin:0 auto; padding:16px 16px 40px}
+  h1{font-size:20px; margin:4px 0 2px} .sub{color:var(--ink-2); font-size:14px; margin-bottom:14px}
+  .row{display:flex; gap:10px; align-items:flex-start; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:6px}
+  .row .i{flex:none; width:22px; text-align:center} .row b{display:block; font-size:15px} .row span{display:block; font-size:13px; color:var(--ink-2); word-break:break-word}
+  .ok .i{color:var(--ok)} .bad{border-color:var(--bad)} .bad .i{color:var(--bad)} .warn .i{color:var(--warn)}
+  .btn{display:block; width:100%; border:none; border-radius:12px; padding:13px 16px; font:inherit; font-weight:700; background:var(--lapis); color:#fff; text-align:center; text-decoration:none; margin-top:10px}
+  .alt{background:var(--surface); color:var(--ink); border:1px solid var(--line)}
+  .verdict{border-radius:14px; padding:12px 14px; font-weight:700; margin:12px 0; border:1px solid var(--line); background:var(--surface)}
+  textarea{width:100%; height:140px; font:12px/1.4 ui-monospace,monospace; border-radius:10px; border:1px solid var(--line); background:var(--surface); color:var(--ink); padding:8px; margin-top:10px}
+  iframe{position:absolute; width:375px; height:700px; left:-9999px; top:0; border:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Qadam · phone check</h1>
+  <div class="sub">Telefonni tekshirish. Wait about 10 seconds, then take a screenshot of the whole page and send it to your uncle.</div>
+  <div id="verdict" class="verdict">Checking… · Tekshirilmoqda…</div>
+  <div id="list"></div>
+  <a class="btn" id="fresh" href="index.html">Open Qadam (fresh copy)</a>
+  <button class="btn alt" id="copy">Copy the report</button>
+  <textarea id="rep" readonly></textarea>
+</div>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+/* Plain old JavaScript on purpose: this page must run on every phone, even where the app doesn't. */
+(function(){
+  var list = document.getElementById("list"), lines = [], problems = 0, step = 0;
+  function esc(s){ return String(s).replace(/[&<>]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]; }); }
+  function add(state, title, detail){
+    var icon = state === "ok" ? "✓" : state === "bad" ? "✗" : "!";
+    if(state === "bad") problems++;
+    var d = document.createElement("div"); d.className = "row " + state;
+    d.innerHTML = '<div class="i">' + icon + '</div><div><b>' + esc(title) + '</b>' + (detail ? '<span>' + esc(detail) + '</span>' : '') + '</div>';
+    list.appendChild(d); lines.push(icon + " " + title + (detail ? " — " + detail : ""));
+    document.getElementById("rep").value = lines.join("\n");
+  }
+  function stamp(){ return new Date().getTime(); }
+  var fresh = "index.html?qh=" + stamp() + location.hash;
+  document.getElementById("fresh").setAttribute("href", fresh);
+  document.getElementById("copy").onclick = function(){
+    var t = document.getElementById("rep"); t.focus(); t.select();
+    try{ document.execCommand("copy"); this.textContent = "Copied ✓"; }catch(e){ this.textContent = "Select the text below and copy it"; }
+  };
+
+  /* 1. the phone */
+  var ua = navigator.userAgent, ios = ua.match(/OS (\d+)_(\d+)/), isIOS = /iPhone|iPad|iPod/.test(ua);
+  add(isIOS && ios && +ios[1] < 13 ? "warn" : "ok", "Phone", (isIOS ? "iPhone/iPad, iOS " + (ios ? ios[1] + "." + ios[2] : "?") : "not an iPhone") + " · " + ua);
+
+  /* 2. Telegram */
+  var TG = window.Telegram && window.Telegram.WebApp;
+  if(!window.Telegram) add("warn", "Telegram script didn't load", "telegram.org may be blocked or slow on this network. The app still works, but can't send results by itself.");
+  else if(!TG || !TG.platform || TG.platform === "unknown") add("ok", "Opened outside Telegram", "normal browser (Safari/Chrome)");
+  else add("ok", "Opened inside Telegram", "platform " + TG.platform + " · version " + TG.version + (TG.initDataUnsafe && TG.initDataUnsafe.query_id ? " · opened from a menu/inline button (sending uses the share screen)" : " · opened from the keyboard button"));
+
+  /* 3. saving */
+  var ls = false; try{ localStorage.setItem("qadam:_check", "1"); ls = localStorage.getItem("qadam:_check") === "1"; localStorage.removeItem("qadam:_check"); }catch(e){}
+  var hasProfile = false; try{ hasProfile = !!localStorage.getItem("qadam:profile"); }catch(e){}
+  add(ls ? "ok" : "bad", ls ? "Progress can be saved on this phone" : "This browser can't save progress", ls ? (hasProfile ? "a student profile is saved here" : "no student has started on this phone yet") : "Safari setting “Block All Cookies” or private mode can cause this.");
+  var cs = null; try{ cs = TG && TG.CloudStorage && TG.isVersionAtLeast && TG.isVersionAtLeast("6.9") ? TG.CloudStorage : null; }catch(e){}
+  if(TG && TG.platform && TG.platform !== "unknown"){
+    if(!cs) add("warn", "Telegram cloud copy not available", "Telegram is too old (needs 6.9+). Please update Telegram.");
+    else { step++; try{ cs.getKeys(function(err, keys){ add(err ? "bad" : "ok", err ? "Telegram cloud copy: error" : "Telegram cloud copy works", err ? String(err) : (keys && keys.indexOf("profile") >= 0 ? "progress is saved in Telegram" : "nothing saved there yet")); done(); }); }catch(e){ add("bad", "Telegram cloud copy: error", e.message); done(); } }
+  }
+
+  /* 4. which version is online, and which one this phone uses */
+  function get(url, nocache, cb){
+    try{ var x = new XMLHttpRequest(); x.open("GET", url, true); if(nocache) x.setRequestHeader("Cache-Control", "no-cache");
+      x.onreadystatechange = function(){ if(x.readyState === 4) cb(x.status, x.responseText); }; x.send(); }catch(e){ cb(0, ""); }
+  }
+  var buildRx = /QADAM_BUILD\s*=\s*(\d+)/;
+  step++; get("version.json?t=" + stamp(), true, function(st, txt){
+    var online = null; try{ online = JSON.parse(txt).build; }catch(e){}
+    if(st !== 200) add("bad", "Can't reach the Qadam website", "status " + st + " – check the internet connection");
+    step++; get("index.html", false, function(st2, txt2){
+      var m = txt2.match(buildRx), local = m ? +m[1] : 0;
+      if(st2 !== 200) add("bad", "App page didn't load", "status " + st2);
+      else if(online && local < online) add("bad", "This phone keeps an OLD copy of the app (build " + (local || "1–2") + ", online " + online + ")", "Fix: press “Open Qadam (fresh copy)” below, or close Telegram completely and open it again.");
+      else add("ok", "App version", "build " + local + (online ? " · online " + online : ""));
+      done();
+    });
+    done();
+  });
+
+  /* 5. JavaScript features the app needs */
+  var feats = [];
+  try{ new Function("var a=(x)=>x; var b=`t${1}`; let c=1; const d={...{}}; class E{}; return async function(){ await 1; };")(); }catch(e){ feats.push("modern JavaScript (" + e.message + ")"); }
+  if(!window.Promise) feats.push("Promise"); if(!window.fetch) feats.push("fetch"); if(!window.URLSearchParams) feats.push("URLSearchParams");
+  if(!Array.from || !Object.assign) feats.push("Array.from/Object.assign");
+  add(feats.length ? "bad" : "ok", feats.length ? "This browser is too old for the app" : "Browser can run the app", feats.length ? "missing: " + feats.join(", ") + " – update iOS or use another phone" : "");
+  add(window.speechSynthesis ? "ok" : "warn", window.speechSynthesis ? "Word sounds (🔊) available" : "Word sounds (🔊) not available here", "");
+
+  /* 6. load the real app in a hidden frame (view-only, so nothing is saved) and see what happens */
+  step++;
+  var f = document.createElement("iframe"); f.setAttribute("aria-hidden", "true");
+  f.src = "index.html?view=1&qh=1&qu=1&check=" + stamp();
+  var t0 = stamp(), waited = 0;
+  function look(){
+    var w, doc, app, txt = "", ready = false;
+    try{ w = f.contentWindow; doc = w.document; app = doc.getElementById("app"); txt = app ? (app.innerText || app.textContent || "") : ""; ready = !!w.qadamReady; }catch(e){ txt = "can't look inside: " + e.message; }
+    if(ready && /Qadam|Unit|B1/.test(txt) && !/couldn.t open|went wrong/.test(txt)){ add("ok", "The app starts on this phone", "first screen in " + ((stamp() - t0) / 1000).toFixed(1) + " s"); return done(); }
+    if(/couldn.t open|went wrong/.test(txt)){ add("bad", "The app shows an error", txt.replace(/\s+/g, " ").slice(0, 300)); return done(); }
+    waited += 500;
+    if(waited >= 12000){ add("bad", "The app didn't start within 12 seconds", "screen text: " + (txt.replace(/\s+/g, " ").slice(0, 200) || "(empty)") + " · ready=" + ready); return done(); }
+    setTimeout(look, 500);
+  }
+  f.onload = function(){ setTimeout(look, 300); };
+  document.body.appendChild(f);
+
+  function done(){
+    step--;
+    if(step > 0) return;
+    var v = document.getElementById("verdict");
+    v.style.borderColor = problems ? "var(--bad)" : "var(--ok)";
+    v.innerHTML = problems ? "✗ " + problems + " problem" + (problems > 1 ? "s" : "") + " found – send a screenshot of this page to your uncle.<br><span style='font-weight:600'>Muammo topildi – ushbu sahifa skrinshotini amakingizga yuboring.</span>"
+                           : "✓ Everything works on this phone.<br><span style='font-weight:600'>Bu telefonda hammasi ishlaydi.</span>";
+    lines.unshift(problems ? "PROBLEMS: " + problems : "ALL OK"); document.getElementById("rep").value = lines.join("\n");
+  }
+})();
+</script>
+</body>
+</html>
