@@ -231,7 +231,7 @@ table.vt td:last-child{color:var(--turq); font-weight:700; font-size:13.5px}
 <script>
 /* BUILD NUMBER – raise it by 1 on every release, together with "build" in version.json and the
    number in the SELF-REPAIR block at the top of the data files. Old copies kept by a phone then reload themselves. */
-window.QADAM_BUILD = 3;
+window.QADAM_BUILD = 4;
 /* If the app can't start on a phone, show what went wrong instead of a white page,
    so the student can send a screenshot. (Plain old JavaScript on purpose: it must run everywhere.) */
 window.qadamFail = function(msg){
@@ -251,9 +251,9 @@ window.addEventListener("error", function(e){
 </script>
 
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="data/b1.js?v=202612091200"></script>
-<script src="data/b2.js?v=202612091200"></script>
-<script src="data/grammar.js?v=202612091200"></script>
+<script src="data/b1.js?v=202612091800"></script>
+<script src="data/b2.js?v=202612091800"></script>
+<script src="data/grammar.js?v=202612091800"></script>
 <script>
 /* =================== basics =================== */
 /* View-only mode (?view=1): for the uncle and the owner to look around.
@@ -414,13 +414,19 @@ function unitLock(lv,i){
     return {en:`Pass the review test for Units ${a}–${b} first (${PASS*100}%)`, uz:`Avval ${a}–${b}-unitlar testidan oʻting (${PASS*100}%)`}; }
   return {en:`Finish all 4 steps of Unit ${f+1} first`, uz:`Avval ${f+1}-unitning 4 bosqichini tugating`};
 }
-/* a step opens when every step before it is passed */
-function stepLock(lv,i,k){
-  const u=unitLock(lv,i); if(u) return u;
-  if(VIEW) return null;
-  const s=unitSteps(lv,i);
-  for(let j=0;j<k;j++) if(!s[j]) return {en:`First pass step ${j+1} (${STEPS[j].en}): ${STEPS[j].rule[0].toLowerCase()}`, uz:`Avval ${j+1}-bosqichdan (${STEPS[j].uz}) oʻting: ${STEPS[j].rule[1].toLowerCase()}`};
-  return null;
+/* Inside an open unit all 4 steps are open, in any order (the student chooses).
+   Only the next UNIT waits until all 4 are passed. */
+function stepLock(lv,i){ return unitLock(lv,i); }
+/* the order the steps are shown in: Grammar first (STEPS keeps the stored order: words, grammar, listen, writing) */
+const ORDER = [1, 0, 2, 3];
+const firstOpenStep = (lv,i) => { const d=unitSteps(lv,i); const k=ORDER.find(k=>!d[k]); return k==null ? -1 : k; };
+const stepRoute = k => STEPS[k].k;
+/* after a step: a button to the next step not passed yet, or back to the unit when all 4 are passed */
+function nextButton(lv,i){
+  const k=firstOpenStep(lv,i);
+  if(k>=0) return `<button class="btn" onclick="go('#/unit/${lv}/${i}/${stepRoute(k)}')">Next: ${STEPS[k].en} · ${STEPS[k].uz} ›</button>`;
+  const L=LEVELS[lv];
+  return `<div class="fb ok"><b>🎉 All 4 steps of Unit ${i+1} are passed!</b>${i+1<L.units.length && !unitLock(lv,i+1)?` Unit ${i+2} is open now.`:""}<span class="uzline">${i+1}-unitning 4 bosqichidan ham oʻtdingiz!</span></div><button class="btn" style="margin-top:10px" onclick="go('#/unit/${lv}/${i}')">Back to the unit ›</button>`;
 }
 function reviewLock(lv,r){
   if(VIEW) return null;
@@ -432,7 +438,7 @@ function reviewLock(lv,r){
 function nextStep(){
   for(const lv of ["B1","B2"]){
     const f=frontier(lv); if(f<0) return null;
-    if(!unitDone(lv,f)) return {lv, i:f, k:unitSteps(lv,f).findIndex(x=>!x)};
+    if(!unitDone(lv,f)) return {lv, i:f, k:firstOpenStep(lv,f)};
     const r=Math.floor(f/UNITS_PER_REVIEW);
     if((f+1)%UNITS_PER_REVIEW===0 || f===LEVELS[lv].units.length-1){ if(!reviewPassed(lv,r)) return {lv, i:f, review:r}; }
   }
@@ -474,7 +480,7 @@ function snapshot(){
 function progressText(){
   const pr=profile(), s=nextStep(), lines=[`📊 ${pr.name} — Qadam English progress`];
   ["B1","B2"].forEach(lv=>{ const n=LEVELS[lv].units.length, d=LEVELS[lv].units.filter((u,i)=>unitDone(lv,i)).length; if(d || lv==="B1") lines.push(`${lv}: ${d}/${n} units finished`); });
-  if(s) lines.push(s.review!=null ? `Now: ${s.lv} review test, Units ${s.review*UNITS_PER_REVIEW+1}–${s.i+1}` : `Now: ${s.lv} Unit ${s.i+1}, step ${s.k+1} (${STEPS[s.k].en})`);
+  if(s) lines.push(s.review!=null ? `Now: ${s.lv} review test, Units ${s.review*UNITS_PER_REVIEW+1}–${s.i+1}` : `Now: ${s.lv} Unit ${s.i+1} (${unitSteps(s.lv,s.i).filter(Boolean).length}/4 steps passed)`);
   return lines.join("\n");
 }
 function sendToUncle(text, meta={}){
@@ -545,8 +551,8 @@ function renderSetup(edit){
   const p = profile() || {name:"", uncle:""};
   $app.innerHTML = head(edit?"Settings":"Welcome to Qadam", "English B1–B2", edit?"#/":undefined) + `
   <div class="card">
-    <p style="margin-top:0">Every unit has 4 steps: <b>25 words</b>, <b>grammar</b>, a <b>listening episode</b> and a <b>writing task</b>. Steps and units open one by one – only excellent results (at most one small mistake in ten) open the next one. Your results go to your uncle in Telegram.</p>
-    <p class="small" style="color:var(--turq);font-weight:600;margin-top:-4px">Har bir unitda 4 bosqich bor. Keyingisi faqat aʼlo natijadan keyin ochiladi.</p>
+    <p style="margin-top:0">Every unit has 4 steps: <b>grammar</b>, <b>25 words</b>, a <b>listening episode</b> and a <b>writing task</b>. Do them in any order. The next unit opens only when all 4 are passed with excellent results (at most one small mistake in ten). Your results go to your uncle in Telegram.</p>
+    <p class="small" style="color:var(--turq);font-weight:600;margin-top:-4px">Har bir unitda 4 bosqich bor – xohlagan tartibda bajaring. Keyingi unit 4 bosqichdan aʼlo natija bilan oʻtgach ochiladi.</p>
     <label class="f" for="nm">Your name · Ismingiz</label>
     <input class="t" id="nm" value="${esc(p.name)}" placeholder="e.g. Aziz" autocomplete="given-name">
     <button class="btn" id="save" style="margin-top:14px">${edit?"Save":"Start learning"}</button>
@@ -565,14 +571,14 @@ function renderSetup(edit){
 function renderHelp(){
   const sec=(ico,t,body,uz)=>`<div class="card" style="margin-bottom:10px"><b style="font-size:16px">${ico} ${t}</b><div class="small" style="margin-top:6px;line-height:1.6">${body}</div>${uz?`<div class="small" style="margin-top:6px;color:var(--turq);font-weight:600;line-height:1.55">${uz}</div>`:""}</div>`;
   $app.innerHTML = head("How it works", "Qadam English · B1–B2", "#/") +
-  sec("🗺","Everything opens step by step","B1 has 18 units, then B2 has 18 more. Inside a unit, the 4 steps open one after another, and the next unit opens when all 4 are passed. After every 3 units there's a review test. B2 opens when all of B1 is finished. 🔒 means not open yet – tap it to see what's missing.","Hammasi ketma-ket ochiladi: bosqichlar, unitlar, testlar. B2 – butun B1 tugagach.") +
+  sec("🗺","Units open one by one","B1 has 18 units, then B2 has 18 more. Inside a unit, all 4 steps are open from the first day – do them in any order (Grammar is a good start). The next unit opens when all 4 steps are passed. After every 3 units there's a review test. B2 opens when all of B1 is finished. 🔒 means not open yet – tap it to see what's missing.","Unit ichida 4 bosqich ham ochiq – xohlagan tartibda bajaring. Keyingi unit 4 bosqichdan oʻtgach ochiladi. B2 – butun B1 tugagach.") +
   sec("⭐","Only excellent results pass",`Words quiz: ${needOf(10)}/10 or more · Grammar: ${needOf(QN)}/${QN} or more · Listening: every question right · Review test: ${PASS*100}% or more. If you don't pass, try again – <b>each new round brings new questions</b>, plus the words you got wrong.`,`Faqat aʼlo natija oʻtadi. Oʻtmasangiz, qayta urinib koʻring – har safar yangi savollar beriladi.`) +
-  sec("🃏","Step 1 · Words","25 useful words with Uzbek meanings and examples. Press 🔊 to hear a word. <b>Study with cards</b>: tap a card to flip it. <b>Take the quiz</b>: you see the Uzbek, you type the English. A small spelling slip in a long word still counts.") +
-  sec("📐","Step 2 · Grammar","A full lesson in English and Uzbek: when to use it, how to make it, mistakes to avoid, signal words and examples. Then 10 questions from a bank of 20. Press <b>Tarjima</b> under a question to see it in Uzbek.") +
+  sec("📐","Step 1 · Grammar","A full lesson in English and Uzbek: when to use it, how to make it, mistakes to avoid, signal words and examples. Then 10 questions from a bank of 20. Press <b>Tarjima</b> under a question to see it in Uzbek.") +
+  sec("🃏","Step 2 · Words","25 useful words with Uzbek meanings and examples. Press 🔊 to hear a word. <b>Study with cards</b>: tap a card to flip it. <b>Take the quiz</b>: you see the Uzbek, you type the English. A small spelling slip in a long word still counts.") +
   sec("🎧","Step 3 · Listen","A real BBC 6 Minute English episode. The questions open when you've listened to <b>85%</b> – skipping ahead doesn't count.") +
   sec("📝","Step 4 · Writing",`An email, story, article, essay, review or report: at least 100 words (B1) or 140 words (B2) and at least ${MIN_UNIT_WORDS} words from the unit. <b>Pasting is turned off</b> – your uncle sees how the text was typed.`) +
   sec("📨","Sending to your uncle","Press <b>Send</b> after writing or a review test. Opened from the bot's “Open my lessons” button, it goes straight to your uncle. Otherwise Telegram opens and you choose your uncle's chat.") +
-  sec("💾","Your progress","Progress is saved on this phone. If you clear the browser or change phones, it starts again – but everything you sent is safe in your uncle's chat.") +
+  sec("💾","Your progress","Progress is saved on this phone, and – when you open Qadam from the bot – also in your Telegram account, so it comes back even if the phone forgets it.") +
   `<button class="btn" style="margin-top:6px" onclick="go('#/')">Back to my units</button>`;
 }
 
@@ -589,11 +595,11 @@ function heroHTML(){
       <div class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="now"></i></div>
       <button class="btn" onclick="go('#/review/${s.lv}/${s.review}')">Start the review test</button></div>`;
   }
-  const d=unitSteps(s.lv,s.i), S=STEPS[s.k], route=s.k===0?"words":S.k;
+  const d=unitSteps(s.lv,s.i), S=STEPS[s.k], left=d.filter(x=>!x).length;
   return `<div class="hero"><div class="k">Your next step · Keyingi qadam</div><div class="t">${s.lv} Unit ${s.i+1}: ${esc(u.t)}</div>
-    <div class="s">Step ${s.k+1} of 4 · ${S.en}${s.k===1?`: ${esc(u.g.n)}`:""}</div>
-    <div class="seg">${d.map((x,k)=>`<i class="${x?"on":k===s.k?"now":""}"></i>`).join("")}</div>
-    <button class="btn" onclick="go('#/unit/${s.lv}/${s.i}/${route}')">Continue · Davom etish</button></div>`;
+    <div class="s">${S.en}${s.k===1?`: ${esc(u.g.n)}`:""} · ${left} of 4 steps left</div>
+    <div class="seg">${ORDER.map(k=>`<i class="${d[k]?"on":k===s.k?"now":""}"></i>`).join("")}</div>
+    <button class="btn" onclick="go('#/unit/${s.lv}/${s.i}/${stepRoute(s.k)}')">Continue · Davom etish</button></div>`;
 }
 function unitNode(lv,i,cur){
   const u=LEVELS[lv].units[i], d=unitSteps(lv,i), all=d.every(Boolean), lock=unitLock(lv,i);
@@ -601,7 +607,7 @@ function unitNode(lv,i,cur){
   const near = lock && i===Math.max(0,frontier(lv)+1);
   return `<button class="node ${cls}" style="--lv:var(--${lv.toLowerCase()})" onclick="${lock?lockClick(lock):`go('#/unit/${lv}/${i}')`}" aria-label="Unit ${i+1}: ${esc(u.t)}${lock?" – locked":all?" – finished":""}">
     <span class="mk"><span class="st">${all?"✓":i+1}</span></span>
-    <span class="tx"><b>${esc(u.t)}</b><small>Unit ${i+1} · ${esc(u.g.n)}</small>${lock?(near?lockHTML(lock):""):`<span class="dots" aria-hidden="true">${d.map(x=>`<i class="${x?"on":""}"></i>`).join("")}</span>`}</span>
+    <span class="tx"><b>${esc(u.t)}</b><small>Unit ${i+1} · ${esc(u.g.n)}</small>${lock?(near?lockHTML(lock):""):`<span class="dots" aria-hidden="true">${ORDER.map(k=>`<i class="${d[k]?"on":""}"></i>`).join("")}</span>`}</span>
     <span class="end" aria-hidden="true">${lock?"🔒":"›"}</span></button>`;
 }
 function reviewNode(lv,r,cur){
@@ -619,11 +625,11 @@ function renderHome(){
   const nx=nextStep();
   let list="";
   if(tab==="G"){
-    list = `<p class="rules">Every grammar lesson in order, in English and Uzbek. A lesson opens together with the grammar step of its unit – come back here to repeat a rule.</p><div class="plain">
+    list = `<p class="rules">Every grammar lesson in order, in English and Uzbek. A lesson opens together with its unit – come back here to repeat a rule.</p><div class="plain">
     <button class="node open" style="--lv:var(--saffron)" onclick="go('#/verbs')"><span class="mk"><span class="st">V</span></span><span class="tx"><b>Irregular verbs table</b><small>${VERBS.length} verbs · base, past, past participle + Uzbek</small></span><span class="end">›</span></button>
     <button class="node open" style="--lv:var(--saffron)" onclick="go('#/verbsquiz')"><span class="mk"><span class="st">?</span></span><span class="tx"><b>Verbs quiz</b><small>10 random irregular verbs${store.get("verbsBest",null)!=null?` · best ${store.get("verbsBest")}/10`:""}</small></span><span class="end">›</span></button></div>
-    ${["B1","B2"].map(k=>`<h2>${k} grammar · ${GRAMMAR[k].length} lessons</h2><div class="plain">`+GRAMMAR[k].map((g,i)=>{ const s=getP(k,i).grammar, lock=stepLock(k,i,1), pass=(s||0)>=needOf(QN);
-      if(lock) return `<button class="node locked" onclick="${lockClick({en:`Lesson ${i+1} opens with the grammar step of ${k} Unit ${i+1}`, uz:`${i+1}-dars ${k} ${i+1}-unitning grammatika bosqichi bilan ochiladi`})}"><span class="mk"><span class="st">${i+1}</span></span><span class="tx"><b>${esc(g.n)}</b><small>Opens with ${k} Unit ${i+1}</small></span><span class="end">🔒</span></button>`;
+    ${["B1","B2"].map(k=>`<h2>${k} grammar · ${GRAMMAR[k].length} lessons</h2><div class="plain">`+GRAMMAR[k].map((g,i)=>{ const s=getP(k,i).grammar, lock=stepLock(k,i), pass=(s||0)>=needOf(QN);
+      if(lock) return `<button class="node locked" onclick="${lockClick({en:`Lesson ${i+1} opens with ${k} Unit ${i+1}`, uz:`${i+1}-dars ${k} ${i+1}-unit bilan ochiladi`})}"><span class="mk"><span class="st">${i+1}</span></span><span class="tx"><b>${esc(g.n)}</b><small>Opens with ${k} Unit ${i+1}</small></span><span class="end">🔒</span></button>`;
       return `<button class="node ${pass?"done":"open"}" style="--lv:var(--${k.toLowerCase()})" onclick="go('#/g/${k}/${i}')"><span class="mk"><span class="st">${pass?"✓":i+1}</span></span><span class="tx"><b>${esc(g.n)}</b><small>${k} Unit ${i+1} · ${g.x.length} questions${s!=null?` · best ${s}/${QN}`:""}</small></span><span class="end">›</span></button>`; }).join("")+`</div>`).join("")}`;
   } else {
     const L=LEVELS[tab], f=frontier(tab);
@@ -660,18 +666,18 @@ function stepStatus(lv,i,k){
 function renderUnit(lv,i){
   const u=LEVELS[lv].units[i], L=LEVELS[lv], d=unitSteps(lv,i);
   const desc=["25 words · cards and a quiz", u.g.n, `BBC 6 Minute English: “${u.v.title}”`, `${TYPES[u.wr.type].name} · ${L.min}+ words`];
-  const curK=d.findIndex(x=>!x);
-  const rows=STEPS.map((S,k)=>{
-    const lock=stepLock(lv,i,k), st=stepStatus(lv,i,k), cls = d[k] ? "done" : lock ? "locked" : k===curK ? "cur" : "";
+  const curK=firstOpenStep(lv,i), lock=stepLock(lv,i);
+  const rows=ORDER.map((k,pos)=>{
+    const S=STEPS[k], st=stepStatus(lv,i,k), cls = d[k] ? "done" : lock ? "locked" : k===curK ? "cur" : "";
     return `<button class="srow ${cls}" onclick="${lock?lockClick(lock):`go('#/unit/${lv}/${i}/${S.k}')`}">
-      <span class="m" aria-hidden="true">${d[k]?"✓":lock?"🔒":k+1}</span>
+      <span class="m" aria-hidden="true">${d[k]?"✓":lock?"🔒":pos+1}</span>
       <span class="txt"><b>${S.ico} ${S.en} <span class="muted" style="font-weight:600">· ${S.uz}</span></b><span class="d">${esc(desc[k])}</span>${d[k]?"":`<span class="need">To pass: ${S.rule[0].charAt(0).toLowerCase()+S.rule[0].slice(1)}</span>`}</span>
-      <span>${st || (lock?"":k===curK?`<span class="pill go">Start</span>`:"")}</span></button>`;
+      <span>${st || (lock?"":`<span class="pill ${k===curK?"go":""}">Start</span>`)}</span></button>`;
   }).join("");
   const r=Math.floor(i/UNITS_PER_REVIEW), isLast=(i+1)%UNITS_PER_REVIEW===0 || i===L.units.length-1;
   const nextLock = i+1<L.units.length ? unitLock(lv,i+1) : null;
   $app.innerHTML = head(u.t, `${lv} · Unit ${i+1} of ${L.units.length}`, "#/") + `
-  <p class="small muted" style="margin-top:-6px">Pass the 4 steps in order – each one opens the next. <a href="#/help">How it works</a><span class="uzline">4 bosqichdan ketma-ket oʻting – har biri keyingisini ochadi.</span></p>
+  <p class="small muted" style="margin-top:-6px">All 4 steps are open – do them in any order (Grammar is a good start). Pass all 4 to open the next unit. <a href="#/help">How it works</a><span class="uzline">4 bosqich ham ochiq – xohlagan tartibda bajaring. Keyingi unit 4 bosqichdan oʻtgach ochiladi.</span></p>
   <div class="steps">${rows}</div>
   ${isLast?`<div class="path" style="margin-top:4px">${reviewNode(lv,r,unitDone(lv,i) && !reviewPassed(lv,r))}</div>`:""}
   ${i+1<L.units.length?(nextLock?`<p class="small muted" style="text-align:center;margin:14px 0 0">🔒 Next unit: ${esc(nextLock.en)}<span class="uzline">${esc(nextLock.uz)}</span></p>`
@@ -713,9 +719,9 @@ function renderQuiz(lv,i){
       const p=getP(lv,i), tries=(p.quizTries||0)+1, pass=score>=needOf(10);
       setP(lv,i,{quiz:Math.max(score, p.quiz||0), quizTries:tries, quizLast:score});
       $app.innerHTML = head("Quiz result", `${lv} · Unit ${i+1}: ${u.t}`, `#/unit/${lv}/${i}`) +
-      resultHTML(score, 10, pass, pass?"Excellent! Step 2 (Grammar) is open.":`You need ${needOf(10)} of 10 to pass. Study the words, then try a new quiz.`, pass?"Aʼlo! Grammatika ochildi.":`Oʻtish uchun kamida ${needOf(10)}/10 kerak. Soʻzlarni takrorlab, yangi testni topshiring.`) + `
+      resultHTML(score, 10, pass, pass?"Excellent! The Words step is passed.":`You need ${needOf(10)} of 10 to pass. Study the words, then try a new quiz.`, pass?"Aʼlo! Soʻzlar bosqichidan oʻtdingiz.":`Oʻtish uchun kamida ${needOf(10)}/10 kerak. Soʻzlarni takrorlab, yangi testni topshiring.`) + `
       ${missed.length?`<h2>Learn these again</h2><div class="card" style="padding:4px 16px"><ul class="wl">${missed.map(w=>`<li><span><span class="en">${esc(w[0])}</span> — <span class="uz">${esc(w[1])}</span></span><span></span><span class="ex">${esc(w[2])}</span></li>`).join("")}</ul></div>`:""}
-      <div class="stack" style="margin-top:14px">${pass?`<button class="btn" onclick="go('#/unit/${lv}/${i}/grammar')">Next: Grammar ›</button><button class="btn alt" id="retry">Take a new quiz anyway</button>`
+      <div class="stack" style="margin-top:14px">${pass?`${nextButton(lv,i)}<button class="btn alt" id="retry">Take a new quiz anyway</button>`
         :`<button class="btn" id="retry">Try a new quiz (new words + your mistakes)</button><button class="btn alt" onclick="go('#/unit/${lv}/${i}/words')">Study the words first</button>`}</div>`;
       document.getElementById("retry").onclick=()=>renderQuiz(lv,i);
       return;
@@ -813,10 +819,10 @@ function renderLesson(lv,i,fromUnit){
     setP(lv,i,{grammar:Math.max(score, pp.grammar||0), gTries:(pp.gTries||0)+1, gLast:score});
     let next="";
     if(pass){
-      if(fromUnit) next=`<button class="btn" onclick="go('#/unit/${lv}/${i}/listen')">Next: Listen ›</button>`;
+      if(fromUnit) next=nextButton(lv,i);
       else if(i+1<n) next = stepLock(lv,i+1,1) ? `<p class="small muted" style="margin:0">🔒 The next lesson opens with the grammar step of ${lv} Unit ${i+2}.<span class="uzline">Keyingi dars ${lv} ${i+2}-unit bilan ochiladi.</span></p>` : `<button class="btn" onclick="go('#/g/${lv}/${i+1}')">Next lesson: ${esc(GRAMMAR[lv][i+1].n)} ›</button>`;
     }
-    document.getElementById("done").innerHTML = resultHTML(score, qn, pass, pass?(fromUnit?"Excellent! Step 3 (Listen) is open.":"Excellent!"):`You need ${needOf(qn)} of ${qn}. Read “Don't do this” again, then try ${qn} new questions.`, pass?(fromUnit?"Aʼlo! Tinglash bosqichi ochildi.":"Aʼlo!"):`Kamida ${needOf(qn)} ta kerak. “Bunday qilmang” qismini qayta oʻqing va yangi savollarni yeching.`) + `
+    document.getElementById("done").innerHTML = resultHTML(score, qn, pass, pass?(fromUnit?"Excellent! The Grammar step is passed.":"Excellent!"):`You need ${needOf(qn)} of ${qn}. Read “Don't do this” again, then try ${qn} new questions.`, pass?(fromUnit?"Aʼlo! Grammatika bosqichidan oʻtdingiz.":"Aʼlo!"):`Kamida ${needOf(qn)} ta kerak. “Bunday qilmang” qismini qayta oʻqing va yangi savollarni yeching.`) + `
       <div class="stack" style="margin-top:10px">${next}<button class="btn ${pass?"alt":""}" id="again">${pass?"Practise more (new questions)":`Try ${qn} new questions`}</button><button class="btn alt" id="reread">Read the lesson again</button></div>`;
     document.getElementById("again").onclick=()=>renderLesson(lv,i,fromUnit);
     document.getElementById("reread").onclick=()=>window.scrollTo({top:0, behavior:"smooth"});
@@ -881,7 +887,7 @@ function renderListen(lv,i){
   function drawQ(){
     if(!unlocked()){ qz.innerHTML=`<div class="card muted small">🔒 The questions open after you listen to the episode.<span class="uzline">Savollar epizodni tinglaganingizdan keyin ochiladi.</span></div>`; return; }
     const pp=getP(lv,i);
-    if(unitSteps(lv,i)[2]){ qz.innerHTML=`<div class="fb ok"><b>✓ Passed: every question right.</b> Step 4 (Writing) is open.</div><button class="btn" style="margin-top:10px" onclick="go('#/unit/${lv}/${i}/writing')">Next: Writing ›</button>`; return; }
+    if(unitSteps(lv,i)[2]){ qz.innerHTML=`<div class="fb ok" style="margin-bottom:10px"><b>✓ Passed: every question right.</b> The Listen step is done.</div>${nextButton(lv,i)}`; return; }
     let score=0, answered=0;
     qz.innerHTML = (pp.qDone?`<p class="small muted" style="margin-top:0">Try ${(pp.qTries||1)+1}. You need every answer right. Wrong answers are marked, but the right one isn't shown – listen again if you're not sure.</p>`:`<p class="small muted" style="margin-top:0">You need every answer right to pass.<span class="uzline">Oʻtish uchun hamma javob toʻgʻri boʻlishi kerak.</span></p>`)
       + v.q.map((q,qi)=>`<div class="ex-item" data-q="${qi}"><div class="num"><span>${qi+1} / ${v.q.length}</span></div><p class="q">${esc(q[0])}</p><div class="opts">${shuffle(q[1]).map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div></div>`).join("") + `<div id="qres"></div>`;
@@ -893,7 +899,7 @@ function renderListen(lv,i){
           const p2=getP(lv,i), pass=score===v.q.length;
           setP(lv,i,{qDone:true, qScore:Math.max(score, p2.qScore||0), qTotal:v.q.length, qTries:(p2.qTries||0)+1, qLast:score, qPass:pass||!!p2.qPass});
           document.getElementById("qres").innerHTML = pass
-            ? `<div class="fb ok"><b>${score}/${v.q.length} – you really listened!</b> Step 4 (Writing) is open.</div><button class="btn" style="margin-top:10px" onclick="go('#/unit/${lv}/${i}/writing')">Next: Writing ›</button>`
+            ? `<div class="fb ok" style="margin-bottom:10px"><b>${score}/${v.q.length} – you really listened!</b> The Listen step is passed.<span class="uzline">Tinglash bosqichidan oʻtdingiz.</span></div>${nextButton(lv,i)}`
             : `<div class="fb bad"><b>${score}/${v.q.length} right.</b> You need all ${v.q.length}. Listen again to the part you missed, then try again.<span class="uzline">Hammasi toʻgʻri boʻlishi kerak. Qayta tinglab, yana urinib koʻring.</span></div><button class="btn" style="margin-top:10px" id="qagain">Try the questions again</button>`;
           const qa=document.getElementById("qagain"); if(qa) qa.onclick=()=>{ drawQ(); qz.scrollIntoView({behavior:"smooth"}); };
         }

@@ -20,17 +20,21 @@ Opinion essay · 132 words
 
 “(3 tries)” means he needed three rounds to pass that step. Each new round has new questions, so he can't just remember the answers.
 
-## Nothing can be skipped
+## No unit can be skipped
 
-Everything opens one by one, and only excellent results open the next thing:
+Inside a unit, all 4 steps are open from the first day and he can do them in any order (Grammar is shown first). But the **next unit opens only when all 4 steps are passed** with excellent results:
+
+| Step | to pass, he must… |
+|---|---|
+| Grammar | score at least 9/10 |
+| Words | score at least 9/10 in the words quiz |
+| Listening | answer every question correctly |
+| Writing | send the text (at least 100/140 words and 5 words from the unit) |
 
 | To open… | he must… |
 |---|---|
-| Grammar | score at least 9/10 in the words quiz |
-| Listening | score at least 9/10 in grammar |
-| Writing | answer every listening question correctly |
-| The next unit | send the writing (at least 100/140 words and 5 words from the unit) |
-| The unit after every 3rd unit | pass the review test with 90% |
+| The next unit | pass all 4 steps of this unit |
+| The unit after every 3rd unit | also pass the review test with 90% |
 | B2 | finish all of B1, including the last review test |
 
 If he fails, he tries again with new questions (grammar has 20 per lesson; the words quiz brings back the words he got wrong). In view-only mode you can still open everything.
@@ -57,10 +61,10 @@ A determined student can still read an AI answer on another device and type it i
 4. **Sometimes ask for it handwritten:** a photo of the text on paper.
 5. **Praise honest work, even with mistakes.** He needs to know that mistakes are fine but copying isn't.
 
-## The 4 steps of each unit
+## The 4 steps of each unit (any order)
 
-1. 🃏 **Words:** 25 words with Uzbek meanings, cards and a typing quiz (score out of 10)
-2. 📐 **Grammar:** a full lesson (when to use it, how to make it, mistakes to avoid, signal words, examples – all in English and Uzbek) and 10 questions per round from a bank of 20. The grammar goes from easy to hard: B1 Unit 1 is *to be*, Unit 2 the present simple, and so on
+1. 📐 **Grammar:** a full lesson (when to use it, how to make it, mistakes to avoid, signal words, examples – all in English and Uzbek) and 10 questions per round from a bank of 20. The grammar goes from easy to hard: B1 Unit 1 is *to be*, Unit 2 the present simple, and so on
+2. 🃏 **Words:** 25 words with Uzbek meanings, cards and a typing quiz (score out of 10)
 3. 🎧 **Listen:** a BBC 6 Minute English episode. The questions only open after he has listened to 85% of it, and skipping ahead doesn't count.
 4. 📝 **Writing:** an email, story, article, essay, review or report (B1: 100+ words, B2: 140+)
 
