@@ -3,7 +3,7 @@ import type { TypingStats } from "./typing";
 export type SentenceStatus = "pending" | "ok" | "redo";
 export interface OwnSentence { word: string; text: string; status: SentenceStatus; stats: TypingStats; at: number; note?: string }
 export interface WordsRecord {
-  rounds: { score: number; at: number; missed: string[] }[];
+  rounds: { score: number; at: number; missed: string[]; left?: boolean }[]; // left: started but not finished (reload or leave) – still counts as a try
   sentences: OwnSentence[];
 }
 export const emptyWords = (): WordsRecord => ({ rounds: [], sentences: [] });

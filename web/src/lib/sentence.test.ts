@@ -1,4 +1,6 @@
 import { describe, it, expect } from "vitest";
+import { IRREGULAR_PAST } from "@/data/verbs";
+import { B1 } from "@/data/b1";
 import { checkSentence, wordForms } from "./sentence";
 
 const go = { base: "go", forms: ["go", "goes", "going", "went", "gone"] };
@@ -20,4 +22,31 @@ describe("wordForms", () => {
   it("makes regular forms", () => expect(wordForms("recognise")).toEqual(expect.arrayContaining(["recognise", "recognises", "recognised", "recognising"])));
   it("uses irregular past forms when given", () => expect(wordForms("take over", { take: ["took", "taken"] })).toEqual(expect.arrayContaining(["took over", "taken over", "takes over"])));
   it("y → ies/ied", () => expect(wordForms("rely")).toEqual(expect.arrayContaining(["relies", "relied", "relying"])));
+});
+
+describe("word forms the review found missing", () => {
+  const ok = (s: string, w: string) => checkSentence(s, { base: w, forms: wordForms(w, IRREGULAR_PAST) }, []).ok;
+  it("doubles the last consonant (spotted, getting, stopped, planning)", () => {
+    expect(ok("Last night I spotted a strange light", "spot")).toBe(true);
+    expect(ok("I am getting really tired of this", "get")).toBe(true);
+    expect(wordForms("stop")).toEqual(expect.arrayContaining(["stopped", "stopping"]));
+    expect(wordForms("visit")).toEqual(expect.arrayContaining(["visited", "visiting"]));
+    expect(wordForms("visit")).not.toContain("visitted");
+  });
+  it("be and have: is, am, are, has", () => {
+    expect(ok("Cotton is a raw material from our region", "raw materials")).toBe(true);
+    expect(ok("My robot has a mind of its own today", "have a mind of its own")).toBe(true);
+  });
+  it("phrasal verbs change the first word with doubling (putting off)", () =>
+    expect(ok("Stop putting off your homework every day", "put off")).toBe(true));
+  it("phrases ending in a noun take a plural or singular", () =>
+    expect(ok("We need a lot of raw material for this", "raw materials")).toBe(true));
+});
+
+describe("every unit example sentence passes its own word check", () => {
+  it("units 1–6", () => {
+    const bad = B1.slice(0, 6).flatMap(u => u.words!).filter(w =>
+      checkSentence(w.ex, { base: w.en, forms: wordForms(w.en, IRREGULAR_PAST) }, []).reasons.includes("missingWord")).map(w => `${w.en}: ${w.ex}`);
+    expect(bad).toEqual([]);
+  });
 });

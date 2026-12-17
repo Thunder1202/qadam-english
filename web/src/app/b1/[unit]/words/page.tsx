@@ -122,10 +122,10 @@ function Words({ n }: { n: number }) {
           <p className="muted" style={{ marginTop: 0 }}>Read every word and its example. Say each one out loud. · Har bir soʻzni oʻqing va ovoz chiqarib ayting.</p>
           <div className="wordgrid">{words.map(w => <div className="wcard" key={w.en}><b>{w.en}</b><span lang="uz">{w.uz}</span><i>{w.ex}</i></div>)}</div>
         </div>
-        <div className="qbtns"><button className="btn" type="button" onClick={() => setStage("quiz")} data-main-action>Iʼm ready: start the quiz</button></div>
+        <div className="qbtns"><button className="btn" type="button" onClick={() => { setRec({ ...rec, rounds: [...rec.rounds, { score: 0, at: Date.now(), missed: [], left: true }] }); setStage("quiz"); }} data-main-action>Iʼm ready: start the quiz</button></div>
       </>}
 
-      {stage === "quiz" && <Quiz key={rec.rounds.length} qs={qs} onDone={(score, missed) => { setRec({ ...rec, rounds: [...rec.rounds, { score, at: Date.now(), missed }] }); setStage("score"); }} />}
+      {stage === "quiz" && <Quiz key={rec.rounds.length} qs={qs} onDone={(score, missed) => { setRec({ ...rec, rounds: [...rec.rounds.slice(0, -1), { score, at: Date.now(), missed }] }); setStage("score"); }} />}
 
       {stage === "score" && last && <div className="res-hero" style={{ marginBottom: 18 }}>
         <div className="girih" /><div className="res-star star">{last.score}/10</div>

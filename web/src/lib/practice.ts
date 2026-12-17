@@ -28,7 +28,9 @@ function find(s: Session, qid: string): Question {
 export function startSession(exercises: Exercise[], saved: Attempt[] = []): Session {
   const scored: Record<string, Attempt> = {};
   const log: Attempt[] = [];
+  const known = new Set(exercises.flatMap(e => e.questions.map(q => q.id)));
   for (const a of saved) {
+    if (!known.has(a.qid)) continue; // the lesson changed: old answers for removed questions are dropped
     if (a.practiceOnly) log.push(a);
     else scored[a.qid] = a;
   }
@@ -103,3 +105,7 @@ export function practiseOnly(s: Session, qids: string[]): Session {
   const firstOpen = queues.findIndex(qs => qs.length > 0);
   return { ...s, queues, ex: firstOpen < 0 ? 0 : firstOpen, live: null };
 }
+
+export const PASS_RATIO = 0.9;
+/** Pass decisions use the real ratio: 43/48 is 89.6% and does not pass, even though it shows as "90%". */
+export const passesMark = (right: number, total: number) => total > 0 && right / total >= PASS_RATIO - 1e-9;

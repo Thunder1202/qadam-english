@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import type { Exercise, Question } from "./types";
+import type { Attempt, Exercise, Question } from "./types";
 import { startSession, answer, current, firstTryScore, attempts, goTo, restart } from "./practice";
 
 const q = (id: string, ans: string, extra: Partial<Question> = {}): Question => ({
@@ -120,5 +120,29 @@ describe("practise the hard ones again", () => {
     for (let i = 0; i < 2; i++) { const c = current(s)!; seen.push(c.q.id + (c.practiceOnly ? "*" : "")); s = answer(s, c.q.accepted[0]).s; if (!current(s)) s = goTo(s, 1); }
     expect(seen).toEqual(["q1*", "q6*"]);
     expect(firstTryScore(s)).toEqual(before);
+  });
+});
+
+describe("pass mark uses the real ratio, not the rounded %", () => {
+  it("43/48 (89.6%) does not pass, 44/48 does, 9/10 does", async () => {
+    const { passesMark } = await import("./practice");
+    expect(passesMark(43, 48)).toBe(false);
+    expect(passesMark(44, 48)).toBe(true);
+    expect(passesMark(9, 10)).toBe(true);
+    expect(passesMark(0, 0)).toBe(false);
+  });
+});
+
+describe("saved answers for questions that no longer exist", () => {
+  it("are ignored: no crash, score counts only real questions", () => {
+    const old: Attempt[] = [
+      { qid: "gone1", tries: ["x"], result: "first", practiceOnly: false, at: 1 },
+      { qid: "gone2", tries: ["x"], result: "pending", practiceOnly: false, at: 2 },
+      { qid: "gone3", tries: ["x", "y"], result: "shown", practiceOnly: true, at: 3 },
+    ];
+    const s = startSession(EX, old);
+    expect(current(s)!.q.id).toBe("q1");
+    expect(attempts(s).map(a => a.qid)).not.toContain("gone1");
+    expect(firstTryScore(s)).toMatchObject({ right: 0 });
   });
 });

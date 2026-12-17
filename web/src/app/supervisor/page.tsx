@@ -82,6 +82,7 @@ function Detail({ s, code, sel }: { s: Student; code: string; sel: NonNullable<S
   const unit = B1[sel.n - 1];
   const set = (k: string, v: unknown) => store.set(`${code}:${k}`, v);
   const [note, setNote] = useState("");
+  const [notes, setNotes] = useState<Record<number, string>>({});
 
   if (sel.step === "grammar") {
     const all = LESSONS[sel.n - 1].exercises.flatMap(e => e.questions);
@@ -98,7 +99,7 @@ function Detail({ s, code, sel }: { s: Student; code: string; sel: NonNullable<S
       </div>
       {help.length > 0 && <><h4>Questions that needed help: what was typed</h4>
         <div className="hardlist">{help.map(a => { const q = all.find(x => x.id === a.qid); return q ? <div key={a.qid}>{q.prompt.replace(/\*/g, "")} <br /><span className="muted">typed: {a.tries.map(t => `“${t}”`).join(" → ")} · right: <b>{q.accepted[0]}</b> · {a.result === "second" ? "2nd try" : "shown"}</span></div> : null; })}</div></>}
-      {c.done === all.length && c.first / all.length < 0.9 && <div className="qbtns"><button className="btn ghost small" type="button" onClick={() => {
+      {c.done === all.length && !s.progress.units[sel.n]?.grammar?.passed && <div className="qbtns"><button className="btn ghost small" type="button" onClick={() => {
         if (!window.confirm(`Reset Unit ${sel.n} grammar practice for this student? Their answers there will be deleted.`)) return;
         store.remove(`${code}:grammar-u${sel.n}`);
         const p = s.progress; const unitP = { ...p.units[sel.n] }; delete unitP.grammar;
@@ -111,19 +112,23 @@ function Detail({ s, code, sel }: { s: Student; code: string; sel: NonNullable<S
     const w = u.words;
     return <div className="panel">
       <h3>Unit {sel.n} · Words</h3>
-      <p>{w.rounds.map((r, i) => `${i + 1}${["st", "nd", "rd"][i] ?? "th"}: ${r.score}/10`).join(" · ") || "No quiz yet."}{w.rounds.some(r => r.score >= 9) ? " ✅" : ""}</p>
+      <p>{w.rounds.map((r, i) => `${i + 1}${["st", "nd", "rd"][i] ?? "th"}: ${r.left ? "left before the end" : `${r.score}/10`}`).join(" · ") || "No quiz yet."}{w.rounds.some(r => r.score >= 9) ? " ✅" : ""}</p>
       {w.rounds.length > 0 && <p className="muted">Missed: {Array.from(new Set(w.rounds.flatMap(r => r.missed))).join(", ") || "none"}</p>}
       <h4>Own sentences</h4>
       {!w.sentences.length && <p className="muted">None yet.</p>}
       {w.sentences.map((x, i) => {
         const rep = typingReport(x.stats, x.text.split(/\s+/).length);
-        const upd = (status: "ok" | "redo") => set(`words-u${sel.n}`, { ...w, sentences: w.sentences.map((y, k) => k === i ? { ...y, status, note: status === "redo" ? note : undefined } : y) });
+        const upd = (status: "ok" | "redo") => {
+          set(`words-u${sel.n}`, { ...w, sentences: w.sentences.map((y, k) => k === i ? { ...y, status, note: status === "redo" ? notes[i] : undefined } : y) });
+          const cur = s.progress.units[sel.n]?.words;
+          if (status === "redo" && cur?.passed) store.set(`${code}:progress`, { ...s.progress, units: { ...s.progress.units, [sel.n]: { ...s.progress.units[sel.n], words: { ...cur, passed: false } } } });
+        };
         return <div className="sent" key={x.word}>
           <div><b>{x.word}</b>: “{x.text}” <span className={`tag ${x.status === "ok" ? "f" : x.status === "redo" ? "a" : "s"}`}>{x.status === "ok" ? "✅ good" : x.status === "redo" ? "❌ write again" : "waiting"}</span></div>
           <small className="muted">{fmt(x.at)} · {rep.line}{rep.flags.length ? ` · ⚠️ ${rep.flags.join("; ")}` : ""}</small>
           {x.status === "pending" && <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             <button type="button" className="btn small" onClick={() => upd("ok")}>✅ Good sentence</button>
-            <input className="ans" style={{ fontSize: 14, padding: "6px 10px", flex: 1, minWidth: 160 }} placeholder="Comment (optional)" aria-label={`Comment for ${x.word}`} value={note} onChange={e => setNote(e.target.value)} />
+            <input className="ans" style={{ fontSize: 14, padding: "6px 10px", flex: 1, minWidth: 160 }} placeholder="Comment (optional)" aria-label={`Comment for ${x.word}`} value={notes[i] ?? ""} onChange={e => setNotes({ ...notes, [i]: e.target.value })} />
             <button type="button" className="btn small ghost" onClick={() => upd("redo")}>❌ Write it again</button>
           </div>}
         </div>;
@@ -181,7 +186,7 @@ function Detail({ s, code, sel }: { s: Student; code: string; sel: NonNullable<S
 function needsChecking(s: Student, checked: string[]) {
   const items: { id: string; text: string; sel?: Sel; tick?: () => void }[] = [];
   for (const u of s.units) {
-    if (u.writing.submitted && !u.writing.verdict) items.push({ id: `w-${u.n}`, sel: { n: u.n, step: "writing" }, text: `Unit ${u.n} Writing: ${u.writing.submitted.flags.length ? "⚠️ " + u.writing.submitted.flags.join("; ") : "new text to read"}` });
+    if (u.writing.submitted && !u.writing.verdict) items.push({ id: `w-${u.n}-${u.writing.submitted.at}`, sel: { n: u.n, step: "writing" }, text: `Unit ${u.n} Writing: ${u.writing.submitted.flags.length ? "⚠️ " + u.writing.submitted.flags.join("; ") : "new text to read"}` });
     const pend = u.words.sentences.filter(x => x.status === "pending").length;
     if (pend) items.push({ id: `s-${u.n}`, sel: { n: u.n, step: "words" }, text: `Unit ${u.n} Words: ${pend} own sentence${pend > 1 ? "s" : ""} to check` });
     if (u.listen.outside) items.push({ id: `l-${u.n}`, sel: { n: u.n, step: "listen" }, text: `Unit ${u.n} Listening: listened on BBC (not tracked)` });
@@ -218,7 +223,7 @@ function StudentView({ code }: { code: string }) {
             <span>{i.text}</span>
             {i.sel && <button type="button" className="btn small ghost" onClick={() => setSel(i.sel!)}>Open</button>}
             {!i.id.startsWith("s-") && <button type="button" className="btn small" onClick={() => {
-              if (i.id.startsWith("w-")) { const n = Number(i.id.slice(2)); store.set(`${code}:writing-u${n}`, { ...s.units[n - 1].writing, verdict: "ok" }); }
+              if (i.id.startsWith("w-")) { const n = Number(i.id.split("-")[1]); store.set(`${code}:writing-u${n}`, { ...s.units[n - 1].writing, verdict: "ok" }); }
               store.set(checkedKey, [...checked, i.id]);
             }}>Checked, OK</button>}
           </li>)}</ul>}

@@ -78,7 +78,7 @@ function Listen({ n }: { n: number }) {
             <fieldset key={i} style={{ border: 0, padding: 0, margin: "0 0 18px" }}>
               <legend style={{ fontWeight: 700, fontSize: 17.5, marginBottom: 8 }}>{i + 1}. {q.q}</legend>
               <div className="opts" style={{ gridTemplateColumns: "1fr" }}>{order[i].map(({ o }) => {
-                const st = checked ? (o === q.options[0] && answers[i] === o ? "ok" : answers[i] === o ? "bad" : "") : answers[i] === o ? "pick" : "";
+                const st = answers[i] === o ? "pick" : ""; // after Check only the count is shown, never which answers were right
                 return <button type="button" key={o} className={`opt ${st}`} style={{ fontSize: 17, textAlign: "left" }} aria-pressed={answers[i] === o} disabled={checked} onClick={() => setAnswers({ ...answers, [i]: o })}>{o}</button>;
               })}</div>
             </fieldset>))}

@@ -6,31 +6,60 @@ export const MIN_WORDS = 5;
 const WILD = new Set(["someone", "something", "somebody", "sb", "sth", "somewhere"]);
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
+const DET = new Set(["a", "an", "the", "my", "your", "his", "her", "their", "our", "ones", "someones"]);
+
+/** True when the normalized sentence contains the phrase: "someone" stands for 1–3 words, a/the/my… for 0–2 words. */
+function hasPhrase(s: string, phrase: string): boolean {
+  const toks = normalize(phrase).split(" ").filter(Boolean);
+  if (!toks.length) return false;
+  if (toks.length === 2 && PARTICLES.has(toks[1]) && new RegExp(" " + esc(toks[0]) + " (?:\\S+ ){1,4}" + esc(toks[1]) + " ").test(" " + s + " ")) return true; // made the story up
+  const body = toks.map(p => (WILD.has(p) ? "(?:\\S+ ){1,3}" : DET.has(p) ? "(?:\\S+ ){0,2}" : esc(p) + " ")).join("");
+  return new RegExp(" " + body).test(" " + s + " ");
+}
+
 export function checkSentence(sentence: string, word: { base: string; forms: string[] }, examples: string[]): { ok: boolean; reasons: ("missingWord" | "tooShort" | "copied")[] } {
   const s = normalize(sentence);
   const reasons: ("missingWord" | "tooShort" | "copied")[] = [];
   if (s.split(" ").filter(Boolean).length < MIN_WORDS) reasons.push("tooShort");
-  const found = [word.base, ...word.forms].some(f => {
-    const parts = normalize(f).split(" ").filter(Boolean).map(p => (WILD.has(p) ? "(?:\\S+ ){0,2}\\S+" : esc(p)));
-    return parts.length > 0 && new RegExp(`(^| )${parts.join(" ")}( |$)`).test(s);
-  });
-  if (!found) reasons.push("missingWord");
+  if (![word.base, ...word.forms].some(f => hasPhrase(s, f))) reasons.push("missingWord");
   if (examples.some(e => normalize(e) === s)) reasons.push("copied");
   return { ok: reasons.length === 0, reasons };
 }
 
 const CONS = /[^aeiou]y$/;
-function verbForms(w: string, irregular: Record<string, string[]>): string[] {
-  const third = CONS.test(w) ? w.slice(0, -1) + "ies" : /(s|sh|ch|x|z|o)$/.test(w) ? w + "es" : w + "s";
-  const past = irregular[w] ?? [CONS.test(w) ? w.slice(0, -1) + "ied" : w.endsWith("e") ? w + "d" : w + "ed"];
-  const ing = w.endsWith("ie") ? w.slice(0, -2) + "ying" : w.endsWith("e") && !w.endsWith("ee") ? w.slice(0, -1) + "ing" : w + "ing";
-  const plural = third; // nouns: companion → companions
-  return [w, third, ...past, ing, plural];
+const PARTICLES = new Set(["off", "on", "up", "over", "out", "in", "away", "back", "down", "after", "of", "own", "it", "to", "for", "with", "about", "into", "around"]);
+const DOUBLE_2SYL = new Set(["begin", "forget", "prefer", "regret", "admit", "commit", "occur", "refer", "control", "permit", "upset", "submit", "omit"]);
+const SPECIAL: Record<string, string[]> = {
+  be: ["be", "is", "am", "are", "was", "were", "been", "being"],
+  have: ["have", "has", "had", "having"],
+  do: ["do", "does", "did", "done", "doing"],
+};
+
+/** stop → stopp(ed/ing); visit stays visit. One-syllable consonant-vowel-consonant words, plus a few stressed two-syllable ones. */
+function doubled(w: string): string {
+  const oneSyl = (w.match(/[aeiou]+/g) ?? []).length === 1;
+  if ((oneSyl || DOUBLE_2SYL.has(w)) && /[^aeiou][aeiou][bcdfgklmnprstvz]$/.test(w)) return w + w[w.length - 1];
+  return w;
 }
 
-/** All forms of a word or phrase: the first word changes, the rest stays (rely on → relies on, relied on…). */
+function verbForms(w: string, irregular: Record<string, string[]>): string[] {
+  if (SPECIAL[w]) return SPECIAL[w];
+  const d = doubled(w);
+  const third = CONS.test(w) ? w.slice(0, -1) + "ies" : /(s|sh|ch|x|z|o)$/.test(w) ? w + "es" : w + "s";
+  const past = irregular[w] ?? [CONS.test(w) ? w.slice(0, -1) + "ied" : w.endsWith("e") ? w + "d" : d + "ed"];
+  const ing = w.endsWith("ie") ? w.slice(0, -2) + "ying" : w.endsWith("e") && !w.endsWith("ee") ? w.slice(0, -1) + "ing" : d + "ing";
+  const single = /[^s]s$/.test(w) ? [w.slice(0, -1)] : []; // materials → material
+  return [w, third, ...past, ing, ...single];
+}
+
+/** All forms of a word or phrase: the first word changes (rely on → relies on, relied on…),
+    and a noun at the end may be singular or plural (raw materials → raw material). */
 export function wordForms(phrase: string, irregular: Record<string, string[]> = {}): string[] {
-  const [first, ...rest] = phrase.trim().split(/\s+/);
-  const tail = rest.length ? " " + rest.join(" ") : "";
-  return Array.from(new Set(verbForms(first.toLowerCase(), irregular).map(f => f + tail)));
+  const words = phrase.trim().toLowerCase().split(/\s+/);
+  const [first, ...rest] = words;
+  const tails = [rest.join(" ")];
+  const last = rest[rest.length - 1];
+  if (last && !PARTICLES.has(last)) tails.push([...rest.slice(0, -1), /[^s]s$/.test(last) ? last.slice(0, -1) : last + "s"].join(" "));
+  const out = verbForms(first, irregular).flatMap(f => tails.map(tl => (tl ? f + " " + tl : f)));
+  return Array.from(new Set(out));
 }

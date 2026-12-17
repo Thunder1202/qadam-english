@@ -36,6 +36,7 @@ function Writing({ n }: { n: number }) {
   function submit() {
     setTried(true);
     if (!r.ready || text == null) return;
+    clearTimeout(saveT.current); // a pending autosave would overwrite the sent record
     const st = finalSnapshot(stats ?? { ms: 0, keys: 0, dels: 0, big: 0, maxBig: 0, pastes: 0, leaves: 0, sittings: 0, events: [] }, text, Date.now());
     const rep = typingReport(st, r.n);
     setRec({ text, stats: st, submitted: { at: Date.now(), words: r.n, flags: rep.flags, line: rep.line } });

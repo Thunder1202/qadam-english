@@ -8,7 +8,7 @@ import { Feedback, type Fb } from "@/components/practice/Feedback";
 import { Rich } from "@/components/lesson/Rich";
 import { lessonForUnit } from "@/data/lessons";
 import { useProgress, useUserValue } from "@/lib/hooks";
-import { answer, attempts, current, firstTryScore, goTo, practiseOnly, restart, startSession, type Session } from "@/lib/practice";
+import { answer, attempts, current, firstTryScore, goTo, passesMark, practiseOnly, restart, startSession, type Session } from "@/lib/practice";
 import { withStep } from "@/lib/progress";
 import type { Attempt, Block } from "@/lib/types";
 
@@ -39,7 +39,7 @@ function Practice({ n }: { n: number }) {
   const score = s ? firstTryScore(s) : { right: 0, total: 0, pct: 0 };
   const allDecided = decided.length === all.length;
   const pct = allDecided ? score.pct : 0;
-  const passed = allDecided && score.pct >= PASS_PCT;
+  const passed = allDecided && passesMark(score.right, all.length);
 
   // Save the step result for the Supervisor and the strict order, once every question has its scored answer.
   useEffect(() => {

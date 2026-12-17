@@ -8,7 +8,7 @@ import { B1 } from "@/data/b1";
 import { useProgress, useUser, useUserValue } from "@/lib/hooks";
 import { checkpointLock, reviewLock, withCheckpoint, withReview } from "@/lib/progress";
 import { buildCheckpoint, buildReview, REVIEW_PASS, topicScores, weakRound, weakTopics, type TopicScore } from "@/lib/review";
-import { firstTryScore } from "@/lib/practice";
+import { firstTryScore, passesMark } from "@/lib/practice";
 import { emptyWriting, type WritingRecord } from "@/lib/steps";
 import { finalSnapshot, typingReport, emptyStats } from "@/lib/typing";
 import { writingReady } from "@/lib/writing";
@@ -80,7 +80,7 @@ export function ReviewFlow({ kind, n }: { kind: "review" | "checkpoint"; n?: num
   function saveResult(r: ReviewRecord) {
     if (!r.done) return;
     const wOk = kind === "review" || !!r.writing?.submitted;
-    const res = { passed: r.done.pct >= REVIEW_PASS && wOk, score: r.done.right, total: r.done.total, tries: r.round, at: Date.now(), detail: { topics: r.done.topics, weak: weakTopics(r.attempts, questions).map(t => t.topic), writing: r.writing?.submitted } };
+    const res = { passed: passesMark(r.done.right, r.done.total) && wOk, score: r.done.right, total: r.done.total, tries: r.round, at: Date.now(), detail: { topics: r.done.topics, weak: weakTopics(r.attempts, questions).map(t => t.topic), writing: r.writing?.submitted } };
     setP(kind === "review" ? withReview(p, n!, res) : withCheckpoint(p, res));
   }
 
@@ -96,18 +96,18 @@ export function ReviewFlow({ kind, n }: { kind: "review" | "checkpoint"; n?: num
     <div className="qbtns"><button className="btn ghost" type="button" onClick={() => setWeak(null)}>Stop practising</button></div></>;
 
   if (rec.done) {
-    const d = rec.done, wk = weakTopics(rec.attempts, questions), passed = d.pct >= REVIEW_PASS && writingDone;
+    const d = rec.done, wk = weakTopics(rec.attempts, questions), passedMark = passesMark(d.right, d.total), passed = passedMark && writingDone;
     return <>{header}
       <div className="results">
         <div className="res-hero"><div className="girih" /><div className="res-star star">{d.pct}%</div>
-          <div><h2>{passed ? "Passed!" : d.pct >= REVIEW_PASS ? "Now the short writing" : "Not passed yet"}</h2>
+          <div><h2>{passed ? "Passed!" : passedMark ? "Now the short writing" : "Not passed yet"}</h2>
             <p>{d.right} of {d.total} right on the first try. You need {REVIEW_PASS}%.<br /><span lang="uz">{passed ? "Oʻtdingiz! Keyingi qism ochildi." : `Oʻtish uchun ${REVIEW_PASS}% kerak.`}</span></p></div></div>
         <div className="panel"><h3 style={{ marginBottom: 12 }}>Results by topic · Mavzular boʻyicha</h3><Topics topics={d.topics} />
           {wk.length > 0 && <p className="muted" style={{ marginBottom: 0 }}>Weak topics (under 80%): {wk.map(t => t.topic).join(", ")}</p>}</div>
-        {kind === "checkpoint" && d.pct >= REVIEW_PASS && <CheckpointWriting rec={rec} save={w => { const r = { ...rec, writing: w }; setRec(r); saveResult(r); }} />}
+        {kind === "checkpoint" && passedMark && <CheckpointWriting rec={rec} save={w => { const r = { ...rec, writing: w }; setRec(r); saveResult(r); }} />}
         <div className="qbtns">
           {wk.length > 0 && <button className="btn" type="button" onClick={() => setWeak({ seed: Date.now() % 100000, topics: wk.map(t => t.topic) })}>Practise my weak topics</button>}
-          {!passedBefore && d.pct < REVIEW_PASS && <button className="btn saffron" type="button" onClick={() => setRec({ round: rec.round + 1, attempts: [] })}>Take a new test (new questions)</button>}
+          {!passedBefore && !passedMark && <button className="btn saffron" type="button" onClick={() => setRec({ round: rec.round + 1, attempts: [] })}>Take a new test (new questions)</button>}
           <Link className="btn ghost" href="/b1" data-main-action>Back to B1</Link>
         </div>
       </div></>;
