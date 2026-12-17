@@ -1,4 +1,4 @@
-export interface Word { en: string; uz: string; ex: string }
+export interface Word { en: string; uz: string; ex: string; exUz?: string } // exUz = the example sentence in Uzbek
 export interface WritingType {
   name: string; nameUz: string; plan: string[]; phrases: string[];
   planUz: string[];          // the plan in Uzbek, line by line

@@ -41,6 +41,12 @@ describe("levels and B1 content", () => {
     const tasks = B1.map(u => u.writing!.prompt);
     for (const T of Object.values(WRITING_TYPES)) expect(tasks).not.toContain(T.example.task);
   });
+  it("every B1 example sentence has an Uzbek translation", () => {
+    for (const u of B1) for (const w of u.words!) {
+      expect(w.exUz, `unit ${u.n}: ${w.en}`).toBeTruthy();
+      expect(w.exUz!).not.toMatch(/[og]'/i);
+    }
+  });
   it("every B1 listening question has an Uzbek translation", () => {
     for (const u of B1) for (const q of u.listen!.questions) {
       expect(q.qUz, `unit ${u.n}: ${q.q}`).toBeTruthy();

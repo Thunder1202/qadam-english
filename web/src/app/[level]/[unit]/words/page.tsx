@@ -64,7 +64,7 @@ function Quiz({ qs, onDone }: { qs: WordQ[]; onDone: (score: number, missed: str
         <h4>{ok ? "Right!" : "Not this time"}</h4>
         {!ok && <div className="line"><span>Right answer</span><span className="right">{q.kind === "meaning" ? q.word.uz : q.kind === "past" ? pastAnswers(q.word).join(" / ") : q.word.en}</span></div>}
         {q.kind === "past" && <div className="line"><span>All forms</span><span>{verbParts(q.word.en).join(" · ")}</span></div>}
-        <div className="line"><span>Example</span><span><i>{q.word.ex}</i></span></div>
+        <div className="line"><span>Example</span><span><i>{q.word.ex}</i>{q.word.exUz && <small className="uzt" lang="uz" style={{ display: "block" }}>{q.word.exUz}</small>}</span></div>
       </div>}
       {given != null && <div className="qbtns"><button className="btn" type="button" onClick={next} autoFocus data-main-action>{i === qs.length - 1 ? "See my score" : "Next →"}</button></div>}
     </div>
@@ -83,7 +83,7 @@ function SentenceTask({ w, rec, save }: { w: Word; rec?: WordsRecord["sentences"
         <div><h3 style={{ fontSize: 24 }}>{w.en}</h3><span className="uzt" lang="uz">{w.uz}</span></div>
         {rec && <span className={`tag ${rec.status === "ok" ? "f" : rec.status === "redo" ? "a" : "s"}`}>{rec.status === "ok" ? "✓ Checked: good" : rec.status === "redo" ? "Write it again" : "Sent · waiting for the Supervisor"}</span>}
       </div>
-      <p className="muted" style={{ margin: "8px 0 12px", fontSize: 15 }}>Example: <i>{w.ex}</i></p>
+      <p className="muted" style={{ margin: "8px 0 12px", fontSize: 15 }}>Example: <i>{w.ex}</i>{w.exUz && <span className="uzt" lang="uz" style={{ display: "block" }}>{w.exUz}</span>}</p>
       {rec?.status === "redo" && rec.note && <p className="err">Supervisor: {rec.note}</p>}
       {sent ? <p style={{ fontSize: 18, margin: 0 }}>“{rec!.text}”</p> : <>
         <TypedBox value={text} stats={stats} label={`Your own sentence with ${w.en}`} placeholder={`Your own sentence with “${w.en}”`} onChange={(t, s) => { setText(t); setStats(s); }} />
@@ -136,6 +136,7 @@ function Words({ n }: { n: number }) {
             {isVerbWord(w) && <small className="vforms" aria-label="Verb forms">{verbParts(w.en).join(" · ")}</small>}
             <span lang="uz">{w.uz}</span>
             <div className="wex"><i>{w.ex}</i><Say text={w.ex} label={`Listen to the example: ${w.ex}`} /></div>
+            {w.exUz && <small className="exuz" lang="uz">{w.exUz}</small>}
           </div>)}</div>
         </div>
         <div className="qbtns"><button className="btn" type="button" onClick={() => { setRec({ ...rec, rounds: [...rec.rounds, { score: 0, at: Date.now(), missed: [], left: true }] }); setStage("quiz"); }} data-main-action>Iʼm ready: start the quiz</button></div>

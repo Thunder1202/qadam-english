@@ -53,4 +53,6 @@ test("word cards show verb forms and a listen button for every word and example"
   await expect(page.getByText("bring up · brought up · brought up")).toBeVisible();
   await expect(page.getByRole("button", { name: "Listen: inherit" })).toBeVisible();
   await expect(page.locator(".wcard .speak")).toHaveCount(50);
+  await expect(page.getByText("Menga bobomning ismi meros boʻlib qolgan.")).toBeVisible();
+  await expect(page.locator(".wcard .exuz")).toHaveCount(25);
 });
