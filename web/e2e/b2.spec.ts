@@ -21,10 +21,21 @@ test("B2 is locked until B1 is finished, and a B2 unit can't be opened by its ad
 test("after B1, home and the menu move to B2; B1 data stays where it was", async ({ page }) => {
   await signInAs(page, "QD-AZIZ", finishedB1);
   await page.goto("/home");
-  await expect(page.getByText(/You finished B1!/)).toBeVisible();
+  await expect(page.getByText("B2, Unit 1: Optimists and Pessimists")).toBeVisible();
   await expect(page.getByRole("link", { name: "B2 units" }).first()).toBeVisible();
   await page.goto("/b1");
   await expect(page.getByText("18/18")).toBeVisible();
+});
+
+test("after B1, B2 unit 1 grammar opens; units without grammar yet say coming soon", async ({ page }) => {
+  await signInAs(page, "QD-AZIZ", finishedB1);
+  await page.goto("/b2/1/grammar");
+  await expect(page.getByRole("heading", { name: /Present perfect continuous/ }).first()).toBeVisible();
+  await page.goto("/b2/1/words");
+  await expect(page.getByRole("heading", { name: /Words/ }).first()).toBeVisible();
+  await page.goto("/b2/18/words");
+  await expect(page).toHaveURL(/\/b2\?locked=18/);
+  await expect(page.getByText("Coming soon").first()).toBeVisible();
 });
 
 test("there is no C1 level page", async ({ page }) => {

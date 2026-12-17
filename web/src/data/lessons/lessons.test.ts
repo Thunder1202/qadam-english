@@ -1,10 +1,11 @@
 import { describe, it, expect } from "vitest";
 import { LESSONS } from "./index";
+import { LESSONS_B2 } from "./b2";
 import { isRight } from "@/lib/check";
 
 const SECTIONS = ["what", "built", "forms", "more", "exceptions", "use", "signals", "uzbek", "mistakes", "summary"];
 
-describe.each(LESSONS.map(l => [l.id, l] as const))("lesson %s", (_id, l) => {
+describe.each([...LESSONS, ...LESSONS_B2].map(l => [l.id, l] as const))("lesson %s", (_id, l) => {
   const qs = l.exercises.flatMap(e => e.questions);
   it("has the 10 sections in order", () => expect(l.sections.map(s => s.id)).toEqual(SECTIONS));
   it("has at least 40 questions with unique ids", () => {
