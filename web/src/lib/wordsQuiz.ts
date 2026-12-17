@@ -1,9 +1,17 @@
 import type { Word } from "@/data/content-types";
+import { isVerbWord, verbParts } from "./wordInfo";
 
 export const WORDS_PASS = 9;
 export const SENTENCES = 5;
 
-export type WordQ = { word: Word; kind: "meaning"; options: string[] } | { word: Word; kind: "spell" };
+export type WordQ = { word: Word; kind: "meaning"; options: string[] } | { word: Word; kind: "spell" } | { word: Word; kind: "past" };
+
+/** Right answers for "write the past simple (V2)": burnt / burned out → both count. */
+export function pastAnswers(w: Word): string[] {
+  const v2 = verbParts(w.en)[1];
+  const m = /^(\S+(?: \/ \S+)+)(.*)$/.exec(v2); // "burnt / burned out"
+  return m ? m[1].split(" / ").map(x => x + m[2]) : [v2];
+}
 
 function rng(seed: number) {
   let h = seed * 2654435761 >>> 0;
@@ -15,17 +23,22 @@ function shuffle<T>(a: T[], r: () => number): T[] {
   return x;
 }
 
-/** 10 questions: 5 "what does it mean?" (choose the Uzbek), 5 "write the English word" (from the Uzbek). */
+/** 10 questions: "what does it mean?" (choose the Uzbek), "write the English word" (from the Uzbek),
+    and 2 "write the past simple" for verbs, so V2 forms get practised too. */
 export function buildWordQuiz(words: Word[], seed: number): WordQ[] {
   const r = rng(seed + 1);
-  const pick = shuffle(words, r).slice(0, 10);
-  return pick.map((w, i) => {
+  const verbs = shuffle(words.filter(isVerbWord), r);
+  const past = verbs.length >= 2 ? verbs.slice(0, 2) : [];
+  const pick = shuffle(words.filter(w => !past.includes(w)), r).slice(0, 10 - past.length);
+  const qs: WordQ[] = pick.map((w, i) => {
     if (i % 2 === 0) {
       const wrong = shuffle(words.filter(x => x.uz !== w.uz), r).map(x => x.uz).filter((u, k, arr) => arr.indexOf(u) === k).slice(0, 3);
       return { word: w, kind: "meaning", options: shuffle([w.uz, ...wrong], r) };
     }
     return { word: w, kind: "spell" };
   });
+  if (past.length) { qs.splice(4, 0, { word: past[0], kind: "past" }); qs.push({ word: past[1], kind: "past" }); }
+  return qs;
 }
 
 /** Words for the student's own sentences: the ones missed in the quiz first, then others. */

@@ -1,16 +1,30 @@
 import { describe, it, expect } from "vitest";
-import { buildWordQuiz, sentenceWords, WORDS_PASS } from "./wordsQuiz";
+import { buildWordQuiz, sentenceWords, pastAnswers, WORDS_PASS } from "./wordsQuiz";
+import { isVerbWord } from "./wordInfo";
 import { B1 } from "@/data/b1";
 
 const words = B1[0].words!;
 
 describe("word quiz", () => {
-  it("has 10 questions about 10 different words, half meaning-choice and half typing", () => {
+  it("has 10 questions about 10 different words: 4 meaning, 4 spelling, 2 past forms of verbs", () => {
     const q = buildWordQuiz(words, 7);
     expect(q).toHaveLength(10);
     expect(new Set(q.map(x => x.word.en)).size).toBe(10);
-    expect(q.filter(x => x.kind === "meaning")).toHaveLength(5);
-    expect(q.filter(x => x.kind === "spell")).toHaveLength(5);
+    expect(q.filter(x => x.kind === "meaning")).toHaveLength(4);
+    expect(q.filter(x => x.kind === "spell")).toHaveLength(4);
+    const past = q.filter(x => x.kind === "past");
+    expect(past).toHaveLength(2);
+    for (const x of past) expect(isVerbWord(x.word)).toBe(true);
+  });
+  it("the past form answer is V2, and both spellings count when there are two", () => {
+    expect(pastAnswers({ en: "bring up", uz: "tarbiyalamoq", ex: "" })).toEqual(["brought up"]);
+    expect(pastAnswers({ en: "burn out", uz: "charchab qolmoq", ex: "" })).toEqual(["burnt out", "burned out"]);
+  });
+  it("with fewer than 2 verbs, the rest are meaning and spelling questions", () => {
+    const nouns = words.filter(w => !isVerbWord(w));
+    const q = buildWordQuiz(nouns, 3);
+    expect(q).toHaveLength(10);
+    expect(q.filter(x => x.kind === "past")).toHaveLength(0);
   });
   it("meaning questions have 4 different options including the right one", () => {
     for (const x of buildWordQuiz(words, 3).filter(x => x.kind === "meaning")) {

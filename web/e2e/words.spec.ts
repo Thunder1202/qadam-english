@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { signInAs } from "./helpers";
 import { B1 } from "../src/data/b1";
+import { pastAnswers } from "../src/lib/wordsQuiz";
 
 const words = B1[0].words!;
 
@@ -11,7 +12,12 @@ test("quiz 10/10 opens own sentences; paste is blocked; a sentence is sent for c
   for (let i = 0; i < 10; i++) {
     const prompt = (await page.locator(".qcard .prompt").innerText()).trim();
     const byEn = words.find(w => w.en === prompt), byUz = words.find(w => w.uz === prompt);
-    if (byEn) await page.getByRole("button", { name: byEn.uz, exact: true }).click();
+    const past = await page.getByRole("textbox", { name: /past simple/ }).count();
+    if (past) {
+      const w = words.find(x => x.en === prompt.split("\n")[0].trim())!;
+      await page.getByRole("textbox", { name: /past simple/ }).fill(pastAnswers(w)[0]);
+      await page.getByRole("button", { name: /^Check/ }).click();
+    } else if (byEn) await page.getByRole("button", { name: byEn.uz, exact: true }).click();
     else { await page.getByRole("textbox", { name: /English word/ }).fill(byUz!.en); await page.getByRole("button", { name: /^Check/ }).click(); }
     await page.getByRole("button", { name: i === 9 ? /See my score/ : /^Next/ }).click();
   }
@@ -38,4 +44,13 @@ test("quiz 10/10 opens own sentences; paste is blocked; a sentence is sent for c
   expect(saved.sentences[0]).toMatchObject({ status: "pending" });
   expect(saved.sentences[0].stats.pastes).toBe(1);
   expect(saved.sentences[0].stats.keys).toBeGreaterThan(30);
+});
+
+test("word cards show verb forms and a listen button for every word and example", async ({ page }) => {
+  await signInAs(page);
+  await page.goto("/b1/1/words");
+  await expect(page.getByText("inherit · inherited · inherited")).toBeVisible();
+  await expect(page.getByText("bring up · brought up · brought up")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Listen: inherit" })).toBeVisible();
+  await expect(page.locator(".wcard .speak")).toHaveCount(50);
 });

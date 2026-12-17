@@ -38,3 +38,24 @@ test("writing needs enough words and unit words, blocks paste, and records typin
   expect(rec.stats.keys).toBeGreaterThan(400);
   expect(rec.stats.events.length).toBeGreaterThan(0);
 });
+
+test("listening: speed buttons work and episode words can be ticked as heard", async ({ page }) => {
+  await signInAs(page);
+  await page.goto("/b1/1/listen");
+  await page.getByRole("button", { name: "0.75×" }).click();
+  await expect(page.getByRole("button", { name: "0.75×" })).toHaveAttribute("aria-pressed", "true");
+  expect(await page.locator("audio").evaluate(a => (a as HTMLAudioElement).playbackRate)).toBe(0.75);
+  await page.getByRole("button", { name: /typical/ }).click();
+  await expect(page.getByText("1/5 heard")).toBeVisible();
+});
+
+test("writing: Uzbek plan, phrase meanings, an example answer and a checklist", async ({ page }) => {
+  await signInAs(page);
+  await page.goto("/b1/1/writing");
+  await expect(page.getByText("Salomlashish va nega yozayotganingiz")).toBeVisible();
+  await expect(page.getByText("Emailing uchun rahmat!")).toBeVisible();
+  await page.getByText("Example answer · Namuna").click();
+  await expect(page.getByText(/what you did last weekend/)).toBeVisible();
+  await page.getByLabel(/I used paragraphs/).check();
+  await expect(page.getByLabel(/I used paragraphs/)).toBeChecked();
+});

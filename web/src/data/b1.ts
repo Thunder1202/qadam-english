@@ -18,7 +18,23 @@ export const WRITING_TYPES: Record<string, WritingType> = {
    "Guess what?",
    "Anyway, …",
    "Write back soon!"
-  ]
+  ],
+  "planUz": [
+   "Salomlashish va nega yozayotganingiz",
+   "Topshiriqdagi har bir savolga javob – har biriga bitta xatboshi",
+   "Savol bering yoki biror narsa taklif qiling",
+   "Doʻstona yakun (Best wishes, …)"
+  ],
+  "phrasesUz": [
+   "Emailing uchun rahmat!",
+   "Bilasanmi nima boʻldi?",
+   "Xullas, …",
+   "Tezroq javob yoz!"
+  ],
+  "example": {
+   "task": "Your English friend Tom asked what you did last weekend. Write him an email.",
+   "text": "Hi Tom,\n\nThanks for your email! It was great to hear about your football match. Guess what? I had an amazing weekend too.\n\nOn Saturday my family drove to Chimgan, in the mountains near Tashkent. The air was fresh and cool, and we walked for almost three hours. My little brother complained a lot at first, but he stopped when he saw a waterfall. We had a picnic next to it with bread, fruit and my mum's famous samsa.\n\nOn Sunday I stayed at home and finished a long book about space. I couldn't put it down!\n\nAnyway, what are your plans for the summer? Maybe you could visit us and we could go to Chimgan together.\n\nWrite back soon!\nAziz"
+  }
  },
  "formal": {
   "nameUz": "Rasmiy email",
@@ -35,7 +51,24 @@ export const WRITING_TYPES: Record<string, WritingType> = {
    "I would be grateful if…",
    "Could you please let me know…?",
    "Thank you for your time."
-  ]
+  ],
+  "planUz": [
+   "Hurmatli janob yoki xonim,",
+   "Birinchi gap: nega yozayotganingiz",
+   "Tafsilotlar, savollar yoki muammo",
+   "Ulardan nima qilishlarini xohlaysiz",
+   "Javobingizni kutaman. Hurmat bilan, + ismingiz"
+  ],
+  "phrasesUz": [
+   "Men … uchun yozyapman",
+   "Agar … boʻlsa, minnatdor boʻlardim",
+   "Iltimos, … haqida xabar bera olasizmi?",
+   "Vaqtingiz uchun rahmat."
+  ],
+  "example": {
+   "task": "Write to a sports centre to ask about their summer football camp.",
+   "text": "Dear Sir or Madam,\n\nI am writing to ask for more information about your summer football camp, which I saw advertised on your website.\n\nI am fifteen years old and I have played football for my school team for three years. I would like to improve my skills during the holidays, so your camp sounds perfect for me.\n\nCould you please let me know the exact dates of the camp and how much it costs? I would also be grateful if you could tell me whether lunch is included, and what equipment I need to bring.\n\nFinally, is it possible to join for only one week instead of the whole month?\n\nThank you for your time. I look forward to hearing from you.\n\nYours faithfully,\nMalika Karimova"
+  }
  },
  "story": {
   "nameUz": "Hikoya",
@@ -51,7 +84,23 @@ export const WRITING_TYPES: Record<string, WritingType> = {
    "At first …, but then …",
    "After that, …",
    "In the end, …"
-  ]
+  ],
+  "planUz": [
+   "Sahnani tasvirlang: kim, qayerda, qachon",
+   "Biror narsa yuz beradi – muammo yoki kutilmagan holat",
+   "Keyin nima boʻldi (2–3 voqea)",
+   "Yakun va qahramon nimani his qildi"
+  ],
+  "phrasesUz": [
+   "Toʻsatdan, …",
+   "Avvaliga …, lekin keyin …",
+   "Shundan soʻng, …",
+   "Oxirida, …"
+  ],
+  "example": {
+   "task": "Write a story called “The day I got lost”.",
+   "text": "The Day I Got Lost\n\nIt was a hot Saturday morning, and I was at Chorsu Bazaar with my grandmother. The bazaar was full of people, colours and noise. I was looking at a stall with old coins when I suddenly realised that my grandmother had disappeared.\n\nAt first I wasn't worried, but then I couldn't see her anywhere. My phone was at home, so I couldn't call her. I started to panic.\n\nAfter that, I remembered what my dad always says: \"If you get lost, stay in one place and ask for help.\" I walked to the bread seller next to the main gate and explained the problem. He was very kind and gave me some water.\n\nIn the end, my grandmother found me twenty minutes later. She hugged me and laughed. I felt embarrassed, but I learned an important lesson."
+  }
  },
  "article": {
   "nameUz": "Maqola",
@@ -67,7 +116,23 @@ export const WRITING_TYPES: Record<string, WritingType> = {
    "Let me tell you …",
    "The best thing is …",
    "So why not try …?"
-  ]
+  ],
+  "planUz": [
+   "Eʼtiborni tortadigan sarlavha",
+   "Kirish: oʻquvchiga savol bering",
+   "Gʻoyalar va misollar bilan ikkita xatboshi",
+   "Yakun: oʻquvchiga bevosita murojaat qiling"
+  ],
+  "phrasesUz": [
+   "Hech … qilganmisiz?",
+   "Sizga … haqida aytib beray",
+   "Eng yaxshi tomoni …",
+   "Nega … ni sinab koʻrmaysiz?"
+  ],
+  "example": {
+   "task": "Write an article for a school magazine: “Why you should try a new sport”.",
+   "text": "Why You Should Try a New Sport\n\nHave you ever felt bored with the same activities every week? Then it might be time to try a new sport!\n\nLet me tell you about my experience. Last year I joined a table tennis club at school, although I had never played before. At first I was terrible, but after a few weeks I started to win some games. The best thing is that I made three new friends there, and now we practise together every Friday.\n\nA new sport is also good for your brain. You have to learn new rules and think quickly, and that helps you concentrate in lessons too. Moreover, you don't need to be the best. You just need to enjoy it.\n\nSo why not try something different this month? You might discover a new passion!"
+  }
  },
  "essay": {
   "nameUz": "Fikr bildiruvchi insho",
@@ -85,7 +150,25 @@ export const WRITING_TYPES: Record<string, WritingType> = {
    "For example, …",
    "On the other hand, …",
    "In conclusion, …"
-  ]
+  ],
+  "planUz": [
+   "Kirish: mavzu va sizning fikringiz",
+   "1-sabab va misol",
+   "2-sabab va misol",
+   "Boshqa fikr – va nega unga qoʻshilmaysiz",
+   "Xulosa: fikringizni yana, boshqa soʻzlar bilan"
+  ],
+  "phrasesUz": [
+   "Mening fikrimcha, …",
+   "Birinchidan, … / Ikkinchidan, …",
+   "Masalan, …",
+   "Boshqa tomondan, …",
+   "Xulosa qilib aytganda, …"
+  ],
+  "example": {
+   "task": "“All students should wear a school uniform.” Write an essay giving your opinion.",
+   "text": "Many schools in Uzbekistan ask students to wear a uniform. In my opinion, this is a good rule, and I will explain why.\n\nFirstly, uniforms make life easier in the morning. Students don't need to think about what to wear, so they have more time for breakfast and are less likely to be late. For example, my cousin's school has no uniform, and she often spends twenty minutes choosing clothes.\n\nSecondly, uniforms help students feel equal. When everyone wears the same clothes, nobody is laughed at for wearing cheap or old things.\n\nOn the other hand, some people say that uniforms stop students from showing their personality. I understand this, but students can still show who they are through their ideas, hobbies and friendships.\n\nIn conclusion, I believe uniforms bring more advantages than problems, so every school should have one."
+  }
  },
  "review": {
   "nameUz": "Taqriz",
@@ -101,7 +184,23 @@ export const WRITING_TYPES: Record<string, WritingType> = {
    "The best part is …",
    "However, …",
    "I'd recommend it to …"
-  ]
+  ],
+  "planUz": [
+   "Bu nima (nomi, turi, qayerda)",
+   "Uning yaxshi tomonlari",
+   "Unchalik yaxshi boʻlmagan tomonlari",
+   "Tavsiyangiz (va yulduzlar ⭐)"
+  ],
+  "phrasesUz": [
+   "… ga albatta arziydi",
+   "Eng yaxshi qismi …",
+   "Biroq, …",
+   "Men uni … ga tavsiya qilardim"
+  ],
+  "example": {
+   "task": "Write a review of a café or restaurant you have been to.",
+   "text": "Café Lola, Yunusabad ⭐⭐⭐⭐\n\nCafé Lola is a small family café near Yunusabad metro station. I went there last Sunday with my parents and my sister for lunch.\n\nThe best part is definitely the food. We ordered lagman, a salad and fresh bread, and everything tasted homemade. The portions were big, and the prices were reasonable: lunch for four people cost less than two hundred thousand som. The waiters were friendly and brought our food quickly, even though the café was busy.\n\nHowever, the café is quite noisy, especially at weekends, so it is not a good place if you want a quiet conversation. Also, there is no space to park a car nearby.\n\nOverall, it's well worth a visit. I'd recommend it to families and groups of friends who want tasty food at a fair price."
+  }
  },
  "report": {
   "nameUz": "Hisobot",
@@ -117,7 +216,23 @@ export const WRITING_TYPES: Record<string, WritingType> = {
    "It was found that …",
    "I would recommend that …",
    "To sum up, …"
-  ]
+  ],
+  "planUz": [
+   "Sarlavha + Kirish: hisobotning maqsadi",
+   "Sarlavha: vaziyat yoki muammolar",
+   "Sarlavha: odamlar nima deb oʻylaydi / taʼsiri",
+   "Tavsiyalar"
+  ],
+  "phrasesUz": [
+   "Ushbu hisobotning maqsadi – …",
+   "… ekani aniqlandi",
+   "Men … ni tavsiya qilaman",
+   "Xulosa qilib aytganda, …"
+  ],
+  "example": {
+   "task": "Your head teacher wants a report on the school library and how to improve it.",
+   "text": "Report: Our School Library\n\nIntroduction\nThe aim of this report is to describe the school library and to suggest ways to make it better. I asked thirty students in Years 7 to 9 for their opinions.\n\nThe current situation\nThe library is open every day from 9 a.m. to 2 p.m. It has about two thousand books, but most of them are more than fifteen years old. There are only two computers, and one of them does not work.\n\nWhat students think\nIt was found that most students like the quiet atmosphere. However, many of them said the library closes too early and that there are very few books in English.\n\nRecommendations\nI would recommend that the library stays open until 5 p.m. and buys more modern books, especially English readers. To sum up, these small changes would encourage more students to read."
+  }
  }
 };
 
@@ -260,6 +375,7 @@ export const B1: B1Unit[] = [
    "questions": [
     {
      "q": "What was the most popular name for baby girls in the UK in 2022?",
+     "qUz": "2022-yilda Buyuk Britaniyada qiz bolalarga eng koʻp qoʻyilgan ism qaysi edi?",
      "options": [
       "Olivia",
       "Amelia",
@@ -268,6 +384,7 @@ export const B1: B1Unit[] = [
     },
     {
      "q": "Sheela's parents moved from British India to…",
+     "qUz": "Shilaning ota-onasi Britaniya Hindistonidan qayerga koʻchib kelgan?",
      "options": [
       "West London",
       "Manchester",
@@ -276,6 +393,7 @@ export const B1: B1Unit[] = [
     },
     {
      "q": "In the episode, what does “anglicised” mean?",
+     "qUz": "Epizodda “anglicised” soʻzi nimani anglatadi?",
      "options": [
       "changed to sound English",
       "translated into Hindi",
@@ -450,6 +568,7 @@ export const B1: B1Unit[] = [
    "questions": [
     {
      "q": "About what percentage of people procrastinate so much that it affects their daily life?",
+     "qUz": "Taxminan necha foiz odamlar ishni shunchalik koʻp keyinga qoldiradiki, bu ularning kundalik hayotiga taʼsir qiladi?",
      "options": [
       "20 percent",
       "10 percent",
@@ -458,6 +577,7 @@ export const B1: B1Unit[] = [
     },
     {
      "q": "Eshaan says he works better…",
+     "qUz": "Eshaan qanday sharoitda yaxshiroq ishlashini aytadi?",
      "options": [
       "under pressure",
       "early in the morning",
@@ -466,6 +586,7 @@ export const B1: B1Unit[] = [
     },
     {
      "q": "What does “procrastination” mean?",
+     "qUz": "“Procrastination” nimani anglatadi?",
      "options": [
       "delaying things until later",
       "working very fast",
@@ -640,6 +761,7 @@ export const B1: B1Unit[] = [
    "questions": [
     {
      "q": "How long does the average American 11-to-14-year-old spend looking at a screen every day?",
+     "qUz": "11–14 yoshli oʻrtacha amerikalik har kuni ekranga qancha vaqt qaraydi?",
      "options": [
       "about nine hours",
       "about five hours",
@@ -648,6 +770,7 @@ export const B1: B1Unit[] = [
     },
     {
      "q": "The parents' WhatsApp group said: no smartphone until the age of…",
+     "qUz": "Ota-onalarning WhatsApp guruhi: necha yoshgacha smartfon yoʻq, deb kelishib oldi?",
      "options": [
       "14",
       "12",
@@ -656,6 +779,7 @@ export const B1: B1Unit[] = [
     },
     {
      "q": "…and no social media until the age of…",
+     "qUz": "…va necha yoshgacha ijtimoiy tarmoqlar yoʻq?",
      "options": [
       "16",
       "13",
@@ -830,6 +954,7 @@ export const B1: B1Unit[] = [
    "questions": [
     {
      "q": "Which country has the highest number of reported UFO sightings?",
+     "qUz": "Qaysi mamlakatda NUJ (UFO) koʻrilgani haqida eng koʻp xabar berilgan?",
      "options": [
       "the USA",
       "Canada",
@@ -838,6 +963,7 @@ export const B1: B1Unit[] = [
     },
     {
      "q": "How many UFO sightings have been reported in the USA since 1947?",
+     "qUz": "1947-yildan beri AQShda NUJ koʻrilgani haqida qancha xabar berilgan?",
      "options": [
       "over 100,000",
       "about 1,000",
@@ -846,6 +972,7 @@ export const B1: B1Unit[] = [
     },
     {
      "q": "The scientists found the mystery object was really moving at…",
+     "qUz": "Olimlar sirli obyekt aslida qanday tezlikda harakatlanganini aniqlashdi?",
      "options": [
       "40 miles an hour",
       "400 miles an hour",
@@ -1020,6 +1147,7 @@ export const B1: B1Unit[] = [
    "questions": [
     {
      "q": "What is the name of Pixar's robot who picks up rubbish on an empty Earth in 2805?",
+     "qUz": "Pixar multfilmidagi, 2805-yilda boʻm-boʻsh Yerda axlat teradigan robotning ismi nima?",
      "options": [
       "Wall-E",
       "Roz",
@@ -1028,6 +1156,7 @@ export const B1: B1Unit[] = [
     },
     {
      "q": "What does “humanoid” mean?",
+     "qUz": "“Humanoid” nimani anglatadi?",
      "options": [
       "looking and behaving like a human",
       "very small and fast",
@@ -1036,6 +1165,7 @@ export const B1: B1Unit[] = [
     },
     {
      "q": "What does “be taken aback” mean?",
+     "qUz": "“Be taken aback” nimani anglatadi?",
      "options": [
       "be surprised or shocked",
       "go back home",
@@ -1210,6 +1340,7 @@ export const B1: B1Unit[] = [
    "questions": [
     {
      "q": "What was the oldest known text printed with hand-carved wooden blocks?",
+     "qUz": "Qoʻlda oʻyilgan yogʻoch qoliplar bilan bosilgan eng qadimgi maʼlum matn qanday matn edi?",
      "options": [
       "a religious text",
       "a cooking recipe",
@@ -1218,6 +1349,7 @@ export const B1: B1Unit[] = [
     },
     {
      "q": "What happened to 3D printers after the year 2000?",
+     "qUz": "2000-yildan keyin 3D printerlarga nima boʻldi?",
      "options": [
       "they got much cheaper",
       "they were banned",
@@ -1226,6 +1358,7 @@ export const B1: B1Unit[] = [
     },
     {
      "q": "What are “prosthetics”?",
+     "qUz": "“Prosthetics” nima?",
      "options": [
       "artificial body parts",
       "printing machines",
@@ -1404,6 +1537,7 @@ export const B1: B1Unit[] = [
    "questions": [
     {
      "q": "Which items did plastic first replace?",
+     "qUz": "Plastik birinchi boʻlib qaysi buyumlarning oʻrnini egalladi?",
      "options": [
       "snooker balls",
       "shopping bags",
@@ -1412,6 +1546,7 @@ export const B1: B1Unit[] = [
     },
     {
      "q": "When was the first plastic-moulding machine used?",
+     "qUz": "Plastik quyish mashinasi birinchi marta qachon ishlatilgan?",
      "options": [
       "1872",
       "1952",
@@ -1420,6 +1555,7 @@ export const B1: B1Unit[] = [
     },
     {
      "q": "Where are microbeads found?",
+     "qUz": "Mikrozarrachalar (microbeads) qayerda uchraydi?",
      "options": [
       "in toothpaste and body scrubs",
       "in bread",
@@ -1598,6 +1734,7 @@ export const B1: B1Unit[] = [
    "questions": [
     {
      "q": "What secret ingredient in Coca-Cola does Joanna Lumley believe she discovered?",
+     "qUz": "Joanna Lamli Coca-Colaning qaysi sirli tarkibiy qismini topgan deb hisoblaydi?",
      "options": [
       "nutmeg",
       "cinnamon",
@@ -1606,6 +1743,7 @@ export const B1: B1Unit[] = [
     },
     {
      "q": "Where was Joanna Lumley travelling?",
+     "qUz": "Joanna Lamli qayerda sayohat qilayotgan edi?",
      "options": [
       "Indonesia",
       "India",
@@ -1614,6 +1752,7 @@ export const B1: B1Unit[] = [
     },
     {
      "q": "What does “spill the beans” mean?",
+     "qUz": "“Spill the beans” nimani anglatadi?",
      "options": [
       "tell people a secret",
       "cook dinner",
@@ -1792,6 +1931,7 @@ export const B1: B1Unit[] = [
    "questions": [
     {
      "q": "The ancient Romans thought Mars was the god of…",
+     "qUz": "Qadimgi rimliklar Marsni qaysi narsaning xudosi deb bilishgan?",
      "options": [
       "war",
       "love",
@@ -1800,6 +1940,7 @@ export const B1: B1Unit[] = [
     },
     {
      "q": "What gives Mars its red colour?",
+     "qUz": "Marsga qizil rangni nima beradi?",
      "options": [
       "rust",
       "sand",
@@ -1808,6 +1949,7 @@ export const B1: B1Unit[] = [
     },
     {
      "q": "What does “habitable” mean?",
+     "qUz": "“Habitable” nimani anglatadi?",
      "options": [
       "good enough to live in",
       "very hot",
@@ -1986,6 +2128,7 @@ export const B1: B1Unit[] = [
    "questions": [
     {
      "q": "According to one study, what was Venezuela's inflation rate in the 12 months to November 2018?",
+     "qUz": "Bir tadqiqotga koʻra, 2018-yil noyabrigacha boʻlgan 12 oyda Venesuelada inflyatsiya darajasi qancha boʻlgan?",
      "options": [
       "1,300,000%",
       "1,300%",
@@ -1994,6 +2137,7 @@ export const B1: B1Unit[] = [
     },
     {
      "q": "What does “inflation” mean?",
+     "qUz": "“Inflation” nimani anglatadi?",
      "options": [
       "prices increasing over time",
       "prices falling",
@@ -2002,6 +2146,7 @@ export const B1: B1Unit[] = [
     },
     {
      "q": "According to the economist, what is the most effective way to control inflation?",
+     "qUz": "Iqtisodchining fikricha, inflyatsiyani nazorat qilishning eng samarali yoʻli qaysi?",
      "options": [
       "slowing down demand (higher interest rates)",
       "printing more money",
@@ -2180,6 +2325,7 @@ export const B1: B1Unit[] = [
    "questions": [
     {
      "q": "How much of the average person's life is spent asleep?",
+     "qUz": "Oʻrtacha odam hayotining qancha qismini uyquda oʻtkazadi?",
      "options": [
       "about a third",
       "about a half",
@@ -2188,6 +2334,7 @@ export const B1: B1Unit[] = [
     },
     {
      "q": "What does “sleep on it” mean?",
+     "qUz": "“Sleep on it” nimani anglatadi?",
      "options": [
       "wait before you make a decision",
       "sleep on the floor",
@@ -2196,6 +2343,7 @@ export const B1: B1Unit[] = [
     },
     {
      "q": "What does “sleep deprivation” mean?",
+     "qUz": "“Sleep deprivation” nimani anglatadi?",
      "options": [
       "not getting enough sleep",
       "sleeping too much",
@@ -2374,6 +2522,7 @@ export const B1: B1Unit[] = [
    "questions": [
     {
      "q": "The first electronic message was sent in 1844. What was this new form of communication called?",
+     "qUz": "Birinchi elektron xabar 1844-yilda yuborilgan. Bu yangi aloqa turi qanday atalgan?",
      "options": [
       "Morse code",
       "semaphore",
@@ -2382,6 +2531,7 @@ export const B1: B1Unit[] = [
     },
     {
      "q": "What does “behemoth” mean?",
+     "qUz": "“Behemoth” nimani anglatadi?",
      "options": [
       "an extremely large and powerful company",
       "a small new app",
@@ -2390,6 +2540,7 @@ export const B1: B1Unit[] = [
     },
     {
      "q": "What does “novelty” mean?",
+     "qUz": "“Novelty” nimani anglatadi?",
      "options": [
       "something new, unusual and exciting",
       "a long book",
@@ -2564,6 +2715,7 @@ export const B1: B1Unit[] = [
    "questions": [
     {
      "q": "What percentage of the world's population lives on an island?",
+     "qUz": "Dunyo aholisining necha foizi orollarda yashaydi?",
      "options": [
       "11 percent",
       "15 percent",
@@ -2572,6 +2724,7 @@ export const B1: B1Unit[] = [
     },
     {
      "q": "How many people is that?",
+     "qUz": "Bu qancha odam degani?",
      "options": [
       "over 730 million",
       "about 73 million",
@@ -2580,6 +2733,7 @@ export const B1: B1Unit[] = [
     },
     {
      "q": "Which islands are mentioned as looking like paradise?",
+     "qUz": "Qaysi orollar jannatga oʻxshaydi deb aytiladi?",
      "options": [
       "Fiji, Tonga and Tahiti",
       "Malta and Cyprus",
@@ -2758,6 +2912,7 @@ export const B1: B1Unit[] = [
    "questions": [
     {
      "q": "Which of these is NOT a language you can learn on Duolingo?",
+     "qUz": "Quyidagilardan qaysi biri Duolingoda oʻrganib boʻlmaydigan til?",
      "options": [
       "Elvish",
       "Latin",
@@ -2766,6 +2921,7 @@ export const B1: B1Unit[] = [
     },
     {
      "q": "In the study, the app learners improved more in…",
+     "qUz": "Tadqiqotda ilova orqali oʻrganganlar qaysi sohada koʻproq oʻsishdi?",
      "options": [
       "written grammar tests",
       "listening tests",
@@ -2774,6 +2930,7 @@ export const B1: B1Unit[] = [
     },
     {
      "q": "Klingon is a language from which TV series?",
+     "qUz": "Klingon tili qaysi teleserialdan olingan?",
      "options": [
       "Star Trek",
       "Star Wars",
@@ -2952,6 +3109,7 @@ export const B1: B1Unit[] = [
    "questions": [
     {
      "q": "How many close friends do we need for our mental wellbeing, according to Oxford research?",
+     "qUz": "Oksford tadqiqotiga koʻra, ruhiy salomatligimiz uchun nechta yaqin doʻst kerak?",
      "options": [
       "five",
       "ten",
@@ -2960,6 +3118,7 @@ export const B1: B1Unit[] = [
     },
     {
      "q": "What is the title of Max's book?",
+     "qUz": "Maksning kitobi qanday nomlanadi?",
      "options": [
       "Billy No-Mates",
       "Best Friends Forever",
@@ -2968,6 +3127,7 @@ export const B1: B1Unit[] = [
     },
     {
      "q": "Where does Max think men should meet people?",
+     "qUz": "Maksning fikricha, erkaklar odamlar bilan qayerda tanishishi kerak?",
      "options": [
       "in ‘third spaces’ like sports clubs",
       "only online",
@@ -3146,6 +3306,7 @@ export const B1: B1Unit[] = [
    "questions": [
     {
      "q": "How long would it take to drive to the Sun at 100 km an hour?",
+     "qUz": "Soatiga 100 km tezlikda Quyoshgacha mashinada borish qancha vaqt oladi?",
      "options": [
       "about 170 years",
       "about 70 years",
@@ -3154,6 +3315,7 @@ export const B1: B1Unit[] = [
     },
     {
      "q": "What is the name of the planet the scientists are studying?",
+     "qUz": "Olimlar oʻrganayotgan sayyora qanday nomlanadi?",
      "options": [
       "TRAPPIST-1e",
       "Kepler-22",
@@ -3162,6 +3324,7 @@ export const B1: B1Unit[] = [
     },
     {
      "q": "What does “rule out” mean?",
+     "qUz": "“Rule out” nimani anglatadi?",
      "options": [
       "decide that something is not possible",
       "draw a line",
@@ -3340,6 +3503,7 @@ export const B1: B1Unit[] = [
    "questions": [
     {
      "q": "Which part of the brain is best known for processing fear?",
+     "qUz": "Miyaning qaysi qismi qoʻrquvni qayta ishlashi bilan mashhur?",
      "options": [
       "the amygdala",
       "the brain stem",
@@ -3348,6 +3512,7 @@ export const B1: B1Unit[] = [
     },
     {
      "q": "In 2014, Japanese scientists studied the brain of which football star?",
+     "qUz": "2014-yilda yapon olimlari qaysi futbol yulduzining miyasini oʻrganishgan?",
      "options": [
       "Neymar",
       "Messi",
@@ -3356,6 +3521,7 @@ export const B1: B1Unit[] = [
     },
     {
      "q": "What did they find about his brain when he moved his feet?",
+     "qUz": "U oyoqlarini qimirlatganda olimlar uning miyasi haqida nimani aniqlashdi?",
      "options": [
       "it was much less active than other players'",
       "it was much more active",
@@ -3534,6 +3700,7 @@ export const B1: B1Unit[] = [
    "questions": [
     {
      "q": "What is suet (used in British dumplings) made from?",
+     "qUz": "Suet (Britaniya chuchvaralarida ishlatiladi) nimadan tayyorlanadi?",
      "options": [
       "animal fat",
       "wheat",
@@ -3542,6 +3709,7 @@ export const B1: B1Unit[] = [
     },
     {
      "q": "What are dumplings called in Nepal?",
+     "qUz": "Nepalda chuchvara nima deb ataladi?",
      "options": [
       "momos",
       "gyoza",
@@ -3550,6 +3718,7 @@ export const B1: B1Unit[] = [
     },
     {
      "q": "What does “comfort food” mean?",
+     "qUz": "“Comfort food” nimani anglatadi?",
      "options": [
       "food that makes you happy or reminds you of home",
       "very healthy food",

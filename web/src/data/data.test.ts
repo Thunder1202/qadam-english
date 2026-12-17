@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { findDemoUser, DEMO_USERS } from "./demo";
 import { LEVELS } from "./levels";
-import { B1 } from "./b1";
+import { B1, WRITING_TYPES } from "./b1";
 
 describe("demo users", () => {
   it("finds the supervisor code case-insensitively, ignoring spaces", () =>
@@ -26,6 +26,25 @@ describe("levels and B1 content", () => {
       expect(u.writing?.promptUz.length).toBeGreaterThan(20);
       expect(u.listen?.mp3, `unit ${u.n} audio`).toMatch(/^https:\/\/downloads\.bbc\.co\.uk\/.+\.mp3$/);
       expect(u.listen?.mp3).not.toContain("/null");
+    }
+  });
+  it("every writing type has its plan in Uzbek, phrase meanings and an example answer of 100+ words", () => {
+    for (const [k, T] of Object.entries(WRITING_TYPES)) {
+      expect(T.planUz, k).toHaveLength(T.plan.length);
+      expect(T.phrasesUz, k).toHaveLength(T.phrases.length);
+      expect(T.example.text.split(/\s+/).length, k).toBeGreaterThanOrEqual(100);
+      expect(T.example.task.length, k).toBeGreaterThan(10);
+      expect([...T.planUz, ...T.phrasesUz].filter(s => /[og]'/i.test(s)), k).toEqual([]);
+    }
+  });
+  it("writing examples are on other topics than the units' tasks", () => {
+    const tasks = B1.map(u => u.writing!.prompt);
+    for (const T of Object.values(WRITING_TYPES)) expect(tasks).not.toContain(T.example.task);
+  });
+  it("every B1 listening question has an Uzbek translation", () => {
+    for (const u of B1) for (const q of u.listen!.questions) {
+      expect(q.qUz, `unit ${u.n}: ${q.q}`).toBeTruthy();
+      expect(q.qUz!).not.toMatch(/[og]'/i);
     }
   });
   it("no plain apostrophe inside Uzbek oʻ/gʻ", () => {

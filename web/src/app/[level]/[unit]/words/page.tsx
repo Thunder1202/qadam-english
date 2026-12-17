@@ -5,6 +5,8 @@ import { use, useEffect, useMemo, useState } from "react";
 import { Shell } from "@/components/Shell";
 import { UnitGate } from "@/components/units/UnitGate";
 import { TypedBox } from "@/components/TypedBox";
+import { Say } from "@/components/Say";
+import { isVerbWord, verbParts } from "@/lib/wordInfo";
 import { UNITS } from "@/data/content";
 import { IRREGULAR_PAST } from "@/data/verbs";
 import { isRight } from "@/lib/check";
@@ -13,7 +15,7 @@ import { withStep } from "@/lib/progress";
 import { checkSentence, wordForms, MIN_WORDS } from "@/lib/sentence";
 import { emptyWords, type WordsRecord } from "@/lib/steps";
 import { emptyStats, type TypingStats } from "@/lib/typing";
-import { buildWordQuiz, sentenceWords, SENTENCES, WORDS_PASS, type WordQ } from "@/lib/wordsQuiz";
+import { buildWordQuiz, pastAnswers, sentenceWords, SENTENCES, WORDS_PASS, type WordQ } from "@/lib/wordsQuiz";
 import type { Word } from "@/data/content-types";
 
 const REASON: Record<string, [string, string]> = {
@@ -28,8 +30,9 @@ function Quiz({ qs, onDone }: { qs: WordQ[]; onDone: (score: number, missed: str
   const [text, setText] = useState("");
   const [missed, setMissed] = useState<string[]>([]);
   const q = qs[i];
-  const ok = given != null && (q.kind === "meaning" ? given === q.word.uz : isRight(given, [q.word.en]));
-  function give(g: string) { if (given != null) return; setGiven(g); const right = q.kind === "meaning" ? g === q.word.uz : isRight(g, [q.word.en]); if (!right) setMissed(m => [...m, q.word.en]); }
+  const isOk = (g: string) => (q.kind === "meaning" ? g === q.word.uz : q.kind === "past" ? isRight(g, pastAnswers(q.word)) : isRight(g, [q.word.en]));
+  const ok = given != null && isOk(given);
+  function give(g: string) { if (given != null) return; setGiven(g); if (!isOk(g)) setMissed(m => [...m, q.word.en]); }
   function next() {
     if (i === qs.length - 1) { onDone(qs.length - missed.length, missed); return; }
     setI(i + 1); setGiven(null); setText("");
@@ -45,16 +48,22 @@ function Quiz({ qs, onDone }: { qs: WordQ[]; onDone: (score: number, missed: str
           <button key={o} type="button" className={`opt ${given != null && o === q.word.uz ? "ok" : given === o ? "bad" : ""}`} disabled={given != null} onClick={() => give(o)} lang="uz" style={{ fontSize: 17 }}>{o}</button>)}
         </div>
       </> : <>
-        <p className="instr">Write the English word. <span className="uzt">Inglizcha soʻzni yozing.</span></p>
-        <div className="prompt" lang="uz">{q.word.uz}</div>
+        {q.kind === "past" ? <>
+          <p className="instr">Write the past simple (V2). <span className="uzt">Oʻtgan zamon shaklini (V2) yozing.</span></p>
+          <div className="prompt">{q.word.en} <small className="uzt" lang="uz" style={{ display: "block", fontSize: 16 }}>{q.word.uz}</small></div>
+        </> : <>
+          <p className="instr">Write the English word. <span className="uzt">Inglizcha soʻzni yozing.</span></p>
+          <div className="prompt" lang="uz">{q.word.uz}</div>
+        </>}
         <form onSubmit={e => { e.preventDefault(); if (text.trim()) give(text); }}>
-          <input className={`ans ${given != null ? (ok ? "ok" : "bad") : ""}`} aria-label="Your answer: the English word" autoComplete="off" autoCapitalize="off" spellCheck={false} value={text} disabled={given != null} onChange={e => setText(e.target.value)} autoFocus />
+          <input className={`ans ${given != null ? (ok ? "ok" : "bad") : ""}`} aria-label={q.kind === "past" ? "Your answer: the past simple" : "Your answer: the English word"} autoComplete="off" autoCapitalize="off" spellCheck={false} value={text} disabled={given != null} onChange={e => setText(e.target.value)} autoFocus />
           {given == null && <div className="qbtns"><button className="btn" type="submit" disabled={!text.trim()}>Check · Tekshirish</button></div>}
         </form>
       </>}
       {given != null && <div className={`fb ${ok ? "ok" : "bad"}`} role="status" style={ok ? undefined : { background: "var(--surface-2)" }}>
         <h4>{ok ? "Right!" : "Not this time"}</h4>
-        {!ok && <div className="line"><span>Right answer</span><span className="right">{q.kind === "meaning" ? q.word.uz : q.word.en}</span></div>}
+        {!ok && <div className="line"><span>Right answer</span><span className="right">{q.kind === "meaning" ? q.word.uz : q.kind === "past" ? pastAnswers(q.word).join(" / ") : q.word.en}</span></div>}
+        {q.kind === "past" && <div className="line"><span>All forms</span><span>{verbParts(q.word.en).join(" · ")}</span></div>}
         <div className="line"><span>Example</span><span><i>{q.word.ex}</i></span></div>
       </div>}
       {given != null && <div className="qbtns"><button className="btn" type="button" onClick={next} autoFocus data-main-action>{i === qs.length - 1 ? "See my score" : "Next →"}</button></div>}
@@ -121,8 +130,13 @@ function Words({ n }: { n: number }) {
 
       {stage === "cards" && <>
         <div className="panel">
-          <p className="muted" style={{ marginTop: 0 }}>Read every word and its example. Say each one out loud. · Har bir soʻzni oʻqing va ovoz chiqarib ayting.</p>
-          <div className="wordgrid">{words.map(w => <div className="wcard" key={w.en}><b>{w.en}</b><span lang="uz">{w.uz}</span><i>{w.ex}</i></div>)}</div>
+          <p className="muted" style={{ marginTop: 0 }}>Read every word and its example. Tap 🔊 to hear it, then say it out loud. Verbs show their three forms (V1 · V2 · V3). · Har bir soʻzni oʻqing, 🔊 ni bosib tinglang va ovoz chiqarib ayting. Feʼllarning uchta shakli berilgan.</p>
+          <div className="wordgrid">{words.map(w => <div className="wcard" key={w.en}>
+            <div className="wtop"><b>{w.en}</b><Say text={w.en} /></div>
+            {isVerbWord(w) && <small className="vforms" aria-label="Verb forms">{verbParts(w.en).join(" · ")}</small>}
+            <span lang="uz">{w.uz}</span>
+            <div className="wex"><i>{w.ex}</i><Say text={w.ex} label={`Listen to the example: ${w.ex}`} /></div>
+          </div>)}</div>
         </div>
         <div className="qbtns"><button className="btn" type="button" onClick={() => { setRec({ ...rec, rounds: [...rec.rounds, { score: 0, at: Date.now(), missed: [], left: true }] }); setStage("quiz"); }} data-main-action>Iʼm ready: start the quiz</button></div>
       </>}

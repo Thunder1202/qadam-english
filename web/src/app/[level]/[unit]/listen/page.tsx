@@ -20,6 +20,9 @@ function Listen({ n }: { n: number }) {
   const recRef = useRef(rec); recRef.current = rec;
   const last = useRef<number | null>(null);
   const [audioErr, setAudioErr] = useState(false);
+  const audio = useRef<HTMLAudioElement>(null);
+  const [rate, setRate] = useState(1);
+  const [heard, setHeard] = useState<string[]>([]);
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [checked, setChecked] = useState(false);
   const order = useMemo(() => v.questions.map((q, i) => q.options.map((o, k) => ({ o, k })).sort((a, b) => ((a.o.length * 7 + i) % 5) - ((b.o.length * 7 + i) % 5))), [v]);
@@ -53,11 +56,16 @@ function Listen({ n }: { n: number }) {
       <div className="pr-top"><div><h1>Listening · Tinglash</h1><p>BBC 6 Minute English: “{v.title}”. Listen to at least {NEED_PCT}%, then answer. All answers must be right.</p></div></div>
       <div className="panel" style={{ marginBottom: 18 }}>
         {v.mp3 && !audioErr ? <>
-          <audio controls preload="metadata" src={v.mp3} style={{ width: "100%" }}
+          <audio ref={audio} controls preload="metadata" src={v.mp3} style={{ width: "100%" }}
             onPlay={() => setRec({ ...recRef.current, plays: recRef.current.plays + 1 })}
             onSeeking={() => { last.current = null; }}
             onTimeUpdate={e => onTime(e.currentTarget.currentTime, e.currentTarget.duration || 0)}
             onError={() => setAudioErr(true)} />
+          <div className="speed" role="group" aria-label="Playback speed">
+            <span className="muted">Speed · Tezlik:</span>
+            {[0.75, 1, 1.25].map(s => <button key={s} type="button" className={`btn small ${rate === s ? "" : "ghost"}`} aria-pressed={rate === s}
+              onClick={() => { setRate(s); if (audio.current) audio.current.playbackRate = s; }}>{s}×</button>)}
+          </div>
           <div className="bar" style={{ margin: "14px 0 6px", height: 10 }}><i style={{ width: `${rec.pct}%` }} /></div>
           <p className="muted" style={{ margin: 0, fontSize: 14.5 }} aria-live="polite">Listened: {Math.round(rec.pct)}% · the questions open at {NEED_PCT}%. Skipping ahead doesnʼt count. · Oldinga oʻtkazish hisoblanmaydi.</p>
         </> : <>
@@ -69,8 +77,10 @@ function Listen({ n }: { n: number }) {
       </div>
 
       <div className="panel" style={{ marginBottom: 18 }}>
-        <h3 style={{ marginBottom: 10 }}>Words from the episode · Epizoddagi soʻzlar</h3>
-        <div className="chips">{v.words.map(w => <span className="chip" key={w.en}>{w.en}<small lang="uz">{w.uz}</small></span>)}</div>
+        <h3 style={{ marginBottom: 6 }}>Words from the episode · Epizoddagi soʻzlar</h3>
+        <p className="muted" style={{ margin: 0, fontSize: 14.5 }}>Learn them before you listen. Tap a word when you hear it: {heard.length}/{v.words.length} heard. · Soʻzni eshitganingizda ustiga bosing.</p>
+        <div className="chips">{v.words.map(w => { const on = heard.includes(w.en); return <button type="button" className={`chip ${on ? "heard" : ""}`} key={w.en} aria-pressed={on}
+          onClick={() => setHeard(on ? heard.filter(x => x !== w.en) : [...heard, w.en])}>{on ? "✓ " : ""}{w.en}<small lang="uz">{w.uz}</small></button>; })}</div>
       </div>
 
       <div className="qcard">
@@ -78,7 +88,7 @@ function Listen({ n }: { n: number }) {
         {!open ? <p className="muted">Locked: Listen to {NEED_PCT}% first. Youʼre at {Math.round(rec.pct)}%. · Avval {NEED_PCT}% tinglang.</p> : <>
           {v.questions.map((q, i) => (
             <fieldset key={i} style={{ border: 0, padding: 0, margin: "0 0 18px" }}>
-              <legend style={{ fontWeight: 700, fontSize: 17.5, marginBottom: 8 }}>{i + 1}. {q.q}</legend>
+              <legend style={{ fontWeight: 700, fontSize: 17.5, marginBottom: 8 }}>{i + 1}. {q.q}{q.qUz && <span className="uzt" lang="uz" style={{ display: "block", fontWeight: 500, fontSize: 14.5, marginTop: 3 }}>{q.qUz}</span>}</legend>
               <div className="opts" style={{ gridTemplateColumns: "1fr" }}>{order[i].map(({ o }) => {
                 const st = answers[i] === o ? "pick" : ""; // after Check only the count is shown, never which answers were right
                 return <button type="button" key={o} className={`opt ${st}`} style={{ fontSize: 17, textAlign: "left" }} aria-pressed={answers[i] === o} disabled={checked} onClick={() => setAnswers({ ...answers, [i]: o })}>{o}</button>;

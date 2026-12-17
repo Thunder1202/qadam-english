@@ -32,7 +32,7 @@ export function checkSentence(sentence: string, word: { base: string; forms: str
 
 const CONS = /[^aeiou]y$/;
 const PARTICLES = new Set(["off", "on", "up", "over", "out", "in", "away", "back", "down", "after", "of", "own", "it", "to", "for", "with", "about", "into", "around"]);
-const DOUBLE_2SYL = new Set(["begin", "forget", "prefer", "regret", "admit", "commit", "occur", "refer", "control", "permit", "upset", "submit", "omit"]);
+const DOUBLE_2SYL = new Set(["begin", "forget", "prefer", "regret", "admit", "commit", "occur", "refer", "control", "permit", "upset", "submit", "omit", "transmit", "deter", "fulfil", "compel", "propel", "expel", "rebel", "patrol", "equip", "acquit"]);
 const SPECIAL: Record<string, string[]> = {
   be: ["be", "is", "am", "are", "was", "were", "been", "being"],
   have: ["have", "has", "had", "having"],
@@ -43,14 +43,20 @@ const SPECIAL: Record<string, string[]> = {
 function doubled(w: string): string {
   const oneSyl = (w.match(/[aeiou]+/g) ?? []).length === 1;
   if ((oneSyl || DOUBLE_2SYL.has(w)) && /[^aeiou][aeiou][bcdfgklmnprstvz]$/.test(w)) return w + w[w.length - 1];
+  if (/([^aeiou][aeiou]|ue)l$/.test(w)) return w + "l"; // British English: travel → travelled, fuel → fuelled
   return w;
+}
+
+/** The -ed form of a regular verb: stopped, studied, moved, visited. */
+export function regularPast(w: string): string {
+  return CONS.test(w) ? w.slice(0, -1) + "ied" : w.endsWith("e") ? w + "d" : doubled(w) + "ed";
 }
 
 function verbForms(w: string, irregular: Record<string, string[]>): string[] {
   if (SPECIAL[w]) return SPECIAL[w];
   const d = doubled(w);
   const third = CONS.test(w) ? w.slice(0, -1) + "ies" : /(s|sh|ch|x|z|o)$/.test(w) ? w + "es" : w + "s";
-  const past = irregular[w] ?? [CONS.test(w) ? w.slice(0, -1) + "ied" : w.endsWith("e") ? w + "d" : d + "ed"];
+  const past = irregular[w] ?? [regularPast(w)];
   const ing = w.endsWith("ie") ? w.slice(0, -2) + "ying" : w.endsWith("e") && !w.endsWith("ee") ? w.slice(0, -1) + "ing" : d + "ing";
   const single = /[^s]s$/.test(w) ? [w.slice(0, -1)] : []; // materials → material
   return [w, third, ...past, ing, ...single];
