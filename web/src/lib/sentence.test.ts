@@ -44,9 +44,22 @@ describe("word forms the review found missing", () => {
 });
 
 describe("every unit example sentence passes its own word check", () => {
-  it("units 1–6", () => {
-    const bad = B1.slice(0, 6).flatMap(u => u.words!).filter(w =>
+  it("units 1–12", () => {
+    const bad = B1.slice(0, 12).flatMap(u => u.words!).filter(w =>
       checkSentence(w.ex, { base: w.en, forms: wordForms(w.en, IRREGULAR_PAST) }, []).reasons.includes("missingWord")).map(w => `${w.en}: ${w.ex}`);
     expect(bad).toEqual([]);
+  });
+});
+
+describe("more phrase shapes (units 7–12)", () => {
+  const ok = (s: string, w: string) => checkSentence(s, { base: w, forms: wordForms(w, IRREGULAR_PAST) }, []).ok;
+  it("someone's stands for my / his / their / Ali's", () => {
+    expect(ok("Don't talk about people behind their back", "behind someone's back")).toBe(true);
+    expect(ok("They laughed at Ali behind Ali's back yesterday", "behind someone's back")).toBe(true);
+    expect(ok("My friend was standing behind the door", "behind someone's back")).toBe(false);
+  });
+  it("two verbs joined by and both change: tossed and turned", () => {
+    expect(ok("I tossed and turned all night long", "toss and turn")).toBe(true);
+    expect(ok("He is tossing and turning in his bed", "toss and turn")).toBe(true);
   });
 });

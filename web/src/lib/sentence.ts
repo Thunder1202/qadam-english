@@ -10,7 +10,8 @@ const DET = new Set(["a", "an", "the", "my", "your", "his", "her", "their", "our
 
 /** True when the normalized sentence contains the phrase: "someone" stands for 1–3 words, a/the/my… for 0–2 words. */
 function hasPhrase(s: string, phrase: string): boolean {
-  const toks = normalize(phrase).split(" ").filter(Boolean);
+  // "someone's" / "one's" are placeholders for my, their, Ali's…: keep them as one word (normalize would read 's as "is")
+  const toks = normalize(phrase.replace(/\b(someone|somebody|one)['’ʼ]s\b/gi, "$1s")).split(" ").filter(Boolean);
   if (!toks.length) return false;
   if (toks.length === 2 && PARTICLES.has(toks[1]) && new RegExp(" " + esc(toks[0]) + " (?:\\S+ ){1,4}" + esc(toks[1]) + " ").test(" " + s + " ")) return true; // made the story up
   const body = toks.map(p => (WILD.has(p) ? "(?:\\S+ ){1,3}" : DET.has(p) ? "(?:\\S+ ){0,2}" : esc(p) + " ")).join("");
@@ -57,6 +58,10 @@ function verbForms(w: string, irregular: Record<string, string[]>): string[] {
 export function wordForms(phrase: string, irregular: Record<string, string[]> = {}): string[] {
   const words = phrase.trim().toLowerCase().split(/\s+/);
   const [first, ...rest] = words;
+  if (rest.length === 2 && rest[0] === "and") { // toss and turn → tossed and turned
+    const b = verbForms(rest[1], irregular);
+    return Array.from(new Set(verbForms(first, irregular).flatMap(fa => b.map(fb => `${fa} and ${fb}`))));
+  }
   const tails = [rest.join(" ")];
   const last = rest[rest.length - 1];
   if (last && !PARTICLES.has(last)) tails.push([...rest.slice(0, -1), /[^s]s$/.test(last) ? last.slice(0, -1) : last + "s"].join(" "));
