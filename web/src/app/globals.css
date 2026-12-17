@@ -539,3 +539,8 @@ button.w:hover,button.w:focus-visible{background:var(--firuza-bg)}
 .fb .line{grid-template-columns:120px minmax(0,1fr)}
 @media (max-width:600px){.fb .line{grid-template-columns:1fr;gap:2px}.counters{grid-template-columns:repeat(3,1fr)}.counters .cnt:last-child{grid-column:1/-1}.opts{grid-template-columns:1fr}}
 .fb,[data-main-action]{scroll-margin-bottom:calc(110px + env(safe-area-inset-bottom));scroll-margin-top:calc(var(--banner) + 16px)}
+.wordgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.wcard{display:flex;flex-direction:column;gap:3px;padding:14px 16px;border-radius:14px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line)}
+.wcard b{font-family:var(--display);font-size:20px;font-variation-settings:"wdth" 88}
+.wcard span{color:var(--firuza);font-weight:600;font-size:15px}
+.wcard i{color:var(--ink-2);font-size:14px;line-height:1.4}
