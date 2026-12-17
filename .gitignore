@@ -6,3 +6,6 @@ bot/bot.log
 
 # the whole bot stays on this PC only (token, codes, nephews data)
 bot/
+
+# scratch workspace for build plans
+.superpowers/
