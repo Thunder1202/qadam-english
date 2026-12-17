@@ -6,7 +6,7 @@ import { emptyProgress, type Progress } from "./progress";
 import type { DemoUser } from "@/data/demo";
 
 /** Re-render when the store changes (this tab or another). */
-function useStoreTick(): number {
+export function useStoreTick(): number {
   const [n, setN] = useState(0);
   useEffect(() => {
     const f = () => setN(x => x + 1);
