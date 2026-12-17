@@ -67,7 +67,7 @@ export interface Lesson {
 export interface Attempt {
   qid: string;
   tries: string[];       // what the student gave each time
-  result: "first" | "second" | "shown";
+  result: "first" | "second" | "shown" | "pending"; // pending = one wrong try so far
   practiceOnly: boolean; // a returning question: never changes the score
   at: number;
 }
