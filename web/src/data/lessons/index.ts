@@ -11,6 +11,9 @@ import { lesson as futureForms } from "./future-forms";
 import { lesson as comparatives } from "./comparatives";
 import { lesson as modalVerbs } from "./modal-verbs";
 import { lesson as articles } from "./articles";
+import { lesson as quantifiers } from "./quantifiers";
+import { lesson as usedTo } from "./used-to";
+import { lesson as firstConditional } from "./first-conditional";
 
 /** Every question gets its lesson's title as its topic, so reviews can report results by topic. */
 function withTopics(l: Lesson): Lesson {
@@ -18,5 +21,5 @@ function withTopics(l: Lesson): Lesson {
 }
 
 /** B1 lessons, index = unit - 1. */
-export const LESSONS: Lesson[] = [toBe, presentSimple, presentContinuous, simpleVsContinuous, pastSimple, pastContinuous, presentPerfect, perfectVsPast, futureForms, comparatives, modalVerbs, articles].map(withTopics);
+export const LESSONS: Lesson[] = [toBe, presentSimple, presentContinuous, simpleVsContinuous, pastSimple, pastContinuous, presentPerfect, perfectVsPast, futureForms, comparatives, modalVerbs, articles, quantifiers, usedTo, firstConditional].map(withTopics);
 export const lessonForUnit = (unit: number): Lesson | undefined => LESSONS[unit - 1];
