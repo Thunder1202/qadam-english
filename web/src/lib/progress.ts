@@ -1,14 +1,19 @@
 /* Progress and the strict order: a unit opens only when every step of the unit before is passed;
-   review tests come after units 3 and 6 and lock the next unit the same way; the 1–6 checkpoint
-   opens after review test 2. A pass is never undone by a later, worse retry. */
+   review tests come after units 3, 6, 9 and 12 and lock the next unit the same way; a checkpoint
+   comes after units 6 (units 1–6) and 12 (units 7–12), after that block's last review test, and
+   locks the next unit too. A pass is never undone by a later, worse retry. */
 
 export type StepId = "grammar" | "words" | "listen" | "writing";
 export const STEPS: StepId[] = ["grammar", "words", "listen", "writing"]; // Grammar first: the other steps use it
 export const STEP_NAME: Record<StepId, string> = { grammar: "Grammar", words: "Words", listen: "Listening", writing: "Writing" };
 export const STEP_NAME_UZ: Record<StepId, string> = { grammar: "Grammatika", words: "Soʻzlar", listen: "Tinglash", writing: "Yozish" };
 
-export const OPEN_UNITS = 6;
-export const REVIEW_AFTER = [3, 6]; // review test n comes after unit REVIEW_AFTER[n-1]
+export const OPEN_UNITS = 12;
+export const REVIEW_AFTER = [3, 6, 9, 12]; // review test n comes after unit REVIEW_AFTER[n-1]
+export const CHECKPOINT_AFTER = [6, 12];   // checkpoint n comes after unit CHECKPOINT_AFTER[n-1] (and its review test)
+/** The units a checkpoint covers: 1 → 1–6, 2 → 7–12. */
+export const checkpointUnits = (n: number) => Array.from({ length: 6 }, (_, i) => (n - 1) * 6 + i + 1);
+export const checkpointName = (n: number) => { const u = checkpointUnits(n); return `Units ${u[0]}–${u[5]} checkpoint`; };
 
 export interface StepResult {
   passed: boolean;
@@ -24,7 +29,8 @@ export interface StepResult {
 export interface Progress {
   units: Record<number, Partial<Record<StepId, StepResult>>>;
   reviews: Record<number, StepResult>;
-  checkpoint?: StepResult;
+  checkpoint?: StepResult;   // checkpoint 1 (units 1–6); kept under this name for progress saved before checkpoint 2
+  checkpoint2?: StepResult;  // checkpoint 2 (units 7–12)
 }
 
 export type Lock = { en: string; uz: string } | null;
@@ -45,8 +51,11 @@ export function withReview(p: Progress, n: number, r: StepResult): Progress {
   return { ...p, reviews: { ...p.reviews, [n]: passed(old) && !r.passed ? { ...old, tries: r.tries } : r } };
 }
 
-export function withCheckpoint(p: Progress, r: StepResult): Progress {
-  return { ...p, checkpoint: passed(p.checkpoint) && !r.passed ? { ...p.checkpoint!, tries: r.tries } : r };
+export const checkpointResult = (p: Progress, n: number): StepResult | undefined => (n === 1 ? p.checkpoint : n === 2 ? p.checkpoint2 : undefined);
+
+export function withCheckpoint(p: Progress, r: StepResult, n = 1): Progress {
+  const old = checkpointResult(p, n);
+  return { ...p, [n === 1 ? "checkpoint" : "checkpoint2"]: passed(old) && !r.passed ? { ...old!, tries: r.tries } : r };
 }
 
 export function unitDone(p: Progress, n: number): boolean {
@@ -61,6 +70,11 @@ export function unitLock(p: Progress, n: number): Lock {
   if (missing) return { en: `Finish ${STEP_NAME[missing]} in Unit ${prev} first`, uz: `Avval ${prev}-unitdagi ${STEP_NAME[missing]} ni tugating` };
   const r = REVIEW_AFTER.indexOf(prev);
   if (r >= 0 && !passed(p.reviews[r + 1])) return { en: `Pass Review test ${r + 1} first`, uz: `Avval ${r + 1}-takrorlash testidan oʻting` };
+  const c = CHECKPOINT_AFTER.indexOf(prev);
+  if (c >= 0 && !passed(checkpointResult(p, c + 1))) {
+    const u = checkpointUnits(c + 1);
+    return { en: `Pass the ${checkpointName(c + 1)} first`, uz: `Avval ${u[0]}–${u[5]}-unitlar yakuniy tekshiruvidan oʻting` };
+  }
   return null;
 }
 
@@ -71,11 +85,12 @@ export function reviewLock(p: Progress, n: number): Lock {
   return null;
 }
 
-export function checkpointLock(p: Progress): Lock {
-  return passed(p.reviews[2]) ? null : { en: "Pass Review test 2 first", uz: "Avval 2-takrorlash testidan oʻting" };
+export function checkpointLock(p: Progress, n = 1): Lock {
+  const review = REVIEW_AFTER.indexOf(CHECKPOINT_AFTER[n - 1]) + 1;
+  return passed(p.reviews[review]) ? null : { en: `Pass Review test ${review} first`, uz: `Avval ${review}-takrorlash testidan oʻting` };
 }
 
-export type Todo = { kind: "step"; unit: number; step: StepId } | { kind: "review"; n: number } | { kind: "checkpoint" } | { kind: "done" };
+export type Todo = { kind: "step"; unit: number; step: StepId } | { kind: "review"; n: number } | { kind: "checkpoint"; n: number } | { kind: "done" };
 
 /** The next thing to do, in the strict order. */
 export function nextTodo(p: Progress): Todo {
@@ -84,6 +99,8 @@ export function nextTodo(p: Progress): Todo {
     if (s) return { kind: "step", unit: u, step: s };
     const r = REVIEW_AFTER.indexOf(u);
     if (r >= 0 && !passed(p.reviews[r + 1])) return { kind: "review", n: r + 1 };
+    const c = CHECKPOINT_AFTER.indexOf(u);
+    if (c >= 0 && !passed(checkpointResult(p, c + 1))) return { kind: "checkpoint", n: c + 1 };
   }
-  return passed(p.checkpoint) ? { kind: "done" } : { kind: "checkpoint" };
+  return { kind: "done" };
 }

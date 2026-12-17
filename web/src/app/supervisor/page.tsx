@@ -13,7 +13,7 @@ import { LESSONS } from "@/data/lessons";
 import { VERBS } from "@/data/verbs";
 import { store } from "@/lib/store";
 import { useStoreTick, useUser } from "@/lib/hooks";
-import { emptyProgress, unitDone, STEPS, STEP_NAME, OPEN_UNITS, type Progress, type StepId, type StepResult } from "@/lib/progress";
+import { emptyProgress, unitDone, STEPS, STEP_NAME, OPEN_UNITS, type Progress, type StepId, type StepResult, REVIEW_AFTER, CHECKPOINT_AFTER, checkpointName, checkpointResult } from "@/lib/progress";
 import { emptyListen, emptyWords, emptyWriting, type ListenRecord, type WordsRecord, type WritingRecord } from "@/lib/steps";
 import { typingReport } from "@/lib/typing";
 import { usedUnitWords } from "@/lib/writing";
@@ -32,7 +32,8 @@ function readStudent(code: string) {
   });
   return {
     progress: g<Progress>("progress", emptyProgress()), units,
-    reviews: [1, 2].map(n => g<ReviewRecord | null>(`review-${n}`, null)), checkpoint: g<ReviewRecord | null>("checkpoint", null),
+    reviews: REVIEW_AFTER.map((_, i) => g<ReviewRecord | null>(`review-${i + 1}`, null)),
+    checkpoints: [g<ReviewRecord | null>("checkpoint", null), g<ReviewRecord | null>("checkpoint-2", null)],
     verbs: g<string[]>("verbs-learned", []),
   };
 }
@@ -237,15 +238,18 @@ function StudentView({ code }: { code: string }) {
             <tbody>
               {Array.from({ length: OPEN_UNITS }, (_, i) => i + 1).flatMap(n => {
                 const rows = [<tr key={n}><td><b>{n}</b> <small className="muted">{B1[n - 1].title}</small></td>{STEPS.map(st => <td key={st}><Cell s={s} n={n} step={st} sel={sel} onSel={setSel} /></td>)}</tr>];
-                if (n === 3 || n === 6) {
-                  const k = n === 3 ? 1 : 2, r = s.progress.reviews[k], rec = s.reviews[k - 1];
+                if (REVIEW_AFTER.includes(n)) {
+                  const k = REVIEW_AFTER.indexOf(n) + 1, r = s.progress.reviews[k], rec = s.reviews[k - 1];
                   rows.push(<tr key={`r${k}`}><td><b>Review {k}</b></td><td colSpan={4}>{r ? `${r.passed ? "✓ passed" : "not passed"} · ${Math.round((r.score / r.total) * 100)}% on the 1st try · attempt ${r.tries}` : rec ? "in progress" : "–"}
                     {rec?.done && <small className="muted"> · {rec.done.topics.map(t => `${t.topic} ${t.pct}%`).join(" · ")}</small>}</td></tr>);
                 }
+                if (CHECKPOINT_AFTER.includes(n)) {
+                  const c = CHECKPOINT_AFTER.indexOf(n) + 1, r = checkpointResult(s.progress, c), rec = s.checkpoints[c - 1];
+                  rows.push(<tr key={`c${c}`}><td><b>{checkpointName(c).replace(" checkpoint", "")}</b> <small className="muted">checkpoint</small></td><td colSpan={4}>{r ? `${r.passed ? "✓ passed" : "not passed"} · ${Math.round((r.score / r.total) * 100)}%` : rec ? "in progress" : "–"}
+                    {rec?.done && <small className="muted"> · weak: {rec.done.topics.filter(t => t.pct < 80).map(t => `${t.topic} ${t.pct}%`).join(", ") || "none"}</small>}</td></tr>);
+                }
                 return rows;
               })}
-              <tr><td><b>Checkpoint 1–6</b></td><td colSpan={4}>{s.progress.checkpoint ? `${s.progress.checkpoint.passed ? "✓ passed" : "not passed"} · ${Math.round((s.progress.checkpoint.score / s.progress.checkpoint.total) * 100)}%` : s.checkpoint ? "in progress" : "–"}
-                {s.checkpoint?.done && <small className="muted"> · weak: {s.checkpoint.done.topics.filter(t => t.pct < 80).map(t => `${t.topic} ${t.pct}%`).join(", ") || "none"}</small>}</td></tr>
             </tbody>
           </table>
         </div>

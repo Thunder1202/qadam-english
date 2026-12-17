@@ -1,6 +1,7 @@
-/* Review tests (after units 3 and 6) and the Units 1–6 checkpoint: mixed questions from
+/* Review tests (after units 3, 6, 9 and 12) and the Units 1–6 and 7–12 checkpoints: mixed questions from
    the units' words, grammar banks and irregular verbs, for the two-tries engine. */
 import { B1 } from "@/data/b1";
+import { checkpointUnits } from "./progress";
 import { LESSONS } from "@/data/lessons";
 import { VERBS } from "@/data/verbs";
 import type { Word } from "@/data/content-types";
@@ -65,16 +66,16 @@ export function buildReview(units: number[], opts: { words: number; grammar: num
   return out;
 }
 
-export function buildCheckpoint(seed: number, prefer: string[] = []): Exercise[] {
-  const units = [1, 2, 3, 4, 5, 6];
+export function buildCheckpoint(seed: number, prefer: string[] = [], n = 1): Exercise[] {
+  const units = checkpointUnits(n), id = n === 1 ? "cp" : `cp${n}`, span = `${units[0]}–${units[5]}`;
   const r = rng(seed * 13 + 101);
   const mistakes = units.map(u => shuffle(LESSONS[u - 1].exercises.flatMap(e => e.questions).filter(q => q.kind === "mistake"), r)[0]).filter(Boolean).map(q => ({ ...q, twinId: undefined }));
   const used = new Set(mistakes.map(q => q.id));
   return [
-    ex("cp-words", ["Words", "Soʻzlar"], ["Words from units 1–6.", "1–6-unitlardagi soʻzlar."], wordQs(units, 12, r)),
-    ex("cp-grammar", ["Grammar", "Grammatika"], ["Grammar from all six lessons.", "Oltita darsning grammatikasi."], grammarQs(units, 18, r, prefer, used)),
-    ex("cp-verbs", ["Irregular verbs", "Notoʻgʻri feʼllar"], ["Write V2 and V3, with a space between.", "V2 va V3 ni yozing."], verbDrill(pickDrillVerbs(VERBS, [], 10, seed + 3), "both")),
-    ex("cp-mistakes", ["Find the mistake", "Xatoni toping"], ["One word in each sentence is wrong. Tap it and correct it.", "Har bir gapda bitta soʻz xato. Uni bosing va tuzating."], mistakes),
+    ex(`${id}-words`, ["Words", "Soʻzlar"], [`Words from units ${span}.`, `${span}-unitlardagi soʻzlar.`], wordQs(units, 12, r)),
+    ex(`${id}-grammar`, ["Grammar", "Grammatika"], ["Grammar from all six lessons.", "Oltita darsning grammatikasi."], grammarQs(units, 18, r, prefer, used)),
+    ex(`${id}-verbs`, ["Irregular verbs", "Notoʻgʻri feʼllar"], ["Write V2 and V3, with a space between.", "V2 va V3 ni yozing."], verbDrill(pickDrillVerbs(VERBS, [], 10, seed + 3), "both")),
+    ex(`${id}-mistakes`, ["Find the mistake", "Xatoni toping"], ["One word in each sentence is wrong. Tap it and correct it.", "Har bir gapda bitta soʻz xato. Uni bosing va tuzating."], mistakes),
   ];
 }
 

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { Shell } from "@/components/Shell";
 import { useProgress, useUser } from "@/lib/hooks";
-import { nextTodo, unitDone, STEPS, STEP_NAME, OPEN_UNITS, type Progress } from "@/lib/progress";
+import { nextTodo, unitDone, STEPS, STEP_NAME, OPEN_UNITS, type Progress, checkpointName, checkpointUnits } from "@/lib/progress";
 import { todoHref } from "@/lib/links";
 import { B1 } from "@/data/b1";
 import { B1_GRAMMAR } from "@/data/grammar-titles";
@@ -36,7 +36,7 @@ function Home() {
       <div className="hero">
         <div className="girih" />
         <h1 style={{ position: "relative" }}>Salom, {user?.name}.
-          <small>{streak > 1 ? `${streak} days in a row. ` : ""}{todo.kind === "step" ? `Today: ${STEP_NAME[todo.step]} in Unit ${todo.unit}.` : todo.kind === "review" ? `Today: Review test ${todo.n}.` : todo.kind === "checkpoint" ? "Today: the Units 1–6 checkpoint." : "You finished everything that is open. Great work!"}</small>
+          <small>{streak > 1 ? `${streak} days in a row. ` : ""}{todo.kind === "step" ? `Today: ${STEP_NAME[todo.step]} in Unit ${todo.unit}.` : todo.kind === "review" ? `Today: Review test ${todo.n}.` : todo.kind === "checkpoint" ? `Today: the ${checkpointName(todo.n)}.` : "You finished everything that is open. Great work!"}</small>
         </h1>
         <div className="continue">
           {curUnit && todo.kind === "step" ? <>
@@ -45,8 +45,8 @@ function Home() {
             <div className="steps4">{STEPS.map(s => <span key={s} className={p.units[cur!]?.[s]?.passed ? "d" : s === todo.step ? "c" : ""}>{STEP_NAME[s]}{p.units[cur!]?.[s]?.passed ? " ✓" : ""}</span>)}</div>
           </> : <>
             <div className="where">B1</div>
-            <h3>{todo.kind === "review" ? `Review test ${todo.n}` : todo.kind === "checkpoint" ? "Units 1–6 checkpoint" : "All done for now"}</h3>
-            <p className="muted" style={{ margin: "6px 0 14px", fontSize: 14.5 }}>{todo.kind === "review" ? "Words and grammar from the last 3 units. 90% to pass." : "Everything from units 1–6, by topic."}</p>
+            <h3>{todo.kind === "review" ? `Review test ${todo.n}` : todo.kind === "checkpoint" ? checkpointName(todo.n) : "All done for now"}</h3>
+            <p className="muted" style={{ margin: "6px 0 14px", fontSize: 14.5 }}>{todo.kind === "review" ? "Words and grammar from the last 3 units. 90% to pass." : todo.kind === "checkpoint" ? `Everything from units ${checkpointUnits(todo.n)[0]}–${checkpointUnits(todo.n)[5]}, by topic.` : "Units 13–18 are coming soon."}</p>
           </>}
           {todo.kind !== "done" && <Link className="btn saffron" style={{ width: "100%" }} href={todoHref(todo)} data-main-action>Continue · Davom etish</Link>}
         </div>
@@ -71,7 +71,7 @@ function Home() {
         <div className="panel">
           <div className="head-row" style={{ margin: "0 0 12px" }}><h2 style={{ fontSize: 22 }}>B1 progress</h2><span className="tag f">{done} of 18 units</span></div>
           <div className="bar" style={{ height: 14 }}><i style={{ width: `${(done / 18) * 100}%` }} /></div>
-          <p className="muted" style={{ fontSize: 14.5, margin: "12px 0 16px" }}>A review test comes after units 3 and 6. You need 90% to pass each step.</p>
+          <p className="muted" style={{ fontSize: 14.5, margin: "12px 0 16px" }}>A review test comes after every 3 units and a checkpoint after every 6. You need 90% to pass each step.</p>
           <Link className="btn ghost small" href="/b1">See all units</Link>
         </div>
       </div>

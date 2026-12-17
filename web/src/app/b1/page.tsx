@@ -1,13 +1,13 @@
 "use client";
 import Link from "next/link";
-import { Suspense, useState } from "react";
+import { Fragment, Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Shell } from "@/components/Shell";
 import { Icon } from "@/components/Icon";
 import { LockBox } from "@/components/LockBox";
 import { UnitSteps } from "@/components/units/UnitSteps";
 import { useProgress, useUser } from "@/lib/hooks";
-import { unitLock, unitDone, reviewLock, checkpointLock, nextTodo, STEPS, OPEN_UNITS } from "@/lib/progress";
+import { unitLock, unitDone, reviewLock, checkpointLock, checkpointName, checkpointResult, nextTodo, STEPS, OPEN_UNITS, REVIEW_AFTER } from "@/lib/progress";
 import { B1 } from "@/data/b1";
 import { B1_GRAMMAR } from "@/data/grammar-titles";
 
@@ -31,15 +31,17 @@ function Map() {
       <div className="level-top">
         <div className="girih" />
         <div style={{ position: "relative" }}><span className="tag s">Open</span><h1>B1 Intermediate</h1>
-          <p>18 units. Each opens only when every step of the one before is passed. A review test comes after units 3 and 6.</p>
+          <p>18 units. Each opens only when every step of the one before is passed. A review test comes after every 3 units, and a checkpoint after every 6.</p>
           <p className="uzt" style={{ color: "#CBD5F5" }}>Har bir unit oldingi unitning hamma bosqichlari tugagandan keyin ochiladi.</p></div>
-        <div className="nums"><div><b>{done}/18</b>units done</div><div><b>{[1, 2].filter(n => p.reviews[n]?.passed).length}/2</b>review tests</div><div><b>90%</b>to pass</div></div>
+        <div className="nums"><div><b>{done}/18</b>units done</div><div><b>{REVIEW_AFTER.filter((_, i) => p.reviews[i + 1]?.passed).length}/{REVIEW_AFTER.length}</b>review tests</div><div><b>90%</b>to pass</div></div>
       </div>
       <div className="level-body">
         <div>
           <div className="mosaic">
-            {Array.from({ length: 6 }, (_, b) => (
-              <div className="band" key={b}>
+            {Array.from({ length: 6 }, (_, b) => {
+              const rv = b + 1, cp = b === 1 ? 1 : b === 3 ? 2 : 0, cpDone = cp > 0 && !!checkpointResult(p, cp)?.passed;
+              return <Fragment key={b}>
+              <div className="band">
                 {[0, 1, 2].map(k => {
                   const n = b * 3 + k + 1, u = B1[n - 1], l = lock(n);
                   const st = unitDone(p, n) ? "done" : !l ? "cur" : "lock";
@@ -53,17 +55,17 @@ function Map() {
                     </button>
                   );
                 })}
-                {b < 2
-                  ? <Link href={`/b1/review/${b + 1}`} className={`review ${p.reviews[b + 1]?.passed ? "passed" : ""}`} style={{ textDecoration: "none" }}>
-                      <i className="star">{p.reviews[b + 1]?.passed ? "✓" : `R${b + 1}`}</i>{p.reviews[b + 1]?.passed ? `Review ${b + 1} passed` : reviewLock(p, b + 1) && !sup ? `Review ${b + 1} · locked` : `Review ${b + 1}`}
+                {rv <= REVIEW_AFTER.length
+                  ? <Link href={`/b1/review/${rv}`} className={`review ${p.reviews[rv]?.passed ? "passed" : ""}`} style={{ textDecoration: "none" }}>
+                      <i className="star">{p.reviews[rv]?.passed ? "✓" : `R${rv}`}</i>{p.reviews[rv]?.passed ? `Review ${rv} passed` : reviewLock(p, rv) && !sup ? `Review ${rv} · locked` : `Review ${rv}`}
                     </Link>
-                  : b === 2
-                    ? <Link href="/b1/checkpoint" className={`review ${p.checkpoint?.passed ? "passed" : ""}`} style={{ textDecoration: "none" }}>
-                        <i className="star">★</i>{checkpointLock(p) && !sup ? "Checkpoint 1–6 · locked" : "Checkpoint 1–6"}
-                      </Link>
-                    : <span className="review"><i className="star">R</i>Soon</span>}
+                  : <span className="review"><i className="star">R</i>Soon</span>}
               </div>
-            ))}
+              {cp > 0 && <Link href={cp === 1 ? "/b1/checkpoint" : `/b1/checkpoint/${cp}`} className={`review cp ${cpDone ? "passed" : ""}`} style={{ textDecoration: "none" }}>
+                <i className="star">{cpDone ? "✓" : "★"}</i>{cpDone ? `${checkpointName(cp)} passed` : checkpointLock(p, cp) && !sup ? `${checkpointName(cp)} · locked` : checkpointName(cp)}
+              </Link>}
+              </Fragment>;
+            })}
           </div>
           <div className="legend">
             <span><i style={{ background: "var(--firuza)" }} />Finished</span>

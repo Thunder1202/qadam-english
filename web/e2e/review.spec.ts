@@ -37,3 +37,28 @@ test("the checkpoint is locked until review 2, then shows results by topic", asy
   await expect(page.locator(".exbars").getByText("To be")).toBeVisible();
   await expect(page.locator(".exbars").getByText("Irregular verbs")).toBeVisible();
 });
+
+test("unit 7 opens only after the units 1–6 checkpoint, and its lesson works", async ({ page }) => {
+  await signInAs(page, "QD-AZIZ", { units, reviews: { 1: pass, 2: pass } });
+  await page.goto("/b1?locked=7");
+  await expect(page.getByText("Pass the Units 1–6 checkpoint first").first()).toBeVisible();
+  await expect(page.getByRole("link", { name: /Units 1–6 checkpoint/ })).toBeVisible();
+
+  await signInAs(page, "QD-AZIZ", { units, reviews: { 1: pass, 2: pass }, checkpoint: pass });
+  await page.goto("/b1/7");
+  await expect(page.getByRole("heading", { name: "Plastic Planet" })).toBeVisible();
+  await page.goto("/b1/7/grammar");
+  await expect(page.getByRole("heading", { name: /Present Perfect/ }).first()).toBeVisible();
+  await page.goto("/b1/7/listen");
+  await expect(page.locator("audio")).toHaveAttribute("src", /bbc/);
+});
+
+test("review test 3 follows unit 9 and checkpoint 7–12 follows review 4", async ({ page }) => {
+  const all = Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8].map(n => [n, unit]));
+  await signInAs(page, "QD-AZIZ", { units: all, reviews: { 1: pass, 2: pass }, checkpoint: pass });
+  await page.goto("/b1/review/3");
+  await expect(page.getByText("Finish Unit 9 first")).toBeVisible();
+  await page.goto("/b1/checkpoint/2");
+  await expect(page.getByRole("heading", { name: "Units 7–12 checkpoint" })).toBeVisible();
+  await expect(page.getByText("Pass Review test 4 first")).toBeVisible();
+});

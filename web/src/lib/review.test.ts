@@ -50,6 +50,21 @@ describe("checkpoint 1–6", () => {
   });
 });
 
+describe("checkpoint 7–12", () => {
+  const ex = buildCheckpoint(5, [], 2);
+  it("takes grammar and mistakes only from lessons 7–12, one mistake per topic", () => {
+    expect(ex.map(e => e.questions.length)).toEqual([12, 18, 10, 6]);
+    const titles = new Set(LESSONS.slice(6, 12).map(l => l.title[0]));
+    for (const q of [...ex[1].questions, ...ex[3].questions]) expect(titles.has(q.topic!), q.id).toBe(true);
+    expect(new Set(ex[3].questions.map(q => q.topic)).size).toBe(6);
+  });
+  it("has its own exercise ids and never repeats a question", () => {
+    expect(ex.map(e => e.id)).toEqual(["cp2-words", "cp2-grammar", "cp2-verbs", "cp2-mistakes"]);
+    const all = ids(ex.flatMap(e => e.questions));
+    expect(new Set(all).size).toBe(all.length);
+  });
+});
+
 describe("results by topic", () => {
   const qs = [
     { id: "a1", topic: "To be" }, { id: "a2", topic: "To be" },

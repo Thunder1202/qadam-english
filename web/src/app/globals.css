@@ -208,6 +208,8 @@ html[data-theme="dark"] .tile.done{background:#0F6F6C}
 .review i{width:56px;height:56px;display:grid;place-items:center;font-style:normal;font-family:var(--display);font-weight:800;font-size:17px;background:var(--line);color:var(--ink-3)}
 .review.passed i{background:var(--saffron);color:#2A1C00}
 .review.passed{color:var(--ink)}
+.review.cp{flex-direction:row;justify-content:flex-start;gap:12px;padding:2px 4px;font-size:13px}
+.review.cp i{width:44px;height:44px;font-size:15px}
 .unit-panel{position:sticky;top:calc(var(--banner) + 20px)}
 .unit-panel h3{font-size:28px;margin:8px 0 4px}
 .stepline{display:grid;gap:10px;margin-top:18px}
