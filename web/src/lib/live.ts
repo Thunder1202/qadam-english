@@ -29,6 +29,15 @@ export async function liveTelegramSignIn(initData: string): Promise<{ ok: true }
   } catch { return { ok: false, reason: "offline" }; }
 }
 
+/** “Sign in with Telegram” in a normal browser: returns the bot's start parameter, or null when offline. */
+export async function liveTelegramLink(): Promise<string | null> {
+  try {
+    const r = await fetch("/api/tg-link", { method: "POST" });
+    const j = await r.json().catch(() => ({}));
+    return r.ok && typeof j.start === "string" ? j.start : null;
+  } catch { return null; }
+}
+
 export async function liveMe(): Promise<MeState> {
   try {
     const r = await fetch("/api/me", { cache: "no-store" });

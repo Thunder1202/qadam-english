@@ -21,3 +21,14 @@ describe("sign-in codes", () => {
     expect(newToken()).not.toBe(t);
   });
 });
+
+describe("Sign in with Telegram link", () => {
+  it("carries the hash of the key, not the key, in a form Telegram accepts", async () => {
+    const { telegramStartParam, hashToken, newToken } = await import("./codes");
+    const t = newToken(), p = telegramStartParam(t);
+    expect(p).toMatch(/^w_[A-Za-z0-9_-]{43}$/);
+    expect(p.length).toBeLessThanOrEqual(64);
+    expect(p).not.toContain(t);
+    expect(Buffer.from(p.slice(2), "base64url").toString("hex")).toBe(hashToken(t));
+  });
+});

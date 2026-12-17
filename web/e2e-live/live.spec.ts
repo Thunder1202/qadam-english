@@ -22,7 +22,7 @@ test.afterAll(async () => {
 async function signIn(page: Page, code: string) {
   await page.goto("/");
   await page.getByLabel(/Your code/).fill(code);
-  await page.getByRole("button", { name: /Sign in/ }).click();
+  await page.getByRole("button", { name: /^Sign in · Kirish/ }).click();
   await page.locator("#code-err, .signin .form").first().waitFor();
 }
 /** Stands in for tapping ✅ Yes in Telegram. */
@@ -114,4 +114,19 @@ test("live: a phone that still has the old demo sign-in is sent to the real sign
   await expect(p).toHaveURL(/\/$/, { timeout: 10_000 });
   await expect(p.getByLabel(/Your code/)).toBeVisible();
   expect(await p.evaluate(() => localStorage.getItem("qd:user"))).toBeNull();
+});
+
+test("live: Sign in with Telegram — the bot makes a waiting sign-in, Yes opens the site, no code typed", async ({ browser }) => {
+  const p = await newPhone(browser);
+  await p.goto("/");
+  await p.evaluate(() => { (window as unknown as { open: (u: string) => null }).open = (u: string) => { (window as unknown as { __opened: string }).__opened = u; return null; }; });
+  await p.getByRole("button", { name: /Sign in with Telegram/ }).click();
+  await expect(p.getByText(/Tap Start/)).toBeVisible();
+  const opened = await p.evaluate(() => (window as unknown as { __opened: string }).__opened);
+  expect(opened).toMatch(/^https:\/\/t\.me\/qadam_test_bot\?start=w_[A-Za-z0-9_-]{43}$/);
+  // the bot's part: the student tapped Start, so a waiting sign-in is made for them; then they tap ✅ Yes
+  const hex = Buffer.from(new URL(opened).searchParams.get("start")!.slice(2), "base64url").toString("hex");
+  await db.query(`insert into web.devices (token_hash, person_id, status, ua) values ($1, $2, 'pending', 'Sign in with Telegram')`, [hex, kidId]);
+  await telegramYes(kidId);
+  await expect(p).toHaveURL(/\/home/, { timeout: 15_000 });
 });

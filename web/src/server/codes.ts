@@ -12,3 +12,7 @@ export function newCode(): string {
 }
 export const newToken = () => crypto.randomBytes(32).toString("base64url");
 export const hashToken = (t: string) => sha256("qadam-device:" + t);
+
+/** For “Sign in with Telegram”: t.me/<bot>?start=w_… carries only the HASH of this browser's new sign-in key (43 safe
+    characters; Telegram allows 64), so the link never gives anyone the key. The bot turns it back into the hash. */
+export const telegramStartParam = (token: string) => "w_" + Buffer.from(hashToken(token), "hex").toString("base64url");

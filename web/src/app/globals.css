@@ -586,3 +586,6 @@ table.verbs td:nth-child(2) .s{color:var(--lapis)}
 .checklist input{margin-top:4px;width:18px;height:18px;accent-color:var(--firuza);flex:none}
 .checklist small{display:block}
 details.example summary{cursor:pointer;list-style:revert}
+
+.signin .or{display:flex;align-items:center;gap:10px;margin:16px 0 12px;color:var(--ink-2);font-size:13.5px}
+.signin .or::before,.signin .or::after{content:"";flex:1;height:1px;background:var(--line)}

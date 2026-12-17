@@ -13,6 +13,6 @@ export default defineConfig({
     url: "http://localhost:3124",
     reuseExistingServer: false,
     timeout: 300_000,
-    env: { NEXT_PUBLIC_MODE: "live", NEXT_DIST_DIR: ".next-live", DATABASE_URL: process.env.TEST_DATABASE_URL ?? "", NODE_ENV: "production" },
+    env: { NEXT_PUBLIC_MODE: "live", NEXT_PUBLIC_BOT_USERNAME: "qadam_test_bot", NEXT_DIST_DIR: ".next-live", DATABASE_URL: process.env.TEST_DATABASE_URL ?? "", NODE_ENV: "production" },
   },
 });

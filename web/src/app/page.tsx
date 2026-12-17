@@ -3,12 +3,12 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { signIn, currentUser } from "@/lib/session";
 import { DEMO, LIVE } from "@/lib/config";
-import { liveLoad, liveMe, liveSignIn, liveTelegramSignIn } from "@/lib/live";
+import { liveLoad, liveMe, liveSignIn, liveTelegramLink, liveTelegramSignIn } from "@/lib/live";
 import { inTelegram, telegramInitData } from "@/lib/telegram";
 import { store } from "@/lib/store";
 
 const BOT = process.env.NEXT_PUBLIC_BOT_USERNAME;
-type Wait = null | { telegram: boolean; botAsked: boolean; denied?: boolean };
+type Wait = null | { telegram: boolean; botAsked: boolean; denied?: boolean; link?: string };
 
 export default function SignIn() {
   const router = useRouter();
@@ -18,6 +18,7 @@ export default function SignIn() {
   const [wait, setWait] = useState<Wait>(null);
   const [tg, setTg] = useState<null | "trying" | "unknown" | "no-data">(null);
   const poll = useRef<ReturnType<typeof setInterval>>(undefined);
+  const linking = useRef(false); // “Sign in with Telegram”: keep waiting while the bot hasn't made the sign-in yet
 
   const go = (role: string) => router.replace(role === "supervisor" ? "/supervisor" : "/home");
 
@@ -32,7 +33,7 @@ export default function SignIn() {
       clearInterval(poll.current);
       setWait(w => ({ ...(w ?? { telegram: true, botAsked: false }), denied: true }));
     } else if (me.status === "signed-out") {
-      clearInterval(poll.current);
+      if (!linking.current) clearInterval(poll.current);
     }
     return me.status;
   }
@@ -72,6 +73,18 @@ export default function SignIn() {
     startPolling();
   }
 
+  async function withTelegram() {
+    setBusy(true);
+    const start = await liveTelegramLink();
+    setBusy(false);
+    if (!start || !BOT) { setErr("offline"); return; }
+    const link = `https://t.me/${BOT}?start=${start}`;
+    linking.current = true;
+    window.open(link, "_blank", "noopener");
+    setWait({ telegram: true, botAsked: true, link });
+    startPolling();
+  }
+
   return (
     <div className="signin">
       <div className="art">
@@ -93,10 +106,14 @@ export default function SignIn() {
             <h2>Sign-in blocked</h2>
             <p className="muted" style={{ margin: 0 }}>This sign-in was refused. If it was you, ask your Supervisor.</p>
             <p className="uzt" style={{ margin: "6px 0 0", fontSize: 14.5 }}>Kirish rad etildi. Agar bu siz boʻlsangiz, Nazoratchingizga murojaat qiling.</p>
-            <button className="btn wide ghost" type="button" onClick={() => { setWait(null); setCode(""); }}>Back · Orqaga</button>
+            <button className="btn wide ghost" type="button" onClick={() => { linking.current = false; setWait(null); setCode(""); }}>Back · Orqaga</button>
           </> : <>
             <h2>Check Telegram</h2>
-            {wait.telegram ? <>
+            {wait.link ? <>
+              <p className="muted" style={{ margin: 0 }}>Telegram opens the Qadam bot. Tap <b>Start</b>, then <b>✅ Yes, itʼs me</b>. This page opens by itself.</p>
+              <p className="uzt" style={{ margin: "6px 0 0", fontSize: 14.5 }}>Telegramda Qadam boti ochiladi. <b>Start</b> ni, keyin <b>✅ Ha, bu men</b> ni bosing. Sahifa oʻzi ochiladi.</p>
+              <a className="btn wide ghost" href={wait.link} target="_blank" rel="noopener noreferrer" style={{ marginTop: 14 }}>Telegram didnʼt open? Tap here · Bu yerni bosing</a>
+            </> : wait.telegram ? <>
               <p className="muted" style={{ margin: 0 }}>We sent a message to your Telegram from the Qadam bot. Tap <b>✅ Yes, itʼs me</b> there, and this page opens by itself.</p>
               <p className="uzt" style={{ margin: "6px 0 0", fontSize: 14.5 }}>Telegramdagi Qadam botiga xabar yubordik. U yerda <b>✅ Ha, bu men</b> tugmasini bosing, sahifa oʻzi ochiladi.</p>
               {!wait.botAsked && <p className="muted" style={{ fontSize: 14 }}>No message? Your Supervisor can approve this sign-in on their page.</p>}
@@ -117,6 +134,11 @@ export default function SignIn() {
             value={code} onChange={e => { setCode(e.target.value); setErr(null); }} aria-invalid={!!err} aria-describedby={err ? "code-err" : undefined} />
           {err && <p className="err" id="code-err" role="alert">{err === "slow" ? "Too many wrong codes. Wait 15 minutes · 15 daqiqa kuting" : err === "offline" ? "No internet. Try again · Internet yoʻq" : "Code not found · Kod topilmadi"}</p>}
           <button className="btn wide" type="submit" disabled={busy}>{busy ? "Checking…" : "Sign in · Kirish"}</button>
+          {LIVE && BOT && tg !== "no-data" && <>
+            <p className="or"><span>or · yoki</span></p>
+            <button className="btn wide ghost" type="button" disabled={busy} onClick={withTelegram}>✈️ Sign in with Telegram · Telegram orqali kirish</button>
+            <p className="muted" style={{ fontSize: 13.5, margin: "8px 0 0" }}>For students who already joined the Qadam bot. No code needed. · Qadam botiga qoʻshilganlar uchun, kod kerak emas.</p>
+          </>}
           {tg === "unknown" && <p className="muted" style={{ fontSize: 14 }}>This Telegram account isnʼt linked to a student yet. Type your code once; next time Telegram signs you in. · Bu Telegram hali bogʻlanmagan. Kodingizni bir marta kiriting.</p>}
           {tg === "no-data" && <p className="muted" style={{ fontSize: 14 }}>Tip: open the site with the <b>☰ Lessons</b> button at the bottom-left of the bot chat, and Telegram signs you in by itself. · Maslahat: bot chatidagi pastki chap <b>☰ Lessons</b> tugmasi orqali oching, Telegram oʻzi kiritadi.</p>}
           {DEMO && <p className="hint">Demo codes: students <b>QD-AZIZ</b>, <b>QD-MALI</b>, <b>QD-JAVO</b> · Supervisor <b>QD-SUPV</b></p>}
