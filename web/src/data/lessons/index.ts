@@ -6,6 +6,7 @@ import { lesson as simpleVsContinuous } from "./simple-vs-continuous";
 import { lesson as pastSimple } from "./past-simple";
 import { lesson as pastContinuous } from "./past-continuous";
 import { lesson as presentPerfect } from "./present-perfect";
+import { lesson as perfectVsPast } from "./perfect-vs-past";
 
 /** Every question gets its lesson's title as its topic, so reviews can report results by topic. */
 function withTopics(l: Lesson): Lesson {
@@ -13,5 +14,5 @@ function withTopics(l: Lesson): Lesson {
 }
 
 /** B1 lessons, index = unit - 1. */
-export const LESSONS: Lesson[] = [toBe, presentSimple, presentContinuous, simpleVsContinuous, pastSimple, pastContinuous, presentPerfect].map(withTopics);
+export const LESSONS: Lesson[] = [toBe, presentSimple, presentContinuous, simpleVsContinuous, pastSimple, pastContinuous, presentPerfect, perfectVsPast].map(withTopics);
 export const lessonForUnit = (unit: number): Lesson | undefined => LESSONS[unit - 1];
