@@ -28,7 +28,10 @@ function find(s: Session, qid: string): Question {
 export function startSession(exercises: Exercise[], saved: Attempt[] = []): Session {
   const scored: Record<string, Attempt> = {};
   const log: Attempt[] = [];
-  for (const a of saved) (a.practiceOnly ? log.push(a) : (scored[a.qid] = a));
+  for (const a of saved) {
+    if (a.practiceOnly) log.push(a);
+    else scored[a.qid] = a;
+  }
   const queues = exercises.map(e =>
     e.questions.filter(q => !scored[q.id] || scored[q.id].result === "pending").map(q => ({ qid: q.id, practiceOnly: false })));
   const firstOpen = queues.findIndex(qs => qs.length > 0);

@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { use, useEffect, useMemo, useRef, useState } from "react";
+import { use, useMemo, useRef, useState } from "react";
 import { Shell } from "@/components/Shell";
 import { UnitGate } from "@/components/units/UnitGate";
 import { B1 } from "@/data/b1";

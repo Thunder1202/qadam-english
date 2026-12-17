@@ -18,25 +18,25 @@ function Writing({ n }: { n: number }) {
   const [text, setText] = useState<string | null>(null);
   const [uz, setUz] = useState(false);
   const [tried, setTried] = useState(false);
-  const stats = useRef(rec.stats);
+  const [stats, setStats] = useState<WritingRecord["stats"]>(null);
   const saveT = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  useEffect(() => { if (ready && text == null) { setText(rec.text); stats.current = rec.stats; } }, [ready, rec, text]);
+  useEffect(() => { if (ready && text == null) { setText(rec.text); setStats(rec.stats); } }, [ready, rec, text]);
   if (!ready || text == null) return <div aria-busy="true" />;
 
   const r = writingReady(text, u.words ?? [], B1_MIN_WORDS);
   const sent = !!rec.submitted && rec.verdict !== "redo";
-  const s = stats.current;
+  const s = stats;
 
   function change(t: string, st: NonNullable<WritingRecord["stats"]>) {
-    setText(t); stats.current = st;
+    setText(t); setStats(st);
     clearTimeout(saveT.current);
     saveT.current = setTimeout(() => setRec({ ...rec, text: t, stats: st }), 400);
   }
   function submit() {
     setTried(true);
     if (!r.ready || text == null) return;
-    const st = finalSnapshot(stats.current ?? { ms: 0, keys: 0, dels: 0, big: 0, maxBig: 0, pastes: 0, leaves: 0, sittings: 0, events: [] }, text, Date.now());
+    const st = finalSnapshot(stats ?? { ms: 0, keys: 0, dels: 0, big: 0, maxBig: 0, pastes: 0, leaves: 0, sittings: 0, events: [] }, text, Date.now());
     const rep = typingReport(st, r.n);
     setRec({ text, stats: st, submitted: { at: Date.now(), words: r.n, flags: rep.flags, line: rep.line } });
     const old = p.units[n]?.writing;

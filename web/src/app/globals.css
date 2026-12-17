@@ -560,3 +560,5 @@ table.verbs td:nth-child(2) .s{color:var(--lapis)}
 .needs li span{flex:1;min-width:180px;font-size:14.5px}
 .sent{display:grid;gap:6px;padding:12px;border-radius:12px;background:var(--surface-2);margin-bottom:8px}
 .hlw{background:var(--hl);border-radius:4px;padding:0 .1em}
+.u-cols > div,.pr-layout > *,.level-body > *,.home-grid > *{min-width:0}
+.utable{min-width:560px}
