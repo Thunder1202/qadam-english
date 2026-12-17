@@ -530,3 +530,12 @@ html[data-theme="dark"] .kids button.on{color:#0A1233}
 .lockbox{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-radius:16px;background:var(--saffron-bg);margin:0 0 18px}
 .lockbox b{display:block}
 .lockbox .uzt{display:block;font-size:14.5px}
+button.w{background:none;border:0;border-bottom:2px dotted var(--firuza);padding:0;margin:0;font:inherit;color:inherit;cursor:help;border-radius:0}
+button.w:hover,button.w:focus-visible{background:var(--firuza-bg)}
+.pop{cursor:pointer}
+.pop small{display:block;opacity:.7;margin-top:4px;font-size:12px}
+@media (max-width:1100px){.rail .btn{display:none}.rail .bar,.rail .prog{display:none}}
+.opt:disabled,.wchip:disabled{cursor:default}
+.fb .line{grid-template-columns:120px minmax(0,1fr)}
+@media (max-width:600px){.fb .line{grid-template-columns:1fr;gap:2px}.counters{grid-template-columns:repeat(3,1fr)}.counters .cnt:last-child{grid-column:1/-1}.opts{grid-template-columns:1fr}}
+.fb,[data-main-action]{scroll-margin-bottom:calc(110px + env(safe-area-inset-bottom));scroll-margin-top:calc(var(--banner) + 16px)}
