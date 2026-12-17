@@ -1,0 +1,86 @@
+"use client";
+import Link from "next/link";
+import { Suspense, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Shell } from "@/components/Shell";
+import { Icon } from "@/components/Icon";
+import { LockBox } from "@/components/LockBox";
+import { UnitSteps } from "@/components/units/UnitSteps";
+import { useProgress, useUser } from "@/lib/hooks";
+import { unitLock, unitDone, reviewLock, checkpointLock, nextTodo, STEPS, OPEN_UNITS } from "@/lib/progress";
+import { B1 } from "@/data/b1";
+import { B1_GRAMMAR } from "@/data/grammar-titles";
+
+function Map() {
+  const user = useUser();
+  const sup = user?.role === "supervisor";
+  const [p] = useProgress();
+  const todo = nextTodo(p);
+  const cur = todo.kind === "step" ? todo.unit : null;
+  const [sel, setSel] = useState<number>(cur ?? 1);
+  const done = Array.from({ length: OPEN_UNITS }, (_, i) => unitDone(p, i + 1)).filter(Boolean).length;
+  const lock = (n: number) => (sup && n <= OPEN_UNITS ? null : unitLock(p, n));
+  const selUnit = B1[sel - 1];
+  const selLock = lock(sel);
+  const lockedParam = Number(useSearchParams().get("locked") ?? NaN);
+  const bounced = Number.isFinite(lockedParam) ? (lockedParam === 0 ? { en: "No such unit", uz: "Bunday unit yoʻq" } : unitLock(p, lockedParam)) : null;
+
+  return (
+    <>
+      {bounced && <LockBox lock={{ en: `Unit ${lockedParam || ""} is locked: ${bounced.en}`.replace("Unit  is locked: ", ""), uz: bounced.uz }} />}
+      <div className="level-top">
+        <div className="girih" />
+        <div style={{ position: "relative" }}><span className="tag s">Open</span><h1>B1 Intermediate</h1>
+          <p>18 units. Each opens only when every step of the one before is passed. A review test comes after units 3 and 6.</p>
+          <p className="uzt" style={{ color: "#CBD5F5" }}>Har bir unit oldingi unitning hamma bosqichlari tugagandan keyin ochiladi.</p></div>
+        <div className="nums"><div><b>{done}/18</b>units done</div><div><b>{[1, 2].filter(n => p.reviews[n]?.passed).length}/2</b>review tests</div><div><b>90%</b>to pass</div></div>
+      </div>
+      <div className="level-body">
+        <div>
+          <div className="mosaic">
+            {Array.from({ length: 6 }, (_, b) => (
+              <div className="band" key={b}>
+                {[0, 1, 2].map(k => {
+                  const n = b * 3 + k + 1, u = B1[n - 1], l = lock(n);
+                  const st = unitDone(p, n) ? "done" : !l ? "cur" : "lock";
+                  return (
+                    <button key={n} type="button" className={`tile ${st} ${n === sel ? "sel" : ""}`} onClick={() => setSel(n)}
+                      aria-label={`Unit ${n}: ${u.title}${st === "lock" ? ", locked" : st === "done" ? ", finished" : ", open"}`}>
+                      {st === "done" && <span className="girih" />}
+                      {st === "lock" && <span className="lk"><Icon name="lock" size={16} /></span>}
+                      <span className="n">{n}</span><span className="t">{u.title}</span>
+                      <span className="pips">{STEPS.map(s => <i key={s} className={p.units[n]?.[s]?.passed ? "d" : ""} />)}</span>
+                    </button>
+                  );
+                })}
+                {b < 2
+                  ? <Link href={`/b1/review/${b + 1}`} className={`review ${p.reviews[b + 1]?.passed ? "passed" : ""}`} style={{ textDecoration: "none" }}>
+                      <i className="star">{p.reviews[b + 1]?.passed ? "✓" : `R${b + 1}`}</i>{p.reviews[b + 1]?.passed ? `Review ${b + 1} passed` : reviewLock(p, b + 1) && !sup ? `Review ${b + 1} · locked` : `Review ${b + 1}`}
+                    </Link>
+                  : b === 2
+                    ? <Link href="/b1/checkpoint" className={`review ${p.checkpoint?.passed ? "passed" : ""}`} style={{ textDecoration: "none" }}>
+                        <i className="star">★</i>{checkpointLock(p) && !sup ? "Checkpoint 1–6 · locked" : "Checkpoint 1–6"}
+                      </Link>
+                    : <span className="review"><i className="star">R</i>Soon</span>}
+              </div>
+            ))}
+          </div>
+          <div className="legend">
+            <span><i style={{ background: "var(--firuza)" }} />Finished</span>
+            <span><i style={{ background: "var(--saffron)" }} />Open</span>
+            <span><i style={{ boxShadow: "inset 0 0 0 1.5px var(--line)" }} />Locked</span>
+          </div>
+        </div>
+        <aside className="panel unit-panel">
+          <span className="tag">Unit {sel} of 18</span>
+          <h3>{selUnit.title}</h3>
+          <p className="muted" style={{ margin: 0 }}>Grammar: {B1_GRAMMAR[sel - 1]}</p>
+          {selLock ? <div style={{ marginTop: 16 }}><LockBox lock={selLock} /></div> : <UnitSteps unit={sel} p={p} locked={false} />}
+          {!selLock && <p className="muted" style={{ fontSize: 13.5, margin: "14px 0 0" }}>All four steps are open. Do Grammar first: the other steps use it.</p>}
+        </aside>
+      </div>
+    </>
+  );
+}
+
+export default function Page() { return <Shell><Suspense><Map /></Suspense></Shell>; }

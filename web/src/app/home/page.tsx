@@ -1,0 +1,94 @@
+"use client";
+import Link from "next/link";
+import { Shell } from "@/components/Shell";
+import { useProgress, useUser } from "@/lib/hooks";
+import { nextTodo, unitDone, STEPS, STEP_NAME, OPEN_UNITS, type Progress } from "@/lib/progress";
+import { todoHref } from "@/lib/links";
+import { B1 } from "@/data/b1";
+import { B1_GRAMMAR } from "@/data/grammar-titles";
+import { LEVELS } from "@/data/levels";
+
+const DAY = 86_400_000;
+const dayKey = (t: number) => new Date(t).toDateString();
+
+function activityDays(p: Progress): Set<string> {
+  const s = new Set<string>();
+  for (const u of Object.values(p.units)) for (const r of Object.values(u)) if (r) s.add(dayKey(r.at));
+  for (const r of Object.values(p.reviews)) s.add(dayKey(r.at));
+  return s;
+}
+
+function Home() {
+  const user = useUser();
+  const [p] = useProgress();
+  const todo = nextTodo(p);
+  const days = activityDays(p);
+  const week = Array.from({ length: 7 }, (_, i) => new Date(Date.now() - (6 - i) * DAY));
+  let streak = 0;
+  for (let i = 0; ; i++) { if (days.has(dayKey(Date.now() - i * DAY))) streak++; else if (i > 0) break; if (i > 365) break; }
+  const done = Array.from({ length: OPEN_UNITS }, (_, i) => unitDone(p, i + 1)).filter(Boolean).length;
+  const cur = todo.kind === "step" ? todo.unit : null;
+  const curUnit = cur ? B1[cur - 1] : null;
+  const grammarFirst = Object.values(p.units).map(u => u.grammar).filter(Boolean);
+
+  return (
+    <>
+      <div className="hero">
+        <div className="girih" />
+        <h1 style={{ position: "relative" }}>Salom, {user?.name}.
+          <small>{streak > 1 ? `${streak} days in a row. ` : ""}{todo.kind === "step" ? `Today: ${STEP_NAME[todo.step]} in Unit ${todo.unit}.` : todo.kind === "review" ? `Today: Review test ${todo.n}.` : todo.kind === "checkpoint" ? "Today: the Units 1–6 checkpoint." : "You finished everything that is open. Great work!"}</small>
+        </h1>
+        <div className="continue">
+          {curUnit && todo.kind === "step" ? <>
+            <div className="where">B1, Unit {cur}: {curUnit.title}</div>
+            <h3>{STEP_NAME[todo.step]}{todo.step === "grammar" ? `: ${B1_GRAMMAR[cur! - 1]}` : ""}</h3>
+            <div className="steps4">{STEPS.map(s => <span key={s} className={p.units[cur!]?.[s]?.passed ? "d" : s === todo.step ? "c" : ""}>{STEP_NAME[s]}{p.units[cur!]?.[s]?.passed ? " ✓" : ""}</span>)}</div>
+          </> : <>
+            <div className="where">B1</div>
+            <h3>{todo.kind === "review" ? `Review test ${todo.n}` : todo.kind === "checkpoint" ? "Units 1–6 checkpoint" : "All done for now"}</h3>
+            <p className="muted" style={{ margin: "6px 0 14px", fontSize: 14.5 }}>{todo.kind === "review" ? "Words and grammar from the last 3 units. 90% to pass." : "Everything from units 1–6, by topic."}</p>
+          </>}
+          {todo.kind !== "done" && <Link className="btn saffron" style={{ width: "100%" }} href={todoHref(todo)} data-main-action>Continue · Davom etish</Link>}
+        </div>
+      </div>
+
+      <div className="home-grid">
+        <div className="panel streak">
+          <div className="head-row" style={{ margin: 0 }}><h2 style={{ fontSize: 22 }}>Streak</h2><span className="tag s">{streak} {streak === 1 ? "day" : "days"}</span></div>
+          <div className="week">
+            {week.map((d, i) => <div key={i} className={i === 6 ? (days.has(dayKey(+d)) ? "t" : "") : days.has(dayKey(+d)) ? "y" : ""}><i className="star" />{i === 6 ? "Today" : d.toLocaleDateString("en-GB", { weekday: "short" })}</div>)}
+          </div>
+          <p className="muted" style={{ margin: "14px 0 0", fontSize: 14.5 }}>One step today keeps the streak going. · Bugun bir qadam.</p>
+        </div>
+        <div className="panel">
+          <h2 style={{ fontSize: 22 }}>Your results</h2>
+          <div className="stat-list">
+            <div><span className="muted">Units finished</span><b>{done}</b></div>
+            <div><span className="muted">Grammar, right on the first try</span><b>{grammarFirst.length ? Math.round(grammarFirst.reduce((a, r) => a + (r!.score / r!.total) * 100, 0) / grammarFirst.length) + "%" : "–"}</b></div>
+            <div><span className="muted">Writing tasks passed</span><b>{Object.values(p.units).filter(u => u.writing?.passed).length}</b></div>
+          </div>
+        </div>
+        <div className="panel">
+          <div className="head-row" style={{ margin: "0 0 12px" }}><h2 style={{ fontSize: 22 }}>B1 progress</h2><span className="tag f">{done} of 18 units</span></div>
+          <div className="bar" style={{ height: 14 }}><i style={{ width: `${(done / 18) * 100}%` }} /></div>
+          <p className="muted" style={{ fontSize: 14.5, margin: "12px 0 16px" }}>A review test comes after units 3 and 6. You need 90% to pass each step.</p>
+          <Link className="btn ghost small" href="/b1">See all units</Link>
+        </div>
+      </div>
+
+      <div className="panel stairs-wrap">
+        <div className="head-row"><div><h2>Your levels</h2><p className="muted" style={{ margin: "4px 0 0" }}>Each level is one step up. B1 is open now, B2 opens after it, the rest are coming.</p></div></div>
+        <div className="stairs">
+          {LEVELS.map((l, i) => {
+            const here = l.code === "B1", open = l.status !== "soon";
+            const body = <>{here && <span className="pin">You are here</span>}<b>{l.code}</b><small>{l.status === "soon" ? "Coming soon" : l.status === "after-b1" ? "Opens after B1" : l.name}</small>{open && <span className="fill"><i style={{ width: here ? `${(done / 18) * 100}%` : "0%" }} /></span>}</>;
+            const style = { height: 110 + i * 24, ["--indent" as string]: `${i * 2}%` } as React.CSSProperties;
+            return here ? <Link key={l.code} href="/b1" className="stair here" style={style}>{body}</Link> : <div key={l.code} className={`stair ${open ? "open" : ""}`} style={style}>{body}</div>;
+          })}
+        </div>
+      </div>
+    </>
+  );
+}
+
+export default function Page() { return <Shell role="student"><Home /></Shell>; }
