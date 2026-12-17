@@ -65,6 +65,26 @@ describe("checkpoint 7–12", () => {
   });
 });
 
+describe("checkpoint 13–18 and review tests 5–6", () => {
+  const ex = buildCheckpoint(5, [], 3);
+  it("takes grammar and mistakes only from lessons 13–18, one mistake per topic", () => {
+    expect(ex.map(e => e.questions.length)).toEqual([12, 18, 10, 6]);
+    const titles = new Set(LESSONS.slice(12, 18).map(l => l.title[0]));
+    for (const q of [...ex[1].questions, ...ex[3].questions]) expect(titles.has(q.topic!), q.id).toBe(true);
+    expect(new Set(ex[3].questions.map(q => q.topic)).size).toBe(6);
+  });
+  it("has its own exercise ids and never repeats a question", () => {
+    expect(ex.map(e => e.id)).toEqual(["cp3-words", "cp3-grammar", "cp3-verbs", "cp3-mistakes"]);
+    const all = ids(ex.flatMap(e => e.questions));
+    expect(new Set(all).size).toBe(all.length);
+  });
+  it("review test 6 uses units 16–18 grammar", () => {
+    const qs = buildReview([16, 17, 18], { words: 12, grammar: 8, verbs: 0 }, 1).flatMap(e => e.questions);
+    const titles = new Set(LESSONS.slice(15, 18).map(l => l.title[0]));
+    expect(qs.filter(q => q.topic && titles.has(q.topic)).length).toBeGreaterThan(0);
+  });
+});
+
 describe("results by topic", () => {
   const qs = [
     { id: "a1", topic: "To be" }, { id: "a2", topic: "To be" },

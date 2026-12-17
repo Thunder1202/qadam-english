@@ -39,7 +39,7 @@ function Map() {
         <div>
           <div className="mosaic">
             {Array.from({ length: 6 }, (_, b) => {
-              const rv = b + 1, cp = b === 1 ? 1 : b === 3 ? 2 : 0, cpDone = cp > 0 && !!checkpointResult(p, cp)?.passed;
+              const rv = b + 1, cp = b % 2 === 1 ? (b + 1) / 2 : 0, cpDone = cp > 0 && !!checkpointResult(p, cp)?.passed;
               return <Fragment key={b}>
               <div className="band">
                 {[0, 1, 2].map(k => {

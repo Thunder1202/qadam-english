@@ -80,7 +80,7 @@ export const lesson: Lesson = {
           title: ["The formula", "Formula"],
           rows: [
             { form: "+", formula: "subject + **used to** + verb (base form)", example: "She **used to** play the piano.", uz: "ega + used to + feʼl (asosiy shakl)" },
-            { form: "−", formula: "subject + **didn't use to** + verb", example: "She **didn't use to** play the piano.", uz: "ega + didn't use to + feʼl" },
+            { form: "-", formula: "subject + **didn't use to** + verb", example: "She **didn't use to** play the piano.", uz: "ega + didn't use to + feʼl" },
             { form: "?", formula: "**Did** + subject + **use to** + verb?", example: "**Did** she **use to** play the piano?", uz: "Did + ega + use to + feʼl?" },
           ],
         },

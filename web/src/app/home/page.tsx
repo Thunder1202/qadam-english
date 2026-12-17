@@ -46,7 +46,7 @@ function Home() {
           </> : <>
             <div className="where">B1</div>
             <h3>{todo.kind === "review" ? `Review test ${todo.n}` : todo.kind === "checkpoint" ? checkpointName(todo.n) : "All done for now"}</h3>
-            <p className="muted" style={{ margin: "6px 0 14px", fontSize: 14.5 }}>{todo.kind === "review" ? "Words and grammar from the last 3 units. 90% to pass." : todo.kind === "checkpoint" ? `Everything from units ${checkpointUnits(todo.n)[0]}–${checkpointUnits(todo.n)[5]}, by topic.` : "Units 13–18 are coming soon."}</p>
+            <p className="muted" style={{ margin: "6px 0 14px", fontSize: 14.5 }}>{todo.kind === "review" ? "Words and grammar from the last 3 units. 90% to pass." : todo.kind === "checkpoint" ? `Everything from units ${checkpointUnits(todo.n)[0]}–${checkpointUnits(todo.n)[5]}, by topic.` : "You finished B1! B2 is coming soon. · B1 tugadi! B2 tez orada."}</p>
           </>}
           {todo.kind !== "done" && <Link className="btn saffron" style={{ width: "100%" }} href={todoHref(todo)} data-main-action>Continue · Davom etish</Link>}
         </div>

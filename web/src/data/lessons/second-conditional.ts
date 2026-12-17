@@ -79,8 +79,8 @@ export const lesson: Lesson = {
           t: "formula",
           title: ["The formula", "Formula"],
           rows: [
-            { form: "2", formula: "**If** + Past Simple, **would** + verb", example: "If I **knew** the answer, I **would tell** you.", uz: "If + Past Simple, would + feʼl" },
-            { form: "−", formula: "**If** + didn't + verb, **wouldn't** + verb", example: "If I **didn't have** homework, I **wouldn't stay** home.", uz: "If + didn't + feʼl, wouldn't + feʼl" },
+            { form: "+", formula: "**If** + Past Simple, **would** + verb", example: "If I **knew** the answer, I **would tell** you.", uz: "If + Past Simple, would + feʼl" },
+            { form: "-", formula: "**If** + didn't + verb, **wouldn't** + verb", example: "If I **didn't have** homework, I **wouldn't stay** home.", uz: "If + didn't + feʼl, wouldn't + feʼl" },
             { form: "?", formula: "What **would** you **do** if + Past Simple?", example: "What **would** you **do** if you **saw** a ghost?", uz: "What would you do if + Past Simple?" },
           ],
         },

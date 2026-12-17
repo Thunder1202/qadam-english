@@ -1,6 +1,6 @@
 /* Progress and the strict order: a unit opens only when every step of the unit before is passed;
-   review tests come after units 3, 6, 9 and 12 and lock the next unit the same way; a checkpoint
-   comes after units 6 (units 1–6) and 12 (units 7–12), after that block's last review test, and
+   review tests come after every 3 units (3, 6 … 18) and lock the next unit the same way; a checkpoint
+   comes after every 6 units (1–6, 7–12, 13–18), after that block's last review test, and
    locks the next unit too. A pass is never undone by a later, worse retry. */
 
 export type StepId = "grammar" | "words" | "listen" | "writing";
@@ -8,10 +8,10 @@ export const STEPS: StepId[] = ["grammar", "words", "listen", "writing"]; // Gra
 export const STEP_NAME: Record<StepId, string> = { grammar: "Grammar", words: "Words", listen: "Listening", writing: "Writing" };
 export const STEP_NAME_UZ: Record<StepId, string> = { grammar: "Grammatika", words: "Soʻzlar", listen: "Tinglash", writing: "Yozish" };
 
-export const OPEN_UNITS = 12;
-export const REVIEW_AFTER = [3, 6, 9, 12]; // review test n comes after unit REVIEW_AFTER[n-1]
-export const CHECKPOINT_AFTER = [6, 12];   // checkpoint n comes after unit CHECKPOINT_AFTER[n-1] (and its review test)
-/** The units a checkpoint covers: 1 → 1–6, 2 → 7–12. */
+export const OPEN_UNITS = 18;
+export const REVIEW_AFTER = [3, 6, 9, 12, 15, 18]; // review test n comes after unit REVIEW_AFTER[n-1]
+export const CHECKPOINT_AFTER = [6, 12, 18]; // checkpoint n comes after unit CHECKPOINT_AFTER[n-1] (and its review test)
+/** The units a checkpoint covers: 1 → 1–6, 2 → 7–12, 3 → 13–18. */
 export const checkpointUnits = (n: number) => Array.from({ length: 6 }, (_, i) => (n - 1) * 6 + i + 1);
 export const checkpointName = (n: number) => { const u = checkpointUnits(n); return `Units ${u[0]}–${u[5]} checkpoint`; };
 
@@ -31,6 +31,7 @@ export interface Progress {
   reviews: Record<number, StepResult>;
   checkpoint?: StepResult;   // checkpoint 1 (units 1–6); kept under this name for progress saved before checkpoint 2
   checkpoint2?: StepResult;  // checkpoint 2 (units 7–12)
+  checkpoint3?: StepResult;  // checkpoint 3 (units 13–18)
 }
 
 export type Lock = { en: string; uz: string } | null;
@@ -51,11 +52,15 @@ export function withReview(p: Progress, n: number, r: StepResult): Progress {
   return { ...p, reviews: { ...p.reviews, [n]: passed(old) && !r.passed ? { ...old, tries: r.tries } : r } };
 }
 
-export const checkpointResult = (p: Progress, n: number): StepResult | undefined => (n === 1 ? p.checkpoint : n === 2 ? p.checkpoint2 : undefined);
+type CheckpointKey = "checkpoint" | "checkpoint2" | "checkpoint3";
+const checkpointKey = (n: number): CheckpointKey | undefined => (n === 1 ? "checkpoint" : n === 2 ? "checkpoint2" : n === 3 ? "checkpoint3" : undefined);
+export const checkpointResult = (p: Progress, n: number): StepResult | undefined => { const k = checkpointKey(n); return k ? p[k] : undefined; };
 
 export function withCheckpoint(p: Progress, r: StepResult, n = 1): Progress {
   const old = checkpointResult(p, n);
-  return { ...p, [n === 1 ? "checkpoint" : "checkpoint2"]: passed(old) && !r.passed ? { ...old!, tries: r.tries } : r };
+  const k = checkpointKey(n);
+  if (!k) return p;
+  return { ...p, [k]: passed(old) && !r.passed ? { ...old!, tries: r.tries } : r };
 }
 
 export function unitDone(p: Progress, n: number): boolean {

@@ -62,3 +62,19 @@ test("review test 3 follows unit 9 and checkpoint 7–12 follows review 4", asyn
   await expect(page.getByRole("heading", { name: "Units 7–12 checkpoint" })).toBeVisible();
   await expect(page.getByText("Pass Review test 4 first")).toBeVisible();
 });
+
+test("unit 13 opens only after the units 7–12 checkpoint; review 6 and checkpoint 13–18 exist", async ({ page }) => {
+  const all = Object.fromEntries(Array.from({ length: 12 }, (_, i) => [i + 1, unit]));
+  const reviews = { 1: pass, 2: pass, 3: pass, 4: pass };
+  await signInAs(page, "QD-AZIZ", { units: all, reviews, checkpoint: pass });
+  await page.goto("/b1?locked=13");
+  await expect(page.getByText("Pass the Units 7–12 checkpoint first").first()).toBeVisible();
+
+  await signInAs(page, "QD-AZIZ", { units: all, reviews, checkpoint: pass, checkpoint2: pass });
+  await page.goto("/b1/13/grammar");
+  await expect(page.getByRole("heading", { name: /Much, many, some, any/ }).first()).toBeVisible();
+  await page.goto("/b1/review/6");
+  await expect(page.getByText("Finish Unit 16 first")).toBeVisible();
+  await page.goto("/b1/checkpoint/3");
+  await expect(page.getByRole("heading", { name: "Units 13–18 checkpoint" })).toBeVisible();
+});

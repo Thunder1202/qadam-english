@@ -84,8 +84,8 @@ export const lesson: Lesson = {
           t: "formula",
           title: ["The formulas", "Formulalar"],
           rows: [
-            { form: "0", formula: "**If** + Present Simple, Present Simple", example: "If you **press** this button, the light **goes** on.", uz: "If + Present Simple, Present Simple" },
-            { form: "1", formula: "**If** + Present Simple, **will** + verb", example: "If you **press** this button, the light **will go** on.", uz: "If + Present Simple, will + feʼl" },
+            { form: "+", formula: "Zero: **If** + Present Simple, Present Simple", example: "If you **press** this button, the light **goes** on.", uz: "If + Present Simple, Present Simple" },
+            { form: "+", formula: "First: **If** + Present Simple, **will** + verb", example: "If you **press** this button, the light **will go** on.", uz: "If + Present Simple, will + feʼl" },
           ],
         },
         {

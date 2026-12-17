@@ -3,7 +3,7 @@ import { signInAs } from "./helpers";
 
 const pass = { passed: true, score: 10, total: 10, tries: 1, at: 1 };
 const unit = { grammar: pass, words: pass, listen: pass, writing: pass };
-const PAGES = ["/home", "/b1", "/b1/1", "/b1/1/grammar", "/b1/1/practice", "/b1/1/words", "/b1/1/listen", "/b1/1/writing", "/verbs", "/b1/review/1", "/b1/checkpoint", "/b1/7/grammar", "/b1/12/practice", "/b1/review/4", "/b1/checkpoint/2"];
+const PAGES = ["/home", "/b1", "/b1/1", "/b1/1/grammar", "/b1/1/practice", "/b1/1/words", "/b1/1/listen", "/b1/1/writing", "/verbs", "/b1/review/1", "/b1/checkpoint", "/b1/7/grammar", "/b1/12/practice", "/b1/review/4", "/b1/checkpoint/2", "/b1/18/grammar", "/b1/16/practice", "/b1/review/6", "/b1/checkpoint/3"];
 
 test("no sideways scroll at 375 on any student page", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });

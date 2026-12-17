@@ -2,8 +2,9 @@
 import { use } from "react";
 import { Shell } from "@/components/Shell";
 import { ReviewFlow } from "@/components/review/ReviewFlow";
+import { CHECKPOINT_AFTER } from "@/lib/progress";
 
 export default function Page({ params }: { params: Promise<{ n: string }> }) {
   const n = Number(use(params).n);
-  return <Shell>{n === 1 || n === 2 ? <ReviewFlow kind="checkpoint" n={n} /> : <p>No such checkpoint.</p>}</Shell>;
+  return <Shell>{Number.isInteger(n) && n >= 1 && n <= CHECKPOINT_AFTER.length ? <ReviewFlow kind="checkpoint" n={n} /> : <p>No such checkpoint.</p>}</Shell>;
 }

@@ -33,7 +33,7 @@ function readStudent(code: string) {
   return {
     progress: g<Progress>("progress", emptyProgress()), units,
     reviews: REVIEW_AFTER.map((_, i) => g<ReviewRecord | null>(`review-${i + 1}`, null)),
-    checkpoints: [g<ReviewRecord | null>("checkpoint", null), g<ReviewRecord | null>("checkpoint-2", null)],
+    checkpoints: CHECKPOINT_AFTER.map((_, i) => g<ReviewRecord | null>(i === 0 ? "checkpoint" : `checkpoint-${i + 1}`, null)),
     verbs: g<string[]>("verbs-learned", []),
   };
 }

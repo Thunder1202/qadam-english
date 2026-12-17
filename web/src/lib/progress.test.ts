@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { emptyProgress, unitLock, reviewLock, checkpointLock, checkpointResult, unitDone, nextTodo, withStep, withReview, withCheckpoint, type Progress } from "./progress";
+import { OPEN_UNITS, checkpointName, emptyProgress, unitLock, reviewLock, checkpointLock, checkpointResult, unitDone, nextTodo, withStep, withReview, withCheckpoint, type Progress } from "./progress";
 
 const pass = { passed: true, score: 10, total: 10, tries: 1, at: 1 };
 const all4 = (p: Progress, n: number) =>
@@ -51,9 +51,22 @@ describe("strict order", () => {
     expect(checkpointLock(p)).toBeNull();
   });
 
-  it("units 13–18 say coming soon", () => {
-    expect(unitLock(emptyProgress(), 13)!.en).toBe("Coming soon");
-    expect(unitLock(emptyProgress(), 7)!.en).not.toBe("Coming soon");
+  it("all 18 units are open in order; there is no unit 19", () => {
+    expect(OPEN_UNITS).toBe(18);
+    expect(unitLock(emptyProgress(), 13)!.en).not.toBe("Coming soon");
+    expect(unitLock(emptyProgress(), 19)!.en).toBe("Coming soon");
+  });
+
+  it("unit 13 stays locked until the units 7–12 checkpoint; reviews 5 and 6 follow units 15 and 18", () => {
+    let p = [7, 8, 9, 10, 11, 12].reduce(all4, withReview(emptyProgress(), 4, pass));
+    expect(unitLock(p, 13)!.en).toBe("Pass the Units 7–12 checkpoint first");
+    p = withCheckpoint(p, pass, 2);
+    expect(unitLock(p, 13)).toBeNull();
+    p = [13, 14, 15].reduce(all4, p);
+    expect(unitLock(p, 16)!.en).toBe("Pass Review test 5 first");
+    expect(reviewLock(p, 6)!.en).toBe("Finish Unit 16 first");
+    expect(checkpointLock(p, 3)!.en).toBe("Pass Review test 6 first");
+    expect(checkpointName(3)).toBe("Units 13–18 checkpoint");
   });
 
   it("unit 7 stays locked until the units 1–6 checkpoint is passed", () => {
@@ -84,7 +97,7 @@ describe("strict order", () => {
     expect(checkpointResult(withCheckpoint(p, { ...pass, passed: false, tries: 3 }, 2), 2)?.passed).toBe(true);
   });
 
-  it("nextTodo: review 2 → checkpoint 1 → unit 7 … review 4 → checkpoint 2 → done", () => {
+  it("nextTodo: review 2 → checkpoint 1 → unit 7 … checkpoint 2 → unit 13 … checkpoint 3 → done", () => {
     let p = [1, 2, 3, 4, 5, 6].reduce(all4, withReview(emptyProgress(), 1, pass));
     expect(nextTodo(p)).toEqual({ kind: "review", n: 2 });
     p = withReview(p, 2, pass);
@@ -96,7 +109,15 @@ describe("strict order", () => {
     p = withReview(p, 4, pass);
     expect(nextTodo(p)).toEqual({ kind: "checkpoint", n: 2 });
     p = withCheckpoint(p, pass, 2);
+    expect(nextTodo(p)).toEqual({ kind: "step", unit: 13, step: "grammar" });
+    p = [13, 14, 15, 16, 17, 18].reduce(all4, withReview(p, 5, pass));
+    expect(nextTodo(p)).toEqual({ kind: "review", n: 6 });
+    p = withReview(p, 6, pass);
+    expect(nextTodo(p)).toEqual({ kind: "checkpoint", n: 3 });
+    p = withCheckpoint(p, pass, 3);
     expect(nextTodo(p)).toEqual({ kind: "done" });
+    expect(checkpointResult(p, 3)?.passed).toBe(true);
+    expect(checkpointResult(p, 2)?.passed).toBe(true);
   });
 
   it("nextTodo points at the first unfinished step, Grammar first", () => {

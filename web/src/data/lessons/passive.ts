@@ -73,8 +73,8 @@ export const lesson: Lesson = {
           t: "formula",
           title: ["The formula", "Formula"],
           rows: [
-            { form: "Present", formula: "**am / is / are** + V3", example: "Cars **are made** in Asaka.", uz: "am / is / are + V3" },
-            { form: "Past", formula: "**was / were** + V3", example: "The car **was made** in 2020.", uz: "was / were + V3" },
+            { form: "+", formula: "Present: **am / is / are** + V3", example: "Cars **are made** in Asaka.", uz: "am / is / are + V3" },
+            { form: "+", formula: "Past: **was / were** + V3", example: "The car **was made** in 2020.", uz: "was / were + V3" },
           ],
         },
         {
