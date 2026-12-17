@@ -102,3 +102,16 @@ test("live: Add a student gives a code that works once approved", async ({ brows
   await sup.getByRole("button", { name: /Approve/ }).click();
   await expect(kid).toHaveURL(/\/home/, { timeout: 15_000 });
 });
+
+test("live: a phone that still has the old demo sign-in is sent to the real sign-in", async ({ browser }) => {
+  const p = await newPhone(browser);
+  await p.goto("/");
+  await p.evaluate(() => {
+    localStorage.setItem("qd:user", JSON.stringify({ code: "QD-AZIZ", role: "student", name: "Aziz" }));
+    localStorage.setItem("qd:QD-AZIZ:progress", JSON.stringify({ units: {}, reviews: {} }));
+  });
+  await p.goto("/home");
+  await expect(p).toHaveURL(/\/$/, { timeout: 10_000 });
+  await expect(p.getByLabel(/Your code/)).toBeVisible();
+  expect(await p.evaluate(() => localStorage.getItem("qd:user"))).toBeNull();
+});
