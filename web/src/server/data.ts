@@ -20,3 +20,8 @@ export async function putKey(q: Q, personId: number, key: string, value: unknown
   await q(`insert into web.kv (person_id, key, value) values ($1, $2, $3)
     on conflict (person_id, key) do update set value = excluded.value, updated_at = now()`, [personId, key, JSON.stringify(value)]);
 }
+
+export async function getKey(q: Q, personId: number, key: string): Promise<unknown> {
+  const r = await q(`select value from web.kv where person_id = $1 and key = $2`, [personId, key]);
+  return r.rows[0]?.value ?? null;
+}
