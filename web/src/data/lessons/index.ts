@@ -1,0 +1,16 @@
+import type { Lesson } from "@/lib/types";
+import { lesson as toBe } from "./to-be";
+import { lesson as presentSimple } from "./present-simple";
+import { lesson as presentContinuous } from "./present-continuous";
+import { lesson as simpleVsContinuous } from "./simple-vs-continuous";
+import { lesson as pastSimple } from "./past-simple";
+import { lesson as pastContinuous } from "./past-continuous";
+
+/** Every question gets its lesson's title as its topic, so reviews can report results by topic. */
+function withTopics(l: Lesson): Lesson {
+  return { ...l, exercises: l.exercises.map(e => ({ ...e, questions: e.questions.map(q => ({ ...q, topic: q.topic ?? l.title[0] })) })) };
+}
+
+/** B1 lessons, index = unit - 1. */
+export const LESSONS: Lesson[] = [toBe, presentSimple, presentContinuous, simpleVsContinuous, pastSimple, pastContinuous].map(withTopics);
+export const lessonForUnit = (unit: number): Lesson | undefined => LESSONS[unit - 1];
