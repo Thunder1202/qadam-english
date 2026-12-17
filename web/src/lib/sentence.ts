@@ -11,10 +11,13 @@ const DET = new Set(["a", "an", "the", "my", "your", "his", "her", "their", "our
 /** True when the normalized sentence contains the phrase: "someone" stands for 1–3 words, a/the/my… for 0–2 words. */
 function hasPhrase(s: string, phrase: string): boolean {
   // "someone's" / "one's" are placeholders for my, their, Ali's…: keep them as one word (normalize would read 's as "is")
-  const toks = normalize(phrase.replace(/\b(someone|somebody|one)['’ʼ]s\b/gi, "$1s")).split(" ").filter(Boolean);
+  // "…" in a phrase (so … that, both … and) stands for 1–4 words
+  const toks = normalize(phrase.replace(/\b(someone|somebody|one)['’ʼ]s\b/gi, "$1s").replace(/…|\.\.\./g, " xgap ")).split(" ").filter(Boolean);
   if (!toks.length) return false;
   if (toks.length === 2 && PARTICLES.has(toks[1]) && new RegExp(" " + esc(toks[0]) + " (?:\\S+ ){1,4}" + esc(toks[1]) + " ").test(" " + s + " ")) return true; // made the story up
-  const body = toks.map(p => (WILD.has(p) ? "(?:\\S+ ){1,3}" : DET.has(p) ? "(?:\\S+ ){0,2}" : esc(p) + " ")).join("");
+  const plain = (p: string) => !WILD.has(p) && !DET.has(p) && p !== "xgap";
+  if (toks.length === 2 && toks.every(plain) && new RegExp(" " + esc(toks[0]) + " (?:\\S+ ){0,3}" + esc(toks[1]) + " ").test(" " + s + " ")) return true; // made a lot of progress
+  const body = toks.map(p => (p === "xgap" ? "(?:\\S+ ){1,4}" : WILD.has(p) ? "(?:\\S+ ){1,3}" : DET.has(p) ? "(?:\\S+ ){0,2}" : esc(p) + " ")).join("");
   return new RegExp(" " + body).test(" " + s + " ");
 }
 

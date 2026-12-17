@@ -1,4 +1,4 @@
-/* B1 content. Units 1–12 have words, listening and writing; 13–18 are "coming soon". Copied from app/data/b1.js. */
+/* B1 content. All 18 units have words, listening and writing. Copied from app/data/b1.js. */
 import type { B1Unit, WritingType } from "./content-types";
 
 export const B1_MIN_WORDS = 100;
@@ -2429,31 +2429,1165 @@ export const B1: B1Unit[] = [
  {
   "n": 13,
   "title": "Island Life",
-  "open": false
+  "open": true,
+  "words": [
+   {
+    "en": "recover",
+    "uz": "tiklanmoq",
+    "ex": "The island took years to recover."
+   },
+   {
+    "en": "rebuild",
+    "uz": "qayta qurmoq",
+    "ex": "They rebuilt their homes after the storm."
+   },
+   {
+    "en": "evacuate",
+    "uz": "evakuatsiya qilmoq",
+    "ex": "Thousands of people were evacuated."
+   },
+   {
+    "en": "flood",
+    "uz": "suv bosmoq",
+    "ex": "The river flooded the village."
+   },
+   {
+    "en": "threaten",
+    "uz": "tahdid qilmoq",
+    "ex": "Rising seas threaten small islands."
+   },
+   {
+    "en": "depend on",
+    "uz": "…ga bogʻliq boʻlmoq",
+    "ex": "The island depends on tourism."
+   },
+   {
+    "en": "export",
+    "uz": "eksport qilmoq",
+    "ex": "They export fish and fruit."
+   },
+   {
+    "en": "preserve",
+    "uz": "saqlab qolmoq",
+    "ex": "They want to preserve their culture."
+   },
+   {
+    "en": "struggle",
+    "uz": "qiynalmoq, kurashmoq",
+    "ex": "Many families struggle to find work."
+   },
+   {
+    "en": "get back on your feet",
+    "uz": "oyoqqa turib olmoq",
+    "ex": "It took them a year to get back on their feet."
+   },
+   {
+    "en": "tsunami",
+    "uz": "sunami",
+    "ex": "A tsunami hit the coast."
+   },
+   {
+    "en": "earthquake",
+    "uz": "zilzila",
+    "ex": "Tashkent had a big earthquake in 1966."
+   },
+   {
+    "en": "handicrafts",
+    "uz": "hunarmandchilik buyumlari",
+    "ex": "Tourists buy local handicrafts."
+   },
+   {
+    "en": "food security",
+    "uz": "oziq-ovqat xavfsizligi",
+    "ex": "Food security is a problem on remote islands."
+   },
+   {
+    "en": "sea level",
+    "uz": "dengiz sathi",
+    "ex": "Sea levels are rising."
+   },
+   {
+    "en": "community",
+    "uz": "jamoa, mahalla",
+    "ex": "The whole community helped."
+   },
+   {
+    "en": "tourism",
+    "uz": "turizm",
+    "ex": "Tourism brings money to the island."
+   },
+   {
+    "en": "coastline",
+    "uz": "qirgʻoq chizigʻi",
+    "ex": "The coastline is beautiful."
+   },
+   {
+    "en": "isolated",
+    "uz": "ajralib qolgan",
+    "ex": "The village is very isolated."
+   },
+   {
+    "en": "vulnerable",
+    "uz": "zaif, himoyasiz",
+    "ex": "Small islands are vulnerable to storms."
+   },
+   {
+    "en": "heartbreaking",
+    "uz": "yurakni ezadigan",
+    "ex": "The photos were heartbreaking."
+   },
+   {
+    "en": "remote",
+    "uz": "olis",
+    "ex": "They live on a remote island."
+   },
+   {
+    "en": "tropical",
+    "uz": "tropik",
+    "ex": "It has a tropical climate."
+   },
+   {
+    "en": "despite",
+    "uz": "…ga qaramay",
+    "ex": "Despite the danger, they stayed."
+   },
+   {
+    "en": "although",
+    "uz": "garchi",
+    "ex": "Although life is hard, they are happy."
+   }
+  ],
+  "listen": {
+   "title": "Island life: Is it paradise?",
+   "page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220616",
+   "mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/220623_6min_pacific_island_download.mp3",
+   "questions": [
+    {
+     "q": "What percentage of the world's population lives on an island?",
+     "options": [
+      "11 percent",
+      "15 percent",
+      "20 percent"
+     ]
+    },
+    {
+     "q": "How many people is that?",
+     "options": [
+      "over 730 million",
+      "about 73 million",
+      "about 7 billion"
+     ]
+    },
+    {
+     "q": "Which islands are mentioned as looking like paradise?",
+     "options": [
+      "Fiji, Tonga and Tahiti",
+      "Malta and Cyprus",
+      "Iceland and Ireland"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "en": "tsunami",
+     "uz": "sunami"
+    },
+    {
+     "en": "handicrafts",
+     "uz": "hunarmandchilik buyumlari"
+    },
+    {
+     "en": "vulnerable",
+     "uz": "zaif, himoyasiz"
+    },
+    {
+     "en": "food security",
+     "uz": "oziq-ovqat xavfsizligi"
+    },
+    {
+     "en": "heartbreaking",
+     "uz": "yurakni ezadigan"
+    },
+    {
+     "en": "get back on your feet",
+     "uz": "oyoqqa turib olmoq"
+    }
+   ]
+  },
+  "writing": {
+   "type": "article",
+   "prompt": "An international travel website wants articles called “The most beautiful place in my country”. Write about a place in nature in Uzbekistan: describe it, say what visitors can do there, and mention one problem visitors should know about.",
+   "promptUz": "Xalqaro sayohat sayti “Mamlakatimdagi eng goʻzal joy” nomli maqolalar soʻrayapti. Oʻzbekistondagi bir tabiat goʻshasi haqida yozing: uni tasvirlang, mehmonlar u yerda nima qila olishini ayting va mehmonlar bilishi kerak boʻlgan bitta muammoni eslatib oʻting."
+  }
  },
  {
   "n": 14,
   "title": "Learning Languages",
-  "open": false
+  "open": true,
+  "words": [
+   {
+    "en": "acquire",
+    "uz": "oʻzlashtirmoq",
+    "ex": "Children acquire languages quickly."
+   },
+   {
+    "en": "master",
+    "uz": "mukammal egallamoq",
+    "ex": "It takes years to master a language."
+   },
+   {
+    "en": "memorise",
+    "uz": "yod olmoq",
+    "ex": "I memorise ten words a day."
+   },
+   {
+    "en": "revise",
+    "uz": "takrorlamoq",
+    "ex": "I revise grammar before tests."
+   },
+   {
+    "en": "pick up",
+    "uz": "oʻrganib olmoq (oʻz-oʻzidan)",
+    "ex": "I picked up some Turkish from TV series."
+   },
+   {
+    "en": "brush up on",
+    "uz": "bilimni yangilamoq",
+    "ex": "I need to brush up on my Russian."
+   },
+   {
+    "en": "get by",
+    "uz": "eplab ketmoq",
+    "ex": "I can get by in English when I travel."
+   },
+   {
+    "en": "mispronounce",
+    "uz": "notoʻgʻri talaffuz qilmoq",
+    "ex": "People often mispronounce my name."
+   },
+   {
+    "en": "translate",
+    "uz": "tarjima qilmoq",
+    "ex": "Try not to translate every word."
+   },
+   {
+    "en": "immerse yourself",
+    "uz": "(tilga) shoʻngʻimoq",
+    "ex": "Immerse yourself in English films."
+   },
+   {
+    "en": "fluency",
+    "uz": "ravonlik",
+    "ex": "Reading improves fluency."
+   },
+   {
+    "en": "immersion",
+    "uz": "til muhiti",
+    "ex": "Immersion is the fastest way to learn."
+   },
+   {
+    "en": "native speaker",
+    "uz": "ona tili sohibi",
+    "ex": "I practise with a native speaker online."
+   },
+   {
+    "en": "accent",
+    "uz": "talaffuz uslubi",
+    "ex": "She has a British accent."
+   },
+   {
+    "en": "key finding",
+    "uz": "asosiy natija",
+    "ex": "The key finding surprised everyone."
+   },
+   {
+    "en": "proficiency",
+    "uz": "bilim darajasi",
+    "ex": "You need B2 proficiency for this course."
+   },
+   {
+    "en": "implicit",
+    "uz": "bilvosita",
+    "ex": "Children learn grammar in an implicit way."
+   },
+   {
+    "en": "explicit",
+    "uz": "aniq, ochiq",
+    "ex": "Adults need explicit grammar rules."
+   },
+   {
+    "en": "promising",
+    "uz": "umidli",
+    "ex": "The results are promising."
+   },
+   {
+    "en": "bilingual",
+    "uz": "ikki tilli",
+    "ex": "Many people in Uzbekistan are bilingual."
+   },
+   {
+    "en": "fluent",
+    "uz": "ravon",
+    "ex": "He's fluent in three languages."
+   },
+   {
+    "en": "one particular",
+    "uz": "aynan bitta",
+    "ex": "The study looked at one particular app."
+   },
+   {
+    "en": "make progress",
+    "uz": "oʻsishga erishmoq",
+    "ex": "I've made a lot of progress this year."
+   },
+   {
+    "en": "get the hang of",
+    "uz": "koʻnikib olmoq",
+    "ex": "I'm getting the hang of English tenses."
+   },
+   {
+    "en": "be fluent in",
+    "uz": "…ni ravon bilmoq",
+    "ex": "My aunt is fluent in German."
+   }
+  ],
+  "listen": {
+   "title": "Can apps teach you a language?",
+   "page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260910",
+   "mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/260910_6_minute_english_can_apps_teach_you_a_language_download.mp3",
+   "questions": [
+    {
+     "q": "Which of these is NOT a language you can learn on Duolingo?",
+     "options": [
+      "Elvish",
+      "Latin",
+      "Klingon"
+     ]
+    },
+    {
+     "q": "In the study, the app learners improved more in…",
+     "options": [
+      "written grammar tests",
+      "listening tests",
+      "speaking tests"
+     ]
+    },
+    {
+     "q": "Klingon is a language from which TV series?",
+     "options": [
+      "Star Trek",
+      "Star Wars",
+      "Doctor Who"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "en": "implicit",
+     "uz": "bilvosita"
+    },
+    {
+     "en": "explicit",
+     "uz": "aniq, ochiq"
+    },
+    {
+     "en": "immersion",
+     "uz": "til muhitiga shoʻngʻish"
+    },
+    {
+     "en": "key finding",
+     "uz": "asosiy natija"
+    },
+    {
+     "en": "promising",
+     "uz": "umidli"
+    },
+    {
+     "en": "one particular",
+     "uz": "aynan bitta"
+    }
+   ]
+  },
+  "writing": {
+   "type": "formal",
+   "prompt": "You want to join an English summer course in the UK. Write an email to the language school. Introduce yourself, ask about the course (dates, level, price), and ask where students live during the course.",
+   "promptUz": "Siz Buyuk Britaniyadagi yozgi ingliz tili kursiga yozilmoqchisiz. Til maktabiga email yozing. Oʻzingizni tanishtiring, kurs haqida soʻrang (sanalar, daraja, narx) va kurs davomida oʻquvchilar qayerda yashashini soʻrang."
+  }
  },
  {
   "n": 15,
   "title": "Friends",
-  "open": false
+  "open": true,
+  "words": [
+   {
+    "en": "get on with",
+    "uz": "til topishmoq",
+    "ex": "I get on with my new classmates."
+   },
+   {
+    "en": "fall out",
+    "uz": "urishib qolmoq",
+    "ex": "We fell out over a football game."
+   },
+   {
+    "en": "make up",
+    "uz": "yarashmoq",
+    "ex": "We made up the next day."
+   },
+   {
+    "en": "drift apart",
+    "uz": "uzoqlashib ketmoq",
+    "ex": "We drifted apart after he moved."
+   },
+   {
+    "en": "get through",
+    "uz": "(qiyinchilikdan) oʻtmoq",
+    "ex": "My friends helped me get through a hard year."
+   },
+   {
+    "en": "count on",
+    "uz": "tayanmoq",
+    "ex": "You can always count on me."
+   },
+   {
+    "en": "look up to",
+    "uz": "hurmat qilmoq, havas qilmoq",
+    "ex": "I look up to my older cousin."
+   },
+   {
+    "en": "stand by",
+    "uz": "yonida turmoq",
+    "ex": "A true friend stands by you."
+   },
+   {
+    "en": "hang out",
+    "uz": "vaqt oʻtkazmoq",
+    "ex": "We hang out at the park after school."
+   },
+   {
+    "en": "open up",
+    "uz": "dilini ochmoq",
+    "ex": "It's hard for some boys to open up."
+   },
+   {
+    "en": "friendship",
+    "uz": "doʻstlik",
+    "ex": "Our friendship started in first grade."
+   },
+   {
+    "en": "acquaintance",
+    "uz": "tanish",
+    "ex": "He's an acquaintance, not a close friend."
+   },
+   {
+    "en": "companionship",
+    "uz": "hamrohlik",
+    "ex": "Old people need companionship."
+   },
+   {
+    "en": "support network",
+    "uz": "qoʻllab-quvvatlovchi davra",
+    "ex": "Friends and family are my support network."
+   },
+   {
+    "en": "wellbeing",
+    "uz": "farovonlik",
+    "ex": "Friends are good for your wellbeing."
+   },
+   {
+    "en": "outgoing",
+    "uz": "kirishimli",
+    "ex": "My sister is very outgoing."
+   },
+   {
+    "en": "loyal",
+    "uz": "sodiq",
+    "ex": "Dogs are loyal animals."
+   },
+   {
+    "en": "supportive",
+    "uz": "qoʻllab-quvvatlovchi",
+    "ex": "My parents are very supportive."
+   },
+   {
+    "en": "dependable",
+    "uz": "ishonsa boʻladigan",
+    "ex": "He's a dependable friend."
+   },
+   {
+    "en": "double-edged sword",
+    "uz": "ikki tomonlama qilich",
+    "ex": "Social media is a double-edged sword."
+   },
+   {
+    "en": "Billy No-Mates",
+    "uz": "doʻsti yoʻq odam",
+    "ex": "Don't be a Billy No-Mates – join a club!"
+   },
+   {
+    "en": "times are tough",
+    "uz": "zamonlar ogʻir",
+    "ex": "When times are tough, friends help."
+   },
+   {
+    "en": "third space",
+    "uz": "uchinchi joy (uy va ishdan tashqari)",
+    "ex": "A sports club is a great third space."
+   },
+   {
+    "en": "have a lot in common",
+    "uz": "umumiy jihatlari koʻp boʻlmoq",
+    "ex": "We have a lot in common."
+   },
+   {
+    "en": "on the same wavelength",
+    "uz": "fikrlari mos",
+    "ex": "We're always on the same wavelength."
+   }
+  ],
+  "listen": {
+   "title": "Making male friends",
+   "page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-230914",
+   "mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/230914_6_minute_english_making_male_friends_download.mp3",
+   "questions": [
+    {
+     "q": "How many close friends do we need for our mental wellbeing, according to Oxford research?",
+     "options": [
+      "five",
+      "ten",
+      "twenty"
+     ]
+    },
+    {
+     "q": "What is the title of Max's book?",
+     "options": [
+      "Billy No-Mates",
+      "Best Friends Forever",
+      "The Lonely Man"
+     ]
+    },
+    {
+     "q": "Where does Max think men should meet people?",
+     "options": [
+      "in ‘third spaces’ like sports clubs",
+      "only online",
+      "only at work"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "en": "times are tough",
+     "uz": "zamonlar ogʻir"
+    },
+    {
+     "en": "get through",
+     "uz": "(qiyinchilikdan) oʻtmoq"
+    },
+    {
+     "en": "drift away",
+     "uz": "asta uzoqlashmoq"
+    },
+    {
+     "en": "Billy No-Mates",
+     "uz": "doʻsti yoʻq odam"
+    },
+    {
+     "en": "double-edged sword",
+     "uz": "ikki tomonlama qilich"
+    },
+    {
+     "en": "outgoing",
+     "uz": "kirishimli"
+    }
+   ]
+  },
+  "writing": {
+   "type": "story",
+   "prompt": "Write a story for an English magazine called “The day my friend helped me”. Describe what went wrong, how your friend helped, and what you learned.",
+   "promptUz": "Ingliz tilidagi jurnal uchun “Doʻstim menga yordam bergan kun” nomli hikoya yozing. Nima notoʻgʻri ketganini, doʻstingiz qanday yordam berganini va nimani oʻrganganingizni tasvirlang."
+  }
  },
  {
   "n": 16,
   "title": "Life on Other Planets",
-  "open": false
+  "open": true,
+  "words": [
+   {
+    "en": "discover",
+    "uz": "kashf qilmoq",
+    "ex": "They discovered a new planet."
+   },
+   {
+    "en": "observe",
+    "uz": "kuzatmoq",
+    "ex": "Astronomers observe the sky every night."
+   },
+   {
+    "en": "search for",
+    "uz": "qidirmoq",
+    "ex": "Scientists are searching for signs of life."
+   },
+   {
+    "en": "rule out",
+    "uz": "istisno qilmoq",
+    "ex": "We can't rule out life on other planets."
+   },
+   {
+    "en": "confirm",
+    "uz": "tasdiqlamoq",
+    "ex": "The data confirmed the discovery."
+   },
+   {
+    "en": "estimate",
+    "uz": "taxmin qilmoq",
+    "ex": "Scientists estimate there are billions of planets."
+   },
+   {
+    "en": "expand",
+    "uz": "kengaymoq",
+    "ex": "The universe is expanding."
+   },
+   {
+    "en": "transmit",
+    "uz": "uzatmoq",
+    "ex": "The rover transmits photos to Earth."
+   },
+   {
+    "en": "host",
+    "uz": "(hayotni) koʻtara olmoq",
+    "ex": "Could this planet host life?"
+   },
+   {
+    "en": "dominate",
+    "uz": "ustunlik qilmoq",
+    "ex": "Nitrogen dominates Earth's atmosphere."
+   },
+   {
+    "en": "universe",
+    "uz": "olam",
+    "ex": "The universe is 13.8 billion years old."
+   },
+   {
+    "en": "galaxy",
+    "uz": "galaktika",
+    "ex": "Our galaxy is the Milky Way."
+   },
+   {
+    "en": "telescope",
+    "uz": "teleskop",
+    "ex": "The new telescope is in space."
+   },
+   {
+    "en": "exoplanet",
+    "uz": "ekzosayyora",
+    "ex": "Thousands of exoplanets have been found."
+   },
+   {
+    "en": "zone",
+    "uz": "hudud",
+    "ex": "It's in the habitable zone."
+   },
+   {
+    "en": "potential",
+    "uz": "ehtimoliy",
+    "ex": "It's a potential home for life."
+   },
+   {
+    "en": "light-year",
+    "uz": "yorugʻlik yili",
+    "ex": "The planet is 40 light-years away."
+   },
+   {
+    "en": "discovery",
+    "uz": "kashfiyot",
+    "ex": "It was an amazing discovery."
+   },
+   {
+    "en": "breakthrough",
+    "uz": "katta kashfiyot, yutuq",
+    "ex": "It could be a scientific breakthrough."
+   },
+   {
+    "en": "massive",
+    "uz": "ulkan",
+    "ex": "Jupiter is a massive planet."
+   },
+   {
+    "en": "distant",
+    "uz": "uzoq",
+    "ex": "They studied a distant star."
+   },
+   {
+    "en": "capable of",
+    "uz": "…ga qodir",
+    "ex": "Is the planet capable of supporting life?"
+   },
+   {
+    "en": "fingers crossed",
+    "uz": "omad tilaymiz",
+    "ex": "Fingers crossed they find water!"
+   },
+   {
+    "en": "in theory",
+    "uz": "nazariy jihatdan",
+    "ex": "In theory, we could travel there."
+   },
+   {
+    "en": "has been discovered",
+    "uz": "kashf qilingan",
+    "ex": "Water has been discovered on Mars."
+   }
+  ],
+  "listen": {
+   "title": "Searching for life on another planet",
+   "page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260507",
+   "mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/260507_searching_for_life_on_another_planet_download.mp3",
+   "questions": [
+    {
+     "q": "How long would it take to drive to the Sun at 100 km an hour?",
+     "options": [
+      "about 170 years",
+      "about 70 years",
+      "about 1,700 years"
+     ]
+    },
+    {
+     "q": "What is the name of the planet the scientists are studying?",
+     "options": [
+      "TRAPPIST-1e",
+      "Kepler-22",
+      "Proxima-5"
+     ]
+    },
+    {
+     "q": "What does “rule out” mean?",
+     "options": [
+      "decide that something is not possible",
+      "draw a line",
+      "agree with someone"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "en": "habitable",
+     "uz": "yashashga yaroqli"
+    },
+    {
+     "en": "zone",
+     "uz": "hudud"
+    },
+    {
+     "en": "potential",
+     "uz": "ehtimoliy"
+    },
+    {
+     "en": "rule out",
+     "uz": "istisno qilmoq"
+    },
+    {
+     "en": "dominated",
+     "uz": "ustunlik qilgan"
+    },
+    {
+     "en": "fingers crossed",
+     "uz": "omad tilaymiz"
+    }
+   ]
+  },
+  "writing": {
+   "type": "essay",
+   "prompt": "“Robots should explore space instead of people.” Write an essay for your teacher: do you agree or disagree? Give reasons and examples.",
+   "promptUz": "“Kosmosni odamlar emas, robotlar oʻrganishi kerak.” Oʻqituvchingiz uchun insho yozing: bunga qoʻshilasizmi yoki yoʻqmi? Sabablar va misollar keltiring."
+  }
  },
  {
   "n": 17,
   "title": "The Footballer's Brain",
-  "open": false
+  "open": true,
+  "words": [
+   {
+    "en": "anticipate",
+    "uz": "oldindan sezmoq",
+    "ex": "Good goalkeepers anticipate the shot."
+   },
+   {
+    "en": "react",
+    "uz": "munosabat bildirmoq",
+    "ex": "He reacted too slowly."
+   },
+   {
+    "en": "concentrate",
+    "uz": "diqqatni jamlamoq",
+    "ex": "Concentrate on the ball."
+   },
+   {
+    "en": "perform",
+    "uz": "natija koʻrsatmoq",
+    "ex": "She performs best under pressure."
+   },
+   {
+    "en": "score",
+    "uz": "gol urmoq",
+    "ex": "He scored in the last minute."
+   },
+   {
+    "en": "defend",
+    "uz": "himoya qilmoq",
+    "ex": "We defended well in the second half."
+   },
+   {
+    "en": "intercept",
+    "uz": "(toʻpni) olib qolmoq",
+    "ex": "He intercepted the pass."
+   },
+   {
+    "en": "cope with",
+    "uz": "eplamoq",
+    "ex": "How do players cope with stress?"
+   },
+   {
+    "en": "choke",
+    "uz": "(hayajondan) eplay olmay qolmoq",
+    "ex": "He choked in the final."
+   },
+   {
+    "en": "miss",
+    "uz": "oʻtkazib yubormoq",
+    "ex": "He missed an easy chance."
+   },
+   {
+    "en": "expertise",
+    "uz": "mahorat",
+    "ex": "Neymar's expertise is amazing."
+   },
+   {
+    "en": "precision",
+    "uz": "aniqlik",
+    "ex": "Penalties need precision."
+   },
+   {
+    "en": "composure",
+    "uz": "vazminlik",
+    "ex": "He showed great composure."
+   },
+   {
+    "en": "opponent",
+    "uz": "raqib",
+    "ex": "Our opponent was very strong."
+   },
+   {
+    "en": "penalty",
+    "uz": "penalti",
+    "ex": "They won on penalties."
+   },
+   {
+    "en": "margin",
+    "uz": "kichik farq",
+    "ex": "Small margins decide big games."
+   },
+   {
+    "en": "instinct",
+    "uz": "instinkt, ichki sezgi",
+    "ex": "Goalkeepers act on instinct."
+   },
+   {
+    "en": "conscious",
+    "uz": "ongli",
+    "ex": "Top players move without conscious effort."
+   },
+   {
+    "en": "driven by",
+    "uz": "…ga bogʻliq, …dan kuch olgan",
+    "ex": "Performance is driven by emotions."
+   },
+   {
+    "en": "all over the place",
+    "uz": "tartibsiz, sarosimada",
+    "ex": "After the goal, our defence was all over the place."
+   },
+   {
+    "en": "confident",
+    "uz": "oʻziga ishongan",
+    "ex": "Confident players take penalties."
+   },
+   {
+    "en": "tense",
+    "uz": "tarang",
+    "ex": "The atmosphere was tense."
+   },
+   {
+    "en": "something going on",
+    "uz": "nimadir boʻlyapti",
+    "ex": "There's something going on in his head."
+   },
+   {
+    "en": "so … that",
+    "uz": "shunchalik … ki",
+    "ex": "It was so loud that I couldn't think."
+   },
+   {
+    "en": "such a … that",
+    "uz": "shunday … ki",
+    "ex": "It was such a good game that I watched it twice."
+   }
+  ],
+  "listen": {
+   "title": "What's in a footballer's brain?",
+   "page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260716",
+   "mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/260716_6_minute_english_what%27s_in_a_footballer%27s_brain_download.mp3",
+   "questions": [
+    {
+     "q": "Which part of the brain is best known for processing fear?",
+     "options": [
+      "the amygdala",
+      "the brain stem",
+      "the cerebellum"
+     ]
+    },
+    {
+     "q": "In 2014, Japanese scientists studied the brain of which football star?",
+     "options": [
+      "Neymar",
+      "Messi",
+      "Ronaldo"
+     ]
+    },
+    {
+     "q": "What did they find about his brain when he moved his feet?",
+     "options": [
+      "it was much less active than other players'",
+      "it was much more active",
+      "it was the same as everyone's"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "en": "something going on",
+     "uz": "nimadir boʻlyapti"
+    },
+    {
+     "en": "expertise",
+     "uz": "mahorat"
+    },
+    {
+     "en": "conscious",
+     "uz": "ongli"
+    },
+    {
+     "en": "driven by",
+     "uz": "…ga bogʻliq"
+    },
+    {
+     "en": "all over the place",
+     "uz": "tartibsiz, sarosimada"
+    },
+    {
+     "en": "margin",
+     "uz": "kichik farq"
+    }
+   ]
+  },
+  "writing": {
+   "type": "review",
+   "prompt": "Write a match report for your school's English website about the most exciting football match you have watched or played. Describe what happened, the key moments and your opinion of the players.",
+   "promptUz": "Maktabingizning ingliz tilidagi sayti uchun siz koʻrgan yoki oʻynagan eng qiziqarli futbol oʻyini haqida hisobot yozing. Nima boʻlganini, muhim lahzalarni va oʻyinchilar haqidagi fikringizni yozing."
+  }
  },
  {
   "n": 18,
   "title": "Food Around the World",
-  "open": false
+  "open": true,
+  "words": [
+   {
+    "en": "steam",
+    "uz": "bugʻda pishirmoq",
+    "ex": "Manti are steamed for 40 minutes."
+   },
+   {
+    "en": "boil",
+    "uz": "qaynatmoq",
+    "ex": "Boil the chuchvara in salty water."
+   },
+   {
+    "en": "fry",
+    "uz": "qovurmoq",
+    "ex": "Fry the onions until golden."
+   },
+   {
+    "en": "knead",
+    "uz": "(xamir) qormoq",
+    "ex": "Knead the dough for ten minutes."
+   },
+   {
+    "en": "stuff",
+    "uz": "ichiga solmoq",
+    "ex": "Stuff the peppers with rice and meat."
+   },
+   {
+    "en": "season",
+    "uz": "ziravor qoʻshmoq",
+    "ex": "Season the meat with cumin and pepper."
+   },
+   {
+    "en": "chop",
+    "uz": "toʻgʻramoq",
+    "ex": "Chop the onions finely."
+   },
+   {
+    "en": "simmer",
+    "uz": "past olovda qaynatmoq",
+    "ex": "Let the soup simmer for an hour."
+   },
+   {
+    "en": "serve",
+    "uz": "dasturxonga tortmoq",
+    "ex": "Serve the plov hot."
+   },
+   {
+    "en": "dig in",
+    "uz": "ovqatga kirishmoq",
+    "ex": "Dinner's ready – dig in!"
+   },
+   {
+    "en": "staple food",
+    "uz": "asosiy oziq-ovqat",
+    "ex": "Bread is a staple food in Uzbekistan."
+   },
+   {
+    "en": "comfort food",
+    "uz": "koʻngilni koʻtaradigan taom",
+    "ex": "Mum's soup is my comfort food."
+   },
+   {
+    "en": "filling",
+    "uz": "ichlik, qiyma",
+    "ex": "The filling is lamb and onion."
+   },
+   {
+    "en": "dough",
+    "uz": "xamir",
+    "ex": "Roll the dough very thin."
+   },
+   {
+    "en": "flavour",
+    "uz": "taʼm",
+    "ex": "Cumin gives plov its flavour."
+   },
+   {
+    "en": "texture",
+    "uz": "tuzilish, mayinlik",
+    "ex": "I don't like the texture of jelly."
+   },
+   {
+    "en": "cuisine",
+    "uz": "milliy taomlar, oshxona",
+    "ex": "Uzbek cuisine is famous for plov."
+   },
+   {
+    "en": "recipe",
+    "uz": "retsept",
+    "ex": "This is my grandmother's recipe."
+   },
+   {
+    "en": "savoury",
+    "uz": "shoʻr-achchiq (shirin emas)",
+    "ex": "I prefer savoury snacks to sweets."
+   },
+   {
+    "en": "bland",
+    "uz": "taʼmsiz",
+    "ex": "Hospital food is often bland."
+   },
+   {
+    "en": "mouth-watering",
+    "uz": "ogʻiz suvini keltiradigan",
+    "ex": "The smell was mouth-watering."
+   },
+   {
+    "en": "homemade",
+    "uz": "uyda tayyorlangan",
+    "ex": "Homemade bread is the best."
+   },
+   {
+    "en": "hit the spot",
+    "uz": "aynan kerakli boʻlmoq",
+    "ex": "A hot bowl of shurpa really hits the spot."
+   },
+   {
+    "en": "whereas",
+    "uz": "holbuki",
+    "ex": "I like sweet food, whereas my dad likes spicy food."
+   },
+   {
+    "en": "both … and",
+    "uz": "ham …, ham …",
+    "ex": "Both children and adults love samsa."
+   }
+  ],
+  "listen": {
+   "title": "Why we love dumplings",
+   "page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-240822",
+   "mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/240822_6_minute_english_why_we_love_dumplings_download.mp3",
+   "questions": [
+    {
+     "q": "What is suet (used in British dumplings) made from?",
+     "options": [
+      "animal fat",
+      "wheat",
+      "potato"
+     ]
+    },
+    {
+     "q": "What are dumplings called in Nepal?",
+     "options": [
+      "momos",
+      "gyoza",
+      "pierogi"
+     ]
+    },
+    {
+     "q": "What does “comfort food” mean?",
+     "options": [
+      "food that makes you happy or reminds you of home",
+      "very healthy food",
+      "very expensive food"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "en": "hits the spot",
+     "uz": "aynan kerakli narsa"
+    },
+    {
+     "en": "staple food",
+     "uz": "asosiy oziq-ovqat"
+    },
+    {
+     "en": "yum yum!",
+     "uz": "mazza!"
+    },
+    {
+     "en": "dig in!",
+     "uz": "olinglar, boshlanglar!"
+    },
+    {
+     "en": "comfort food",
+     "uz": "koʻngilni koʻtaradigan taom"
+    },
+    {
+     "en": "tummy",
+     "uz": "qorin"
+    }
+   ]
+  },
+  "writing": {
+   "type": "article",
+   "prompt": "An international food website asks: “What dish from your country should everyone try?” Write an article about one Uzbek dish: how it is made, when people eat it, and why visitors love it. Compare it with a dish from another country.",
+   "promptUz": "Xalqaro taomlar sayti soʻrayapti: “Mamlakatingizning qaysi taomini hamma tatib koʻrishi kerak?” Bitta oʻzbek taomi haqida maqola yozing: u qanday tayyorlanadi, odamlar uni qachon yeydi va nega mehmonlarga yoqadi. Uni boshqa mamlakatning bir taomi bilan solishtiring."
+  }
  }
 ];

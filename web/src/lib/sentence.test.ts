@@ -44,8 +44,8 @@ describe("word forms the review found missing", () => {
 });
 
 describe("every unit example sentence passes its own word check", () => {
-  it("units 1–12", () => {
-    const bad = B1.slice(0, 12).flatMap(u => u.words!).filter(w =>
+  it("units 1–18", () => {
+    const bad = B1.flatMap(u => u.words!).filter(w =>
       checkSentence(w.ex, { base: w.en, forms: wordForms(w.en, IRREGULAR_PAST) }, []).reasons.includes("missingWord")).map(w => `${w.en}: ${w.ex}`);
     expect(bad).toEqual([]);
   });
@@ -61,5 +61,20 @@ describe("more phrase shapes (units 7–12)", () => {
   it("two verbs joined by and both change: tossed and turned", () => {
     expect(ok("I tossed and turned all night long", "toss and turn")).toBe(true);
     expect(ok("He is tossing and turning in his bed", "toss and turn")).toBe(true);
+  });
+});
+
+describe("more phrase shapes (units 13–18)", () => {
+  const ok = (s: string, w: string) => checkSentence(s, { base: w, forms: wordForms(w, IRREGULAR_PAST) }, []).ok;
+  it("a two-word phrase can have a few words inside: made a lot of progress", () => {
+    expect(ok("My brother has made a lot of progress in maths", "make progress")).toBe(true);
+    expect(ok("We are making good progress with the project", "make progress")).toBe(true);
+    expect(ok("They made a cake and talked about progress at school today", "make progress")).toBe(false);
+  });
+  it("… in a phrase stands for one to four words", () => {
+    expect(ok("The test was so hard that nobody passed it", "so … that")).toBe(true);
+    expect(ok("It was such a long film that I fell asleep", "such a … that")).toBe(true);
+    expect(ok("Both my mum and my dad work in a hospital", "both … and")).toBe(true);
+    expect(ok("I was so tired yesterday after the long day at school", "so … that")).toBe(false);
   });
 });
