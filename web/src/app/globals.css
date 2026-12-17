@@ -544,3 +544,6 @@ button.w:hover,button.w:focus-visible{background:var(--firuza-bg)}
 .wcard b{font-family:var(--display);font-size:20px;font-variation-settings:"wdth" 88}
 .wcard span{color:var(--firuza);font-weight:600;font-size:15px}
 .wcard i{color:var(--ink-2);font-size:14px;line-height:1.4}
+.verb-tools{display:grid;gap:12px;margin-bottom:12px}
+.reveal{border:0;border-radius:8px;min-width:64px;padding:6px 10px;background:var(--saffron-bg);color:var(--ink);font-weight:800;font-family:var(--display);font-size:16px}
+table.verbs td:nth-child(2) .s{color:var(--lapis)}
