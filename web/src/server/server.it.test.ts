@@ -4,7 +4,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import pg from "pg";
 import { hashCode } from "./codes";
-import { startSignIn, whoAmI, decideLogin, signOutDevice } from "./auth";
+import { startSignIn, whoAmI, decideLogin, signOutDevice, telegramSignIn } from "./auth";
 import { getAll, putKey, canAccess } from "./data";
 import { listStudents, addStudent, newCodeFor } from "./people";
 import type { Q } from "./db";
@@ -35,6 +35,20 @@ describe.skipIf(!url)("server against the Neon test branch", () => {
     if (ids.length) await q(`delete from web.people where id = any($1)`, [ids]);
     await q(`delete from web.failed_signins where ip like $1`, [`${tag}%`]);
     await pool.end();
+  });
+
+  it("Telegram Mini App sign-in: a known Telegram account is signed in straight away; an unknown one is not", async () => {
+    const r = await telegramSignIn(q, 222, "Telegram iPhone");
+    expect(r?.person.id).toBe(kid);
+    const me = await whoAmI(q, r!.token);
+    expect(me?.status).toBe("ok");
+    expect(await telegramSignIn(q, 99999999, "x")).toBeNull();
+  });
+  it("Telegram sign-in prefers the Supervisor row when one account is both", async () => {
+    const both = await person("Both", "student", `${tag}-BOTHK`, { tg: 113 });
+    expect(both).toBeGreaterThan(0);
+    const r = await telegramSignIn(q, 113, "x");
+    expect(r?.person.id).toBe(owner);
   });
 
   it("a wrong code is refused and counted", async () => {

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Onest } from "next/font/google";
 import { DemoBanner } from "@/components/DemoBanner";
+import { TelegramBridge } from "@/components/TelegramBridge";
 import { themeBootScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -19,6 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head><script dangerouslySetInnerHTML={{ __html: themeBootScript }} /></head>
       <body>
         <DemoBanner />
+        <TelegramBridge />
         {children}
       </body>
     </html>

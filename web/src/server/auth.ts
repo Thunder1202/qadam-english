@@ -49,3 +49,16 @@ export async function decideLogin(q: Q, loginId: string, yes: boolean, by: "tele
 export async function signOutDevice(q: Q, token: string | undefined): Promise<void> {
   if (token) await q(`delete from web.devices where token_hash = $1`, [hashToken(token)]);
 }
+
+/** Signs in a phone that opened the site as a Telegram Mini App. The bot has already checked Telegram's signature,
+    so Telegram itself proves who this is: the phone is ON straight away, no code and no Yes/No needed.
+    If one Telegram account is both a Supervisor and a student, the Supervisor wins. Unknown account → null. */
+export async function telegramSignIn(q: Q, tgId: number, ua: string): Promise<{ token: string; person: Me } | null> {
+  const p = await q(`select id, name, role, sees_all, supervisor_id from web.people where tg_id = $1
+    order by (role = 'supervisor') desc, id limit 1`, [tgId]);
+  if (!p.rowCount) return null;
+  const token = newToken();
+  await q(`insert into web.devices (token_hash, person_id, status, ua, decided_at, decided_by) values ($1, $2, 'ok', $3, now(), 'telegram-app')`,
+    [hashToken(token), p.rows[0].id, ua.slice(0, 300)]);
+  return { token, person: toMe(p.rows[0]) };
+}

@@ -3,7 +3,8 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { signIn, currentUser } from "@/lib/session";
 import { DEMO, LIVE } from "@/lib/config";
-import { liveLoad, liveMe, liveSignIn } from "@/lib/live";
+import { liveLoad, liveMe, liveSignIn, liveTelegramSignIn } from "@/lib/live";
+import { inTelegram, telegramInitData } from "@/lib/telegram";
 import { store } from "@/lib/store";
 
 const BOT = process.env.NEXT_PUBLIC_BOT_USERNAME;
@@ -15,6 +16,7 @@ export default function SignIn() {
   const [err, setErr] = useState<null | "bad" | "slow" | "offline">(null);
   const [busy, setBusy] = useState(false);
   const [wait, setWait] = useState<Wait>(null);
+  const [tg, setTg] = useState<null | "trying" | "unknown" | "no-data">(null);
   const poll = useRef<ReturnType<typeof setInterval>>(undefined);
 
   const go = (role: string) => router.replace(role === "supervisor" ? "/supervisor" : "/home");
@@ -39,7 +41,18 @@ export default function SignIn() {
   useEffect(() => {
     const u = currentUser();
     if (u) { go(u.role); return; }
-    if (LIVE) void check().then(s => { if (s === "pending") { setWait({ telegram: true, botAsked: false }); startPolling(); } });
+    if (LIVE) void check().then(async s => {
+      if (s === "ok" || s === "offline") return;
+      // Opened inside Telegram: Telegram tells us who this is, so no code is needed
+      const data = telegramInitData();
+      if (data) {
+        setTg("trying");
+        const r = await liveTelegramSignIn(data);
+        if (r.ok && (await check()) === "ok") return;
+        setTg(r.ok ? null : r.reason === "unknown" ? "unknown" : null);
+      } else if (inTelegram()) setTg("no-data");
+      if (s === "pending") { setWait({ telegram: true, botAsked: false }); startPolling(); }
+    });
     return () => clearInterval(poll.current);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -68,7 +81,13 @@ export default function SignIn() {
         <p>Free English for students in Uzbekistan. Words, grammar, listening and writing, from B1 up to IELTS.<br />
           <span style={{ color: "#8FE9E2" }}>Har kuni bir qadam.</span></p>
       </div>
-      {wait ? (
+      {tg === "trying" ? (
+        <div className="form" role="status" aria-live="polite">
+          <h2>Signing in with Telegram…</h2>
+          <p className="uzt" style={{ margin: 0, fontSize: 14.5 }}>Telegram orqali kirilmoqda…</p>
+          <p className="hint"><span className="spin" aria-hidden /> One moment · Bir lahza</p>
+        </div>
+      ) : wait ? (
         <div className="form" role="status" aria-live="polite">
           {wait.denied ? <>
             <h2>Sign-in blocked</h2>
@@ -98,6 +117,8 @@ export default function SignIn() {
             value={code} onChange={e => { setCode(e.target.value); setErr(null); }} aria-invalid={!!err} aria-describedby={err ? "code-err" : undefined} />
           {err && <p className="err" id="code-err" role="alert">{err === "slow" ? "Too many wrong codes. Wait 15 minutes · 15 daqiqa kuting" : err === "offline" ? "No internet. Try again · Internet yoʻq" : "Code not found · Kod topilmadi"}</p>}
           <button className="btn wide" type="submit" disabled={busy}>{busy ? "Checking…" : "Sign in · Kirish"}</button>
+          {tg === "unknown" && <p className="muted" style={{ fontSize: 14 }}>This Telegram account isnʼt linked to a student yet. Type your code once; next time Telegram signs you in. · Bu Telegram hali bogʻlanmagan. Kodingizni bir marta kiriting.</p>}
+          {tg === "no-data" && <p className="muted" style={{ fontSize: 14 }}>Tip: open the site with the <b>☰ Lessons</b> button at the bottom-left of the bot chat, and Telegram signs you in by itself. · Maslahat: bot chatidagi pastki chap <b>☰ Lessons</b> tugmasi orqali oching, Telegram oʻzi kiritadi.</p>}
           {DEMO && <p className="hint">Demo codes: students <b>QD-AZIZ</b>, <b>QD-MALI</b>, <b>QD-JAVO</b> · Supervisor <b>QD-SUPV</b></p>}
         </form>
       )}

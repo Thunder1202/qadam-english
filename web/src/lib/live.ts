@@ -19,6 +19,16 @@ export async function liveSignIn(code: string): Promise<{ ok: true; telegram: bo
   } catch { return { ok: false, reason: "offline" }; }
 }
 
+/** Inside Telegram: sign in with the Telegram account. "unknown" = this Telegram isn't linked to anyone yet. */
+export async function liveTelegramSignIn(initData: string): Promise<{ ok: true } | { ok: false; reason: "bad" | "unknown" | "offline" }> {
+  try {
+    const r = await fetch("/api/tg-signin", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ initData }) });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok) return { ok: true };
+    return { ok: false, reason: j.reason === "unknown" ? "unknown" : "bad" };
+  } catch { return { ok: false, reason: "offline" }; }
+}
+
 export async function liveMe(): Promise<MeState> {
   try {
     const r = await fetch("/api/me", { cache: "no-store" });
