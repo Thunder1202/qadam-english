@@ -1,10 +1,11 @@
 "use client";
+import { lk } from "@/lib/level";
 import Link from "next/link";
 import { use, useMemo, useRef, useState } from "react";
 import { Shell } from "@/components/Shell";
 import { UnitGate } from "@/components/units/UnitGate";
-import { B1 } from "@/data/b1";
-import { useProgress, useUserValue } from "@/lib/hooks";
+import { UNITS } from "@/data/content";
+import { useProgress, useUserValue, useLevel } from "@/lib/hooks";
 import { addPlayed, listenedPct, mergeSegs } from "@/lib/listening";
 import { withStep } from "@/lib/progress";
 import { emptyListen, type ListenRecord } from "@/lib/steps";
@@ -12,9 +13,10 @@ import { emptyListen, type ListenRecord } from "@/lib/steps";
 const NEED_PCT = 85;
 
 function Listen({ n }: { n: number }) {
-  const u = B1[n - 1], v = u.listen!;
-  const [rec, setRec, ready] = useUserValue<ListenRecord & { outside?: boolean }>(`listen-u${n}`, emptyListen());
-  const [p, setP] = useProgress();
+  const lv = useLevel();
+  const u = UNITS[lv][n - 1], v = u.listen!;
+  const [rec, setRec, ready] = useUserValue<ListenRecord & { outside?: boolean }>(lk(lv, `listen-u${n}`), emptyListen());
+  const [p, setP] = useProgress(lv);
   const recRef = useRef(rec); recRef.current = rec;
   const last = useRef<number | null>(null);
   const [audioErr, setAudioErr] = useState(false);
@@ -47,7 +49,7 @@ function Listen({ n }: { n: number }) {
   if (!ready) return <div aria-busy="true" />;
   return (
     <>
-      <Link className="back-link" href={`/b1/${n}`}>← Unit {n}: {u.title}</Link>
+      <Link className="back-link" href={`/${lv}/${n}`}>← Unit {n}: {u.title}</Link>
       <div className="pr-top"><div><h1>Listening · Tinglash</h1><p>BBC 6 Minute English: “{v.title}”. Listen to at least {NEED_PCT}%, then answer. All answers must be right.</p></div></div>
       <div className="panel" style={{ marginBottom: 18 }}>
         {v.mp3 && !audioErr ? <>
@@ -85,7 +87,7 @@ function Listen({ n }: { n: number }) {
           {!checked
             ? <button className="btn" type="button" disabled={Object.keys(answers).length < v.questions.length} onClick={check} data-main-action>Check answers · Tekshirish</button>
             : score === v.questions.length
-              ? <div className="fb ok" role="status"><h4>{score}/{v.questions.length}: you really listened!</h4><p style={{ margin: 0 }}>The Listening step is passed. · Tinglash bosqichidan oʻtdingiz.</p><div className="qbtns"><Link className="btn" href={`/b1/${n}`} data-main-action>Back to Unit {n}</Link></div></div>
+              ? <div className="fb ok" role="status"><h4>{score}/{v.questions.length}: you really listened!</h4><p style={{ margin: 0 }}>The Listening step is passed. · Tinglash bosqichidan oʻtdingiz.</p><div className="qbtns"><Link className="btn" href={`/${lv}/${n}`} data-main-action>Back to Unit {n}</Link></div></div>
               : <div className="fb bad" role="status" style={{ background: "var(--surface-2)" }}><h4>{score}/{v.questions.length} right</h4><p style={{ margin: 0 }}>You need all of them. Listen again to the part you missed, then try again. Wrong answers are not shown, so listen carefully. · Hammasi toʻgʻri boʻlishi kerak.</p>
                   <div className="qbtns"><button className="btn" type="button" onClick={() => { setChecked(false); setAnswers({}); }} data-main-action>Try again</button></div></div>}
         </>}
@@ -95,6 +97,7 @@ function Listen({ n }: { n: number }) {
 }
 
 export default function Page({ params }: { params: Promise<{ unit: string }> }) {
+  const lv = useLevel();
   const n = Number(use(params).unit);
-  return <Shell><UnitGate unit={n}>{B1[n - 1]?.listen ? <Listen n={n} /> : <p>No listening yet.</p>}</UnitGate></Shell>;
+  return <Shell><UnitGate unit={n}>{UNITS[lv][n - 1]?.listen ? <Listen n={n} /> : <p>No listening yet.</p>}</UnitGate></Shell>;
 }

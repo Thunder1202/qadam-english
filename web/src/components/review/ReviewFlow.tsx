@@ -4,8 +4,9 @@ import { useMemo, useState } from "react";
 import { LockBox } from "../LockBox";
 import { Runner } from "../practice/Runner";
 import { TypedBox } from "../TypedBox";
-import { B1 } from "@/data/b1";
-import { useProgress, useUser, useUserValue } from "@/lib/hooks";
+import { UNITS, levelLock } from "@/data/content";
+import { useLevel, useProgress, useUser, useUserValue } from "@/lib/hooks";
+import { lk, LEVEL_CODE, type LevelId } from "@/lib/level";
 import { checkpointLock, checkpointName, checkpointResult, checkpointUnits, reviewLock, withCheckpoint, withReview, REVIEW_AFTER } from "@/lib/progress";
 import { buildCheckpoint, buildReview, REVIEW_PASS, topicScores, weakRound, weakTopics, type TopicScore } from "@/lib/review";
 import { firstTryScore, passesMark } from "@/lib/practice";
@@ -22,12 +23,12 @@ function Topics({ topics }: { topics: TopicScore[] }) {
   return <div className="exbars">{topics.map(t => <div key={t.topic}><span>{t.topic}</span><span className="bar"><i style={{ width: `${t.pct}%`, background: t.pct < 80 ? "var(--anor)" : undefined }} /></span><b>{t.pct}%</b></div>)}</div>;
 }
 
-function CheckpointWriting({ rec, save, units }: { rec: ReviewRecord; save: (w: WritingRecord) => void; units: number[] }) {
+function CheckpointWriting({ rec, save, units, lv }: { rec: ReviewRecord; save: (w: WritingRecord) => void; units: number[]; lv: LevelId }) {
   const w = rec.writing ?? emptyWriting();
   const [text, setText] = useState(w.text);
   const [stats, setStats] = useState(w.stats ?? emptyStats());
   const [tried, setTried] = useState(false);
-  const words = useMemo(() => units.flatMap(u => B1[u - 1].words ?? []), [units]);
+  const words = useMemo(() => units.flatMap(u => UNITS[lv][u - 1].words ?? []), [units, lv]);
   const span = `${units[0]}–${units[units.length - 1]}`;
   const r = writingReady(text, words, CP_MIN);
   const tooLong = r.n > CP_MAX;
@@ -54,20 +55,22 @@ function CheckpointWriting({ rec, save, units }: { rec: ReviewRecord; save: (w: 
 }
 
 export function ReviewFlow({ kind, n }: { kind: "review" | "checkpoint"; n?: number }) {
+  const lv = useLevel();
   const user = useUser();
-  const [p, setP] = useProgress();
+  const [p, setP] = useProgress(lv);
+  const [b1] = useProgress("b1");
   const cn = n ?? 1;
-  const key = kind === "review" ? `review-${n}` : cn === 1 ? "checkpoint" : `checkpoint-${cn}`;
+  const key = lk(lv, kind === "review" ? `review-${n}` : cn === 1 ? "checkpoint" : `checkpoint-${cn}`);
   const [rec, setRec, ready] = useUserValue<ReviewRecord>(key, empty());
   const [weak, setWeak] = useState<{ seed: number; topics: string[] } | null>(null);
   const units = useMemo(() => kind === "review" ? [0, 1, 2].map(i => REVIEW_AFTER[n! - 1] - 2 + i) : checkpointUnits(cn), [kind, n, cn]);
   const span = `${units[0]}–${units[units.length - 1]}`;
-  const exercises = useMemo(() => kind === "review" ? buildReview(units, { words: 12, grammar: 8, verbs: 0 }, rec.round) : buildCheckpoint(rec.round, [], cn),
+  const exercises = useMemo(() => kind === "review" ? buildReview(units, { words: 12, grammar: 8, verbs: 0 }, rec.round, [], lv) : buildCheckpoint(rec.round, [], cn, lv),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [kind, n, rec.round]);
+    [kind, n, rec.round, lv]);
   const questions = exercises.flatMap(e => e.questions);
   const title = kind === "review" ? `Review test ${n}` : checkpointName(cn);
-  const lock = user?.role === "supervisor" ? null : kind === "review" ? reviewLock(p, n!) : checkpointLock(p, cn);
+  const lock = user?.role === "supervisor" ? null : levelLock(lv, b1) ?? (kind === "review" ? reviewLock(p, n!) : checkpointLock(p, cn));
 
   if (!ready) return <div aria-busy="true" />;
   const passedBefore = kind === "review" ? p.reviews[n!]?.passed : checkpointResult(p, cn)?.passed;
@@ -87,7 +90,7 @@ export function ReviewFlow({ kind, n }: { kind: "review" | "checkpoint"; n?: num
     setP(kind === "review" ? withReview(p, n!, res) : withCheckpoint(p, res, cn));
   }
 
-  const header = <div className="pr-top"><div><Link className="back-link" href="/b1">← B1 units</Link><h1>{title}</h1>
+  const header = <div className="pr-top"><div><Link className="back-link" href={`/${lv}`}>← {LEVEL_CODE[lv]} units</Link><h1>{title}</h1>
     <p>{kind === "review" ? `Words and grammar from units ${span}. 20 questions, ${REVIEW_PASS}% on the first try to pass.` : `Everything from units ${span}: ${questions.length} questions and a short writing. ${REVIEW_PASS}% on the first try to pass.`}</p>
     <p className="uzt" lang="uz">{kind === "review" ? "Takrorlash testi." : `${span}-unitlar boʻyicha yakuniy tekshiruv.`}</p></div>
     {rec.round > 1 && <span className="tag">Attempt {rec.round}</span>}</div>;
@@ -95,7 +98,7 @@ export function ReviewFlow({ kind, n }: { kind: "review" | "checkpoint"; n?: num
   if (lock) return <>{header}<LockBox lock={lock} /></>;
 
   if (weak) return <>{header}
-    <Runner key={weak.seed} exercises={weakRound(weak.topics, weak.seed)} saved={[]} onSave={() => {}} label="My weak topics" onFinish={() => setWeak(null)} />
+    <Runner key={weak.seed} exercises={weakRound(weak.topics, weak.seed, lv)} saved={[]} onSave={() => {}} label="My weak topics" onFinish={() => setWeak(null)} />
     <div className="qbtns"><button className="btn ghost" type="button" onClick={() => setWeak(null)}>Stop practising</button></div></>;
 
   if (rec.done) {
@@ -107,11 +110,11 @@ export function ReviewFlow({ kind, n }: { kind: "review" | "checkpoint"; n?: num
             <p>{d.right} of {d.total} right on the first try. You need {REVIEW_PASS}%.<br /><span lang="uz">{passed ? "Oʻtdingiz! Keyingi qism ochildi." : `Oʻtish uchun ${REVIEW_PASS}% kerak.`}</span></p></div></div>
         <div className="panel"><h3 style={{ marginBottom: 12 }}>Results by topic · Mavzular boʻyicha</h3><Topics topics={d.topics} />
           {wk.length > 0 && <p className="muted" style={{ marginBottom: 0 }}>Weak topics (under 80%): {wk.map(t => t.topic).join(", ")}</p>}</div>
-        {kind === "checkpoint" && passedMark && <CheckpointWriting units={units} rec={rec} save={w => { const r = { ...rec, writing: w }; setRec(r); saveResult(r); }} />}
+        {kind === "checkpoint" && passedMark && <CheckpointWriting units={units} lv={lv} rec={rec} save={w => { const r = { ...rec, writing: w }; setRec(r); saveResult(r); }} />}
         <div className="qbtns">
           {wk.length > 0 && <button className="btn" type="button" onClick={() => setWeak({ seed: Date.now() % 100000, topics: wk.map(t => t.topic) })}>Practise my weak topics</button>}
           {!passedBefore && !passedMark && <button className="btn saffron" type="button" onClick={() => setRec({ round: rec.round + 1, attempts: [] })}>Take a new test (new questions)</button>}
-          <Link className="btn ghost" href="/b1" data-main-action>Back to B1</Link>
+          <Link className="btn ghost" href={`/${lv}`} data-main-action>Back to {LEVEL_CODE[lv]}</Link>
         </div>
       </div></>;
   }

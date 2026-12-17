@@ -1,13 +1,14 @@
 "use client";
+import { lk } from "@/lib/level";
 import Link from "next/link";
 import { use, useEffect, useMemo, useState } from "react";
 import { Shell } from "@/components/Shell";
 import { UnitGate } from "@/components/units/UnitGate";
 import { TypedBox } from "@/components/TypedBox";
-import { B1 } from "@/data/b1";
+import { UNITS } from "@/data/content";
 import { IRREGULAR_PAST } from "@/data/verbs";
 import { isRight } from "@/lib/check";
-import { useProgress, useUserValue } from "@/lib/hooks";
+import { useProgress, useUserValue, useLevel } from "@/lib/hooks";
 import { withStep } from "@/lib/progress";
 import { checkSentence, wordForms, MIN_WORDS } from "@/lib/sentence";
 import { emptyWords, type WordsRecord } from "@/lib/steps";
@@ -85,10 +86,11 @@ function SentenceTask({ w, rec, save }: { w: Word; rec?: WordsRecord["sentences"
 }
 
 function Words({ n }: { n: number }) {
-  const u = B1[n - 1];
+  const lv = useLevel();
+  const u = UNITS[lv][n - 1];
   const words = u.words!;
-  const [rec, setRec, ready] = useUserValue<WordsRecord>(`words-u${n}`, emptyWords());
-  const [p, setP] = useProgress();
+  const [rec, setRec, ready] = useUserValue<WordsRecord>(lk(lv, `words-u${n}`), emptyWords());
+  const [p, setP] = useProgress(lv);
   const best = Math.max(0, ...rec.rounds.map(r => r.score));
   const passedQuiz = best >= WORDS_PASS;
   const [stage, setStage] = useState<"cards" | "quiz" | "score" | null>(null);
@@ -113,7 +115,7 @@ function Words({ n }: { n: number }) {
 
   return (
     <>
-      <Link className="back-link" href={`/b1/${n}`}>← Unit {n}: {u.title}</Link>
+      <Link className="back-link" href={`/${lv}/${n}`}>← Unit {n}: {u.title}</Link>
       <div className="pr-top"><div><h1>Words · Soʻzlar</h1><p>25 new words → a 10-question quiz ({WORDS_PASS}/10 to pass) → {SENTENCES} sentences of your own.</p></div>
         {rec.rounds.length > 0 && <span className="tag">{rec.rounds.length} {rec.rounds.length === 1 ? "round" : "rounds"} · best {best}/10</span>}</div>
 
@@ -141,13 +143,14 @@ function Words({ n }: { n: number }) {
         <p className="muted" style={{ marginTop: 0 }}>One sentence for each word, at least {MIN_WORDS} words. Pasting is off. Your Supervisor sees how you typed it.</p>
         {sw.map(w => <SentenceTask key={w.en + (rec.sentences.find(s => s.word === w.en)?.status ?? "")} w={w} rec={rec.sentences.find(s => s.word === w.en)}
           save={(text, stats) => setRec({ ...rec, sentences: [...rec.sentences.filter(s => s.word !== w.en), { word: w.en, text, status: "pending", stats, at: Date.now() }] })} />)}
-        {done && <div className="go-practice"><div><h3>Words step done ✓</h3><p>Your Supervisor will check your sentences.</p></div><Link className="btn" href={`/b1/${n}`} data-main-action>Back to Unit {n}</Link></div>}
+        {done && <div className="go-practice"><div><h3>Words step done ✓</h3><p>Your Supervisor will check your sentences.</p></div><Link className="btn" href={`/${lv}/${n}`} data-main-action>Back to Unit {n}</Link></div>}
       </>}
     </>
   );
 }
 
 export default function Page({ params }: { params: Promise<{ unit: string }> }) {
+  const lv = useLevel();
   const n = Number(use(params).unit);
-  return <Shell><UnitGate unit={n}>{B1[n - 1]?.words ? <Words n={n} /> : <p>No words yet.</p>}</UnitGate></Shell>;
+  return <Shell><UnitGate unit={n}>{UNITS[lv][n - 1]?.words ? <Words n={n} /> : <p>No words yet.</p>}</UnitGate></Shell>;
 }

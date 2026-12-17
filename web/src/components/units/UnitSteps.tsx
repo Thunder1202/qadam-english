@@ -1,14 +1,16 @@
 "use client";
+import { useLevel } from "@/lib/hooks";
 import Link from "next/link";
 import { Icon } from "../Icon";
 import { STEPS, STEP_NAME, STEP_NAME_UZ, type Progress, type StepId } from "@/lib/progress";
 import { stepHref } from "@/lib/links";
-import { B1_GRAMMAR } from "@/data/grammar-titles";
+import { GRAMMAR_TITLES } from "@/data/content";
 
 const ICON: Record<StepId, string> = { grammar: "book", words: "words", listen: "ear", writing: "pen" };
 const NOTE: Record<StepId, string> = { grammar: "Lesson + practice · 90% right on the first try", words: "25 words · quiz 9/10 · 5 own sentences", listen: "Listen in the app · all answers right", writing: "Your own text · typing is checked" };
 
 export function UnitSteps({ unit, p, locked }: { unit: number; p: Progress; locked: boolean }) {
+  const lv = useLevel();
   const firstOpen = STEPS.find(s => !p.units[unit]?.[s]?.passed);
   return (
     <div className="stepline">
@@ -17,12 +19,12 @@ export function UnitSteps({ unit, p, locked }: { unit: number; p: Progress; lock
         const cls = r?.passed ? "d" : s === firstOpen ? "c" : "";
         const body = <>
           <span className="ic"><Icon name={ICON[s]} /></span>
-          <span><b>{STEP_NAME[s]}{s === "grammar" ? `: ${B1_GRAMMAR[unit - 1]}` : ""} <span className="uzt" style={{ fontWeight: 500, fontSize: 13 }}>· {STEP_NAME_UZ[s]}</span></b><small>{r ? `${r.passed ? "Passed" : "Not passed yet"} · ${r.score}/${r.total}${r.tries > 1 ? ` · try ${r.tries}` : ""}` : NOTE[s]}</small></span>
+          <span><b>{STEP_NAME[s]}{s === "grammar" ? `: ${GRAMMAR_TITLES[lv][unit - 1]}` : ""} <span className="uzt" style={{ fontWeight: 500, fontSize: 13 }}>· {STEP_NAME_UZ[s]}</span></b><small>{r ? `${r.passed ? "Passed" : "Not passed yet"} · ${r.score}/${r.total}${r.tries > 1 ? ` · try ${r.tries}` : ""}` : NOTE[s]}</small></span>
           <span aria-hidden="true">{r?.passed ? "✓" : locked ? "🔒" : "→"}</span>
         </>;
         return locked
           ? <div key={s} className={`step ${cls}`} aria-disabled="true">{body}</div>
-          : <Link key={s} href={stepHref(unit, s)} className={`step ${cls}`}>{body}</Link>;
+          : <Link key={s} href={stepHref(lv, unit, s)} className={`step ${cls}`}>{body}</Link>;
       })}
     </div>
   );

@@ -8,7 +8,7 @@ export const STEPS: StepId[] = ["grammar", "words", "listen", "writing"]; // Gra
 export const STEP_NAME: Record<StepId, string> = { grammar: "Grammar", words: "Words", listen: "Listening", writing: "Writing" };
 export const STEP_NAME_UZ: Record<StepId, string> = { grammar: "Grammatika", words: "Soʻzlar", listen: "Tinglash", writing: "Yozish" };
 
-export const OPEN_UNITS = 18;
+export const OPEN_UNITS = 18; // B1; a level's open units come from src/data/content.ts openUnits()
 export const REVIEW_AFTER = [3, 6, 9, 12, 15, 18]; // review test n comes after unit REVIEW_AFTER[n-1]
 export const CHECKPOINT_AFTER = [6, 12, 18]; // checkpoint n comes after unit CHECKPOINT_AFTER[n-1] (and its review test)
 /** The units a checkpoint covers: 1 → 1–6, 2 → 7–12, 3 → 13–18. */
@@ -67,8 +67,8 @@ export function unitDone(p: Progress, n: number): boolean {
   return STEPS.every(s => passed(p.units[n]?.[s]));
 }
 
-export function unitLock(p: Progress, n: number): Lock {
-  if (n > OPEN_UNITS) return { en: "Coming soon", uz: "Tez orada" };
+export function unitLock(p: Progress, n: number, open = OPEN_UNITS): Lock {
+  if (n > open) return { en: "Coming soon", uz: "Tez orada" };
   if (n === 1) return null;
   const prev = n - 1;
   const missing = STEPS.find(s => !passed(p.units[prev]?.[s]));
@@ -98,8 +98,8 @@ export function checkpointLock(p: Progress, n = 1): Lock {
 export type Todo = { kind: "step"; unit: number; step: StepId } | { kind: "review"; n: number } | { kind: "checkpoint"; n: number } | { kind: "done" };
 
 /** The next thing to do, in the strict order. */
-export function nextTodo(p: Progress): Todo {
-  for (let u = 1; u <= OPEN_UNITS; u++) {
+export function nextTodo(p: Progress, open = OPEN_UNITS): Todo {
+  for (let u = 1; u <= open; u++) {
     const s = STEPS.find(st => !passed(p.units[u]?.[st]));
     if (s) return { kind: "step", unit: u, step: s };
     const r = REVIEW_AFTER.indexOf(u);

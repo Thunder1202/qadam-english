@@ -9,19 +9,22 @@ import { LIVE } from "@/lib/config";
 import { liveLoad, liveMe, liveSignOut, type LiveUser } from "@/lib/live";
 import { flushAll } from "@/lib/sync";
 import { LEVELS } from "@/data/levels";
-import { nextTodo, unitDone, OPEN_UNITS } from "@/lib/progress";
+import { nextTodo, unitDone } from "@/lib/progress";
+import { currentLevel, openUnits } from "@/data/content";
+import { LEVEL_CODE, type LevelId } from "@/lib/level";
 import type { Role } from "@/data/demo";
 
 type NavItem = { href: string; label: string; icon: string; match: (p: string) => boolean };
 
-const STUDENT_NAV: NavItem[] = [
+const inLevel = (p: string) => /^\/b[12](\/|$)/.test(p);
+const STUDENT_NAV = (lv: LevelId): NavItem[] => [
   { href: "/home", label: "Home", icon: "home", match: p => p === "/home" },
-  { href: "/b1", label: "B1 units", icon: "grid", match: p => p.startsWith("/b1") },
+  { href: `/${lv}`, label: `${LEVEL_CODE[lv]} units`, icon: "grid", match: inLevel },
   { href: "/verbs", label: "Irregular verbs", icon: "verbs", match: p => p.startsWith("/verbs") },
 ];
 const SUPERVISOR_NAV: NavItem[] = [
   { href: "/supervisor", label: "Students", icon: "eye", match: p => p.startsWith("/supervisor") },
-  { href: "/b1", label: "B1 lessons", icon: "grid", match: p => p.startsWith("/b1") },
+  { href: "/b1", label: "Lessons", icon: "grid", match: inLevel },
   { href: "/verbs", label: "Irregular verbs", icon: "verbs", match: p => p.startsWith("/verbs") },
 ];
 
@@ -30,7 +33,8 @@ export function Shell({ role, children }: { role?: Role; children: React.ReactNo
   const user = useUser();
   const router = useRouter();
   const path = usePathname();
-  const [progress] = useProgress();
+  const [b1] = useProgress("b1");
+  const [b2] = useProgress("b2");
 
   useEffect(() => {
     if (user === null) router.replace("/");
@@ -66,10 +70,12 @@ export function Shell({ role, children }: { role?: Role; children: React.ReactNo
 
   if (!user || (role && user.role !== role)) return <div className="main" aria-busy="true" />;
 
-  const nav = user.role === "supervisor" ? SUPERVISOR_NAV : STUDENT_NAV;
-  const done = Array.from({ length: OPEN_UNITS }, (_, i) => unitDone(progress, i + 1)).filter(Boolean).length;
-  const todo = nextTodo(progress);
-  const where = todo.kind === "step" ? `Unit ${todo.unit} of 18` : todo.kind === "review" ? `Review test ${todo.n}` : "Checkpoint";
+  const lv = currentLevel(b1), progress = lv === "b1" ? b1 : b2, open = openUnits(lv);
+  const sup = user.role === "supervisor";
+  const nav = sup ? SUPERVISOR_NAV : STUDENT_NAV(lv);
+  const done = Array.from({ length: open }, (_, i) => unitDone(progress, i + 1)).filter(Boolean).length;
+  const todo = nextTodo(progress, open);
+  const where = todo.kind === "step" ? `Unit ${todo.unit} of 18` : todo.kind === "review" ? `Review test ${todo.n}` : todo.kind === "checkpoint" ? "Checkpoint" : open < 18 ? "More soon" : "Finished";
 
   return (
     <div className="shell">
@@ -86,18 +92,20 @@ export function Shell({ role, children }: { role?: Role; children: React.ReactNo
         <div>
           <h5>Levels</h5>
           <div className="lvls">
-            {LEVELS.map(l => l.status === "open"
-              ? <Link key={l.code} href="/b1" className={path.startsWith("/b1") ? "on" : ""}>{l.code}<small>{user.role === "student" ? where : "Open"}</small></Link>
-              : l.status === "after-b1"
-                ? <span key={l.code}>{l.code}<small>Opens after B1</small></span>
-                : <span key={l.code}>{l.code}<small>Soon</small></span>)}
+            {LEVELS.map(l => {
+              const id = l.code.toLowerCase();
+              const reachable = l.status === "open" || (l.status === "after-b1" && (sup || lv === "b2"));
+              if (!reachable) return <span key={l.code}>{l.code}<small>{l.status === "after-b1" ? "Opens after B1" : "Soon"}</small></span>;
+              const note = sup ? "Open" : id === lv ? where : "Finished";
+              return <Link key={l.code} href={`/${id}`} className={path.startsWith(`/${id}`) ? "on" : ""}>{l.code}<small>{note}</small></Link>;
+            })}
           </div>
         </div>
         <div className="me">
           <div className="avatar">{user.name[0]}</div>
           <div style={{ minWidth: 0 }}>
             <b>{user.name}</b>
-            <small>{user.role === "supervisor" ? "Supervisor · Nazoratchi" : `${done} of 18 units done`}</small>
+            <small>{user.role === "supervisor" ? "Supervisor · Nazoratchi" : `${LEVEL_CODE[lv]}: ${done} of 18 units done`}</small>
           </div>
           <button type="button" className="signout" aria-label="Sign out" title="Sign out"
             onClick={out}><Icon name="out" size={18} /></button>

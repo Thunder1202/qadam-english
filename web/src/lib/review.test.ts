@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { buildReview, buildCheckpoint, weakTopics, topicScores } from "./review";
+import { buildReview, buildCheckpoint, weakTopics, topicScores, weakRound } from "./review";
 import { LESSONS } from "@/data/lessons";
 import type { Attempt } from "./types";
 
@@ -108,5 +108,13 @@ describe("returning questions", () => {
       const ids = new Set(exs.flatMap(e => e.questions).map(q => q.id));
       for (const q of exs.flatMap(e => e.questions)) if (q.twinId) expect(ids.has(q.twinId), q.id).toBe(true);
     }
+  });
+});
+
+describe("weak topics round", () => {
+  it("weak words from unit 12 come from unit 12, not unit 1", () => {
+    const qs = weakRound(["Words · Unit 12"], 4)[0].questions;
+    expect(qs.length).toBeGreaterThan(0);
+    expect(new Set(qs.map(q => q.topic))).toEqual(new Set(["Words · Unit 12"]));
   });
 });

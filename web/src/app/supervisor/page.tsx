@@ -8,12 +8,12 @@ import { STUDENTS_KEY, type StudentInfo } from "@/lib/live";
 import { ManageStudents, PendingSignIns } from "@/components/supervisor/LiveAdmin";
 import { DEMO_USERS } from "@/data/demo";
 import { seedDemoStudents } from "@/data/supervisor";
-import { B1 } from "@/data/b1";
-import { LESSONS } from "@/data/lessons";
+import { UNITS, LEVEL_LESSONS, openUnits, currentLevel } from "@/data/content";
+import { lk, LEVEL_CODE, LEVEL_IDS, type LevelId } from "@/lib/level";
 import { VERBS } from "@/data/verbs";
 import { store } from "@/lib/store";
 import { useStoreTick, useUser } from "@/lib/hooks";
-import { emptyProgress, unitDone, STEPS, STEP_NAME, OPEN_UNITS, type Progress, type StepId, type StepResult, REVIEW_AFTER, CHECKPOINT_AFTER, checkpointName, checkpointResult } from "@/lib/progress";
+import { emptyProgress, unitDone, STEPS, STEP_NAME, type Progress, type StepId, type StepResult, REVIEW_AFTER, CHECKPOINT_AFTER, checkpointName, checkpointResult } from "@/lib/progress";
 import { emptyListen, emptyWords, emptyWriting, type ListenRecord, type WordsRecord, type WritingRecord } from "@/lib/steps";
 import { typingReport } from "@/lib/typing";
 import { usedUnitWords } from "@/lib/writing";
@@ -24,17 +24,17 @@ const STUDENTS = DEMO_USERS.filter(u => u.role === "student");
 const fmt = (t?: number) => (t ? new Date(t).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "–");
 
 /** Everything the Supervisor sees about one student, read from the store. */
-function readStudent(code: string) {
-  const g = <T,>(k: string, fb: T) => store.get<T>(`${code}:${k}`, fb);
-  const units = Array.from({ length: OPEN_UNITS }, (_, i) => {
+function readStudent(code: string, lv: LevelId) {
+  const g = <T,>(k: string, fb: T) => store.get<T>(`${code}:${lk(lv, k)}`, fb);
+  const units = Array.from({ length: openUnits(lv) }, (_, i) => {
     const n = i + 1;
     return { n, grammar: g<Attempt[]>(`grammar-u${n}`, []), words: g<WordsRecord>(`words-u${n}`, emptyWords()), listen: g<ListenRecord & { outside?: boolean }>(`listen-u${n}`, emptyListen()), writing: g<WritingRecord>(`writing-u${n}`, emptyWriting()) };
   });
   return {
-    progress: g<Progress>("progress", emptyProgress()), units,
+    lv, progress: g<Progress>("progress", emptyProgress()), units,
     reviews: REVIEW_AFTER.map((_, i) => g<ReviewRecord | null>(`review-${i + 1}`, null)),
     checkpoints: CHECKPOINT_AFTER.map((_, i) => g<ReviewRecord | null>(i === 0 ? "checkpoint" : `checkpoint-${i + 1}`, null)),
-    verbs: g<string[]>("verbs-learned", []),
+    verbs: store.get<string[]>(`${code}:verbs-learned`, []),
   };
 }
 type Student = ReturnType<typeof readStudent>;
@@ -50,7 +50,7 @@ function Cell({ s, n, step, sel, onSel }: { s: Student; n: number; step: StepId;
   const u = s.units[n - 1];
   let main = "–", sub = "", tag = "", warn = false;
   if (step === "grammar" && u.grammar.length) {
-    const c = grammarCounts(u.grammar), total = LESSONS[n - 1].exercises.reduce((a, e) => a + e.questions.length, 0);
+    const c = grammarCounts(u.grammar), total = LEVEL_LESSONS[s.lv][n - 1].exercises.reduce((a, e) => a + e.questions.length, 0);
     main = c.done ? `${Math.round((c.first / c.done) * 100)}% 1st try` : "started";
     sub = `${c.done}/${total} · ${c.second} on 2nd · ${c.shown} shown`;
   } else if (step === "words" && u.words.rounds.length) {
@@ -82,18 +82,19 @@ function Cell({ s, n, step, sel, onSel }: { s: Student; n: number; step: StepId;
 
 function Detail({ s, code, sel }: { s: Student; code: string; sel: NonNullable<Sel> }) {
   const u = s.units[sel.n - 1];
-  const unit = B1[sel.n - 1];
-  const set = (k: string, v: unknown) => store.set(`${code}:${k}`, v);
+  const unit = UNITS[s.lv][sel.n - 1];
+  const set = (k: string, v: unknown) => store.set(`${code}:${lk(s.lv, k)}`, v);
   const [note, setNote] = useState("");
   const [notes, setNotes] = useState<Record<number, string>>({});
 
   if (sel.step === "grammar") {
-    const all = LESSONS[sel.n - 1].exercises.flatMap(e => e.questions);
+    const lesson = LEVEL_LESSONS[s.lv][sel.n - 1];
+    const all = lesson.exercises.flatMap(e => e.questions);
     const c = grammarCounts(u.grammar);
     const help = u.grammar.filter(a => !a.practiceOnly && a.result !== "first" && a.result !== "pending");
     const practice = u.grammar.filter(a => a.practiceOnly).length;
     return <div className="panel">
-      <h3>Unit {sel.n} · Grammar: {LESSONS[sel.n - 1].title[0]}</h3>
+      <h3>{LEVEL_CODE[s.lv]} Unit {sel.n} · Grammar: {lesson.title[0]}</h3>
       <div className="stat-list" style={{ margin: "12px 0" }}>
         <div><span className="muted">Right on the 1st try (counts)</span><b>{c.first}/{c.done || all.length}</b></div>
         <div><span className="muted">Right on the 2nd try</span><b>{c.second}</b></div>
@@ -106,7 +107,7 @@ function Detail({ s, code, sel }: { s: Student; code: string; sel: NonNullable<S
         if (!window.confirm(`Reset Unit ${sel.n} grammar practice for this student? Their answers there will be deleted.`)) return;
         store.remove(`${code}:grammar-u${sel.n}`);
         const p = s.progress; const unitP = { ...p.units[sel.n] }; delete unitP.grammar;
-        store.set(`${code}:progress`, { ...p, units: { ...p.units, [sel.n]: unitP } });
+        set("progress", { ...p, units: { ...p.units, [sel.n]: unitP } });
       }}>Reset this grammar practice (lets the student try again)</button></div>}
     </div>;
   }
@@ -124,7 +125,7 @@ function Detail({ s, code, sel }: { s: Student; code: string; sel: NonNullable<S
         const upd = (status: "ok" | "redo") => {
           set(`words-u${sel.n}`, { ...w, sentences: w.sentences.map((y, k) => k === i ? { ...y, status, note: status === "redo" ? notes[i] : undefined } : y) });
           const cur = s.progress.units[sel.n]?.words;
-          if (status === "redo" && cur?.passed) store.set(`${code}:progress`, { ...s.progress, units: { ...s.progress.units, [sel.n]: { ...s.progress.units[sel.n], words: { ...cur, passed: false } } } });
+          if (status === "redo" && cur?.passed) set("progress", { ...s.progress, units: { ...s.progress.units, [sel.n]: { ...s.progress.units[sel.n], words: { ...cur, passed: false } } } });
         };
         return <div className="sent" key={x.word}>
           <div><b>{x.word}</b>: “{x.text}” <span className={`tag ${x.status === "ok" ? "f" : x.status === "redo" ? "a" : "s"}`}>{x.status === "ok" ? "✅ good" : x.status === "redo" ? "❌ write again" : "waiting"}</span></div>
@@ -178,7 +179,7 @@ function Detail({ s, code, sel }: { s: Student; code: string; sel: NonNullable<S
         <button type="button" className="btn small ghost" onClick={() => {
           set(`writing-u${sel.n}`, { ...w, verdict: "redo", note });
           const p = s.progress, cur = p.units[sel.n]?.writing;
-          if (cur) store.set(`${code}:progress`, { ...p, units: { ...p.units, [sel.n]: { ...p.units[sel.n], writing: { ...cur, passed: false } } } });
+          if (cur) set("progress", { ...p, units: { ...p.units, [sel.n]: { ...p.units[sel.n], writing: { ...cur, passed: false } } } });
         }}>❌ Write it again</button>
         {w.verdict && <span className="tag">{w.verdict === "ok" ? "accepted" : "sent back"}</span>}
       </div>}
@@ -187,12 +188,13 @@ function Detail({ s, code, sel }: { s: Student; code: string; sel: NonNullable<S
 }
 
 function needsChecking(s: Student, checked: string[]) {
-  const items: { id: string; text: string; sel?: Sel; tick?: () => void }[] = [];
+  const items: { id: string; text: string; sel?: Sel; kind: "w" | "s" | "l" }[] = [];
+  const pre = s.lv === "b1" ? "" : `${s.lv}-`; // B1 keeps the ids saved before B2 existed
   for (const u of s.units) {
-    if (u.writing.submitted && !u.writing.verdict) items.push({ id: `w-${u.n}-${u.writing.submitted.at}`, sel: { n: u.n, step: "writing" }, text: `Unit ${u.n} Writing: ${u.writing.submitted.flags.length ? "⚠️ " + u.writing.submitted.flags.join("; ") : "new text to read"}` });
+    if (u.writing.submitted && !u.writing.verdict) items.push({ kind: "w", id: `${pre}w-${u.n}-${u.writing.submitted.at}`, sel: { n: u.n, step: "writing" }, text: `Unit ${u.n} Writing: ${u.writing.submitted.flags.length ? "⚠️ " + u.writing.submitted.flags.join("; ") : "new text to read"}` });
     const pend = u.words.sentences.filter(x => x.status === "pending").length;
-    if (pend) items.push({ id: `s-${u.n}`, sel: { n: u.n, step: "words" }, text: `Unit ${u.n} Words: ${pend} own sentence${pend > 1 ? "s" : ""} to check` });
-    if (u.listen.outside) items.push({ id: `l-${u.n}`, sel: { n: u.n, step: "listen" }, text: `Unit ${u.n} Listening: listened on BBC (not tracked)` });
+    if (pend) items.push({ kind: "s", id: `${pre}s-${u.n}`, sel: { n: u.n, step: "words" }, text: `Unit ${u.n} Words: ${pend} own sentence${pend > 1 ? "s" : ""} to check` });
+    if (u.listen.outside) items.push({ kind: "l", id: `${pre}l-${u.n}`, sel: { n: u.n, step: "listen" }, text: `Unit ${u.n} Listening: listened on BBC (not tracked)` });
   }
   return items.filter(i => !checked.includes(i.id));
 }
@@ -200,19 +202,22 @@ function needsChecking(s: Student, checked: string[]) {
 function StudentView({ code }: { code: string }) {
   useStoreTick();
   const me = useUser();
-  const s = readStudent(code);
+  const [pick, setPick] = useState<LevelId | null>(null);
+  const lv = pick ?? currentLevel(store.get<Progress>(`${code}:progress`, emptyProgress()));
+  const s = readStudent(code, lv);
   const [sel, setSel] = useState<Sel>(null);
   const checkedKey = `${me?.code}:checked-${code}`;
   const checked = store.get<string[]>(checkedKey, []);
   const items = needsChecking(s, checked);
-  const done = Array.from({ length: OPEN_UNITS }, (_, i) => unitDone(s.progress, i + 1)).filter(Boolean).length;
+  const done = s.units.filter(u => unitDone(s.progress, u.n)).length;
   const gs = s.units.map(u => grammarCounts(u.grammar)).filter(c => c.done);
   const times = [...Object.values(s.progress.units).flatMap(u => Object.values(u).map(r => r?.at ?? 0)), ...Object.values(s.progress.reviews).map(r => r.at)];
   const last = times.length ? Math.max(...times) : 0;
 
   return <>
+    <div className="kids" role="tablist" aria-label="Level" style={{ marginBottom: 14 }}>{LEVEL_IDS.map(id => <button key={id} type="button" role="tab" aria-selected={id === lv} className={id === lv ? "on" : ""} onClick={() => { setPick(id); setSel(null); }}>{LEVEL_CODE[id]}</button>)}</div>
     <div className="u-grid">
-      <div className="panel"><div className="kpi">{done}/18</div><small>units finished</small></div>
+      <div className="panel"><div className="kpi">{done}/18</div><small>{LEVEL_CODE[lv]} units finished</small></div>
       <div className="panel"><div className="kpi">{gs.length ? Math.round(gs.reduce((a, c) => a + c.first / c.done, 0) / gs.length * 100) + "%" : "–"}</div><small>grammar, right on the 1st try</small></div>
       <div className="panel"><div className="kpi">{s.verbs.length}/{VERBS.length}</div><small>irregular verbs learned</small></div>
       <div className="panel"><div className="kpi" style={{ fontSize: 22 }}>{fmt(last)}</div><small>last activity</small></div>
@@ -225,19 +230,20 @@ function StudentView({ code }: { code: string }) {
           {!items.length ? <p className="muted" style={{ margin: 0 }}>Nothing to check. 🎉</p> : <ul className="needs">{items.map(i => <li key={i.id}>
             <span>{i.text}</span>
             {i.sel && <button type="button" className="btn small ghost" onClick={() => setSel(i.sel!)}>Open</button>}
-            {!i.id.startsWith("s-") && <button type="button" className="btn small" onClick={() => {
-              if (i.id.startsWith("w-")) { const n = Number(i.id.split("-")[1]); store.set(`${code}:writing-u${n}`, { ...s.units[n - 1].writing, verdict: "ok" }); }
+            {i.kind !== "s" && <button type="button" className="btn small" onClick={() => {
+              if (i.kind === "w" && i.sel) { const n = i.sel.n; store.set(`${code}:${lk(lv, `writing-u${n}`)}`, { ...s.units[n - 1].writing, verdict: "ok" }); }
               store.set(checkedKey, [...checked, i.id]);
             }}>Checked, OK</button>}
           </li>)}</ul>}
         </div>
 
         <div className="panel tbl-wrap" style={{ padding: 10, margin: 0 }}>
+          {!s.units.length && <p className="muted" style={{ margin: 8 }}>No {LEVEL_CODE[lv]} units are open yet.</p>}
           <table className="utable">
             <thead><tr><th>Unit</th>{STEPS.map(st => <th key={st}>{STEP_NAME[st]}</th>)}</tr></thead>
             <tbody>
-              {Array.from({ length: OPEN_UNITS }, (_, i) => i + 1).flatMap(n => {
-                const rows = [<tr key={n}><td><b>{n}</b> <small className="muted">{B1[n - 1].title}</small></td>{STEPS.map(st => <td key={st}><Cell s={s} n={n} step={st} sel={sel} onSel={setSel} /></td>)}</tr>];
+              {s.units.map(u => u.n).flatMap(n => {
+                const rows = [<tr key={n}><td><b>{n}</b> <small className="muted">{UNITS[lv][n - 1].title}</small></td>{STEPS.map(st => <td key={st}><Cell s={s} n={n} step={st} sel={sel} onSel={setSel} /></td>)}</tr>];
                 if (REVIEW_AFTER.includes(n)) {
                   const k = REVIEW_AFTER.indexOf(n) + 1, r = s.progress.reviews[k], rec = s.reviews[k - 1];
                   rows.push(<tr key={`r${k}`}><td><b>Review {k}</b></td><td colSpan={4}>{r ? `${r.passed ? "✓ passed" : "not passed"} · ${Math.round((r.score / r.total) * 100)}% on the 1st try · attempt ${r.tries}` : rec ? "in progress" : "–"}
@@ -254,7 +260,7 @@ function StudentView({ code }: { code: string }) {
           </table>
         </div>
       </div>
-      <div>{sel ? <Detail key={`${sel.n}-${sel.step}`} s={s} code={code} sel={sel} /> : <div className="panel"><p className="muted" style={{ margin: 0 }}>Tap any cell to see how the score was made: every try, the time, and the typing checks.</p></div>}</div>
+      <div>{sel ? <Detail key={`${lv}-${sel.n}-${sel.step}`} s={s} code={code} sel={sel} /> : <div className="panel"><p className="muted" style={{ margin: 0 }}>Tap any cell to see how the score was made: every try, the time, and the typing checks.</p></div>}</div>
     </div>
   </>;
 }
@@ -275,7 +281,7 @@ function Supervisor() {
     {cur ? <StudentView key={cur.code} code={cur.code} />
       : <div className="panel"><p className="muted" style={{ margin: 0 }}>No students yet. Add one below, then send them their code. · Hali oʻquvchi yoʻq.</p></div>}
     {live && <ManageStudents selected={cur ? { id: cur.id, name: cur.name } : undefined} />}
-    <p className="muted" style={{ fontSize: 13.5, marginTop: 24 }}>Student pages: <Link href="/b1">B1 lessons</Link> · <Link href="/verbs">Irregular verbs</Link></p>
+    <p className="muted" style={{ fontSize: 13.5, marginTop: 24 }}>Student pages: <Link href="/b1">B1 lessons</Link> · <Link href="/b2">B2 lessons</Link> · <Link href="/verbs">Irregular verbs</Link></p>
   </>;
 }
 

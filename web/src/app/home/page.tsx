@@ -2,33 +2,42 @@
 import Link from "next/link";
 import { Shell } from "@/components/Shell";
 import { useProgress, useUser } from "@/lib/hooks";
-import { nextTodo, unitDone, STEPS, STEP_NAME, OPEN_UNITS, type Progress, checkpointName, checkpointUnits } from "@/lib/progress";
+import { nextTodo, unitDone, STEPS, STEP_NAME, type Progress, checkpointName, checkpointUnits } from "@/lib/progress";
 import { todoHref } from "@/lib/links";
-import { B1 } from "@/data/b1";
-import { B1_GRAMMAR } from "@/data/grammar-titles";
+import { UNITS, GRAMMAR_TITLES, currentLevel, openUnits } from "@/data/content";
 import { LEVELS } from "@/data/levels";
+import { LEVEL_CODE } from "@/lib/level";
 
 const DAY = 86_400_000;
 const dayKey = (t: number) => new Date(t).toDateString();
 
-function activityDays(p: Progress): Set<string> {
+function activityDays(...ps: Progress[]): Set<string> {
   const s = new Set<string>();
+  for (const p of ps) addDays(s, p);
+  return s;
+}
+function addDays(s: Set<string>, p: Progress) {
   for (const u of Object.values(p.units)) for (const r of Object.values(u)) if (r) s.add(dayKey(r.at));
   for (const r of Object.values(p.reviews)) s.add(dayKey(r.at));
-  return s;
 }
 
 function Home() {
   const user = useUser();
-  const [p] = useProgress();
-  const todo = nextTodo(p);
-  const days = activityDays(p);
+  const [b1] = useProgress("b1");
+  const [b2] = useProgress("b2");
+  const lv = currentLevel(b1), p = lv === "b1" ? b1 : b2, open = openUnits(lv), code = LEVEL_CODE[lv];
+  const todo = nextTodo(p, open);
+  const days = activityDays(b1, b2);
   const week = Array.from({ length: 7 }, (_, i) => new Date(Date.now() - (6 - i) * DAY));
   let streak = 0;
   for (let i = 0; ; i++) { if (days.has(dayKey(Date.now() - i * DAY))) streak++; else if (i > 0) break; if (i > 365) break; }
-  const done = Array.from({ length: OPEN_UNITS }, (_, i) => unitDone(p, i + 1)).filter(Boolean).length;
+  const doneIn = (q: Progress) => Array.from({ length: 18 }, (_, i) => unitDone(q, i + 1)).filter(Boolean).length;
+  const done = doneIn(p);
   const cur = todo.kind === "step" ? todo.unit : null;
-  const curUnit = cur ? B1[cur - 1] : null;
+  const curUnit = cur ? UNITS[lv][cur - 1] : null;
+  const doneText = lv === "b2" && open < 18
+    ? `You finished B1! B2 units ${open + 1}–18 are coming soon. · B1 tugadi! B2 unitlari tez orada.`
+    : "You finished B2! Well done. · B2 tugadi! Barakalla.";
   const grammarFirst = Object.values(p.units).map(u => u.grammar).filter(Boolean);
 
   return (
@@ -40,15 +49,15 @@ function Home() {
         </h1>
         <div className="continue">
           {curUnit && todo.kind === "step" ? <>
-            <div className="where">B1, Unit {cur}: {curUnit.title}</div>
-            <h3>{STEP_NAME[todo.step]}{todo.step === "grammar" ? `: ${B1_GRAMMAR[cur! - 1]}` : ""}</h3>
+            <div className="where">{code}, Unit {cur}: {curUnit.title}</div>
+            <h3>{STEP_NAME[todo.step]}{todo.step === "grammar" ? `: ${GRAMMAR_TITLES[lv][cur! - 1]}` : ""}</h3>
             <div className="steps4">{STEPS.map(s => <span key={s} className={p.units[cur!]?.[s]?.passed ? "d" : s === todo.step ? "c" : ""}>{STEP_NAME[s]}{p.units[cur!]?.[s]?.passed ? " ✓" : ""}</span>)}</div>
           </> : <>
-            <div className="where">B1</div>
+            <div className="where">{code}</div>
             <h3>{todo.kind === "review" ? `Review test ${todo.n}` : todo.kind === "checkpoint" ? checkpointName(todo.n) : "All done for now"}</h3>
-            <p className="muted" style={{ margin: "6px 0 14px", fontSize: 14.5 }}>{todo.kind === "review" ? "Words and grammar from the last 3 units. 90% to pass." : todo.kind === "checkpoint" ? `Everything from units ${checkpointUnits(todo.n)[0]}–${checkpointUnits(todo.n)[5]}, by topic.` : "You finished B1! B2 is coming soon. · B1 tugadi! B2 tez orada."}</p>
+            <p className="muted" style={{ margin: "6px 0 14px", fontSize: 14.5 }}>{todo.kind === "review" ? "Words and grammar from the last 3 units. 90% to pass." : todo.kind === "checkpoint" ? `Everything from units ${checkpointUnits(todo.n)[0]}–${checkpointUnits(todo.n)[5]}, by topic.` : doneText}</p>
           </>}
-          {todo.kind !== "done" && <Link className="btn saffron" style={{ width: "100%" }} href={todoHref(todo)} data-main-action>Continue · Davom etish</Link>}
+          {todo.kind !== "done" && <Link className="btn saffron" style={{ width: "100%" }} href={todoHref(todo, lv)} data-main-action>Continue · Davom etish</Link>}
         </div>
       </div>
 
@@ -69,21 +78,23 @@ function Home() {
           </div>
         </div>
         <div className="panel">
-          <div className="head-row" style={{ margin: "0 0 12px" }}><h2 style={{ fontSize: 22 }}>B1 progress</h2><span className="tag f">{done} of 18 units</span></div>
+          <div className="head-row" style={{ margin: "0 0 12px" }}><h2 style={{ fontSize: 22 }}>{code} progress</h2><span className="tag f">{done} of 18 units</span></div>
           <div className="bar" style={{ height: 14 }}><i style={{ width: `${(done / 18) * 100}%` }} /></div>
           <p className="muted" style={{ fontSize: 14.5, margin: "12px 0 16px" }}>A review test comes after every 3 units and a checkpoint after every 6. You need 90% to pass each step.</p>
-          <Link className="btn ghost small" href="/b1">See all units</Link>
+          <Link className="btn ghost small" href={`/${lv}`}>See all units</Link>
         </div>
       </div>
 
       <div className="panel stairs-wrap">
-        <div className="head-row"><div><h2>Your levels</h2><p className="muted" style={{ margin: "4px 0 0" }}>Each level is one step up. B1 is open now, B2 opens after it, the rest are coming.</p></div></div>
+        <div className="head-row"><div><h2>Your levels</h2><p className="muted" style={{ margin: "4px 0 0" }}>{lv === "b1" ? "Each level is one step up. B1 is open now, B2 opens after it, the rest are coming." : "Each level is one step up. B1 is finished, B2 is open now, the rest are coming."}</p></div></div>
         <div className="stairs">
           {LEVELS.map((l, i) => {
-            const here = l.code === "B1", open = l.status !== "soon";
-            const body = <>{here && <span className="pin">You are here</span>}<b>{l.code}</b><small>{l.status === "soon" ? "Coming soon" : l.status === "after-b1" ? "Opens after B1" : l.name}</small>{open && <span className="fill"><i style={{ width: here ? `${(done / 18) * 100}%` : "0%" }} /></span>}</>;
+            const here = l.code === code, isOpen = l.status !== "soon";
+            const fill = l.code === "B1" ? doneIn(b1) : l.code === "B2" ? doneIn(b2) : 0;
+            const label = l.status === "soon" ? "Coming soon" : l.status === "after-b1" && lv === "b1" ? "Opens after B1" : l.code === "B1" && lv === "b2" ? "Finished" : l.name;
+            const body = <>{here && <span className="pin">You are here</span>}<b>{l.code}</b><small>{label}</small>{isOpen && <span className="fill"><i style={{ width: `${(fill / 18) * 100}%` }} /></span>}</>;
             const style = { height: 110 + i * 24, ["--indent" as string]: `${i * 2}%` } as React.CSSProperties;
-            return here ? <Link key={l.code} href="/b1" className="stair here" style={style}>{body}</Link> : <div key={l.code} className={`stair ${open ? "open" : ""}`} style={style}>{body}</div>;
+            return here ? <Link key={l.code} href={`/${lv}`} className="stair here" style={style}>{body}</Link> : <div key={l.code} className={`stair ${isOpen ? "open" : ""}`} style={style}>{body}</div>;
           })}
         </div>
       </div>

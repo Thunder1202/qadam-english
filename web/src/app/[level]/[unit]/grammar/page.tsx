@@ -1,4 +1,5 @@
 "use client";
+import { lk } from "@/lib/level";
 import Link from "next/link";
 import { use, useEffect, useRef, useState } from "react";
 import { Shell } from "@/components/Shell";
@@ -6,17 +7,18 @@ import { UnitGate } from "@/components/units/UnitGate";
 import { BlockView } from "@/components/lesson/Blocks";
 import { GlossaryCtx } from "@/components/lesson/Rich";
 import { AllUzCtx } from "@/components/lesson/Uz";
-import { lessonForUnit } from "@/data/lessons";
-import { B1 } from "@/data/b1";
-import { useProgress, useUserValue } from "@/lib/hooks";
+import { lessonFor } from "@/data/content";
+import { UNITS } from "@/data/content";
+import { useProgress, useUserValue, useLevel } from "@/lib/hooks";
 
 function Lesson({ n }: { n: number }) {
-  const l = lessonForUnit(n)!;
+  const lv = useLevel();
+  const l = lessonFor(lv, n)!;
   const [allUz, setAllUz] = useState({ on: false, n: 0 });
   const [active, setActive] = useState(l.sections[0].id);
-  const [seen, setSeen] = useUserValue<string[]>(`lesson-seen-u${n}`, []);
+  const [seen, setSeen] = useUserValue<string[]>(lk(lv, `lesson-seen-u${n}`), []);
   const [pop, setPop] = useState<{ w: string; x: number; y: number } | null>(null);
-  const [p] = useProgress();
+  const [p] = useProgress(lv);
   const art = useRef<HTMLDivElement>(null);
   const seenRef = useRef(seen);
   seenRef.current = seen;
@@ -50,7 +52,7 @@ function Lesson({ n }: { n: number }) {
       <AllUzCtx.Provider value={allUz}>
         <div className="lesson-hero">
           <div className="girih" />
-          <div className="crumbs"><Link href={`/b1/${n}`} style={{ color: "inherit" }}>B1 · Unit {n}: {B1[n - 1].title}</Link> · Grammar</div>
+          <div className="crumbs"><Link href={`/${lv}/${n}`} style={{ color: "inherit" }}>B1 · Unit {n}: {UNITS[lv][n - 1].title}</Link> · Grammar</div>
           <h1>{l.title[0]}</h1>
           <div className="uzname" lang="uz">{l.title[1]}</div>
           <p style={{ position: "relative", color: "#C9D3F2", maxWidth: 640, margin: "14px 0 0" }}>{l.summary[0]}<br /><span lang="uz" style={{ color: "#8FE9E2" }}>{l.summary[1]}</span></p>
@@ -72,7 +74,7 @@ function Lesson({ n }: { n: number }) {
                 <span className="no">{i + 1}</span>{s.title[0].replace(/^\d+\.\s*/, "").split(":")[0]}
               </button></li>))}
             </ol>
-            <Link className="btn small" style={{ marginTop: 14, width: "100%" }} href={`/b1/${n}/practice`}>Go to practice →</Link>
+            <Link className="btn small" style={{ marginTop: 14, width: "100%" }} href={`/${lv}/${n}/practice`}>Go to practice →</Link>
           </nav>
 
           <div className="article" ref={art}>
@@ -85,7 +87,7 @@ function Lesson({ n }: { n: number }) {
             <div className="go-practice">
               <div><h3>Now practise it</h3><p>{l.exercises.reduce((a, e) => a + e.questions.length, 0)} questions. Two tries for each. You pass with 90% right on the first try.</p>
                 <p lang="uz" style={{ opacity: .8 }}>Har savolga ikki urinish. Birinchi urinishda 90% toʻgʻri boʻlsa, oʻtasiz.</p></div>
-              <Link className="btn" href={`/b1/${n}/practice`} data-main-action>Start practice</Link>
+              <Link className="btn" href={`/${lv}/${n}/practice`} data-main-action>Start practice</Link>
             </div>
           </div>
         </div>
@@ -99,6 +101,7 @@ function Lesson({ n }: { n: number }) {
 }
 
 export default function Page({ params }: { params: Promise<{ unit: string }> }) {
+  const lv = useLevel();
   const n = Number(use(params).unit);
-  return <Shell><UnitGate unit={n}>{lessonForUnit(n) ? <Lesson n={n} /> : <p>No lesson yet.</p>}</UnitGate></Shell>;
+  return <Shell><UnitGate unit={n}>{lessonFor(lv, n) ? <Lesson n={n} /> : <p>No lesson yet.</p>}</UnitGate></Shell>;
 }

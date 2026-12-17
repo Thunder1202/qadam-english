@@ -4,19 +4,20 @@ import { use } from "react";
 import { Shell } from "@/components/Shell";
 import { UnitGate } from "@/components/units/UnitGate";
 import { UnitSteps } from "@/components/units/UnitSteps";
-import { useProgress } from "@/lib/hooks";
-import { B1 } from "@/data/b1";
-import { B1_GRAMMAR } from "@/data/grammar-titles";
+import { useProgress, useLevel } from "@/lib/hooks";
+import { UNITS } from "@/data/content";
+import { GRAMMAR_TITLES } from "@/data/content";
 
 function Unit({ n }: { n: number }) {
-  const [p] = useProgress();
-  const u = B1[n - 1];
+  const lv = useLevel();
+  const [p] = useProgress(lv);
+  const u = UNITS[lv][n - 1];
   return (
     <>
-      <Link className="back-link" href="/b1">← B1 units</Link>
+      <Link className="back-link" href={`/${lv}`}>← B1 units</Link>
       <div className="level-top" style={{ background: "var(--deep)" }}>
         <div className="girih" />
-        <div style={{ position: "relative" }}><span className="tag s">Unit {n} of 18</span><h1>{u.title}</h1><p>Grammar: {B1_GRAMMAR[n - 1]} · Listening: “{u.listen?.title}”</p></div>
+        <div style={{ position: "relative" }}><span className="tag s">Unit {n} of 18</span><h1>{u.title}</h1><p>Grammar: {GRAMMAR_TITLES[lv][n - 1]} · Listening: “{u.listen?.title}”</p></div>
       </div>
       <div className="panel" style={{ marginTop: 18, maxWidth: 760 }}>
         <h2 style={{ fontSize: 22 }}>Four steps · Toʻrt bosqich</h2>

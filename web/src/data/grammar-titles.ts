@@ -1,3 +1,6 @@
 /** Grammar topic of each B1 unit (lesson n = unit n). */
 export const B1_GRAMMAR = ["To be", "Present simple", "Present continuous", "Simple vs continuous", "Past simple", "Past continuous", "Present perfect", "Perfect vs past simple", "Future forms", "Comparatives", "Modal verbs", "Articles", "Much, many, some, any", "used to", "Zero and first conditional", "Second conditional", "Passive voice", "Reported speech"];
 export const LESSON_IDS = ["to-be", "present-simple", "present-continuous", "simple-vs-continuous", "past-simple", "past-continuous", "present-perfect", "perfect-vs-past", "future-forms", "comparatives", "modal-verbs", "articles", "quantifiers", "used-to", "first-conditional", "second-conditional", "passive", "reported-speech"];
+
+/** Grammar topic of each B2 unit (from the old app's B2 grammar list). */
+export const B2_GRAMMAR = ["Present perfect continuous", "Past perfect and narrative tenses", "Modals of deduction", "Third conditional and wish", "have / get something done", "Future continuous and future perfect", "Reporting verbs", "Verb + -ing or to + verb", "The passive: all tenses", "Relative clauses", "Contrast: although, despite, however", "should have / needn't have", "Mixed conditionals", "Phrasal verbs", "so / such … that, too / enough", "Participle clauses", "Emphasis and cleft sentences", "Discourse markers"];

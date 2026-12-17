@@ -1,4 +1,5 @@
 "use client";
+import { lk } from "@/lib/level";
 import Link from "next/link";
 import { use, useEffect, useMemo, useRef, useState } from "react";
 import { Shell } from "@/components/Shell";
@@ -6,8 +7,8 @@ import { UnitGate } from "@/components/units/UnitGate";
 import { Prompt, QuestionInput } from "@/components/practice/QuestionInput";
 import { Feedback, type Fb } from "@/components/practice/Feedback";
 import { Rich } from "@/components/lesson/Rich";
-import { lessonForUnit } from "@/data/lessons";
-import { useProgress, useUserValue } from "@/lib/hooks";
+import { lessonFor } from "@/data/content";
+import { useProgress, useUserValue, useLevel } from "@/lib/hooks";
 import { answer, attempts, current, firstTryScore, goTo, passesMark, practiseOnly, restart, startSession, type Session } from "@/lib/practice";
 import { withStep } from "@/lib/progress";
 import type { Attempt, Block } from "@/lib/types";
@@ -15,10 +16,11 @@ import type { Attempt, Block } from "@/lib/types";
 const PASS_PCT = 90;
 
 function Practice({ n }: { n: number }) {
-  const l = lessonForUnit(n)!;
+  const lv = useLevel();
+  const l = lessonFor(lv, n)!;
   const all = useMemo(() => l.exercises.flatMap(e => e.questions), [l]);
-  const [saved, save, ready] = useUserValue<Attempt[]>(`grammar-u${n}`, []);
-  const [p, setP] = useProgress();
+  const [saved, save, ready] = useUserValue<Attempt[]>(lk(lv, `grammar-u${n}`), []);
+  const [p, setP] = useProgress(lv);
   const [s, setS] = useState<Session | null>(null);
   const [fb, setFb] = useState<Fb | null>(null);
   const [view, setView] = useState<"work" | "results">("work");
@@ -77,7 +79,7 @@ function Practice({ n }: { n: number }) {
 
   const header = (
     <div className="pr-top" ref={top}>
-      <div><Link className="back-link" href={`/b1/${n}/grammar`}>← Back to the lesson</Link><h1>Practice: {l.title[0]}</h1><p>Two tries for each question. Only the first try counts. · Faqat birinchi urinish hisoblanadi.</p></div>
+      <div><Link className="back-link" href={`/${lv}/${n}/grammar`}>← Back to the lesson</Link><h1>Practice: {l.title[0]}</h1><p>Two tries for each question. Only the first try counts. · Faqat birinchi urinish hisoblanadi.</p></div>
     </div>
   );
 
@@ -110,7 +112,7 @@ function Practice({ n }: { n: number }) {
         <div className="qbtns">
           {hard.length > 0 && <button className="btn" type="button" onClick={() => { setS(practiseOnly(s, hard.map(a => a.qid))); setView("work"); }}>Practise the hard ones again ({hard.length})</button>}
           <button className="btn ghost" type="button" onClick={() => { setS(restart(s)); setView("work"); }}>Do it all again (practice only)</button>
-          <Link className="btn ghost" href={`/b1/${n}`} data-main-action>Back to Unit {n}</Link>
+          <Link className="btn ghost" href={`/${lv}/${n}`} data-main-action>Back to Unit {n}</Link>
         </div>
       </div>
     </>
@@ -163,6 +165,7 @@ function Practice({ n }: { n: number }) {
 }
 
 export default function Page({ params }: { params: Promise<{ unit: string }> }) {
+  const lv = useLevel();
   const n = Number(use(params).unit);
-  return <Shell><UnitGate unit={n}>{lessonForUnit(n) ? <Practice n={n} /> : <p>No lesson yet.</p>}</UnitGate></Shell>;
+  return <Shell><UnitGate unit={n}>{lessonFor(lv, n) ? <Practice n={n} /> : <p>No lesson yet.</p>}</UnitGate></Shell>;
 }

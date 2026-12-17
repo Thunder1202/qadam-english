@@ -1,5 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
+import { useParams } from "next/navigation";
+import { isLevelId, lk, type LevelId } from "./level";
 import { store } from "./store";
 import { currentUser, userKey } from "./session";
 import { emptyProgress, type Progress } from "./progress";
@@ -39,8 +41,15 @@ export function useUserValue<T>(key: string, fallback: T, forCode?: string): [T,
   return [v, save, ready];
 }
 
-export function useProgress(forCode?: string) {
-  return useUserValue<Progress>("progress", emptyProgress(), forCode);
+/** A level's progress (B1 unless told otherwise), for the signed-in student or a given student code. */
+export function useProgress(lv: LevelId = "b1", forCode?: string) {
+  return useUserValue<Progress>(lk(lv, "progress"), emptyProgress(), forCode);
+}
+
+/** The level of the page being shown: /b2/… is B2; everything else counts as B1. */
+export function useLevel(): LevelId {
+  const p = useParams<{ level?: string }>();
+  return isLevelId(p?.level) ? p.level : "b1";
 }
 
 export { userKey };

@@ -1,20 +1,23 @@
 "use client";
+import { lk } from "@/lib/level";
 import Link from "next/link";
 import { use, useEffect, useRef, useState } from "react";
 import { Shell } from "@/components/Shell";
 import { UnitGate } from "@/components/units/UnitGate";
 import { TypedBox } from "@/components/TypedBox";
-import { B1, B1_MIN_WORDS, WRITING_TYPES } from "@/data/b1";
-import { useProgress, useUserValue } from "@/lib/hooks";
+import { WRITING_TYPES } from "@/data/b1";
+import { UNITS, MIN_WORDS } from "@/data/content";
+import { useProgress, useUserValue, useLevel } from "@/lib/hooks";
 import { withStep } from "@/lib/progress";
 import { emptyWriting, type WritingRecord } from "@/lib/steps";
 import { finalSnapshot, typingReport } from "@/lib/typing";
 import { writingReady, MIN_UNIT_WORDS } from "@/lib/writing";
 
 function Writing({ n }: { n: number }) {
-  const u = B1[n - 1], w = u.writing!, T = WRITING_TYPES[w.type];
-  const [rec, setRec, ready] = useUserValue<WritingRecord>(`writing-u${n}`, emptyWriting());
-  const [p, setP] = useProgress();
+  const lv = useLevel();
+  const u = UNITS[lv][n - 1], w = u.writing!, T = WRITING_TYPES[w.type];
+  const [rec, setRec, ready] = useUserValue<WritingRecord>(lk(lv, `writing-u${n}`), emptyWriting());
+  const [p, setP] = useProgress(lv);
   const [text, setText] = useState<string | null>(null);
   const [uz, setUz] = useState(false);
   const [tried, setTried] = useState(false);
@@ -24,7 +27,7 @@ function Writing({ n }: { n: number }) {
   useEffect(() => { if (ready && text == null) { setText(rec.text); setStats(rec.stats); } }, [ready, rec, text]);
   if (!ready || text == null) return <div aria-busy="true" />;
 
-  const r = writingReady(text, u.words ?? [], B1_MIN_WORDS);
+  const r = writingReady(text, u.words ?? [], MIN_WORDS[lv]);
   const sent = !!rec.submitted && rec.verdict !== "redo";
   const s = stats;
 
@@ -41,13 +44,13 @@ function Writing({ n }: { n: number }) {
     const rep = typingReport(st, r.n);
     setRec({ text, stats: st, submitted: { at: Date.now(), words: r.n, flags: rep.flags, line: rep.line } });
     const old = p.units[n]?.writing;
-    setP(withStep(p, n, "writing", { passed: true, score: r.n, total: B1_MIN_WORDS, tries: (old?.tries ?? 0) + 1, at: Date.now(), minutes: Math.round(st.ms / 60000), sittings: st.sittings, detail: { flags: rep.flags, unitWords: r.used.length } }));
+    setP(withStep(p, n, "writing", { passed: true, score: r.n, total: MIN_WORDS[lv], tries: (old?.tries ?? 0) + 1, at: Date.now(), minutes: Math.round(st.ms / 60000), sittings: st.sittings, detail: { flags: rep.flags, unitWords: r.used.length } }));
   }
 
   return (
     <>
-      <Link className="back-link" href={`/b1/${n}`}>← Unit {n}: {u.title}</Link>
-      <div className="pr-top"><div><h1>Writing: {T.name}</h1><p>{T.nameUz} · at least {B1_MIN_WORDS} words, with {MIN_UNIT_WORDS} words from this unit.</p></div>
+      <Link className="back-link" href={`/${lv}/${n}`}>← Unit {n}: {u.title}</Link>
+      <div className="pr-top"><div><h1>Writing: {T.name}</h1><p>{T.nameUz} · at least {MIN_WORDS[lv]} words, with {MIN_UNIT_WORDS} words from this unit.</p></div>
         {rec.submitted && <span className={`tag ${rec.verdict === "ok" ? "f" : rec.verdict === "redo" ? "a" : "s"}`}>{rec.verdict === "ok" ? "✓ Checked: good" : rec.verdict === "redo" ? "Write it again" : "Sent · waiting for the Supervisor"}</span>}</div>
 
       <div className="pr-layout">
@@ -59,11 +62,11 @@ function Writing({ n }: { n: number }) {
           </div>
           {rec.verdict === "redo" && rec.note && <p className="err">Supervisor: {rec.note}</p>}
           {sent ? <div className="panel"><p style={{ whiteSpace: "pre-wrap", fontSize: 17, lineHeight: 1.65, margin: 0 }}>{rec.text}</p>
-            <div className="go-practice" style={{ marginTop: 18 }}><div><h3>Writing step done ✓</h3><p>Your Supervisor will read it. · Nazoratchingiz oʻqib chiqadi.</p></div><Link className="btn" href={`/b1/${n}`} data-main-action>Back to Unit {n}</Link></div></div>
+            <div className="go-practice" style={{ marginTop: 18 }}><div><h3>Writing step done ✓</h3><p>Your Supervisor will read it. · Nazoratchingiz oʻqib chiqadi.</p></div><Link className="btn" href={`/${lv}/${n}`} data-main-action>Back to Unit {n}</Link></div></div>
           : <>
             <TypedBox value={text} stats={s} rows={14} label="Your text" placeholder="Start typing here. Pasting is turned off." onChange={change} />
             <div className="counters" style={{ marginTop: 12 }}>
-              <div className={`cnt ${r.need.words ? "x" : "r"}`}>Words <b>{r.n}/{B1_MIN_WORDS}</b></div>
+              <div className={`cnt ${r.need.words ? "x" : "r"}`}>Words <b>{r.n}/{MIN_WORDS[lv]}</b></div>
               <div className={`cnt ${r.need.unitWords ? "x" : "r"}`}>Unit words <b>{Math.min(r.used.length, 99)}/{MIN_UNIT_WORDS}</b></div>
               <div className="cnt">Minutes <b>{Math.round((s?.ms ?? 0) / 60000)}</b></div>
               <div className="cnt">Corrections <b>{s?.dels ?? 0}</b></div>
@@ -85,6 +88,7 @@ function Writing({ n }: { n: number }) {
 }
 
 export default function Page({ params }: { params: Promise<{ unit: string }> }) {
+  const lv = useLevel();
   const n = Number(use(params).unit);
-  return <Shell><UnitGate unit={n}>{B1[n - 1]?.writing ? <Writing n={n} /> : <p>No writing yet.</p>}</UnitGate></Shell>;
+  return <Shell><UnitGate unit={n}>{UNITS[lv][n - 1]?.writing ? <Writing n={n} /> : <p>No writing yet.</p>}</UnitGate></Shell>;
 }
