@@ -3,7 +3,9 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Shell } from "@/components/Shell";
 import { Replay } from "@/components/supervisor/Replay";
-import { DEMO } from "@/lib/config";
+import { DEMO, LIVE } from "@/lib/config";
+import { STUDENTS_KEY, type StudentInfo } from "@/lib/live";
+import { ManageStudents, PendingSignIns } from "@/components/supervisor/LiveAdmin";
 import { DEMO_USERS } from "@/data/demo";
 import { seedDemoStudents } from "@/data/supervisor";
 import { B1 } from "@/data/b1";
@@ -254,14 +256,21 @@ function StudentView({ code }: { code: string }) {
 }
 
 function Supervisor() {
-  const [code, setCode] = useState(STUDENTS[0].code);
+  useStoreTick();
+  const live = LIVE ? store.get<StudentInfo[]>(STUDENTS_KEY, []) : null;
+  const students = live ? live.map(s => ({ code: `P${s.id}`, name: s.name, id: s.id })) : STUDENTS.map(s => ({ ...s, id: 0 }));
+  const [code, setCode] = useState<string | null>(null);
+  const cur = students.find(s => s.code === code) ?? students[0];
   useEffect(() => { if (DEMO) seedDemoStudents(); }, []);
   return <>
+    {live && <PendingSignIns students={live} />}
     <div className="uncle-top">
       <div><h1>Students · Oʻquvchilar</h1><p className="muted" style={{ margin: "4px 0 0" }}>See how every score was made. {DEMO && "Demo: Malika and Javohir have sample results; Aziz shows what was done in this browser."}</p></div>
-      <div className="kids" role="tablist" aria-label="Students">{STUDENTS.map(u => <button key={u.code} type="button" role="tab" aria-selected={u.code === code} className={u.code === code ? "on" : ""} onClick={() => setCode(u.code)}><span className="avatar">{u.name[0]}</span>{u.name}</button>)}</div>
+      <div className="kids" role="tablist" aria-label="Students">{students.map(u => <button key={u.code} type="button" role="tab" aria-selected={u.code === cur?.code} className={u.code === cur?.code ? "on" : ""} onClick={() => setCode(u.code)}><span className="avatar">{u.name[0]}</span>{u.name}</button>)}</div>
     </div>
-    <StudentView key={code} code={code} />
+    {cur ? <StudentView key={cur.code} code={cur.code} />
+      : <div className="panel"><p className="muted" style={{ margin: 0 }}>No students yet. Add one below, then send them their code. · Hali oʻquvchi yoʻq.</p></div>}
+    {live && <ManageStudents selected={cur ? { id: cur.id, name: cur.name } : undefined} />}
     <p className="muted" style={{ fontSize: 13.5, marginTop: 24 }}>Student pages: <Link href="/b1">B1 lessons</Link> · <Link href="/verbs">Irregular verbs</Link></p>
   </>;
 }

@@ -1,5 +1,7 @@
-/* The only place that persists data. Demo stage: the browser's localStorage.
-   When the real backend arrives, this module is swapped for server calls. */
+/* The only place that persists data: the browser's localStorage, which on the live site is a cache
+   of the server (see sync.ts: per-person keys are sent online after each change). */
+import { queuePush } from "./sync";
+
 const P = "qd:";
 const mem = new Map<string, string>(); // fallback when localStorage is blocked
 
@@ -18,11 +20,13 @@ export const store = {
   set(key: string, value: unknown): void {
     if (typeof window === "undefined") return;
     raw().setItem(P + key, JSON.stringify(value));
+    queuePush(key);
     window.dispatchEvent(new CustomEvent("qd-store", { detail: key }));
   },
   remove(key: string): void {
     if (typeof window === "undefined") return;
     raw().removeItem(P + key);
+    queuePush(key);
     window.dispatchEvent(new CustomEvent("qd-store", { detail: key }));
   },
 };

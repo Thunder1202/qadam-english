@@ -1,10 +1,13 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Icon } from "./Icon";
 import { useProgress, useUser } from "@/lib/hooks";
 import { signOut } from "@/lib/session";
+import { LIVE } from "@/lib/config";
+import { liveLoad, liveMe, liveSignOut, type LiveUser } from "@/lib/live";
+import { flushAll } from "@/lib/sync";
 import { LEVELS } from "@/data/levels";
 import { nextTodo, unitDone, OPEN_UNITS } from "@/lib/progress";
 import type { Role } from "@/data/demo";
@@ -33,6 +36,33 @@ export function Shell({ role, children }: { role?: Role; children: React.ReactNo
     if (user === null) router.replace("/");
     else if (user && role && user.role !== role) router.replace(user.role === "supervisor" ? "/supervisor" : "/home");
   }, [user, role, router]);
+
+  /* Live site: check this phone is still allowed, then bring its data up to date — on opening, on coming back
+     to the tab (at most every 20 s), and when the internet returns. */
+  const lastLoad = useRef(0);
+  const userId = user ? (user as LiveUser).id : undefined;
+  useEffect(() => {
+    if (!LIVE || userId == null) return;
+    const refresh = async () => {
+      if (Date.now() - lastLoad.current < 20_000) return;
+      lastLoad.current = Date.now();
+      const me = await liveMe();
+      if (me.status === "ok") await liveLoad(me.user);
+      else if (me.status !== "offline") { await liveSignOut(); router.replace("/"); }
+    };
+    void refresh();
+    const onVis = () => { if (document.visibilityState === "visible") void refresh(); };
+    const onOnline = () => void flushAll();
+    document.addEventListener("visibilitychange", onVis);
+    window.addEventListener("online", onOnline);
+    return () => { document.removeEventListener("visibilitychange", onVis); window.removeEventListener("online", onOnline); };
+  }, [userId, router]);
+
+  async function out() {
+    if (LIVE) await liveSignOut();
+    signOut();
+    router.replace("/");
+  }
 
   if (!user || (role && user.role !== role)) return <div className="main" aria-busy="true" />;
 
@@ -70,7 +100,7 @@ export function Shell({ role, children }: { role?: Role; children: React.ReactNo
             <small>{user.role === "supervisor" ? "Supervisor · Nazoratchi" : `${done} of 18 units done`}</small>
           </div>
           <button type="button" className="signout" aria-label="Sign out" title="Sign out"
-            onClick={() => { signOut(); router.replace("/"); }}><Icon name="out" size={18} /></button>
+            onClick={out}><Icon name="out" size={18} /></button>
         </div>
       </aside>
       <main className="main" id="main">{children}</main>
@@ -78,7 +108,7 @@ export function Shell({ role, children }: { role?: Role; children: React.ReactNo
         {nav.map(n => (
           <Link key={n.href} href={n.href} className={n.match(path) ? "on" : ""}><Icon name={n.icon} />{n.label.replace("Irregular verbs", "Verbs")}</Link>
         ))}
-        <button type="button" className="bottom-out" onClick={() => { signOut(); router.replace("/"); }}><Icon name="out" />Sign out</button>
+        <button type="button" className="bottom-out" onClick={out}><Icon name="out" />Sign out</button>
       </nav>
     </div>
   );

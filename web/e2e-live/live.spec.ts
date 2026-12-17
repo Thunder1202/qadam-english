@@ -1,0 +1,104 @@
+import { test, expect, type Browser, type Page } from "@playwright/test";
+import pg from "pg";
+import crypto from "node:crypto";
+
+const url = process.env.TEST_DATABASE_URL!;
+const tag = "E" + Date.now().toString(36).toUpperCase();
+const hash = (c: string) => crypto.createHash("sha256").update("qadam-code:" + c.replace(/\s+/g, "").toUpperCase()).digest("hex");
+let db: pg.Client;
+const SUP = `${tag}-SUP`, KID = `${tag}-KID`;
+let supId = 0, kidId = 0;
+
+test.beforeAll(async () => {
+  db = new pg.Client({ connectionString: url }); await db.connect();
+  supId = (await db.query(`insert into web.people (name, role, code_hash) values ($1, 'supervisor', $2) returning id`, [`${tag} Sup`, hash(SUP)])).rows[0].id;
+  kidId = (await db.query(`insert into web.people (name, role, code_hash, supervisor_id) values ($1, 'student', $2, $3) returning id`, [`${tag} Kid`, hash(KID), supId])).rows[0].id;
+});
+test.afterAll(async () => {
+  await db.query(`delete from web.people where name like $1`, [`${tag}%`]);
+  await db.end();
+});
+
+async function signIn(page: Page, code: string) {
+  await page.goto("/");
+  await page.getByLabel(/Your code/).fill(code);
+  await page.getByRole("button", { name: /Sign in/ }).click();
+  await page.locator("#code-err, .signin .form").first().waitFor();
+}
+/** Stands in for tapping ✅ Yes in Telegram. */
+const telegramYes = async (personId: number) =>
+  db.query(`update web.devices set status = 'ok', decided_by = 'telegram' where person_id = $1 and status = 'pending'`, [personId]);
+const newPhone = async (b: Browser) => (await b.newContext({ viewport: { width: 375, height: 812 }, hasTouch: true })).newPage();
+
+test("live: sign in, Supervisor approves, progress follows the student to another phone", async ({ browser }) => {
+  // a wrong code
+  const kid1 = await newPhone(browser);
+  await signIn(kid1, "QD-NOPE99");
+  await expect(kid1.locator("#code-err")).toContainText("Code not found");
+
+  // the student on phone 1: waits for approval, and nothing can be read meanwhile
+  await signIn(kid1, KID.toLowerCase());
+  await expect(kid1.getByRole("heading", { name: "Check Telegram" })).toBeVisible();
+  expect((await kid1.request.get("/api/data")).status()).toBe(403);
+
+  // the Supervisor signs in (confirmed in Telegram) and approves the student's phone
+  const sup = await newPhone(browser);
+  await signIn(sup, SUP);
+  await telegramYes(supId);
+  await expect(sup).toHaveURL(/\/supervisor/, { timeout: 15_000 });
+  await expect(sup.getByText(/is signing in on a new/)).toBeVisible({ timeout: 15_000 });
+  await sup.getByRole("button", { name: /Approve/ }).click();
+
+  // phone 1 opens by itself
+  await expect(kid1).toHaveURL(/\/home/, { timeout: 15_000 });
+
+  // the student answers one grammar question on phone 1 → saved online
+  await kid1.goto("/b1/1/practice");
+  const box = kid1.getByRole("textbox").first();
+  await box.waitFor();
+  await box.fill("xx");
+  await kid1.getByRole("button", { name: /^Check/ }).click();
+  await expect.poll(async () => (await db.query(`select count(*)::int n from web.kv where person_id = $1 and key = 'grammar-u1'`, [kidId])).rows[0].n, { timeout: 10_000 }).toBe(1);
+  const saved = (await db.query(`select value from web.kv where person_id = $1 and key = 'grammar-u1'`, [kidId])).rows[0].value;
+
+  // phone 2: same student, confirmed in Telegram → the same answers are there
+  const kid2 = await newPhone(browser);
+  await signIn(kid2, KID);
+  await telegramYes(kidId);
+  await expect(kid2).toHaveURL(/\/home/, { timeout: 15_000 });
+  const onPhone2 = await kid2.evaluate(k => JSON.parse(localStorage.getItem(k) ?? "null"), `qd:P${kidId}:grammar-u1`);
+  expect(onPhone2).toEqual(saved);
+
+  // the Supervisor sees the student's tab
+  await sup.reload();
+  await expect(sup.getByRole("tab", { name: new RegExp(`${tag} Kid`) })).toBeVisible();
+
+  // New code: the old one stops working
+  sup.on("dialog", d => void d.accept());
+  await sup.getByRole("button", { name: /New code for/ }).click();
+  await expect(sup.getByText(/code: QD-/)).toBeVisible();
+  const kid3 = await newPhone(browser);
+  await signIn(kid3, KID);
+  await expect(kid3.locator("#code-err")).toContainText("Code not found");
+
+  // signing out on phone 2 clears that phone and forgets it on the server
+  await kid2.getByRole("button", { name: /Sign out/ }).last().click();
+  await expect(kid2).toHaveURL(/\/$/);
+  expect(await kid2.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith("qd:P")).length)).toBe(0);
+});
+
+test("live: Add a student gives a code that works once approved", async ({ browser }) => {
+  const sup = await newPhone(browser);
+  await signIn(sup, SUP);
+  await telegramYes(supId);
+  await expect(sup).toHaveURL(/\/supervisor/, { timeout: 15_000 });
+  await sup.getByPlaceholder("New studentʼs name").fill(`${tag} Newkid`);
+  await sup.getByRole("button", { name: "Add a student" }).click();
+  const code = (await sup.locator("text=/QD-[A-Z0-9]{6}/").first().innerText()).match(/QD-[A-Z0-9]{6}/)![0];
+  const kid = await newPhone(browser);
+  await signIn(kid, code);
+  await expect(kid.getByText(/Supervisor will approve/)).toBeVisible();
+  await expect(sup.getByText(/Newkid.*is signing in|is signing in/)).toBeVisible({ timeout: 20_000 });
+  await sup.getByRole("button", { name: /Approve/ }).click();
+  await expect(kid).toHaveURL(/\/home/, { timeout: 15_000 });
+});
