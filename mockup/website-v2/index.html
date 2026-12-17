@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qadam English · website mockup v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Onest:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --lapis:#1E3C8E; --lapis-deep:#0E1D4F; --lapis-night:#0A1540;
+  --firuza:#0B9C97; --saffron:#EFA00B; --anor:#C42F47;
+  --bg:#EDF1F7; --surface:#FFFFFF; --surface-2:#F5F7FB; --ink:#101A38; --ink-2:#4A5576; --ink-3:#7A84A1; --line:#D8DFEB;
+  --firuza-bg:#DCF2F0; --saffron-bg:#FDEFCF; --anor-bg:#FAE3E7; --lapis-bg:#E3E9F7;
+  --ok:#0B8A6A; --ok-bg:#DDF3EA;
+  --hl:#FFE3A1;               /* highlight for "the part that changes" */
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r-s:8px; --r-m:14px; --r-l:22px;
+  --banner:38px; --deep:#0E1D4F;
+  --lift:0 1px 0 rgba(16,26,56,.04), 0 10px 30px -18px rgba(16,26,56,.35);
+  color-scheme:light;
+}
+html[data-theme="dark"]{
+  --bg:#0A1233; --surface:#111C45; --surface-2:#16224F; --ink:#E9EEFA; --ink-2:#A9B4D3; --ink-3:#7783A8; --line:#25336A;
+  --lapis:#7F9BF0; --firuza:#33CDC6; --saffron:#F7B93A; --anor:#F0697F;
+  --firuza-bg:#0E3440; --saffron-bg:#3A2D10; --anor-bg:#3D1729; --lapis-bg:#1A2A63;
+  --ok:#40D0A3; --ok-bg:#0F3436; --hl:#5A4310;
+  --lift:none; color-scheme:dark; --deep:#182A6E;
+}
+html[data-theme="dark"] .side{border-right:1px solid var(--line)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--body);font-size:16px;line-height:1.55;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:2px;border-radius:6px}
+h1,h2,h3,h4{font-family:var(--display);font-variation-settings:"wdth" 82;letter-spacing:-.015em;line-height:1.08;margin:0}
+.uzt{font-style:normal;color:var(--ink-2)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ============ MOCKUP BANNER ============ */
+.mock{position:sticky;top:0;z-index:60;height:var(--banner);display:flex;align-items:center;gap:14px;padding:0 14px;background:#FFE7A8;color:#3B2A00;font-size:13px;font-weight:600;border-bottom:1px solid #E9C766}
+.mock .msg{white-space:nowrap}
+.mock nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.mock nav::-webkit-scrollbar{display:none}
+.mock nav a{white-space:nowrap;text-decoration:none;padding:3px 9px;border-radius:99px;font-weight:600}
+.mock nav a:hover{background:rgba(59,42,0,.08)}
+.mock nav a.on{background:#3B2A00;color:#FFE7A8}
+.mock .theme{border:0;background:#3B2A00;color:#FFE7A8;border-radius:99px;padding:4px 11px;font-size:12px;font-weight:700;white-space:nowrap}
+@media (max-width:700px){:root{--banner:66px}.mock{flex-wrap:wrap;height:var(--banner);padding:6px 10px;gap:4px 10px;align-content:center}.mock .msg{font-size:12px;flex:1}.mock .msg span{display:none}.mock nav{order:3;flex-basis:100%}}
+
+/* ============ ORNAMENT ============ */
+.girih{position:absolute;inset:0;background-image:var(--girih-light);background-size:120px 120px;opacity:.11;pointer-events:none}
+.girih.ink{background-image:var(--girih-ink);opacity:.07}
+.star{clip-path:polygon(50% 0%,61.7% 21.7%,85.4% 14.6%,78.3% 38.3%,100% 50%,78.3% 61.7%,85.4% 85.4%,61.7% 78.3%,50% 100%,38.3% 78.3%,14.6% 85.4%,21.7% 61.7%,0% 50%,21.7% 38.3%,14.6% 14.6%,38.3% 21.7%)}
+
+/* ============ SIGN-IN ============ */
+.signin{min-height:calc(100vh - var(--banner));display:grid;grid-template-columns:1.1fr 1fr}
+.signin .art{position:relative;overflow:hidden;background:var(--lapis-deep);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:space-between}
+.signin .art .girih{opacity:.14}
+.wordmark{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:800;font-size:26px;font-variation-settings:"wdth" 78;letter-spacing:-.02em;position:relative}
+.wordmark .mk{width:34px;height:34px;background:var(--saffron)}
+.signin .big{position:relative;font-family:var(--display);font-weight:800;font-variation-settings:"wdth" 75;font-size:clamp(52px,7.4vw,112px);line-height:.92;letter-spacing:-.03em}
+.signin .big em{font-style:normal;color:#7EE6DF;display:block}
+.signin .art p{position:relative;max-width:30em;color:#C9D3F2;margin:0}
+.signin form{align-self:center;justify-self:center;width:min(420px,88vw);padding:40px 0}
+.signin form h2{font-size:34px;margin-bottom:6px}
+.signin label{display:block;font-weight:600;margin:28px 0 8px}
+.code{width:100%;font-family:var(--display);font-size:30px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:14px 16px;border-radius:var(--r-m);border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+.code:focus{outline:none;border-color:var(--lapis);box-shadow:0 0 0 4px var(--lapis-bg)}
+.hint{font-size:14px;color:var(--ink-2);margin:10px 0 0}
+@media (max-width:860px){.signin{grid-template-columns:1fr}.signin .art{padding:28px 22px 34px;gap:40px}.signin .big{font-size:56px}}
+
+/* ============ BUTTONS ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 20px;font-weight:700;font-size:15.5px;text-decoration:none;background:var(--lapis);color:#fff;transition:transform .12s}
+html[data-theme="dark"] .btn{color:#0A1233}
+.btn:active{transform:translateY(1px)}
+.btn.wide{width:100%;margin-top:18px;padding:16px}
+.btn.saffron{background:var(--saffron);color:#2A1C00}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.small{padding:8px 13px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+/* ============ SHELL ============ */
+.shell{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:calc(100vh - var(--banner))}
+.side{position:sticky;top:var(--banner);height:calc(100vh - var(--banner));overflow:auto;background:var(--lapis-deep);color:#DCE3F7;padding:22px 16px 18px;display:flex;flex-direction:column;gap:22px;isolation:isolate}
+.side .girih{position:absolute;inset:auto 0 0 0;height:220px;opacity:.12;mask-image:linear-gradient(transparent,#000);-webkit-mask-image:linear-gradient(transparent,#000);z-index:-1}
+.side .wordmark{color:#fff;font-size:23px;padding:2px 8px}
+.side .wordmark .mk{width:28px;height:28px}
+.snav{display:flex;flex-direction:column;gap:2px}
+.snav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:11px;text-decoration:none;font-weight:600;color:#C6D0EE}
+.snav a svg{width:20px;height:20px;flex:none;opacity:.85}
+.snav a:hover{background:rgba(255,255,255,.06);color:#fff}
+.snav a.on{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 3px 0 0 var(--saffron)}
+.side h5{font:600 12.5px/1 var(--body);color:#8794C2;margin:0 12px 8px}
+.lvls{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.lvls a,.lvls span{display:flex;flex-direction:column;padding:8px 10px;border-radius:10px;text-decoration:none;font-family:var(--display);font-weight:700;font-size:17px;font-variation-settings:"wdth" 80;line-height:1.1}
+.lvls small{font:500 11.5px/1.3 var(--body);opacity:.7;margin-top:2px}
+.lvls a{background:rgba(255,255,255,.1);color:#fff}
+.lvls a.on{background:var(--saffron);color:#2A1C00}
+.lvls span{color:#6E7BAA;border:1px dashed rgba(255,255,255,.14)}
+.me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:rgba(255,255,255,.06)}
+.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:800;background:var(--firuza);color:#fff;flex:none}
+.me b{display:block;color:#fff;font-size:14.5px}
+.me small{color:#94A0CA;font-size:12.5px}
+.main{min-width:0;padding:34px clamp(18px,3.4vw,52px) 80px}
+.bottom{display:none}
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .side{display:none}
+  .main{padding:18px 16px calc(96px + env(safe-area-inset-bottom))}
+  .bottom{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;z-index:50;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));background:var(--lapis-deep);border-radius:18px;padding:6px;box-shadow:0 12px 30px -10px rgba(10,21,64,.55)}
+  .bottom a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;border-radius:13px;text-decoration:none;color:#A9B5DD;font-size:11.5px;font-weight:600}
+  .bottom a svg{width:22px;height:22px}
+  .bottom a.on{background:rgba(255,255,255,.12);color:#fff}
+  .bottom a.on svg{color:var(--saffron)}
+}
+
+/* ============ GENERIC BLOCKS ============ */
+.screen{display:none}
+.screen.on{display:block;animation:in .28s ease-out}
+@keyframes in{from{transform:translateY(6px)}to{transform:none}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:24px;box-shadow:var(--lift)}
+.kpi{font-family:var(--display);font-weight:800;font-variation-settings:"wdth" 78;font-size:40px;line-height:1;letter-spacing:-.02em}
+.muted{color:var(--ink-2)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--lapis-bg);color:var(--lapis)}
+.tag.f{background:var(--firuza-bg);color:var(--firuza)}
+.tag.s{background:var(--saffron-bg);color:#8A5A00}
+html[data-theme="dark"] .tag.s{color:var(--saffron)}
+.tag.a{background:var(--anor-bg);color:var(--anor)}
+.bar{height:10px;border-radius:99px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--firuza)}
+.head-row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.head-row h2{font-size:28px}
+
+/* ============ HOME ============ */
+.hero{position:relative;overflow:hidden;border-radius:28px;background:var(--deep);color:#fff;padding:clamp(24px,3.4vw,44px);display:grid;grid-template-columns:1.35fr 1fr;gap:30px;align-items:end}
+.hero h1{font-size:clamp(40px,5.2vw,74px);font-variation-settings:"wdth" 76;font-weight:800;letter-spacing:-.03em;line-height:.95}
+.hero h1 small{display:block;font:500 17px/1.4 var(--body);letter-spacing:0;color:#B9C4EA;margin-top:12px}
+.continue{position:relative;background:#fff;color:var(--ink);border-radius:20px;padding:20px}
+html[data-theme="dark"] .continue{background:#16224F;color:var(--ink)}
+.continue .where{font-size:13.5px;color:var(--ink-2);font-weight:600}
+.continue h3{font-size:25px;margin:6px 0 4px}
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0 16px}
+.steps4 span{font-size:12px;font-weight:700;text-align:center;padding:7px 2px;border-radius:9px;background:var(--surface-2);color:var(--ink-3);box-shadow:inset 0 0 0 1px var(--line)}
+.steps4 .d{background:var(--firuza-bg);color:var(--firuza);box-shadow:none}
+.steps4 .c{background:var(--saffron);color:#2A1C00;box-shadow:none}
+.home-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.streak .week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:16px}
+.streak .week div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--ink-3);font-weight:600}
+.streak .week i{width:26px;height:26px;background:var(--line)}
+.streak .week .y i{background:var(--saffron)}
+.streak .week .t i{background:var(--firuza)}
+.stat-list{display:grid;gap:14px;margin-top:12px}
+.stat-list div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.stat-list b{font-family:var(--display);font-size:24px;font-variation-settings:"wdth" 80}
+/* level staircase: "qadam" means "step" */
+.stairs-wrap{margin-top:18px}
+.stairs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;align-items:end;min-height:300px}
+.stair{position:relative;border-radius:14px 14px 6px 6px;padding:12px 12px 14px;display:flex;flex-direction:column;justify-content:flex-start;text-decoration:none;background:var(--surface-2);box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink-3)}
+.stair b{font-family:var(--display);font-weight:800;font-size:26px;font-variation-settings:"wdth" 75;line-height:1;color:var(--ink-2)}
+.stair small{font-size:12px;font-weight:600;margin-top:4px}
+.stair.open{background:var(--lapis-bg);box-shadow:inset 0 0 0 1.5px var(--lapis);color:var(--lapis)}
+.stair.open b{color:var(--lapis)}
+.stair.here{background:var(--lapis);box-shadow:none;color:#DDE5FF}
+.stair.here b{color:#fff}
+html[data-theme="dark"] .stair.here{color:#0A1233}
+html[data-theme="dark"] .stair.here b{color:#0A1233}
+.stair .pin{position:absolute;top:-34px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--saffron);color:#2A1C00;font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px}
+.stair .fill{margin-top:auto;height:6px;border-radius:9px;background:rgba(255,255,255,.25);overflow:hidden}
+.stair .fill i{display:block;height:100%;background:var(--saffron)}
+.stair.open .fill{background:var(--surface)}
+@media (max-width:1100px){.home-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;border-radius:22px}
+  .home-grid{grid-template-columns:1fr}
+  .stairs{grid-template-columns:1fr;min-height:0;gap:6px}
+  .stair{height:auto!important;flex-direction:row;align-items:center;gap:12px;border-radius:12px;padding:10px 14px;margin-left:var(--indent,0)}
+  .stair small{margin:0}
+  .stair .fill{margin:0 0 0 auto;width:64px}
+  .stair .pin{position:static;transform:none;margin-left:auto;order:3}
+  .stair.here .fill{display:none}
+}
+
+/* ============ LEVEL (mosaic) ============ */
+.level-top{position:relative;overflow:hidden;border-radius:24px;background:var(--lapis);color:#fff;padding:28px 30px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+html[data-theme="dark"] .level-top{background:#1A2C70}
+.level-top h1{font-size:clamp(40px,5vw,64px);font-weight:800;font-variation-settings:"wdth" 75;position:relative}
+.level-top p{margin:6px 0 0;color:#CBD5F5;position:relative}
+.level-top .nums{display:flex;gap:28px;position:relative}
+.level-top .nums div{font-size:13px;color:#CBD5F5}
+.level-top .nums b{display:block;font-family:var(--display);font-size:34px;color:#fff;font-variation-settings:"wdth" 78;line-height:1.05}
+.level-body{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;margin-top:22px;align-items:start}
+.mosaic{display:grid;gap:12px}
+.band{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 92px;gap:12px;align-items:stretch}
+.tile{position:relative;text-align:left;border:0;border-radius:16px;padding:14px 14px 12px;min-height:118px;display:flex;flex-direction:column;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);overflow:hidden}
+.tile .n{font-family:var(--display);font-weight:800;font-size:30px;line-height:1;font-variation-settings:"wdth" 75}
+.tile .t{font-weight:600;font-size:14px;line-height:1.3;margin-top:6px}
+.tile .pips{display:flex;gap:4px;margin-top:auto;padding-top:10px}
+.tile .pips i{flex:1;height:5px;border-radius:9px;background:var(--line)}
+.tile.done{background:var(--firuza);color:#fff;box-shadow:none}
+html[data-theme="dark"] .tile.done{background:#0F6F6C}
+.tile.done .girih{opacity:.18}
+.tile.done .pips i{background:rgba(255,255,255,.85)}
+.tile.cur{background:var(--saffron-bg);box-shadow:inset 0 0 0 2.5px var(--saffron)}
+.tile.cur .pips i.d{background:var(--firuza)}
+.tile.cur .pips i.c{background:var(--saffron)}
+.tile.lock{color:var(--ink-3);background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);border:0}
+.tile.lock .n{opacity:.5}
+.tile .lk{position:absolute;top:12px;right:12px;width:16px;height:16px;opacity:.6}
+.tile.sel{outline:3px solid var(--lapis);outline-offset:2px}
+.review{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:0;background:transparent;font-size:11.5px;font-weight:700;color:var(--ink-3);text-align:center;line-height:1.2;padding:0}
+.review i{width:56px;height:56px;display:grid;place-items:center;font-style:normal;font-family:var(--display);font-weight:800;font-size:17px;background:var(--line);color:var(--ink-3)}
+.review.passed i{background:var(--saffron);color:#2A1C00}
+.review.passed{color:var(--ink)}
+.unit-panel{position:sticky;top:calc(var(--banner) + 20px)}
+.unit-panel h3{font-size:28px;margin:8px 0 4px}
+.stepline{display:grid;gap:10px;margin-top:18px}
+.step{display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center;padding:12px;border-radius:14px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none}
+.step .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--surface);color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line)}
+.step .ic svg{width:22px;height:22px}
+.step b{display:block;font-size:15.5px}
+.step small{color:var(--ink-2);font-size:13px}
+.step.d .ic{background:var(--firuza);color:#fff;box-shadow:none}
+.step.c{background:var(--saffron-bg);box-shadow:inset 0 0 0 2px var(--saffron)}
+.step.c .ic{background:var(--saffron);color:#2A1C00;box-shadow:none}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+@media (max-width:1180px){.level-body{grid-template-columns:1fr}.unit-panel{position:static}}
+@media (max-width:600px){
+  .band{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .band .review{grid-column:1/-1;flex-direction:row;justify-content:flex-start;padding:2px 4px}
+  .review i{width:40px;height:40px;font-size:12px}
+  .tile{min-height:104px;padding:11px}
+  .tile .t{font-size:12.5px}
+  .tile .n{font-size:24px}
+  .level-top{padding:22px}
+}
+
+/* ============ LESSON ============ */
+.lesson-hero{position:relative;overflow:hidden;border-radius:28px;background:var(--deep);color:#fff;padding:clamp(26px,4vw,52px);margin-bottom:28px}
+.lesson-hero .crumbs{position:relative;font-size:14px;color:#AEBAE6;font-weight:600}
+.lesson-hero h1{position:relative;font-size:clamp(58px,9vw,138px);font-weight:800;font-variation-settings:"wdth" 75;letter-spacing:-.035em;line-height:.88;margin:14px 0 10px}
+.lesson-hero .uzname{position:relative;font-family:var(--display);font-size:clamp(20px,2.2vw,28px);color:#7EE6DF;font-weight:600;font-variation-settings:"wdth" 85}
+.lesson-hero .row{position:relative;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.1);font-size:14px;font-weight:600;color:#E0E6FA}
+.switch{display:inline-flex;align-items:center;gap:10px;border:0;padding:8px 14px 8px 8px;border-radius:99px;background:#fff;color:var(--lapis-deep);font-weight:700;font-size:14px}
+.switch .knob{width:38px;height:22px;border-radius:99px;background:#C9D1EA;position:relative;transition:background .2s}
+.switch .knob::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+.switch[aria-pressed="true"] .knob{background:var(--firuza)}
+.switch[aria-pressed="true"] .knob::after{transform:translateX(16px)}
+.lesson{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(24px,3.4vw,56px);align-items:start}
+.rail{position:sticky;top:calc(var(--banner) + 22px)}
+.rail .prog{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-2);font-weight:600;margin-bottom:8px}
+.rail ol{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:2px;counter-reset:s}
+.rail button{width:100%;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:center;text-align:left;border:0;background:transparent;padding:8px 8px;border-radius:10px;font-size:14.5px;font-weight:600;color:var(--ink-2)}
+.rail button .no{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-family:var(--display);font-size:13px;font-weight:800;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.rail button:hover{background:var(--surface)}
+.rail button.seen .no{background:var(--firuza-bg);color:var(--firuza);box-shadow:none}
+.rail button.on{background:var(--surface);color:var(--ink);box-shadow:var(--lift),inset 0 0 0 1px var(--line)}
+.rail button.on .no{background:var(--lapis);color:#fff;box-shadow:none}
+html[data-theme="dark"] .rail button.on .no{color:#0A1233}
+.article{max-width:760px;min-width:0}
+.sec{padding:8px 0 46px;scroll-margin-top:calc(var(--banner) + 70px)}
+.sec + .sec{border-top:1px solid var(--line);padding-top:42px}
+.sec-h{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-h .no{width:46px;height:46px;flex:none;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:19px;background:var(--lapis);color:#fff}
+html[data-theme="dark"] .sec-h .no{color:#0A1233}
+.sec-h h2{font-size:clamp(28px,3vw,38px)}
+.sec-h h2 span{display:block;font:500 15px/1.3 var(--body);color:var(--ink-2);letter-spacing:0;margin-top:4px}
+.sec h3{font-size:22px;margin:30px 0 12px}
+.article p{margin:0 0 6px;font-size:17.5px;line-height:1.68}
+.say{margin:0 0 18px}
+.say .en{display:flex;gap:12px;align-items:flex-start}
+.say .en > p{flex:1}
+.uzbtn{flex:none;margin-top:3px;border:0;border-radius:99px;padding:4px 10px;font-size:12.5px;font-weight:700;background:var(--firuza-bg);color:var(--firuza);white-space:nowrap}
+.uzbtn[aria-expanded="true"]{background:var(--firuza);color:#fff}
+html[data-theme="dark"] .uzbtn[aria-expanded="true"]{color:#04201F}
+.uz{display:none;margin:10px 0 4px;padding:12px 16px;border-radius:12px;background:var(--firuza-bg);border-left:4px solid var(--firuza);font-size:16.5px;line-height:1.6;color:var(--ink)}
+.uz.show{display:block;animation:in .2s ease-out}
+.uz p{font-size:16.5px!important;margin:0 0 4px!important}
+.w{border-bottom:2px dotted var(--firuza);cursor:help;font-weight:inherit}
+.w:hover{background:var(--firuza-bg)}
+.pop{position:absolute;z-index:80;max-width:260px;background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.4;box-shadow:0 14px 30px -10px rgba(0,0,0,.45)}
+.pop b{font-family:var(--display);font-size:18px;display:block;font-variation-settings:"wdth" 85}
+.pop .u{color:var(--saffron);font-weight:700;font-size:16px;display:block;margin:2px 0 4px}
+html[data-theme="dark"] .pop .u{color:#8A5A00}
+mark,.hl{background:var(--hl);color:inherit;padding:0 .15em;border-radius:4px;font-weight:700}
+.base{background:var(--lapis-bg);color:var(--lapis);padding:0 .15em;border-radius:4px;font-weight:700}
+.wrong{color:var(--anor);text-decoration:line-through;text-decoration-thickness:2px;font-weight:600}
+/* timeline */
+.timeline{margin:22px 0 26px;padding:22px 20px 14px;border-radius:var(--r-m);background:var(--surface);border:1px solid var(--line)}
+.tl{position:relative;height:56px}
+.tl .ln{position:absolute;top:26px;left:0;right:0;height:4px;border-radius:9px;background:linear-gradient(90deg,var(--lapis) 0 64%,var(--line) 64%)}
+.tl .ev{position:absolute;top:14px;left:30%;width:28px;height:28px;background:var(--saffron)}
+.tl .ev2{left:46%;background:var(--saffron)}
+.tl .now{position:absolute;top:8px;left:64%;width:4px;height:40px;background:var(--anor);border-radius:4px}
+.tl-l{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.tl-l span:nth-child(2){color:var(--saffron);margin-left:16%}
+.tl-l span:nth-child(3){color:var(--anor);margin-right:20%}
+/* examples */
+.ex{border-radius:var(--r-m);background:var(--surface);border:1px solid var(--line);padding:16px 18px;margin:0 0 12px}
+.ex .s{font-family:var(--display);font-size:22px;font-weight:600;font-variation-settings:"wdth" 88;letter-spacing:-.01em;line-height:1.3;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.ex .why{margin-top:8px;font-size:15.5px;color:var(--ink-2);line-height:1.55}
+.ex .why b{color:var(--ink)}
+.ex .uz{margin-top:12px}
+.ex .uz .tr{font-family:var(--display);font-size:19px;font-weight:600;font-variation-settings:"wdth" 88;display:block;margin-bottom:4px}
+/* formula */
+.formula{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:18px 0 22px}
+.formula .p{display:flex;flex-direction:column;justify-content:center;padding:12px 16px;border-radius:12px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);font-family:var(--display);font-weight:700;font-size:20px;font-variation-settings:"wdth" 85;line-height:1.1}
+.formula .p small{font:500 12.5px/1.3 var(--body);color:var(--ink-2);margin-top:4px}
+.formula .p.key{background:var(--hl);box-shadow:none}
+.formula .p.key small{color:var(--ink)}
+.formula .plus{align-self:center;font-family:var(--display);font-size:22px;font-weight:800;color:var(--ink-3)}
+.parts{display:grid;gap:12px;margin:8px 0 18px}
+.part{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:16px 18px;border-radius:var(--r-m);background:var(--surface);border:1px solid var(--line)}
+.part > b{font-family:var(--display);font-size:19px;font-variation-settings:"wdth" 85}
+.part > b small{display:block;font:600 13px/1.3 var(--body);color:var(--firuza);margin-top:4px}
+.part p{font-size:16.5px!important}
+.build{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.build span{display:flex;flex-direction:column;padding:10px 14px;border-radius:10px;font-family:var(--display);font-size:21px;font-weight:700;font-variation-settings:"wdth" 88;line-height:1.1}
+.build span small{font:600 12px/1.2 var(--body);margin-top:5px;opacity:.85}
+.build .b1{background:var(--lapis-bg);color:var(--lapis)}
+.build .b2{background:var(--hl)}
+.build .b3{background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink-2)}
+.callout{position:relative;border-radius:var(--r-m);padding:18px 20px 16px;margin:18px 0;background:var(--saffron-bg);border:1px solid color-mix(in srgb,var(--saffron) 40%,transparent)}
+.callout h4{font-size:19px;margin-bottom:6px}
+.callout.trap{background:var(--anor-bg);border-color:color-mix(in srgb,var(--anor) 35%,transparent)}
+.callout.trap h4{color:var(--anor)}
+/* tables */
+.tbl-wrap{overflow-x:auto;margin:16px 0 20px;border-radius:var(--r-m);border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:12px 14px;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-weight:700;font-size:13.5px;color:var(--ink-2);background:var(--surface-2)}
+td .s{font-family:var(--display);font-weight:600;font-size:18px;font-variation-settings:"wdth" 88}
+td .uzline{display:block;color:var(--ink-2);font-size:14px;margin-top:3px}
+.form-ic{width:34px;height:34px;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:20px;border-radius:10px}
+.f-pos{background:var(--firuza-bg);color:var(--firuza)}
+.f-neg{background:var(--anor-bg);color:var(--anor)}
+.f-q{background:var(--lapis-bg);color:var(--lapis)}
+.fm{font-family:var(--display);font-weight:600;font-variation-settings:"wdth" 88;font-size:16px}
+.diff{display:grid;gap:12px;margin:14px 0}
+.diff .d{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px 18px;border-radius:var(--r-m);background:var(--surface);border:1px solid var(--line)}
+.diff .d .form-ic{width:44px;height:44px;font-size:24px}
+.diff .d p{font-size:16.5px!important}
+.morph{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--display);font-size:19px;font-weight:600;font-variation-settings:"wdth" 88;margin:6px 0 2px}
+.morph .arr{color:var(--ink-3)}
+.qtable td,.qtable th{text-align:center}
+.qtable td:first-child,.qtable th:first-child{text-align:left}
+.verbs td:nth-child(2){font-weight:800;color:var(--lapis)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.chip{display:inline-flex;flex-direction:column;padding:9px 14px;border-radius:12px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:700;font-size:15.5px;line-height:1.2}
+.chip small{font-weight:500;font-size:13px;color:var(--firuza);margin-top:2px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:var(--r-m);overflow:hidden;border:1px solid var(--line);margin:14px 0}
+.cmp > div{padding:14px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+.cmp > div:nth-child(odd){border-right:1px solid var(--line)}
+.cmp .h{background:var(--surface-2);font-weight:700;font-size:14px;color:var(--ink-2)}
+.cmp .lab{grid-column:1/-1;background:var(--lapis-bg);color:var(--lapis);font-weight:700;font-size:14px;padding:8px 16px;border-right:0!important}
+.cmp .s{font-family:var(--display);font-size:19px;font-weight:600;font-variation-settings:"wdth" 88;display:block;margin-bottom:4px}
+.cmp small{color:var(--ink-2);font-size:14px;line-height:1.45;display:block}
+.mist{display:grid;gap:10px}
+.mi{padding:14px 18px;border-radius:var(--r-m);background:var(--surface);border:1px solid var(--line)}
+.mi .pair{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--display);font-size:20px;font-weight:600;font-variation-settings:"wdth" 88}
+.mi .x{color:var(--anor)}
+.mi .x::before{content:"✗ ";font-weight:800}
+.mi .v{color:var(--ok)}
+.mi .v::before{content:"✓ ";font-weight:800}
+.mi .why{margin-top:6px;font-size:15.5px;color:var(--ink-2)}
+.cheat{position:relative;overflow:hidden;border-radius:22px;background:var(--deep);color:#E5EAFB;padding:26px}
+.cheat .girih{opacity:.1}
+.cheat h4{position:relative;color:#fff;font-size:20px;margin:0 0 12px}
+.cheat .rows{position:relative;display:grid;gap:8px;margin-bottom:20px}
+.cheat .rows div{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.07);font-family:var(--display);font-size:18px;font-weight:600;font-variation-settings:"wdth" 88}
+.cheat .rows .form-ic{width:34px;height:34px;font-size:18px}
+.cheat ul{position:relative;margin:0;padding-left:20px;display:grid;gap:6px;font-size:16px}
+.cheat .k{color:#FFD879;font-weight:700}
+.go-practice{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;border-radius:22px;padding:26px;background:var(--saffron);color:#2A1C00}
+.go-practice h3{margin:0 0 6px!important;font-size:28px!important}
+.go-practice p{font-size:16px!important;margin:0!important}
+.go-practice .btn{background:#2A1C00;color:#FFE7A8}
+@media (max-width:1100px){
+  .lesson{grid-template-columns:minmax(0,1fr)}
+  .rail{min-width:0}
+  .rail{position:sticky;top:var(--banner);z-index:20;margin:0 -16px;padding:10px 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .rail ol{display:flex;overflow-x:auto;gap:6px;margin:8px 0 0;scrollbar-width:none}
+  .rail ol::-webkit-scrollbar{display:none}
+  .rail li{flex:none}
+  .rail button{grid-template-columns:24px auto;padding:6px 12px 6px 6px;font-size:13.5px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);white-space:nowrap}
+  .rail button .no{width:24px;height:24px;font-size:12px}
+  .rail .prog{margin:0}
+}
+@media (max-width:600px){
+  .article p{font-size:16.5px}
+  .part{grid-template-columns:1fr;gap:6px}
+  .cmp{grid-template-columns:1fr}
+  .cmp > div:nth-child(odd){border-right:0}
+  .cmp .h{display:none}
+  .cmp [data-l]::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:700;color:var(--ink-3);margin-bottom:2px}
+  .go-practice{grid-template-columns:1fr}
+  .ex .s{font-size:19.5px}
+  .say .en{flex-direction:column;gap:6px}
+  .uzbtn{margin-top:0}
+  .lesson-hero{border-radius:22px}
+}
+
+/* ============ PRACTICE ============ */
+.pr-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.pr-top h1{font-size:clamp(34px,4.2vw,52px);font-weight:800;font-variation-settings:"wdth" 76}
+.pr-top p{margin:4px 0 0;color:var(--ink-2)}
+details.how{border-radius:var(--r-m);background:var(--surface);border:1px solid var(--line);padding:12px 16px;font-size:15px;margin-bottom:18px}
+details.how summary{font-weight:700;cursor:pointer}
+details.how ul{margin:10px 0 6px;padding-left:20px}
+details.how .uz{display:block}
+.pr-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
+.exnav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.exnav button{position:relative;min-width:46px;height:46px;border-radius:12px;border:0;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);font-family:var(--display);font-weight:800;font-size:17px;padding:0 12px;display:flex;align-items:center;gap:8px}
+.exnav button span{font:600 13px var(--body);color:var(--ink-2)}
+.exnav button.on{background:var(--lapis);color:#fff;box-shadow:none}
+.exnav button.on span{color:#CBD5F5}
+html[data-theme="dark"] .exnav button.on{color:#0A1233}
+html[data-theme="dark"] .exnav button.on span{color:#0A1233}
+.exnav button.fin::after{content:"✓";position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;background:var(--firuza);color:#fff;font:800 12px/20px var(--body);text-align:center}
+.counters{display:grid;grid-template-columns:repeat(3,1fr) 2fr;gap:10px;align-items:center;margin-bottom:16px}
+.cnt{padding:10px 14px;border-radius:12px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.cnt b{font-family:var(--display);font-size:24px;font-variation-settings:"wdth" 80;color:var(--ink)}
+.cnt.r b{color:var(--ok)} .cnt.x b{color:var(--anor)}
+.qcard{border-radius:24px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--lift);padding:clamp(20px,3vw,34px);min-height:360px}
+.qmeta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.qcard h3{font-size:24px;margin:0}
+.qcard .instr{color:var(--ink-2);margin:4px 0 18px;font-size:15.5px}
+.qcard .instr .uzt{display:block;font-size:14.5px}
+.prompt{font-family:var(--display);font-size:clamp(24px,2.6vw,32px);font-weight:600;font-variation-settings:"wdth" 88;line-height:1.3;letter-spacing:-.01em;margin:6px 0 18px}
+.prompt .blank{display:inline-block;min-width:110px;border-bottom:3px solid var(--lapis);margin:0 4px}
+.ans{width:100%;font:600 20px var(--body);padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--surface-2);color:var(--ink)}
+.ans:focus{outline:none;border-color:var(--lapis);box-shadow:0 0 0 4px var(--lapis-bg)}
+.ans.ok{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.ans.bad{border-color:var(--anor);background:var(--anor-bg);color:var(--anor)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opt{border:0;border-radius:14px;padding:16px 12px;background:var(--surface-2);box-shadow:inset 0 0 0 1.5px var(--line);font-family:var(--display);font-size:20px;font-weight:700;font-variation-settings:"wdth" 88}
+.opt.pick{box-shadow:inset 0 0 0 2.5px var(--lapis);background:var(--lapis-bg)}
+.opt.ok{background:var(--ok-bg);box-shadow:inset 0 0 0 2.5px var(--ok);color:var(--ok)}
+.opt.bad{background:var(--anor-bg);box-shadow:inset 0 0 0 2.5px var(--anor);color:var(--anor)}
+.wordline{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.wchip{border:0;border-radius:12px;padding:10px 14px;background:var(--surface-2);box-shadow:inset 0 0 0 1.5px var(--line);font-family:var(--display);font-size:21px;font-weight:600;font-variation-settings:"wdth" 88}
+.wchip:hover{box-shadow:inset 0 0 0 2px var(--lapis)}
+.wchip.bad{background:var(--anor-bg);box-shadow:inset 0 0 0 2.5px var(--anor);color:var(--anor)}
+.wchip.ok{background:var(--ok-bg);box-shadow:inset 0 0 0 2.5px var(--ok);color:var(--ok)}
+.wchip.used{opacity:.25;pointer-events:none}
+.slot{min-height:64px;border-radius:14px;border:2px dashed var(--line);padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.slot:empty::before{content:"Tap the words in the right order";color:var(--ink-3);font-size:15px;padding-left:6px}
+.slot.ok{border-style:solid;border-color:var(--ok);background:var(--ok-bg)}
+.slot.bad{border-style:solid;border-color:var(--anor);background:var(--anor-bg)}
+.slot .wchip{background:var(--lapis-bg);box-shadow:none;color:var(--lapis)}
+.fixrow{display:flex;gap:10px;align-items:center;margin-top:8px}
+.fixrow label{font-weight:700;white-space:nowrap}
+.qbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.trans{margin-top:14px;padding:12px 16px;border-radius:12px;background:var(--firuza-bg);border-left:4px solid var(--firuza);font-size:16.5px}
+.fb{margin-top:18px;border-radius:16px;padding:18px 20px;animation:in .2s ease-out}
+.fb.ok{background:var(--ok-bg);border:1px solid color-mix(in srgb,var(--ok) 40%,transparent)}
+.fb.bad{background:var(--anor-bg);border:1px solid color-mix(in srgb,var(--anor) 40%,transparent)}
+.fb h4{font-size:22px;margin-bottom:8px}
+.fb.ok h4{color:var(--ok)} .fb.bad h4{color:var(--anor)}
+.fb .line{display:grid;grid-template-columns:120px 1fr;gap:10px;padding:6px 0;font-size:15.5px;border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.fb .line:first-of-type{border-top:0}
+.fb .line > span:first-child{font-weight:700;color:var(--ink-2)}
+.fb .yours{color:var(--anor);font-weight:700;text-decoration:line-through}
+.fb .right{color:var(--ok);font-weight:800;font-family:var(--display);font-size:19px;font-variation-settings:"wdth" 88}
+.fb .back{margin-top:10px;display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:14.5px;color:var(--anor)}
+.again{background:var(--anor-bg);color:var(--anor)}
+.aside-card{border-radius:20px;background:var(--surface);border:1px solid var(--line);padding:18px;margin-bottom:14px}
+.aside-card h4{font-size:18px;margin-bottom:10px}
+.mini-f{display:grid;gap:6px;font-family:var(--display);font-weight:600;font-variation-settings:"wdth" 88;font-size:15.5px}
+.mini-f div{display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:center}
+.mini-f .form-ic{width:26px;height:26px;font-size:15px;border-radius:8px}
+.hardlist{display:grid;gap:8px;font-size:14.5px}
+.hardlist div{padding:8px 10px;border-radius:10px;background:var(--surface-2)}
+.hardlist b{color:var(--ok)}
+.results{display:grid;gap:18px}
+.res-hero{position:relative;overflow:hidden;border-radius:26px;background:var(--deep);color:#fff;padding:30px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.res-star{position:relative;width:160px;height:160px;display:grid;place-items:center;background:var(--saffron);color:#2A1C00;font-family:var(--display);font-weight:800;font-size:44px;font-variation-settings:"wdth" 78}
+.res-hero h2{position:relative;font-size:34px}
+.res-hero p{position:relative;color:#C9D3F2;margin:8px 0 0}
+.exbars{display:grid;gap:10px}
+.exbars div{display:grid;grid-template-columns:170px 1fr 54px;gap:12px;align-items:center;font-size:14.5px;font-weight:600}
+@media (max-width:1180px){.pr-layout{grid-template-columns:1fr}}
+@media (max-width:600px){
+  .counters{grid-template-columns:repeat(3,1fr)}
+  .counters .bar{grid-column:1/-1}
+  .opts{grid-template-columns:1fr}
+  .exnav button span{display:none}
+  .exnav button{min-width:42px;height:42px}
+  .fb .line{grid-template-columns:1fr;gap:2px}
+  .res-hero{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .res-star{width:130px;height:130px;font-size:36px}
+  .exbars div{grid-template-columns:110px 1fr 44px}
+  .fixrow{flex-wrap:wrap}
+}
+
+/* ============ UNCLE ============ */
+.uncle-top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:18px}
+.uncle-top h1{font-size:clamp(32px,4vw,48px);font-weight:800;font-variation-settings:"wdth" 76}
+.kids{display:flex;gap:8px;flex-wrap:wrap}
+.kids button{display:flex;align-items:center;gap:8px;border:0;border-radius:99px;padding:5px 14px 5px 5px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:700}
+.kids button .avatar{width:30px;height:30px;font-size:13px}
+.kids button.on{background:var(--lapis);color:#fff;box-shadow:none}
+html[data-theme="dark"] .kids button.on{color:#0A1233}
+.u-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.u-grid .panel{padding:18px}
+.u-grid small{display:block;color:var(--ink-2);font-weight:600;font-size:13.5px;margin-top:6px}
+.u-cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
+.sc{font-weight:800}
+.sc.g{color:var(--ok)} .sc.b{color:var(--anor)} .sc.n{color:var(--ink-3);font-weight:600}
+.weak{display:grid;gap:14px}
+.weak div b{display:block;font-size:15px}
+.weak div small{display:block;color:var(--ink-2);font-size:13px;margin:2px 0 6px}
+.weak .bar i{background:var(--anor)}
+.feed{display:grid;gap:10px;margin-top:4px}
+.feed div{display:grid;grid-template-columns:70px 1fr;gap:10px;font-size:14.5px}
+.feed time{color:var(--ink-3);font-weight:600;font-size:13px}
+@media (max-width:1100px){.u-grid{grid-template-columns:1fr 1fr}.u-cols{grid-template-columns:1fr}}
+@media (max-width:600px){#uTable th,#uTable td{padding:10px 9px;font-size:14px}#uTable td:first-child{min-width:128px}.u-grid .kpi{font-size:24px!important}}
+</style>
+</head>
+<body>
+
+<div class="mock" role="note">
+  <div class="msg">Design mockup: sample content, nothing is saved<span>.</span></div>
+  <nav aria-label="Mockup screens">
+    <a href="#/signin">Sign-in</a><a href="#/home">Home</a><a href="#/level">B1 level</a><a href="#/lesson">Grammar lesson</a><a href="#/practice">Practice</a><a href="#/uncle">Uncle's view</a>
+  </nav>
+  <button class="theme" id="themeBtn" type="button">Dark</button>
+</div>
+
+<!-- ================= SIGN-IN ================= -->
+<section class="screen" data-s="signin">
+  <div class="signin">
+    <div class="art">
+      <div class="girih"></div>
+      <div class="wordmark"><span class="mk star"></span>Qadam</div>
+      <div class="big">One step<em>every day.</em></div>
+      <p>Free English for students in Uzbekistan. Words, grammar, listening and writing, from B1 up to IELTS.<br><span style="color:#8FE9E2">Har kuni bir qadam.</span></p>
+    </div>
+    <form id="signinForm" autocomplete="off">
+      <h2>Welcome back</h2>
+      <p class="muted" style="margin:0">Your uncle gave you a student code. Type it once, and Qadam remembers you on this phone or computer.</p>
+      <p class="uzt" style="margin:6px 0 0;font-size:14.5px">Amakingiz bergan oʻquvchi kodini bir marta kiriting.</p>
+      <label for="code">Student code</label>
+      <input class="code" id="code" placeholder="AZIZ-4821" maxlength="12" spellcheck="false">
+      <p class="hint">In this mockup any code works.</p>
+      <button class="btn wide" type="submit">Sign in</button>
+      <p class="hint">Your progress is saved online, so you can continue on any device.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ================= APP SHELL ================= -->
+<div class="shell" id="shell">
+  <aside class="side" aria-label="Main menu">
+    <div class="girih"></div>
+    <div class="wordmark"><span class="mk star"></span>Qadam</div>
+    <nav class="snav">
+      <a href="#/home" data-r="home"><i data-icon="home"></i>Home</a>
+      <a href="#/level" data-r="level"><i data-icon="grid"></i>B1 units</a>
+      <a href="#/lesson" data-r="lesson"><i data-icon="book"></i>Grammar lesson</a>
+      <a href="#/practice" data-r="practice"><i data-icon="target"></i>Practice</a>
+    </nav>
+    <div>
+      <h5>Levels</h5>
+      <div class="lvls">
+        <span>A1<small>Soon</small></span><span>A2<small>Soon</small></span>
+        <a href="#/level" class="on">B1<small>Unit 5 of 18</small></a><a href="#/level">B2<small>Opens after B1</small></a>
+        <span>C1<small>Soon</small></span><span>C2<small>Soon</small></span>
+        <span>Pre-IELTS<small>Soon</small></span><span>IELTS<small>Soon</small></span>
+      </div>
+    </div>
+    <nav class="snav"><a href="#/uncle" data-r="uncle"><i data-icon="eye"></i>Uncle's view</a></nav>
+    <div class="me"><div class="avatar">A</div><div><b>Aziz</b><small>Code AZIZ-4821</small></div></div>
+  </aside>
+
+  <main class="main" id="main">
+
+  <!-- ================= HOME ================= -->
+  <section class="screen" data-s="home">
+    <div class="hero">
+      <div class="girih"></div>
+      <h1 style="position:relative">Salom, Aziz.<small>Six days in a row. Today: finish the Past Simple lesson and its practice.</small></h1>
+      <div class="continue">
+        <div class="where">B1, Unit 5: Robots and Me</div>
+        <h3>Grammar: Past Simple</h3>
+        <div class="steps4"><span class="d">Words ✓</span><span class="c">Grammar</span><span>Listen</span><span>Writing</span></div>
+        <a class="btn saffron" style="width:100%" href="#/lesson">Continue the lesson</a>
+      </div>
+    </div>
+
+    <div class="home-grid">
+      <div class="panel streak">
+        <div class="head-row" style="margin:0"><h2 style="font-size:22px">Streak</h2><span class="tag s">6 days</span></div>
+        <div class="week">
+          <div class="y"><i class="star"></i>Mon</div><div class="y"><i class="star"></i>Tue</div><div class="y"><i class="star"></i>Wed</div>
+          <div class="y"><i class="star"></i>Thu</div><div class="y"><i class="star"></i>Fri</div><div class="y"><i class="star"></i>Sat</div><div class="t"><i class="star"></i>Today</div>
+        </div>
+        <p class="muted" style="margin:14px 0 0;font-size:14.5px">One step today keeps the streak going.</p>
+      </div>
+      <div class="panel">
+        <h2 style="font-size:22px">This week</h2>
+        <div class="stat-list">
+          <div><span class="muted">New words learned</span><b>42</b></div>
+          <div><span class="muted">Grammar, right on the first try</span><b>84%</b></div>
+          <div><span class="muted">Writing tasks passed</span><b>2</b></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="head-row" style="margin:0 0 12px"><h2 style="font-size:22px">B1 progress</h2><span class="tag f">4 of 18 units</span></div>
+        <div class="bar" style="height:14px"><i style="width:22%"></i></div>
+        <p class="muted" style="font-size:14.5px;margin:12px 0 16px">Next review test after Unit 6. You need 9 out of 10 to pass each step.</p>
+        <a class="btn ghost small" href="#/level">See all units</a>
+      </div>
+    </div>
+
+    <div class="panel stairs-wrap">
+      <div class="head-row"><div><h2>Your levels</h2><p class="muted" style="margin:4px 0 0">Each level is one step up. B1 and B2 are open now; the rest are coming.</p></div></div>
+      <div class="stairs" id="stairs"></div>
+    </div>
+  </section>
+
+  <!-- ================= LEVEL ================= -->
+  <section class="screen" data-s="level">
+    <div class="level-top">
+      <div class="girih"></div>
+      <div style="position:relative"><span class="tag s">Open</span><h1>B1 Intermediate</h1><p>18 units. Each opens after the one before it. A review test comes after every 3 units.</p></div>
+      <div class="nums"><div><b>4/18</b>units done</div><div><b>1/6</b>review tests</div><div><b>9/10</b>to pass</div></div>
+    </div>
+    <div class="level-body">
+      <div>
+        <div class="mosaic" id="mosaic"></div>
+        <div class="legend">
+          <span><i style="background:var(--firuza)"></i>Finished</span>
+          <span><i style="background:var(--saffron)"></i>You are here</span>
+          <span><i style="box-shadow:inset 0 0 0 1.5px var(--line)"></i>Locked</span>
+          <span><i class="star" style="background:var(--saffron);border-radius:0"></i>Review test</span>
+        </div>
+      </div>
+      <aside class="panel unit-panel" id="unitPanel"></aside>
+    </div>
+  </section>
+
+  <!-- ================= LESSON ================= -->
+  <section class="screen" data-s="lesson">
+    <div class="lesson-hero">
+      <div class="girih"></div>
+      <div class="crumbs">B1, Unit 5: Robots and Me. Grammar step</div>
+      <h1>Past Simple</h1>
+      <div class="uzname">Oʻtgan oddiy zamon</div>
+      <div class="row">
+        <span class="pill">10 short steps</span><span class="pill">About 25 minutes</span><span class="pill">12 practice questions</span>
+        <button class="switch" id="allUz" type="button" aria-pressed="false"><span class="knob"></span>Show all Uzbek</button>
+      </div>
+    </div>
+
+    <div class="lesson">
+      <nav class="rail" aria-label="Lesson steps">
+        <div class="prog"><span id="railStep">Step 1 of 10</span><span id="railPct">0%</span></div>
+        <div class="bar"><i id="railBar" style="width:0%"></i></div>
+        <ol id="railList"></ol>
+      </nav>
+
+      <article class="article" id="article">
+
+      <!-- 1 -->
+      <section class="sec" id="s1" data-title="What is it?">
+        <div class="sec-h"><span class="no star">1</span><h2>What is it?<span>Bu nima?</span></h2></div>
+        <div class="say"><p>The Past Simple is the <span class="w" data-uz="zamon" data-en="a verb form that shows time">tense</span> for <span class="w" data-uz="tugagan" data-en="over, complete">finished</span> actions. Something happened, and now it is over. Usually we know <b>when</b> it happened: yesterday, last week, in 2019.</p>
+          <div class="uz"><p>Past Simple – oʻtgan oddiy zamon. U <b>tugagan</b> ish-harakatlar uchun ishlatiladi. Biror narsa boʻldi va hozir u tugadi. Koʻpincha <b>qachon</b> boʻlgani maʼlum: kecha, oʻtgan hafta, 2019-yilda.</p></div></div>
+
+        <div class="timeline" aria-hidden="true">
+          <div class="tl"><div class="ln"></div><div class="ev star"></div><div class="ev ev2 star"></div><div class="now"></div></div>
+          <div class="tl-l"><span>Past</span><span>Finished actions</span><span>Now</span><span>Future</span></div>
+        </div>
+
+        <div class="say"><p>Picture a photo from yesterday. What is in the photo cannot change anymore. That is the Past Simple: a closed moment in the past.</p>
+          <div class="uz"><p>Kechagi suratni tasavvur qiling. Suratdagi narsa endi oʻzgarmaydi. Past Simple ana shunday: oʻtmishdagi yopilgan bir lahza.</p></div></div>
+
+        <div class="ex"><div class="s"><span>I <mark>watched</mark> a film yesterday.</span></div>
+          <div class="why"><b>Why:</b> watched = watch + -ed. The word <b>yesterday</b> tells us the action is finished.</div>
+          <div class="uz"><span class="tr">Kecha film koʻrdim.</span>Nega: watched = watch + -ed. <b>Yesterday</b> (kecha) soʻzi ish tugaganini koʻrsatadi.</div></div>
+        <div class="ex"><div class="s"><span>We <mark>went</mark> to Samarkand last summer.</span></div>
+          <div class="why"><b>Why:</b> went is the past of go. The trip is over, so we use the Past Simple.</div>
+          <div class="uz"><span class="tr">Oʻtgan yozda Samarqandga bordik.</span>Nega: went – go feʼlining oʻtgan zamon shakli. Sayohat tugagan, shuning uchun Past Simple ishlatamiz.</div></div>
+      </section>
+
+      <!-- 2 -->
+      <section class="sec" id="s2" data-title="How it's built">
+        <div class="sec-h"><span class="no star">2</span><h2>How it's built<span>Qanday tuziladi: formula</span></h2></div>
+        <div class="say"><p>A positive Past Simple sentence has three parts. Learn them once, and you can build any sentence.</p>
+          <div class="uz"><p>Darak gap uch qismdan iborat. Ularni bir marta oʻrgansangiz, istalgan gapni tuza olasiz.</p></div></div>
+        <div class="formula" aria-label="Subject plus past verb plus the rest">
+          <div class="p">Subject<small>who? kim?</small></div><span class="plus">+</span>
+          <div class="p key">Verb in the past (V2)<small>the part that changes</small></div><span class="plus">+</span>
+          <div class="p">The rest<small>what, where, when</small></div>
+        </div>
+        <div class="parts">
+          <div class="part"><b>Subject<small>Ega</small></b><div class="say" style="margin:0"><p>Who or what does the action: <i>I, you, he, she, it, we, they, my sister, the dog</i>.</p><div class="uz"><p>Ega – ish-harakatni kim yoki nima bajaradi: I, you, he, she, it, we, they, my sister, the dog.</p></div></div></div>
+          <div class="part"><b>Verb (V2)<small>Feʼl, 2-shakl</small></b><div class="say" style="margin:0"><p>The verb in its past form. <span class="w" data-uz="toʻgʻri feʼllar" data-en="verbs that follow the -ed rule">Regular</span> verbs add <b>-ed</b>: play → played. <span class="w" data-uz="notoʻgʻri feʼllar" data-en="verbs with their own past form">Irregular</span> verbs have their own form: go → went. You learn those by heart.</p><div class="uz"><p>Feʼlning oʻtgan zamon shakli. Toʻgʻri feʼllarga <b>-ed</b> qoʻshiladi: play → played. Notoʻgʻri feʼllarning oʻz shakli bor: go → went. Ularni yodlash kerak.</p></div></div></div>
+          <div class="part"><b>The rest<small>Qolgan qismi</small></b><div class="say" style="margin:0"><p>Everything else: what (a cake), where (at home), when (on Sunday).</p><div class="uz"><p>Qolgan hamma narsa: nima (a cake), qayerda (at home), qachon (on Sunday).</p></div></div></div>
+        </div>
+        <h3>Watch a sentence being built</h3>
+        <div class="build"><span class="b1">My sister<small>Subject</small></span><span class="b2">baked<small>V2: bake + d</small></span><span class="b3">a cake<small>what</small></span><span class="b3">on Sunday.<small>when</small></span></div>
+        <p class="muted" style="font-size:15.5px!important">Opam yakshanba kuni tort pishirdi.</p>
+        <div class="callout"><h4>Good news: one form for everyone</h4>
+          <div class="say" style="margin:0"><p>The past verb is the same for every person. There is no <b>-s</b> for he, she, it: I played, she played, they played.</p><div class="uz"><p>Yaxshi xabar: oʻtgan zamon feʼli hamma shaxslar uchun bir xil. he, she, it uchun <b>-s</b> qoʻshilmaydi: I played, she played, they played.</p></div></div></div>
+      </section>
+
+      <!-- 3 -->
+      <section class="sec" id="s3" data-title="+ / − / ? forms">
+        <div class="sec-h"><span class="no star">3</span><h2>Positive, negative, question<span>Darak, inkor va soʻroq gaplar</span></h2></div>
+        <div class="say"><p>Here is the same sentence in all three forms. The <mark>yellow</mark> parts are the parts that change. The <span class="base">blue</span> verb is the <span class="w" data-uz="asosiy shakl (1-shakl)" data-en="the verb as it is in the dictionary: go, visit, see">base form</span>.</p>
+          <div class="uz"><p>Mana bitta gap uch xil shaklda. <b>Sariq</b> qismlar – oʻzgaradigan qismlar. <b>Koʻk</b> feʼl – asosiy (lugʻatdagi) shakl.</p></div></div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th style="width:56px">Form</th><th>Formula</th><th>Example</th></tr></thead>
+          <tbody>
+          <tr><td><span class="form-ic f-pos">+</span></td><td class="fm">Subject + <mark>V2</mark> + the rest</td><td><span class="s">She <mark>visited</mark> her grandma.</span><span class="uzline">U buvisini koʻrgani bordi.</span></td></tr>
+          <tr><td><span class="form-ic f-neg">−</span></td><td class="fm">Subject + <mark>didn't</mark> + <span class="base">V1</span> + the rest</td><td><span class="s">She <mark>didn't</mark> <span class="base">visit</span> her grandma.</span><span class="uzline">U buvisini koʻrgani bormadi.</span></td></tr>
+          <tr><td><span class="form-ic f-q">?</span></td><td class="fm"><mark>Did</mark> + subject + <span class="base">V1</span> + the rest?</td><td><span class="s"><mark>Did</mark> she <span class="base">visit</span> her grandma?</span><span class="uzline">U buvisini koʻrgani bordimi?</span></td></tr>
+          </tbody></table></div>
+
+        <h3>What's the difference?</h3>
+        <div class="diff">
+          <div class="d"><span class="form-ic f-neg">−</span><div class="say" style="margin:0">
+            <div class="morph"><span>visited</span><span class="arr">→</span><span><mark>didn't</mark> <span class="base">visit</span></span></div>
+            <p>In the <b>negative</b>, we add <b>didn't</b> (did not) <b>after</b> the subject. The verb goes back to its base form and loses -ed.</p>
+            <div class="uz"><p><b>Inkor</b> gapda egadan <b>keyin</b> didn't (did not) qoʻshiladi. Feʼl asosiy shakliga qaytadi va -ed ni yoʻqotadi.</p></div></div></div>
+          <div class="d"><span class="form-ic f-q">?</span><div class="say" style="margin:0">
+            <div class="morph"><span>She visited</span><span class="arr">→</span><span><mark>Did</mark> she <span class="base">visit</span>?</span></div>
+            <p>In a <b>question</b>, <b>Did</b> goes to the very front, <b>before</b> the subject. The verb is again in its base form.</p>
+            <div class="uz"><p><b>Soʻroq</b> gapda <b>Did</b> eng oldinga, egadan <b>oldin</b> chiqadi. Feʼl yana asosiy shaklda boʻladi.</p></div></div></div>
+          <div class="d"><span class="form-ic" style="background:var(--saffron-bg);color:#8A5A00">!</span><div class="say" style="margin:0">
+            <p><b>Why does the verb lose -ed?</b> English shows the past only once. In negatives and questions, <b>did</b> already <span class="w" data-uz="tashiydi, koʻrsatadi" data-en="holds, shows">carries</span> the past, so the main verb doesn't need to.</p>
+            <div class="uz"><p><b>Nega feʼl -ed ni yoʻqotadi?</b> Ingliz tilida oʻtgan zamon faqat bir marta koʻrsatiladi. Inkor va soʻroq gaplarda oʻtgan zamonni <b>did</b> koʻrsatadi, shuning uchun asosiy feʼlga -ed kerak emas.</p></div></div></div>
+        </div>
+        <div class="callout"><h4>So the difference is</h4>
+          <div class="say" style="margin:0"><p>Negative: didn't comes <b>after</b> the subject. Question: did comes <b>before</b> the subject. In both, the verb is plain: visit, go, see. Only the positive sentence uses the past form (V2).</p>
+          <div class="uz"><p>Inkor: didn't egadan <b>keyin</b> keladi. Soʻroq: did egadan <b>oldin</b> keladi. Ikkalasida ham feʼl oddiy shaklda: visit, go, see. Faqat darak gapda oʻtgan zamon shakli (V2) ishlatiladi.</p></div></div></div>
+
+        <h3>Short answers</h3>
+        <div class="ex"><div class="s"><span>Did you finish your homework? <mark>Yes, I did.</mark> / <mark>No, I didn't.</mark></span></div>
+          <div class="why"><b>Why:</b> we answer with did, not with the main verb. Never say <span class="wrong">Yes, I finished.</span> as a short answer.</div>
+          <div class="uz"><span class="tr">Uy vazifangni tugatdingmi? Ha. / Yoʻq.</span>Nega: qisqa javobda asosiy feʼl emas, did ishlatiladi.</div></div>
+
+        <h3>Questions with question words</h3>
+        <div class="say"><p>Put the question word first. Everything else stays in the same order.</p><div class="uz"><p>Soʻroq soʻzini eng boshiga qoʻying. Qolgan tartib oʻzgarmaydi.</p></div></div>
+        <div class="tbl-wrap"><table class="qtable">
+          <thead><tr><th>Question word</th><th>did</th><th>subject</th><th>verb (V1)</th><th>the rest</th></tr></thead>
+          <tbody>
+            <tr><td class="fm">Where</td><td><mark>did</mark></td><td>you</td><td><span class="base">go</span></td><td>last summer?</td></tr>
+            <tr><td class="fm">What</td><td><mark>did</mark></td><td>she</td><td><span class="base">eat</span></td><td>for lunch?</td></tr>
+            <tr><td class="fm">When</td><td><mark>did</mark></td><td>they</td><td><span class="base">arrive</span></td><td>?</td></tr>
+          </tbody></table></div>
+      </section>
+
+      <!-- 4 -->
+      <section class="sec" id="s4" data-title="Exceptions & spelling">
+        <div class="sec-h"><span class="no star">4</span><h2>Exceptions and spelling<span>Istisnolar va imlo qoidalari</span></h2></div>
+        <h3 style="margin-top:0">Regular verbs: how to add -ed</h3>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Rule</th><th>Example</th><th>Oʻzbekcha</th></tr></thead>
+          <tbody>
+            <tr><td>Most verbs: add <b>-ed</b></td><td class="fm">work → work<mark>ed</mark><br>play → play<mark>ed</mark></td><td class="muted">Koʻp feʼllarga shunchaki -ed qoʻshiladi.</td></tr>
+            <tr><td>Ends in <b>-e</b>: add only <b>-d</b></td><td class="fm">live → live<mark>d</mark><br>dance → dance<mark>d</mark></td><td class="muted">-e bilan tugasa, faqat -d qoʻshiladi.</td></tr>
+            <tr><td><span class="w" data-uz="undosh" data-en="a letter that is not a, e, i, o, u">Consonant</span> + <b>y</b>: y → <b>ied</b></td><td class="fm">study → stud<mark>ied</mark><br>cry → cr<mark>ied</mark></td><td class="muted">Undosh + y: y → i, keyin -ed.</td></tr>
+            <tr><td><span class="w" data-uz="unli" data-en="a, e, i, o, u">Vowel</span> + <b>y</b>: just add <b>-ed</b></td><td class="fm">play → play<mark>ed</mark><br>stay → stay<mark>ed</mark></td><td class="muted">Unli + y: oddiy -ed qoʻshiladi.</td></tr>
+            <tr><td>Short verb, consonant-vowel-consonant: double the last letter</td><td class="fm">stop → sto<mark>pped</mark><br>plan → pla<mark>nned</mark></td><td class="muted">Qisqa feʼl undosh-unli-undosh bilan tugasa, oxirgi harf ikkilanadi.</td></tr>
+          </tbody></table></div>
+        <div class="callout"><h4>How to say -ed</h4>
+          <div class="say" style="margin:0"><p>-ed sounds three ways: <b>/t/</b> in worked, <b>/d/</b> in played, <b>/ɪd/</b> in wanted and needed. You only say the extra <b>/ɪd/</b> after t or d.</p>
+          <div class="uz"><p>-ed uch xil oʻqiladi: worked – /t/, played – /d/, wanted, needed – /ɪd/. Qoʻshimcha /ɪd/ faqat t yoki d dan keyin aytiladi.</p></div></div></div>
+
+        <h3>Irregular verbs: learn these by heart</h3>
+        <div class="say"><p>These verbs don't take -ed. Each has its own past form. Here are twelve you will use every day.</p><div class="uz"><p>Bu feʼllarga -ed qoʻshilmaydi. Har birining oʻz oʻtgan zamon shakli bor. Mana har kuni ishlatadigan oʻn ikkitasi.</p></div></div>
+        <div class="tbl-wrap"><table class="verbs">
+          <thead><tr><th>Base (V1)</th><th>Past (V2)</th><th>Oʻzbekcha</th><th>Base (V1)</th><th>Past (V2)</th><th>Oʻzbekcha</th></tr></thead>
+          <tbody>
+            <tr><td>go</td><td>went</td><td>bormoq</td><td>buy</td><td>bought</td><td>sotib olmoq</td></tr>
+            <tr><td>see</td><td>saw</td><td>koʻrmoq</td><td>take</td><td>took</td><td>olmoq</td></tr>
+            <tr><td>eat</td><td>ate</td><td>yemoq</td><td>come</td><td>came</td><td>kelmoq</td></tr>
+            <tr><td>have</td><td>had</td><td>ega boʻlmoq</td><td>make</td><td>made</td><td>yasamoq</td></tr>
+            <tr><td>get</td><td>got</td><td>olmoq</td><td>write</td><td>wrote</td><td>yozmoq</td></tr>
+            <tr><td>read</td><td>read <small class="muted">/red/</small></td><td>oʻqimoq</td><td>think</td><td>thought</td><td>oʻylamoq</td></tr>
+          </tbody></table></div>
+
+        <h3>The big exception: be (was / were)</h3>
+        <div class="say"><p><b>be</b> never uses did. Use <b>was</b> with I, he, she, it and <b>were</b> with you, we, they. For the negative, add not. For a question, move was or were to the front.</p>
+          <div class="uz"><p><b>be</b> feʼli hech qachon did bilan ishlatilmaydi. I, he, she, it bilan <b>was</b>, you, we, they bilan <b>were</b>. Inkorda not qoʻshiladi. Soʻroqda was yoki were oldinga chiqadi.</p></div></div>
+        <div class="tbl-wrap"><table>
+          <tbody>
+            <tr><td style="width:56px"><span class="form-ic f-pos">+</span></td><td><span class="s">He <mark>was</mark> at home.</span><span class="uzline">U uyda edi.</span></td></tr>
+            <tr><td><span class="form-ic f-neg">−</span></td><td><span class="s">He <mark>wasn't</mark> at home.</span><span class="uzline">U uyda emas edi.</span></td></tr>
+            <tr><td><span class="form-ic f-q">?</span></td><td><span class="s"><mark>Was</mark> he at home?</span><span class="uzline">U uyda edimi?</span></td></tr>
+          </tbody></table></div>
+        <div class="callout trap"><h4>Never mix did and was</h4>
+          <div class="say" style="margin:0"><p><span class="wrong">Did you were at home?</span> is wrong. Say <b>Were you at home?</b></p><div class="uz"><p>Did va was/were birga ishlatilmaydi. Toʻgʻrisi: <b>Were you at home?</b></p></div></div></div>
+      </section>
+
+      <!-- 5 -->
+      <section class="sec" id="s5" data-title="When we use it">
+        <div class="sec-h"><span class="no star">5</span><h2>When we use it<span>Qachon ishlatiladi</span></h2></div>
+        <h3 style="margin-top:0">1. A finished action at a known time</h3>
+        <div class="ex"><div class="s"><span>I <mark>met</mark> my friend at 5 o'clock.</span></div><div class="why"><b>Why:</b> we know the time (5 o'clock), and it is over.</div><div class="uz"><span class="tr">Doʻstim bilan soat 5 da uchrashdim.</span>Nega: vaqt maʼlum (soat 5) va u tugagan.</div></div>
+        <h3>2. Actions one after another, like in a story</h3>
+        <div class="ex"><div class="s"><span>I <mark>woke up</mark>, <mark>washed</mark> my face and <mark>had</mark> breakfast.</span></div><div class="why"><b>Why:</b> three finished actions in order. Each verb is in the Past Simple.</div><div class="uz"><span class="tr">Uygʻondim, yuzimni yuvdim va nonushta qildim.</span>Nega: ketma-ket uchta tugagan ish. Har bir feʼl Past Simple da.</div></div>
+        <h3>3. Past <span class="w" data-uz="odatlar" data-en="things you did again and again">habits</span> and states</h3>
+        <div class="ex"><div class="s"><span>When I was little, I <mark>played</mark> outside every day.</span></div><div class="why"><b>Why:</b> it happened many times, but that time of my life is over.</div><div class="uz"><span class="tr">Kichikligimda har kuni koʻchada oʻynardim.</span>Nega: bu koʻp marta boʻlgan, lekin hayotimning oʻsha davri tugagan.</div></div>
+        <h3>4. Something that lasted for a time, then ended</h3>
+        <div class="ex"><div class="s"><span>My grandfather <mark>worked</mark> in a factory for 30 years.</span></div><div class="why"><b>Why:</b> he doesn't work there now. Those 30 years are finished.</div><div class="uz"><span class="tr">Bobom 30 yil zavodda ishlagan.</span>Nega: u hozir u yerda ishlamaydi. Oʻsha 30 yil tugagan.</div></div>
+      </section>
+
+      <!-- 6 -->
+      <section class="sec" id="s6" data-title="Signal words">
+        <div class="sec-h"><span class="no star">6</span><h2>Signal words<span>Belgi soʻzlar</span></h2></div>
+        <div class="say"><p>When you see one of these words, the sentence is probably in the Past Simple.</p><div class="uz"><p>Bu soʻzlardan birini koʻrsangiz, gap katta ehtimol bilan Past Simple da.</p></div></div>
+        <div class="chips">
+          <span class="chip">yesterday<small>kecha</small></span><span class="chip">last night<small>kecha kechqurun</small></span><span class="chip">last week<small>oʻtgan hafta</small></span><span class="chip">last year<small>oʻtgan yili</small></span>
+          <span class="chip">two days ago<small>ikki kun oldin</small></span><span class="chip">in 2019<small>2019-yilda</small></span><span class="chip">when I was a child<small>bolaligimda</small></span><span class="chip">then, after that<small>keyin</small></span>
+        </div>
+        <div class="callout"><h4>Where does ago go?</h4><div class="say" style="margin:0"><p><b>ago</b> comes after the time: <b>three days ago</b>, not <span class="wrong">ago three days</span>.</p><div class="uz"><p><b>ago</b> vaqtdan keyin keladi: three days ago (ago three days emas). Oʻzbekchadagi „uch kun oldin“ bilan bir xil tartib.</p></div></div></div>
+      </section>
+
+      <!-- 7 -->
+      <section class="sec" id="s7" data-title="English vs Uzbek">
+        <div class="sec-h"><span class="no star">7</span><h2>English vs Uzbek<span>Ingliz va oʻzbek tillari farqi</span></h2></div>
+        <div class="say"><p>Uzbek builds the past with endings on the verb. English uses separate words and a fixed word order. That is where most mistakes come from.</p><div class="uz"><p>Oʻzbek tilida oʻtgan zamon feʼlga qoʻshimcha qoʻshish orqali yasaladi. Ingliz tilida esa alohida soʻzlar va qatʼiy soʻz tartibi ishlatiladi. Koʻp xatolar shundan kelib chiqadi.</p></div></div>
+        <div class="cmp">
+          <div class="h">Oʻzbekcha</div><div class="h">English</div>
+          <div class="lab">The past</div>
+          <div><span class="s">bor<mark>di</mark>m, bor<mark>di</mark>ng, bor<mark>di</mark></span><small>-di + a person ending on the verb.</small></div>
+          <div><span class="s">I <mark>went</mark>, you <mark>went</mark>, he <mark>went</mark></span><small>One form for everyone. The person is shown by I, you, he.</small></div>
+          <div class="lab">Negative</div>
+          <div><span class="s">bor<mark>ma</mark>dim</span><small>-ma- goes inside the verb, and -di stays.</small></div>
+          <div><span class="s">I <mark>didn't</mark> <span class="base">go</span></span><small>A separate word, didn't. The verb loses the past.</small></div>
+          <div class="lab">Question</div>
+          <div><span class="s">bording<mark>mi</mark>?</span><small>-mi at the end of the verb.</small></div>
+          <div><span class="s"><mark>Did</mark> you <span class="base">go</span>?</span><small>Did at the very start.</small></div>
+          <div class="lab">Word order</div>
+          <div><span class="s">Men kecha maktabga <mark>bordim</mark>.</span><small>The verb is at the end.</small></div>
+          <div><span class="s">I <mark>went</mark> to school yesterday.</span><small>The verb comes right after the subject. Time usually goes at the end.</small></div>
+        </div>
+        <div class="callout trap"><h4>The trap for Uzbek speakers</h4>
+          <div class="say" style="margin:0"><p>In <b>bormadim</b>, the past ending <b>-di</b> stays even in the negative. So many students keep the past in English too and say <span class="wrong">I didn't went</span>. In English, the past moves to <b>did</b>. The verb must be plain: <b>I didn't go</b>.</p>
+          <div class="uz"><p><b>bormadim</b> soʻzida oʻtgan zamon qoʻshimchasi <b>-di</b> inkorda ham saqlanadi. Shuning uchun koʻp oʻquvchilar inglizchada ham oʻtgan zamonni qoldirib, <i>I didn't went</i> deyishadi. Inglizchada oʻtgan zamon <b>did</b> ga oʻtadi. Feʼl oddiy boʻlishi kerak: <b>I didn't go</b>.</p></div></div></div>
+      </section>
+
+      <!-- 8 -->
+      <section class="sec" id="s8" data-title="Common mistakes">
+        <div class="sec-h"><span class="no star">8</span><h2>Common mistakes<span>Koʻp uchraydigan xatolar</span></h2></div>
+        <div class="mist" id="mistakes"></div>
+      </section>
+
+      <!-- 9 -->
+      <section class="sec" id="s9" data-title="Summary">
+        <div class="sec-h"><span class="no star">9</span><h2>Summary<span>Qisqacha xulosa</span></h2></div>
+        <div class="cheat">
+          <div class="girih"></div>
+          <h4>The three formulas</h4>
+          <div class="rows">
+            <div><span class="form-ic f-pos">+</span>Subject + V2 + the rest. She visited her grandma.</div>
+            <div><span class="form-ic f-neg">−</span>Subject + didn't + V1. She didn't visit her grandma.</div>
+            <div><span class="form-ic f-q">?</span>Did + subject + V1? Did she visit her grandma?</div>
+          </div>
+          <h4>Remember</h4>
+          <ul>
+            <li>Same verb form for <span class="k">every person</span>. No -s.</li>
+            <li>After <span class="k">did / didn't</span>, the verb is always plain: go, see, visit.</li>
+            <li>Irregular verbs (<span class="k">go → went</span>) must be learned by heart.</li>
+            <li><span class="k">be</span> doesn't use did: was / were, wasn't / weren't, Was he…?</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 10 -->
+      <section class="sec" id="s10" data-title="Practice">
+        <div class="sec-h"><span class="no star">10</span><h2>Practice<span>Mashq</span></h2></div>
+        <div class="go-practice">
+          <div><h3>Ready to try it?</h3><p>12 questions in 6 short exercises, about 10 minutes. Your score on the first try counts for the pass mark: 9 out of 10.</p></div>
+          <a class="btn" href="#/practice">Start practice</a>
+        </div>
+      </section>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= PRACTICE ================= -->
+  <section class="screen" data-s="practice">
+    <div class="pr-top">
+      <div><span class="tag">B1, Unit 5</span><h1 style="margin-top:8px">Past Simple practice</h1><p>Get each question right. Missed ones come back until you know them.</p></div>
+      <a class="btn ghost small" href="#/lesson">Back to the lesson</a>
+    </div>
+    <details class="how"><summary>How your answers are checked</summary>
+      <ul><li>Capital letters don't matter: <i>she went</i> = <i>She went</i>.</li><li>A missing full stop, comma or question mark is not a mistake.</li><li>Short and full forms are both right: <i>didn't</i> = <i>did not</i>, even <i>didnt</i>.</li><li>Spelling, word order and the verb form must be exact.</li></ul>
+      <div class="uz show" style="margin-top:6px">Katta-kichik harf va tinish belgilari hisobga olinmaydi. <i>didn't</i> va <i>did not</i> ikkalasi ham toʻgʻri. Lekin imlo, soʻz tartibi va feʼl shakli aniq boʻlishi kerak. Baribir toʻgʻri yozishga harakat qiling.</div>
+    </details>
+    <div class="pr-layout">
+      <div>
+        <div class="exnav" id="exnav"></div>
+        <div class="counters">
+          <div class="cnt r">Right <b id="cR">0</b></div><div class="cnt x">Wrong <b id="cW">0</b></div><div class="cnt">Left <b id="cL">0</b></div>
+          <div class="bar" style="height:12px"><i id="cBar" style="width:0%"></i></div>
+        </div>
+        <div id="qhost"></div>
+      </div>
+      <aside>
+        <div class="aside-card"><h4>The rule in one look</h4>
+          <div class="mini-f">
+            <div><span class="form-ic f-pos">+</span>She visited.</div>
+            <div><span class="form-ic f-neg">−</span>She didn't visit.</div>
+            <div><span class="form-ic f-q">?</span>Did she visit?</div>
+          </div></div>
+        <div class="aside-card"><h4>Hard ones so far</h4><div class="hardlist" id="hardSide"><span class="muted" style="font-size:14px">None yet. Questions you miss will show here.</span></div></div>
+        <button class="btn ghost small" id="skipRes" type="button" style="width:100%">Jump to the results card (mockup only)</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= UNCLE ================= -->
+  <section class="screen" data-s="uncle">
+    <div class="uncle-top">
+      <div><span class="tag">View only</span><h1 style="margin-top:8px">Uncle's view</h1><p class="muted" style="margin:4px 0 0">Results arrive here and in the Telegram bot as soon as a step is finished.</p></div>
+      <div class="kids" id="kids"></div>
+    </div>
+    <div class="u-grid" id="uStats"></div>
+    <div class="u-cols">
+      <div class="panel" style="padding:0;overflow:hidden">
+        <div style="padding:18px 20px 8px"><h2 style="font-size:22px">Unit results</h2><p class="muted" style="margin:4px 0 0;font-size:14px">Score on the first try. 9 out of 10 passes.</p></div>
+        <div class="tbl-wrap" style="margin:8px 0 0;border:0;border-top:1px solid var(--line);border-radius:0"><table id="uTable"></table></div>
+      </div>
+      <div style="display:grid;gap:18px">
+        <div class="panel"><h2 style="font-size:22px;margin-bottom:14px">Weak spots</h2><div class="weak" id="uWeak"></div></div>
+        <div class="panel"><h2 style="font-size:22px;margin-bottom:10px">Latest activity</h2><div class="feed" id="uFeed"></div></div>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <nav class="bottom" aria-label="Main menu">
+    <a href="#/home" data-r="home"><i data-icon="home"></i>Home</a>
+    <a href="#/level" data-r="level"><i data-icon="grid"></i>Units</a>
+    <a href="#/lesson" data-r="lesson"><i data-icon="book"></i>Lesson</a>
+    <a href="#/practice" data-r="practice"><i data-icon="target"></i>Practice</a>
+    <a href="#/uncle" data-r="uncle"><i data-icon="eye"></i>Uncle</a>
+  </nav>
+</div>
+
+<div class="pop" id="pop" role="tooltip" hidden></div>
+
+<script>
+/* ---------- girih ornament, drawn once as SVG tiles ---------- */
+(function(){
+  function star(cx,cy,R){const r=R*0.7654,p=[];for(let k=0;k<16;k++){const a=(k*22.5-90)*Math.PI/180,rr=k%2?r:R;p.push((cx+rr*Math.cos(a)).toFixed(2)+","+(cy+rr*Math.sin(a)).toFixed(2));}return p.join(" ");}
+  function oct(cx,cy,R){const p=[];for(let k=0;k<8;k++){const a=(k*45+22.5)*Math.PI/180;p.push((cx+R*Math.cos(a)).toFixed(2)+","+(cy+R*Math.sin(a)).toFixed(2));}return p.join(" ");}
+  function tile(c){
+    let s=`<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='${c}' stroke-width='1.6'>`;
+    [[60,60],[0,0],[120,0],[0,120],[120,120]].forEach(([x,y])=>{s+=`<polygon points='${star(x,y,30)}'/><polygon points='${oct(x,y,13)}'/>`;});
+    [[60,0],[0,60],[120,60],[60,120]].forEach(([x,y])=>{s+=`<polygon points='${x},${y-12} ${x+12},${y} ${x},${y+12} ${x-12},${y}'/>`;});
+    s+=`<path d='M90 60H108M30 60H12M60 30V12M60 90V108M81.2 81.2L98.8 98.8M38.8 38.8L21.2 21.2M81.2 38.8L98.8 21.2M38.8 81.2L21.2 98.8'/></g></svg>`;
+    return `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+  }
+  document.documentElement.style.setProperty("--girih-light",tile("#ffffff"));
+  document.documentElement.style.setProperty("--girih-ink",tile("#0E1D4F"));
+})();
+
+/* ---------- icons ---------- */
+const ICON={
+  home:'<path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+  grid:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="m17 13 1.2 2.6L21 17l-2.8 1.4L17 21l-1.2-2.6L13 17l2.8-1.4z"/>',
+  book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 11.5h5"/>',
+  target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
+  eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  words:'<path d="M4 19V6a2 2 0 0 1 2-2h12v15"/><path d="M8 9h6M8 13h4"/><path d="M4 19h14"/>',
+  ear:'<path d="M7 9a5 5 0 1 1 10 0c0 3-3 4-3 7a3 3 0 0 1-5.5 1.6"/><path d="M10 10a2 2 0 1 1 4 0"/>',
+  pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+  lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
+};
+const svg=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
+document.querySelectorAll("[data-icon]").forEach(el=>el.outerHTML=svg(el.dataset.icon));
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- theme ---------- */
+const themeBtn=$("#themeBtn");
+function setTheme(t){document.documentElement.dataset.theme=t;themeBtn.textContent=t==="dark"?"Light":"Dark";try{localStorage.setItem("qv2theme",t)}catch(e){}}
+setTheme((()=>{try{return localStorage.getItem("qv2theme")}catch(e){}})()||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+themeBtn.onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+
+/* ---------- router ---------- */
+const ROUTES=["signin","home","level","lesson","practice","uncle"];
+function route(){
+  let r=(location.hash.replace(/^#\/?/,"")||"signin").split("/")[0];
+  if(!ROUTES.includes(r)) r="home";
+  $$(".screen").forEach(s=>s.classList.toggle("on",s.dataset.s===r));
+  $("#shell").hidden = r==="signin";
+  $$("[data-r]").forEach(a=>a.classList.toggle("on",a.dataset.r===r));
+  $$(".mock nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#/"+r));
+  window.scrollTo(0,0);
+  const mn=$(".mock nav"),ma=$(".mock nav a.on");if(ma)mn.scrollLeft=ma.offsetLeft-mn.clientWidth/2+ma.offsetWidth/2;
+  if(r==="lesson") railUpdate();
+}
+addEventListener("hashchange",route);
+$("#signinForm").onsubmit=e=>{e.preventDefault();location.hash="#/home";};
+
+/* ---------- home: level staircase ---------- */
+const LV=[["A1","Coming soon",0],["A2","Coming soon",0],["B1","Unit 5 of 18",22,"here"],["B2","Opens after B1",0,"open"],["C1","Coming soon",0],["C2","Coming soon",0],["Pre-IELTS","Coming soon",0],["IELTS","Coming soon",0]];
+$("#stairs").innerHTML=LV.map((l,i)=>{const h=110+i*24;const cls=l[3]||"";const tag=cls?"a":"div";
+  return `<${tag} class="stair ${cls}" ${cls?'href="#/level"':''} style="height:${h}px;--indent:${i*2}%">${cls==="here"?'<span class="pin">You are here</span>':''}<b>${l[0]}</b><small>${l[1]}</small>${cls?`<span class="fill"><i style="width:${l[2]}%"></i></span>`:''}</${tag}>`;}).join("");
+
+/* ---------- level: mosaic ---------- */
+const UNITS=["Names and Life Stories","Habits and Putting Things Off","Screen Time","Mysteries in the Sky","Robots and Me","How Things Are Made","Plastic Planet","Secrets","Mysteries of Mars","Why Prices Go Up","Sleep","Social Media Then and Now","Island Life","Learning Languages","Friends","Life on Other Planets","The Footballer's Brain","Food Around the World"];
+const GRAM=["To be","Present simple","Present continuous","Simple vs continuous","Past Simple","Past continuous","Present perfect","Perfect vs past simple","Future forms","Comparatives","Modal verbs","Articles","Much, many, some, any","used to","Zero and first conditional","Second conditional","Passive voice","Reported speech"];
+const CUR=4; let sel=CUR;
+function unitState(i){return i<CUR?"done":i===CUR?"cur":"lock";}
+function drawMosaic(){
+  let h="";
+  for(let b=0;b<6;b++){
+    h+=`<div class="band">`;
+    for(let k=0;k<3;k++){const i=b*3+k,st=unitState(i);
+      const pips=[0,1,2,3].map(p=>`<i class="${st==="cur"?(p===0?"d":p===1?"c":""):""}"></i>`).join("");
+      h+=`<button class="tile ${st} ${i===sel?"sel":""}" data-u="${i}" aria-label="Unit ${i+1}: ${esc(UNITS[i])}${st==="lock"?", locked":st==="done"?", finished":", in progress"}">${st==="done"?'<span class="girih"></span>':''}${st==="lock"?`<span class="lk">${svg("lock")}</span>`:''}<span class="n">${i+1}</span><span class="t">${esc(UNITS[i])}</span><span class="pips">${pips}</span></button>`;}
+    const passed=b===0;
+    h+=`<button class="review ${passed?"passed":""}" data-rv="${b}"><i class="star">${passed?"✓":"R"+(b+1)}</i>${passed?"Review 1 passed, 28/30":"Review "+(b+1)}</button></div>`;
+  }
+  $("#mosaic").innerHTML=h;
+  $$("#mosaic .tile").forEach(t=>t.onclick=()=>{sel=+t.dataset.u;drawMosaic();drawUnit();if(innerWidth<1180)$("#unitPanel").scrollIntoView({behavior:"smooth",block:"start"});});
+  $$("#mosaic .review").forEach(t=>t.onclick=()=>{sel=-1-(+t.dataset.rv);drawMosaic();drawUnit();});
+}
+function drawUnit(){
+  const p=$("#unitPanel");
+  if(sel<0){const b=-1-sel;p.innerHTML=`<span class="tag s">Review test ${b+1}</span><h3>Units ${b*3+1} to ${b*3+3}</h3><p class="muted">30 mixed questions on the words and grammar of these three units. You need 27 to pass, then the next units open.</p>${b===0?'<p><span class="tag f">Passed: 28 out of 30</span></p>':'<p><span class="tag">Opens after Unit '+(b*3+3)+'</span></p>'}`;return;}
+  const st=unitState(sel);
+  const steps=[["words","Words","5 new words, then a quiz"],["book","Grammar",GRAM[sel]],["ear","Listen","6 Minute English episode"],["pen","Writing","A short email or story"]];
+  p.innerHTML=`<span class="tag ${st==="done"?"f":st==="cur"?"s":""}">${st==="done"?"Finished":st==="cur"?"In progress":"Locked"}</span>
+    <h3>Unit ${sel+1}: ${esc(UNITS[sel])}</h3>
+    <p class="muted" style="margin:0">${st==="lock"?"This unit opens when you pass Unit "+sel+".":"All four steps are open. Do Grammar first: the other steps use it."}</p>
+    <div class="stepline">${steps.map((s,k)=>{let c="",info=s[2],end="";
+      if(st==="done"){c="d";end=`<span class="sc g">${[10,9,9,"✓"][k]}${k<3?"/10":""}</span>`;}
+      if(st==="cur"){if(k===0){c="d";end='<span class="sc g">9/10</span>';} if(k===1){c="c";end='<span class="tag s">Next</span>';}}
+      const href=st==="cur"&&k===1?'href="#/lesson"':'';
+      return `<a class="step ${c}" ${href}><span class="ic">${svg(s[0])}</span><span><b>${s[1]}</b><small>${esc(info)}</small></span>${end}</a>`;}).join("")}</div>
+    ${st==="cur"?'<a class="btn wide" href="#/lesson">Open the grammar lesson</a>':""}`;
+}
+drawMosaic();drawUnit();
+
+/* ---------- lesson: Uzbek toggles, word popovers, step rail ---------- */
+$$(".say").forEach(box=>{
+  const p=box.querySelector(":scope > p"), uz=box.querySelector(":scope > .uz");
+  if(!p||!uz) return;
+  const row=document.createElement("div");row.className="en";p.replaceWith(row);row.appendChild(p);
+  const b=document.createElement("button");b.className="uzbtn";b.type="button";b.textContent="Oʻzbekcha";b.setAttribute("aria-expanded","false");
+  b.onclick=()=>{const on=uz.classList.toggle("show");b.setAttribute("aria-expanded",on);};
+  row.appendChild(b);
+});
+$$(".ex").forEach(box=>{
+  const s=box.querySelector(".s"),uz=box.querySelector(":scope > .uz");if(!s||!uz)return;
+  const b=document.createElement("button");b.className="uzbtn";b.type="button";b.textContent="Oʻzbekcha";b.setAttribute("aria-expanded","false");
+  b.onclick=()=>{const on=uz.classList.toggle("show");b.setAttribute("aria-expanded",on);};s.appendChild(b);
+});
+const allUz=$("#allUz");
+allUz.onclick=()=>{const on=allUz.getAttribute("aria-pressed")!=="true";allUz.setAttribute("aria-pressed",on);
+  $$("#article .uz").forEach(u=>u.classList.toggle("show",on));$$("#article .uzbtn").forEach(b=>b.setAttribute("aria-expanded",on));};
+
+const MIST=[
+ ["She goed home.","She went home.","go is irregular. Its past is went. Never add -ed to it.","go – notoʻgʻri feʼl. Oʻtgan zamoni went. Unga -ed qoʻshilmaydi."],
+ ["I didn't went to school.","I didn't go to school.","After didn't, the verb is plain. did already shows the past.","didn't dan keyin feʼl oddiy shaklda boʻladi. Oʻtgan zamonni did koʻrsatadi."],
+ ["Did you saw him?","Did you see him?","After Did, use the base form: see, not saw.","Did dan keyin asosiy shakl ishlatiladi: see, saw emas."],
+ ["He studyed hard.","He studied hard.","Consonant + y: change y to i, then add -ed.","Undosh + y: y → i ga oʻzgaradi, keyin -ed."],
+ ["I was go to the market.","I went to the market.","Don't put was before another verb. One past verb is enough.","Boshqa feʼldan oldin was qoʻymang. Bitta oʻtgan zamon feʼli yetarli."],
+ ["Did you were at home?","Were you at home?","be doesn't use did. Move were to the front.","be feʼli did bilan ishlatilmaydi. were ni oldinga chiqaring."],
+ ["Yesterday I go to the park.","Yesterday I went to the park.","yesterday means the past, so the verb must be in the past.","yesterday oʻtgan zamonni bildiradi, shuning uchun feʼl ham oʻtgan zamonda boʻlishi kerak."]];
+$("#mistakes").innerHTML=MIST.map(m=>`<div class="mi say"><div class="pair"><span class="x">${esc(m[0])}</span><span class="v">${esc(m[1])}</span></div><p class="why" style="font-size:15.5px;margin:6px 0 0">${esc(m[2])}</p><div class="uz"><p>${esc(m[3])}</p></div></div>`).join("");
+// wire the toggles for these generated mistake cards
+$$("#mistakes .say").forEach(box=>{const p=box.querySelector(".why"),uz=box.querySelector(".uz");
+  const row=document.createElement("div");row.className="en";p.replaceWith(row);row.appendChild(p);
+  const b=document.createElement("button");b.className="uzbtn";b.type="button";b.textContent="Oʻzbekcha";b.setAttribute("aria-expanded","false");
+  b.onclick=()=>{const on=uz.classList.toggle("show");b.setAttribute("aria-expanded",on);};row.appendChild(b);});
+
+// label the comparison cells (shown on phones, where the two columns stack)
+$$(".cmp .lab").forEach(l=>{const u=l.nextElementSibling,e=u&&u.nextElementSibling;if(u)u.dataset.l="Oʻzbekcha";if(e)e.dataset.l="English";});
+// word popover
+const pop=$("#pop");let popFor=null;
+$$(".w").forEach(w=>{w.setAttribute("role","button");w.tabIndex=0;w.setAttribute("aria-label",w.textContent+": tap for the Uzbek meaning");
+  const open=e=>{e.stopPropagation();if(popFor===w){closePop();return;}popFor=w;
+    pop.innerHTML=`<b>${esc(w.textContent)}</b><span class="u">${esc(w.dataset.uz)}</span>${esc(w.dataset.en||"")}`;pop.hidden=false;
+    const r=w.getBoundingClientRect();const pw=pop.offsetWidth;let x=r.left+scrollX+r.width/2-pw/2;x=Math.max(10,Math.min(x,innerWidth-pw-10));
+    pop.style.left=x+"px";pop.style.top=(r.bottom+scrollY+8)+"px";};
+  w.addEventListener("click",open);w.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open(e);}});});
+function closePop(){pop.hidden=true;popFor=null;}
+document.addEventListener("click",e=>{if(!pop.contains(e.target))closePop();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closePop();});
+addEventListener("scroll",()=>{if(popFor&&innerWidth<700)closePop();},{passive:true});
+
+// step rail
+const secs=$$("#article .sec");const seen=new Set();
+$("#railList").innerHTML=secs.map((s,i)=>`<li><button type="button" data-go="${s.id}"><span class="no">${i+1}</span>${esc(s.dataset.title)}</button></li>`).join("");
+$$("#railList button").forEach(b=>b.onclick=()=>{$("#"+b.dataset.go).scrollIntoView({behavior:"smooth",block:"start"});});
+function railUpdate(){
+  if(!$(".screen.on[data-s=lesson]"))return;
+  const y=innerHeight*0.35;let cur=0;
+  secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<y)cur=i;});
+  for(let i=0;i<=cur;i++)seen.add(i);
+  $$("#railList button").forEach((b,i)=>{b.classList.toggle("on",i===cur);b.classList.toggle("seen",seen.has(i)&&i!==cur);});
+  const pct=Math.round(seen.size/secs.length*100);
+  $("#railStep").textContent=`Step ${cur+1} of ${secs.length}`;$("#railPct").textContent=pct+"%";$("#railBar").style.width=pct+"%";
+  const onBtn=$("#railList button.on");
+  if(onBtn&&innerWidth<1100){const ol=$("#railList");const want=onBtn.parentElement.offsetLeft-ol.clientWidth/2+onBtn.offsetWidth/2;if(Math.abs(ol.scrollLeft-want)>40)ol.scrollTo({left:want,behavior:"smooth"});}
+}
+addEventListener("scroll",railUpdate,{passive:true});
+
+/* ---------- practice: Arena-style engine ---------- */
+const EX=[
+ {t:"Regular and irregular",uz:"Toʻgʻri va notoʻgʻri feʼllar",i:"Type the verb in the Past Simple.",iu:"Feʼlni Past Simple shaklida yozing.",qs:[
+  {k:"type",p:"She ___ (visit) her grandma last Sunday.",a:["visited"],tr:"U oʻtgan yakshanba buvisini koʻrgani bordi.",w:"visit is a regular verb, so we add -ed: visit → visited.",wu:"visit – toʻgʻri feʼl, shuning uchun -ed qoʻshamiz: visit → visited."},
+  {k:"type",p:"We ___ (go) to the park yesterday.",a:["went"],tr:"Kecha biz bogʻga bordik.",w:"go is irregular. Its past form is went, not goed.",wu:"go – notoʻgʻri feʼl. Oʻtgan zamon shakli went, goed emas."},
+  {k:"type",p:"He ___ (study) for the test all evening.",a:["studied"],tr:"U kechqurun boʻyi imtihonga tayyorlandi.",w:"Consonant + y: change y to i and add -ed. study → studied.",wu:"Undosh + y: y → i ga oʻzgaradi va -ed qoʻshiladi. study → studied."}]},
+ {t:"Negatives",uz:"Inkor gaplar",i:"Make the sentence negative. Write the whole sentence.",iu:"Gapni inkor shaklga keltiring. Butun gapni yozing.",qs:[
+  {k:"type",full:1,p:"I watched TV last night.",a:["I didn't watch TV last night."],tr:"Kecha kechqurun televizor koʻrmadim.",w:"Negative = didn't + base verb. watched goes back to watch, because didn't already shows the past.",wu:"Inkor = didn't + feʼlning asosiy shakli. watched → watch, chunki oʻtgan zamonni didn't koʻrsatyapti."},
+  {k:"choose",p:"My brother ___ to school yesterday. He was ill.",o:["didn't go","didn't went","not went"],a:["didn't go"],tr:"Akam kecha maktabga bormadi. U kasal edi.",w:"After didn't, always use the base form: go, never went.",wu:"didn't dan keyin doim asosiy shakl: go, hech qachon went emas."}]},
+ {t:"Questions",uz:"Soʻroq gaplar",i:"Make a question, or choose the right word.",iu:"Soʻroq gap tuzing yoki toʻgʻri soʻzni tanlang.",qs:[
+  {k:"type",full:1,p:"Make a question: They played football after school.",a:["Did they play football after school?"],tr:"Ular maktabdan keyin futbol oʻynashdimi?",w:"Question = Did + subject + base verb. played → play.",wu:"Soʻroq = Did + ega + feʼlning asosiy shakli. played → play."},
+  {k:"choose",p:"___ you at school yesterday?",o:["Were","Did","Was"],a:["Were"],tr:"Kecha maktabda edingmi?",w:"be doesn't use did. With you, the past of be is were, and it moves to the front.",wu:"be feʼli did bilan ishlatilmaydi. you bilan were ishlatiladi va u oldinga chiqadi."}]},
+ {t:"Find the mistake",uz:"Xatoni toping",i:"Tap the wrong word, then type the right one.",iu:"Notoʻgʻri soʻzni bosing, keyin toʻgʻrisini yozing.",qs:[
+  {k:"mistake",s:"She goed to school yesterday.",bad:1,a:["went"],tr:"U kecha maktabga bordi.",w:"go is irregular: go → went. We never add -ed to it.",wu:"go – notoʻgʻri feʼl: go → went. Unga -ed qoʻshilmaydi."},
+  {k:"mistake",s:"Did you saw my phone?",bad:2,a:["see"],tr:"Telefonimni koʻrdingmi?",w:"After Did, the verb is in the base form: Did you see…?",wu:"Did dan keyin feʼl asosiy shaklda boʻladi: Did you see…?"}]},
+ {t:"Word order",uz:"Soʻz tartibi",i:"Tap the words to build the sentence.",iu:"Gap tuzish uchun soʻzlarni tartib bilan bosing.",qs:[
+  {k:"order",wds:["home","yesterday","at","was","I"],a:["I was at home yesterday"],tr:"Kecha uyda edim.",w:"Subject + verb + place + time. In English, the time word usually goes at the end.",wu:"Ega + feʼl + joy + vaqt. Inglizchada vaqt soʻzi odatda oxirida keladi."},
+  {k:"order",wds:["did","go","Where","last summer","you"],a:["Where did you go last summer"],tr:"Oʻtgan yozda qayerga bording?",w:"Question word + did + subject + base verb + the rest.",wu:"Soʻroq soʻzi + did + ega + asosiy feʼl + qolgan qism."}]},
+ {t:"Translate",uz:"Tarjima",i:"Write this sentence in English.",iu:"Bu gapni inglizcha yozing.",qs:[
+  {k:"type",full:1,p:"Kecha men kitob oʻqidim.",a:["I read a book yesterday.","Yesterday I read a book."],tr:"I read a book yesterday.",noTrans:1,w:"read is irregular: read → read. Same spelling, but you say /red/.",wu:"read – notoʻgʻri feʼl: read → read. Yozilishi bir xil, lekin /red/ deb oʻqiladi."}]}
+];
+
+/* fair checking: ignore capitals, punctuation, spaces; short = full forms */
+const CONTR=[[/\b(did)n'?t\b/g,"did not"],[/\b(do)n'?t\b/g,"do not"],[/\b(does)n'?t\b/g,"does not"],[/\bwasn'?t\b/g,"was not"],[/\bweren'?t\b/g,"were not"],[/\bisn'?t\b/g,"is not"],[/\baren'?t\b/g,"are not"],[/\bcan'?t\b/g,"cannot"],[/\bcan not\b/g,"cannot"],[/\bwon'?t\b/g,"will not"],[/\bi'?m\b/g,"i am"],[/'re\b/g," are"],[/'ve\b/g," have"],[/'ll\b/g," will"],[/'d\b/g," would"]];
+function norm(s){s=" "+String(s).toLowerCase().replace(/[’‘`´]/g,"'")+" ";CONTR.forEach(([re,r])=>s=s.replace(re,r));return s.replace(/[^a-z0-9' ]+/g," ").replace(/'/g,"").replace(/\s+/g," ").trim();}
+function isRight(given,answers){const g=norm(given);return g.length>0&&answers.some(a=>norm(a)===g);}
+
+let P;
+function resetP(onlyHard){
+  P={ex:0,res:false,stats:EX.map((e,ei)=>({queue:e.qs.map((q,qi)=>qi).filter(qi=>!onlyHard||onlyHard.has(ei+":"+qi)),first:{},again:new Set(),done:new Set()})),R:0,W:0,phase:"ask",pick:null,order:[],mist:null};
+  if(onlyHard){P.stats.forEach((s,i)=>{if(!s.queue.length)s.finished=true;});P.ex=P.stats.findIndex(s=>s.queue.length);if(P.ex<0)P.ex=0;}
+}
+resetP();
+const totalQs=()=>P.stats.reduce((n,s,i)=>n+new Set([...s.queue,...s.done]).size,0);
+const leftQs=()=>P.stats.reduce((n,s)=>n+new Set(s.queue).size,0);
+function counters(){
+  $("#cR").textContent=P.R;$("#cW").textContent=P.W;const L=leftQs();$("#cL").textContent=L;
+  const T=totalQs();$("#cBar").style.width=(T?Math.round((T-L)/T*100):0)+"%";
+  $("#exnav").innerHTML=EX.map((e,i)=>`<button type="button" class="${i===P.ex&&!P.res?"on":""} ${P.stats[i].queue.length===0?"fin":""}" data-ex="${i}" title="${esc(e.t)}">${i+1}<span>${esc(e.t)}</span></button>`).join("");
+  $$("#exnav button").forEach(b=>b.onclick=()=>{P.ex=+b.dataset.ex;P.res=false;P.phase="ask";drawQ();});
+  const hard=[];P.stats.forEach((s,ei)=>Object.entries(s.first).forEach(([qi,v])=>{if(!v)hard.push(EX[ei].qs[qi]);}));
+  $("#hardSide").innerHTML=hard.length?hard.map(q=>`<div>${esc(qText(q))}<br><b>${esc(fullRight(q))}</b></div>`).join(""):'<span class="muted" style="font-size:14px">None yet. Questions you miss will show here.</span>';
+}
+function qText(q){return q.k==="mistake"?q.s:q.k==="order"?q.wds.join(" / "):q.p;}
+function fullRight(q){return q.k==="mistake"?q.s.replace(q.s.split(" ")[q.bad],q.a[0]):q.k==="order"?q.a[0]+(q.a[0].startsWith("Where")?"?":"."):(q.k==="type"&&!q.full)||q.k==="choose"?q.p.replace(/\s*\([^)]*\)/,"").replace("___",q.a[0]):q.a[0];}
+function curQ(){const s=P.stats[P.ex];return s.queue.length?{qi:s.queue[0],q:EX[P.ex].qs[s.queue[0]]}:null;}
+
+function drawQ(){
+  counters();
+  const host=$("#qhost");
+  if(P.res) return drawResults();
+  const e=EX[P.ex],s=P.stats[P.ex],c=curQ();
+  if(!c){ // exercise finished
+    const n=e.qs.length,first=Object.values(s.first).filter(Boolean).length;
+    const hard=Object.entries(s.first).filter(([,v])=>!v).map(([qi])=>e.qs[qi]);
+    const nextEx=P.stats.findIndex(x=>x.queue.length);
+    host.innerHTML=`<div class="qcard"><span class="tag f">Exercise ${P.ex+1} finished</span><h3 style="font-size:30px;margin-top:12px">${first} of ${n} right on the first try</h3>
+      <p class="muted">${hard.length?"These were hard. Look at them once more:":"Clean run. Nothing to repeat here."}</p>
+      ${hard.length?`<div class="hardlist" style="margin:12px 0">${hard.map(q=>`<div>${esc(qText(q))}<br><b>${esc(fullRight(q))}</b></div>`).join("")}</div>`:""}
+      <div class="qbtns">${nextEx>=0?`<button class="btn" id="goNext" type="button">Next exercise</button>`:`<button class="btn saffron" id="goRes" type="button">See my results</button>`}</div></div>`;
+    if(nextEx>=0)$("#goNext").onclick=()=>{P.ex=nextEx;P.phase="ask";drawQ();};
+    else $("#goRes").onclick=()=>{P.res=true;drawQ();};
+    return;
+  }
+  const {q,qi}=c,again=s.again.has(qi);
+  P.pick=null;P.order=[];P.mist=null;P.phase="ask";
+  let body="";
+  if(q.k==="type"&&!q.full) body=`<div class="prompt">${esc(q.p).replace("___",'<span class="blank"></span>')}</div><input class="ans" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the verb">`;
+  if(q.k==="type"&&q.full) body=`<div class="prompt">${esc(q.p)}</div><input class="ans" id="ans" autocomplete="off" spellcheck="false" placeholder="Type the whole sentence">`;
+  if(q.k==="choose") body=`<div class="prompt">${esc(q.p).replace("___",'<span class="blank"></span>')}</div><div class="opts">${shuffle(q.o.slice()).map(o=>`<button type="button" class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+  if(q.k==="mistake") body=`<div class="wordline" id="mw">${q.s.split(" ").map((w,i)=>`<button type="button" class="wchip" data-i="${i}">${esc(w)}</button>`).join("")}</div><div class="fixrow" id="fixrow" hidden><label for="ans">Right word:</label><input class="ans" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" style="max-width:240px"></div>`;
+  if(q.k==="order") body=`<div class="slot" id="slot"></div><div class="wordline" id="pool">${shuffle(q.wds.map((w,i)=>[w,i])).map(([w,i])=>`<button type="button" class="wchip" data-i="${i}">${esc(w)}</button>`).join("")}</div>`;
+  const total=e.qs.length,pos=Object.keys(s.first).length+1;
+  host.innerHTML=`<div class="qcard">
+    <div class="qmeta"><span class="tag">Exercise ${P.ex+1} of ${EX.length}: ${esc(e.t)}</span>${again?'<span class="tag again">Try this one again</span>':`<span class="muted" style="font-size:14px;font-weight:600">Question ${Math.min(pos,total)} of ${total}</span>`}</div>
+    <p class="instr">${esc(e.i)}<span class="uzt">${esc(e.iu)}</span></p>
+    ${body}
+    <div id="transBox"></div>
+    <div class="qbtns"><button class="btn" id="check" type="button">Check</button>${q.noTrans?"":'<button class="btn ghost" id="trBtn" type="button">Translation</button>'}</div>
+    <div id="fb"></div></div>`;
+  const ans=$("#ans");
+  if(ans&&q.k!=="mistake"){ans.addEventListener("keydown",ev=>{if(ev.key==="Enter")check();});if(matchMedia("(pointer:fine)").matches)ans.focus();}
+  if(ans&&q.k==="mistake")ans.addEventListener("keydown",ev=>{if(ev.key==="Enter")check();});
+  $("#check").onclick=check;
+  if($("#trBtn"))$("#trBtn").onclick=()=>{const b=$("#transBox");b.innerHTML=b.innerHTML?"":`<div class="trans">${esc(q.tr)}</div>`;};
+  if(q.k==="choose")$$(".opt").forEach(b=>b.onclick=()=>{if(P.phase!=="ask")return;$$(".opt").forEach(x=>x.classList.remove("pick"));b.classList.add("pick");P.pick=b.dataset.o;});
+  if(q.k==="mistake")$$("#mw .wchip").forEach(b=>b.onclick=()=>{if(P.phase!=="ask")return;$$("#mw .wchip").forEach(x=>x.classList.remove("bad"));b.classList.add("bad");P.mist=+b.dataset.i;$("#fixrow").hidden=false;$("#ans").focus();});
+  if(q.k==="order"){
+    const redraw=()=>{$("#slot").innerHTML=P.order.map((i,k)=>`<button type="button" class="wchip" data-k="${k}">${esc(q.wds[i])}</button>`).join("");
+      $$("#pool .wchip").forEach(b=>b.classList.toggle("used",P.order.includes(+b.dataset.i)));
+      $$("#slot .wchip").forEach(b=>b.onclick=()=>{if(P.phase!=="ask")return;P.order.splice(+b.dataset.k,1);redraw();});};
+    $$("#pool .wchip").forEach(b=>b.onclick=()=>{if(P.phase!=="ask")return;P.order.push(+b.dataset.i);redraw();});
+  }
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function check(){
+  if(P.phase!=="ask")return;
+  const s=P.stats[P.ex],{q,qi}=curQ();let given="",ok=false;
+  if(q.k==="type"){given=$("#ans").value;if(!given.trim())return $("#ans").focus();ok=isRight(given,q.a);$("#ans").classList.add(ok?"ok":"bad");$("#ans").readOnly=true;}
+  if(q.k==="choose"){if(P.pick==null)return;given=P.pick;ok=isRight(given,q.a);$$(".opt").forEach(b=>{if(b.dataset.o===q.a[0])b.classList.add("ok");else if(b.dataset.o===given)b.classList.add("bad");});}
+  if(q.k==="mistake"){if(P.mist==null)return;const words=q.s.split(" ");const fix=$("#ans").value;
+    if(P.mist===q.bad&&!fix.trim())return $("#ans").focus();
+    ok=P.mist===q.bad&&isRight(fix,q.a);given=P.mist===q.bad?`${words[q.bad]} → ${fix}`:`tapped “${words[P.mist].replace(/[.?]/,"")}”`;
+    $$("#mw .wchip").forEach(b=>{b.classList.remove("bad");if(+b.dataset.i===q.bad)b.classList.add(ok?"ok":"bad");});
+    $("#ans").classList.add(ok?"ok":"bad");$("#ans").readOnly=true;$("#fixrow").hidden=false;}
+  if(q.k==="order"){if(!P.order.length)return;given=P.order.map(i=>q.wds[i]).join(" ");ok=isRight(given,q.a);$("#slot").classList.add(ok?"ok":"bad");}
+  P.phase="fb";
+  if(!(qi in s.first))s.first[qi]=ok;
+  s.queue.shift();
+  if(ok){P.R++;s.done.add(qi);s.again.delete(qi);}
+  else{P.W++;s.again.add(qi);s.queue.splice(Math.min(2,s.queue.length),0,qi);}
+  const right=fullRight(q);
+  $("#fb").innerHTML=ok?`<div class="fb ok"><h4>Right</h4><div class="line"><span>Why</span><span>${esc(q.w)}<br><span class="uzt">${esc(q.wu)}</span></span></div></div>`
+   :`<div class="fb bad"><h4>Not quite</h4>
+      <div class="line"><span>Your answer</span><span class="yours">${esc(given)}</span></div>
+      <div class="line"><span>Right answer</span><span class="right">${esc(right)}</span></div>
+      <div class="line"><span>Why</span><span>${esc(q.w)}</span></div>
+      <div class="line"><span>Oʻzbekcha</span><span>${esc(q.wu)}</span></div>
+      <div class="line"><span>Translation</span><span>${esc(q.tr)}</span></div>
+      <span class="back">↻ This question will come back in a moment.</span>
+      <div style="margin-top:8px"><a href="#/lesson" style="font-size:14px;font-weight:600">Read this part of the lesson again</a></div></div>`;
+  $(".qbtns").remove();
+  $("#fb").insertAdjacentHTML("beforeend",`<div class="qbtns"><button class="btn" id="next" type="button">Next question</button></div>`);
+  $("#next").onclick=()=>drawQ();$("#next").focus();
+  counters();
+}
+
+function drawResults(){
+  let tot=0,first=0;const hard=[];
+  const per=EX.map((e,ei)=>{const s=P.stats[ei];const vals=Object.entries(s.first);tot+=vals.length;const f=vals.filter(([,v])=>v).length;first+=f;vals.forEach(([qi,v])=>{if(!v)hard.push([ei,+qi]);});return [e.t,vals.length?Math.round(f/vals.length*100):0,vals.length];});
+  const pct=tot?Math.round(first/tot*100):0, pass=pct>=90;
+  const msg=pct>=90?"Excellent. You passed the grammar step.":pct>=70?"Good work. A little more practice and you will pass.":"Keep going. Read the lesson again, then try the hard ones.";
+  $("#qhost").innerHTML=`<div class="results">
+    <div class="res-hero"><div class="girih"></div><div class="res-star star">${pct}%</div>
+      <div><h2>${esc(msg)}</h2><p>${first} of ${tot} questions right on the first try. This score counts for the pass mark (90%) and goes to your uncle.</p>
+      <p style="color:#8FE9E2">${pass?"Grammar qadami topshirildi.":"Oʻtish uchun 90% kerak."}</p></div></div>
+    <div class="panel"><h3 style="font-size:20px;margin-bottom:14px">Each exercise</h3><div class="exbars">${per.map(p=>`<div><span>${esc(p[0])}</span><span class="bar"><i style="width:${p[2]?p[1]:0}%;${p[1]<70?"background:var(--anor)":""}"></i></span><span>${p[2]?p[1]+"%":"–"}</span></div>`).join("")}</div></div>
+    <div class="panel"><h3 style="font-size:20px;margin-bottom:12px">The hard questions</h3>${hard.length?`<div class="hardlist">${hard.map(([ei,qi])=>{const q=EX[ei].qs[qi];return `<div>${esc(qText(q))}<br><b>${esc(fullRight(q))}</b> <span class="muted">${esc(q.w)}</span></div>`;}).join("")}</div>`:'<p class="muted" style="margin:0">None. Everything was right the first time.</p>'}
+      <div class="qbtns">${hard.length?'<button class="btn" id="hardAgain" type="button">Practise the hard ones again</button>':""}<button class="btn ghost" id="restart" type="button">Start all over</button></div></div></div>`;
+  if($("#hardAgain"))$("#hardAgain").onclick=()=>{resetP(new Set(hard.map(([e,q])=>e+":"+q)));drawQ();};
+  $("#restart").onclick=()=>{if(confirm("Start all over? Your answers in this practice will be cleared.")){resetP();drawQ();}};
+}
+$("#skipRes").onclick=()=>{ // demo: pretend a run with two misses
+  resetP();P.stats.forEach((s,ei)=>{EX[ei].qs.forEach((q,qi)=>{s.first[qi]=!((ei===1&&qi===1)||(ei===3&&qi===0));s.done.add(qi);});s.queue=[];});
+  P.R=12;P.W=2;P.res=true;drawQ();$("#qhost").scrollIntoView({behavior:"smooth"});};
+drawQ();
+
+/* ---------- uncle's view ---------- */
+const KIDS={
+ Aziz:{lv:"B1, Unit 5",streak:6,first:84,mins:"3 h 40 min",rows:[[1,10,9,9,"✓"],[2,9,10,9,"✓"],[3,10,9,9,"✓"],["R1",null,"28/30",null,null],[4,9,9,10,"✓"],[5,9,"…",null,null]],
+   weak:[["didn't + past verb","“I didn't went” and “Did you saw”. Past Simple.",4,80],["Irregular verbs","went, saw, bought. Past Simple.",3,60],["do / does in questions","Present simple.",2,40]],
+   feed:[["Today","Past Simple practice: 82% on the first try"],["Today","Words, Unit 5: 9/10"],["Yesterday","Writing, Unit 4: passed the checks"],["Mon","Review test 1: 28/30"]]},
+ Bobur:{lv:"B1, Unit 9",streak:12,first:91,mins:"5 h 05 min",rows:[[7,10,10,9,"✓"],[8,9,9,10,"✓"],[9,10,"…",null,null]],
+   weak:[["Present perfect vs past simple","“I have seen him yesterday”.",3,60],["Articles","a / the before jobs.",2,40]],
+   feed:[["Today","Grammar, Unit 9: started"],["Yesterday","Listen, Unit 8: 10/10"]]},
+ Dilnoza:{lv:"B2, Unit 2",streak:3,first:88,mins:"2 h 15 min",rows:[[1,10,9,9,"✓"],[2,8,null,null,null]],
+   weak:[["Writing length","Two writing tasks were too short.",2,40]],
+   feed:[["Today","Words, Unit 2: 8/10, will repeat"],["Sun","B2, Unit 1 finished"]]}
+};
+let kid="Aziz";
+function drawUncle(){
+  $("#kids").innerHTML=Object.keys(KIDS).map(k=>`<button type="button" class="${k===kid?"on":""}" data-k="${k}"><span class="avatar">${k[0]}</span>${k}</button>`).join("");
+  $$("#kids button").forEach(b=>b.onclick=()=>{kid=b.dataset.k;drawUncle();});
+  const d=KIDS[kid];
+  $("#uStats").innerHTML=[[d.lv,"Where they are now"],[d.streak+" days","Streak"],[d.first+"%","Grammar, first try"],[d.mins,"Time this week"]].map(x=>`<div class="panel"><div class="kpi" style="font-size:30px">${x[0]}</div><small>${x[1]}</small></div>`).join("");
+  const sc=v=>v==null?'<span class="sc n">–</span>':v==="…"?'<span class="tag s">Now</span>':v==="✓"?'<span class="sc g">Passed</span>':typeof v==="number"?`<span class="sc ${v>=9?"g":"b"}">${v}/10</span>`:`<span class="sc g">${v}</span>`;
+  $("#uTable").innerHTML=`<thead><tr><th>Unit</th><th>Words</th><th>Grammar</th><th>Listen</th><th>Writing</th></tr></thead><tbody>${d.rows.map(r=>`<tr><td><b>${typeof r[0]==="number"?"Unit "+r[0]:"Review "+r[0].slice(1)}</b>${typeof r[0]==="number"?`<span class="uzline">${esc(UNITS[r[0]-1])}</span>`:""}</td><td>${sc(r[1])}</td><td>${sc(r[2])}</td><td>${sc(r[3])}</td><td>${sc(r[4])}</td></tr>`).join("")}</tbody>`;
+  $("#uWeak").innerHTML=d.weak.map(w=>`<div><b>${esc(w[0])}</b><small>${esc(w[1])} ${w[2]} mistakes this week.</small><div class="bar"><i style="width:${w[3]}%"></i></div></div>`).join("");
+  $("#uFeed").innerHTML=d.feed.map(f=>`<div><time>${f[0]}</time><span>${esc(f[1])}</span></div>`).join("");
+}
+drawUncle();
+
+route();
+</script>
+</body>
+</html>
