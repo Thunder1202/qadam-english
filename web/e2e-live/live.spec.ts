@@ -130,3 +130,25 @@ test("live: Sign in with Telegram — the bot makes a waiting sign-in, Yes opens
   await telegramYes(kidId);
   await expect(p).toHaveURL(/\/home/, { timeout: 15_000 });
 });
+
+test("live: a tutor takes a student who has no tutor yet, and can let them go", async ({ browser }) => {
+  const free = (await db.query(`insert into web.people (name, role, code_hash) values ($1, 'student', $2) returning id`, [`${tag} Free`, hash(`${tag}-FREE`)])).rows[0].id;
+  const sup = await newPhone(browser);
+  await signIn(sup, SUP);
+  await telegramYes(supId);
+  await expect(sup).toHaveURL(/\/supervisor/, { timeout: 15_000 });
+  const panel = sup.getByRole("region", { name: "Tutors" });
+  const row = panel.getByRole("listitem").filter({ hasText: `${tag} Free` });
+  await expect(row).toBeVisible({ timeout: 15_000 });
+  await row.getByRole("button", { name: /Take/ }).click();
+  await expect(panel.getByRole("status")).toContainText("is your student now");
+  await expect(row).toHaveCount(0);
+  const tab = sup.getByRole("tab", { name: new RegExp(`${tag} Free`) });
+  await expect(tab).toBeVisible();
+  expect((await db.query(`select supervisor_id from web.people where id = $1`, [free])).rows[0].supervisor_id).toBe(supId);
+  await tab.click();
+  sup.once("dialog", d => void d.accept());
+  await panel.getByRole("button", { name: `Let ${tag} Free go` }).click();
+  await expect(tab).toHaveCount(0, { timeout: 15_000 });
+  expect((await db.query(`select supervisor_id from web.people where id = $1`, [free])).rows[0].supervisor_id).toBeNull();
+});

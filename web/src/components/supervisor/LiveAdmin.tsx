@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { addStudent, decide, loadStudents, newCode, type StudentInfo } from "@/lib/live";
+import { addStudent, decide, loadFreeStudents, loadStudents, loadTutors, newCode, setTutor, takeStudent, type Named, type StudentInfo } from "@/lib/live";
 
 const BOT = process.env.NEXT_PUBLIC_BOT_USERNAME;
 
@@ -71,6 +71,58 @@ export function ManageStudents({ selected }: { selected?: { id: number; name: st
       </p>}
       {err && <p className="err" role="alert">{err}</p>}
       {shown && <CodeBox {...shown} />}
+    </section>
+  );
+}
+
+/** Whose student is whose. Students the owner approved in the bot with “no tutor yet” wait here: any tutor can take one.
+    The owner (who gets the tutors list) can move the selected student to another tutor; a tutor can let their own go. */
+export function Tutors({ selected }: { selected?: StudentInfo }) {
+  const [free, setFree] = useState<Named[]>([]);
+  const [tutors, setTutors] = useState<Named[] | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState("");
+  const refresh = async () => { const [f, t] = await Promise.all([loadFreeStudents(), loadTutors()]); setFree(f ?? []); setTutors(t); };
+  useEffect(() => {
+    let on = true;
+    void Promise.all([loadFreeStudents(), loadTutors()]).then(([f, t]) => { if (on) { setFree(f ?? []); setTutors(t); } });
+    const t = setInterval(() => void loadFreeStudents().then(f => { if (on && f) setFree(f); }), 30_000);
+    return () => { on = false; clearInterval(t); };
+  }, []);
+  const act = async (fn: () => Promise<boolean>, ok: string) => {
+    setBusy(true); setNote("");
+    const done = await fn();
+    setBusy(false); setNote(done ? ok : "Could not do that (maybe someone else was quicker). Try again.");
+    await refresh();
+  };
+  if (!free.length && !selected) return null;
+  return (
+    <section className="panel" aria-label="Tutors" style={{ marginTop: 24 }}>
+      <h3 style={{ marginTop: 0 }}>Tutors · Ustozlar</h3>
+      {free.length > 0 && <>
+        <p style={{ margin: "0 0 8px" }}>Students without a tutor. Take one to see their work and get their messages in Telegram.</p>
+        <p className="uzt" style={{ margin: "0 0 10px", fontSize: 14 }}>Ustozi yoʻq oʻquvchilar. Oʻzingizga olish uchun “Take” ni bosing.</p>
+        <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: 8 }}>{free.map(s => (
+          <li key={s.id} style={{ display: "flex", gap: 10, alignItems: "center", justifyContent: "space-between" }}>
+            <span><span className="avatar">{s.name[0]}</span> <b>{s.name}</b></span>
+            <button type="button" className="btn small" disabled={busy} onClick={() => void act(() => takeStudent(s.id), `${s.name} is your student now.`)}>Take · Olish</button>
+          </li>))}
+        </ul>
+      </>}
+      {selected && tutors && <p style={{ margin: free.length ? "16px 0 0" : 0, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+        <label htmlFor="tutor-of">{selected.name}ʼs tutor:</label>
+        <select id="tutor-of" className="ans" style={{ fontSize: 16, width: "auto" }} disabled={busy} value={selected.tutor ?? ""}
+          onChange={e => { const v = e.target.value; void act(() => setTutor(selected.id, v === "" ? null : Number(v)), "Saved."); }}>
+          <option value="">No tutor yet</option>
+          {tutors.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}
+        </select>
+      </p>}
+      {selected && !tutors && <p style={{ margin: free.length ? "16px 0 0" : 0 }}>
+        <button type="button" className="btn small ghost" disabled={busy} onClick={() => {
+          if (window.confirm(`Let ${selected.name} go? They will wait for a new tutor, and you will stop seeing their work.`)) void act(() => setTutor(selected.id, null), `${selected.name} is waiting for a new tutor.`);
+        }}>Let {selected.name} go</button>
+      </p>}
+      {note && <p className="muted" role="status" style={{ margin: "10px 0 0" }}>{note}</p>}
     </section>
   );
 }

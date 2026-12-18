@@ -5,7 +5,7 @@ import { Shell } from "@/components/Shell";
 import { Replay } from "@/components/supervisor/Replay";
 import { DEMO, LIVE } from "@/lib/config";
 import { STUDENTS_KEY, type StudentInfo } from "@/lib/live";
-import { ManageStudents, PendingSignIns } from "@/components/supervisor/LiveAdmin";
+import { ManageStudents, PendingSignIns, Tutors } from "@/components/supervisor/LiveAdmin";
 import { DEMO_USERS } from "@/data/demo";
 import { seedDemoStudents } from "@/data/supervisor";
 import { UNITS, LEVEL_LESSONS, openUnits, currentLevel } from "@/data/content";
@@ -280,6 +280,7 @@ function Supervisor() {
     </div>
     {cur ? <StudentView key={cur.code} code={cur.code} />
       : <div className="panel"><p className="muted" style={{ margin: 0 }}>No students yet. Add one below, then send them their code. · Hali oʻquvchi yoʻq.</p></div>}
+    {live && <Tutors selected={live.find(s => s.id === cur?.id)} />}
     {live && <ManageStudents selected={cur ? { id: cur.id, name: cur.name } : undefined} />}
     <p className="muted" style={{ fontSize: 13.5, marginTop: 24 }}>Student pages: <Link href="/b1">B1 lessons</Link> · <Link href="/b2">B2 lessons</Link> · <Link href="/verbs">Irregular verbs</Link></p>
   </>;

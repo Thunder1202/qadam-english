@@ -6,7 +6,7 @@ import pg from "pg";
 import { hashCode } from "./codes";
 import { startSignIn, whoAmI, decideLogin, signOutDevice, telegramSignIn } from "./auth";
 import { getAll, putKey, canAccess } from "./data";
-import { listStudents, addStudent, newCodeFor } from "./people";
+import { listStudents, addStudent, newCodeFor, listFreeStudents, listTutors, takeStudent, setTutor } from "./people";
 import type { Q } from "./db";
 
 const url = process.env.TEST_DATABASE_URL;
@@ -134,5 +134,32 @@ describe.skipIf(!url)("server against the Neon test branch", () => {
     expect((await startSignIn(q, code!, `${tag}-ip8`, "ua")).ok).toBe(true);
     expect((await getAll(q, kid)).progress).toBeTruthy();
     expect(await newCodeFor(q, { ...meSup, id: other }, kid)).toBeNull(); // not their student
+  });
+
+  it("tutors: take a student with no tutor, let one go; the owner moves anyone; nobody else can", async () => {
+    const meSup = { id: sup, role: "supervisor" as const, seesAll: false, name: "", supervisorId: null };
+    const meOther = { ...meSup, id: other };
+    const meOwner = { ...meSup, id: owner, seesAll: true };
+    const meKid = { id: kid, role: "student" as const, seesAll: false, name: "", supervisorId: sup };
+    const free = await person("Free", "student", `${tag}-FREE`, { tg: 333 });
+    expect((await listFreeStudents(q, meSup)).map(s => s.id)).toContain(free);
+    expect(await listFreeStudents(q, meKid)).toEqual([]);
+    expect(await canAccess(q, meSup, free)).toBe(false);
+    expect(await takeStudent(q, meKid, free)).toBe(false);           // a student can't take anyone
+    expect(await takeStudent(q, meSup, free)).toBe(true);
+    expect(await takeStudent(q, meOther, free)).toBe(false);         // already taken
+    expect(await canAccess(q, meSup, free)).toBe(true);
+    expect((await listStudents(q, meSup)).find(s => s.id === free)?.tutor).toBe(sup);
+    expect(await takeStudent(q, meSup, kid2)).toBe(false);           // someone else's student is not free
+    expect(await setTutor(q, meOther, free, null)).toBe(false);      // not their student
+    expect(await setTutor(q, meSup, free, other)).toBe(false);       // a tutor can't hand a student to someone
+    expect(await setTutor(q, meSup, free, null)).toBe(true);         // let go
+    expect(await canAccess(q, meSup, free)).toBe(false);
+    expect(await listTutors(q, meSup)).toEqual([]);                  // only the owner gets the tutors list
+    expect((await listTutors(q, meOwner)).map(t => t.id)).toEqual(expect.arrayContaining([sup, other, owner]));
+    expect(await setTutor(q, meOwner, free, other)).toBe(true);
+    expect(await canAccess(q, meOther, free)).toBe(true);
+    expect(await setTutor(q, meOwner, free, kid)).toBe(false);       // a student can't be a tutor
+    expect(await setTutor(q, meOwner, sup, other)).toBe(false);      // a Supervisor can't be made someone's student
   });
 });

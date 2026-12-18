@@ -5,7 +5,8 @@ import type { DemoUser } from "@/data/demo";
 
 export type LiveUser = DemoUser & { id: number };
 export interface PendingLogin { id: string; ua: string; at: string }
-export interface StudentInfo { id: number; name: string; telegram: boolean; pending: PendingLogin[] }
+export interface StudentInfo { id: number; name: string; telegram: boolean; tutor?: number | null; pending: PendingLogin[] }
+export interface Named { id: number; name: string }
 export type MeState = { status: "ok"; user: LiveUser } | { status: "pending" | "denied" | "signed-out" | "offline" };
 
 const toUser = (p: { id: number; name: string; role: DemoUser["role"] }): LiveUser => ({ id: p.id, code: `P${p.id}`, name: p.name, role: p.role });
@@ -93,6 +94,34 @@ export async function newCode(id: number): Promise<string | null> {
 
 export async function decide(loginId: string, yes: boolean): Promise<boolean> {
   const r = await fetch(`/api/logins/${loginId}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ yes }) }).catch(() => null);
+  await loadStudents();
+  return !!r?.ok;
+}
+
+/** Students with no tutor yet (a Supervisor can take one). */
+export async function loadFreeStudents(): Promise<Named[] | null> {
+  const r = await fetch("/api/students/free", { cache: "no-store" }).catch(() => null);
+  return r?.ok ? r.json() : null;
+}
+
+/** All tutors: only the owner gets the list (null for everyone else). */
+export async function loadTutors(): Promise<Named[] | null> {
+  const r = await fetch("/api/tutors", { cache: "no-store" }).catch(() => null);
+  return r?.ok ? r.json() : null;
+}
+
+/** "Take": a student with no tutor becomes mine; their work is loaded at once. */
+export async function takeStudent(id: number): Promise<boolean> {
+  const r = await fetch(`/api/students/${id}/take`, { method: "POST" }).catch(() => null);
+  if (!r?.ok) return false;
+  await loadStudents();
+  await pull(id);
+  return true;
+}
+
+/** The owner moves a student to a tutor (null = nobody); a tutor can only let their own student go (null). */
+export async function setTutor(id: number, tutor: number | null): Promise<boolean> {
+  const r = await fetch(`/api/students/${id}/tutor`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ tutor }) }).catch(() => null);
   await loadStudents();
   return !!r?.ok;
 }
