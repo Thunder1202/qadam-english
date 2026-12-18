@@ -139,6 +139,7 @@ export default function SignIn() {
             <button className="btn wide ghost" type="button" disabled={busy} onClick={withTelegram}>✈️ Sign in with Telegram · Telegram orqali kirish</button>
             <p className="muted" style={{ fontSize: 13.5, margin: "8px 0 0" }}>For students who already joined the Qadam bot. No code needed. · Qadam botiga qoʻshilganlar uchun, kod kerak emas.</p>
           </>}
+          {LIVE && BOT && tg !== "no-data" && <p className="muted" style={{ fontSize: 14 }}>No code? Send <b>/code</b> to the bot <a href={`https://t.me/${BOT}`}>@{BOT}</a> in Telegram, or tap “Sign in with Telegram” above. · Kodingiz yoʻqmi? Telegramda botga <b>/code</b> yuboring.</p>}
           {tg === "unknown" && <p className="muted" style={{ fontSize: 14 }}>This Telegram account isnʼt linked to a student yet. Type your code once; next time Telegram signs you in. · Bu Telegram hali bogʻlanmagan. Kodingizni bir marta kiriting.</p>}
           {tg === "no-data" && <p className="muted" style={{ fontSize: 14 }}>Tip: open the site with the <b>☰ Lessons</b> button at the bottom-left of the bot chat, and Telegram signs you in by itself. · Maslahat: bot chatidagi pastki chap <b>☰ Lessons</b> tugmasi orqali oching, Telegram oʻzi kiritadi.</p>}
           {DEMO && <p className="hint">Demo codes: students <b>QD-AZIZ</b>, <b>QD-MALI</b>, <b>QD-JAVO</b> · Supervisor <b>QD-SUPV</b></p>}

@@ -152,3 +152,30 @@ test("live: a tutor takes a student who has no tutor yet, and can let them go", 
   await expect(tab).toHaveCount(0, { timeout: 15_000 });
   expect((await db.query(`select supervisor_id from web.people where id = $1`, [free])).rows[0].supervisor_id).toBeNull();
 });
+
+test("live: a signed-in student gets a code on the home page, and it works on another phone (after a Yes)", async ({ browser }) => {
+  const kid = (await db.query(`insert into web.people (name, role, code_hash, supervisor_id) values ($1, 'student', $2, $3) returning id`, [`${tag} Coder`, hash(`${tag}-CODER`), supId])).rows[0].id;
+  const p1 = await newPhone(browser);
+  await signIn(p1, `${tag}-CODER`);
+  await telegramYes(kid);
+  await expect(p1).toHaveURL(/\/home/, { timeout: 15_000 });
+  const panel = p1.getByRole("region", { name: "Code for another device" });
+  await expect(panel).toContainText("/code");
+  p1.once("dialog", d => void d.accept());
+  await panel.getByRole("button", { name: /Get my code/ }).click();
+  const shown = await panel.getByRole("status").locator("span").first().textContent();
+  expect(shown).toMatch(/^QD-[A-Z0-9]{6}$/);
+  // the old code no longer works; the new one does, after a Yes
+  const p2 = await newPhone(browser);
+  await signIn(p2, `${tag}-CODER`);
+  await expect(p2.locator("#code-err")).toContainText("Code not found");
+  await signIn(p2, shown!);
+  await expect(p2.getByRole("heading", { name: "Check Telegram" })).toBeVisible();
+  await telegramYes(kid);
+  await expect(p2).toHaveURL(/\/home/, { timeout: 15_000 });
+});
+
+test("live: the sign-in page tells people they can get a code from the bot", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByText(/No code\? Send/)).toContainText("/code");
+});

@@ -77,3 +77,11 @@ export async function setTutor(q: Q, me: Me, studentId: number, tutorId: number 
   const r = await q(`update web.people set supervisor_id = $2 where id = $1 and role = 'student'`, [studentId, tutorId]);
   return (r.rowCount ?? 0) > 0;
 }
+
+/** A new code for myself, for another phone or computer. The old code stops working. Signing in with it still needs
+    a Yes in Telegram (or the Supervisor), so a code someone else sees is not enough. */
+export async function newOwnCode(q: Q, me: Me): Promise<string> {
+  const code = await freshCode(q);
+  await q(`update web.people set code_hash = $2 where id = $1`, [me.id, hashCode(code)]);
+  return code;
+}

@@ -125,3 +125,9 @@ export async function setTutor(id: number, tutor: number | null): Promise<boolea
   await loadStudents();
   return !!r?.ok;
 }
+
+/** A new code for this person, for another phone or computer (the old code stops working). */
+export async function myNewCode(): Promise<string | null> {
+  const r = await fetch("/api/me/code", { method: "POST" }).catch(() => null);
+  return r?.ok ? (await r.json()).code : null;
+}

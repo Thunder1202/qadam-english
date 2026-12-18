@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { Shell } from "@/components/Shell";
+import { MyCode } from "@/components/MyCode";
 import { useProgress, useUser } from "@/lib/hooks";
 import { nextTodo, unitDone, STEPS, STEP_NAME, type Progress, checkpointName, checkpointUnits } from "@/lib/progress";
 import { todoHref } from "@/lib/links";
@@ -102,4 +103,4 @@ function Home() {
   );
 }
 
-export default function Page() { return <Shell role="student"><Home /></Shell>; }
+export default function Page() { return <Shell role="student"><Home /><MyCode /></Shell>; }
