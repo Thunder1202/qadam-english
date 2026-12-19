@@ -13,6 +13,10 @@ import { lesson as contrastLinkers } from "./contrast-linkers";
 import { lesson as shouldHave } from "./should-have";
 import { lesson as mixedConditionals } from "./mixed-conditionals";
 import { lesson as phrasalVerbs } from "./phrasal-verbs";
+import { lesson as soSuch } from "./so-such-too-enough";
+import { lesson as participleClauses } from "./participle-clauses";
+import { lesson as emphasisCleft } from "./emphasis-cleft";
+import { lesson as discourseMarkers } from "./discourse-markers";
 
 /** Every question gets its lesson's title as its topic, so reviews can report results by topic. */
 function withTopics(l: Lesson): Lesson {
@@ -20,4 +24,4 @@ function withTopics(l: Lesson): Lesson {
 }
 
 /** B2 lessons, index = unit - 1. A B2 unit opens only once its lesson is here. */
-export const LESSONS_B2: Lesson[] = ([presentPerfectContinuous, pastPerfect, modalsDeduction, thirdConditional, haveDone, futurePerfect, reportingVerbs, ingOrTo, passiveAll, relativeClauses, contrastLinkers, shouldHave, mixedConditionals, phrasalVerbs] as Lesson[]).map(withTopics);
+export const LESSONS_B2: Lesson[] = ([presentPerfectContinuous, pastPerfect, modalsDeduction, thirdConditional, haveDone, futurePerfect, reportingVerbs, ingOrTo, passiveAll, relativeClauses, contrastLinkers, shouldHave, mixedConditionals, phrasalVerbs, soSuch, participleClauses, emphasisCleft, discourseMarkers] as Lesson[]).map(withTopics);

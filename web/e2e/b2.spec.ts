@@ -27,7 +27,7 @@ test("after B1, home and the menu move to B2; B1 data stays where it was", async
   await expect(page.getByText("18/18")).toBeVisible();
 });
 
-test("after B1, B2 unit 1 grammar opens; units without grammar yet say coming soon", async ({ page }) => {
+test("after B1, B2 unit 1 grammar opens; all 18 units have grammar, later units wait for earlier ones", async ({ page }) => {
   await signInAs(page, "QD-AZIZ", finishedB1);
   await page.goto("/b2/1/grammar");
   await expect(page.getByRole("heading", { name: /Present perfect continuous/ }).first()).toBeVisible();
@@ -35,7 +35,8 @@ test("after B1, B2 unit 1 grammar opens; units without grammar yet say coming so
   await expect(page.getByRole("heading", { name: /Words/ }).first()).toBeVisible();
   await page.goto("/b2/18/words");
   await expect(page).toHaveURL(/\/b2\?locked=18/);
-  await expect(page.getByText("Coming soon").first()).toBeVisible();
+  await expect(page.getByText("Finish Grammar in Unit 17 first").first()).toBeVisible();
+  await expect(page.getByText("Coming soon")).toHaveCount(0);
 });
 
 test("there is no C1 level page", async ({ page }) => {
