@@ -42,6 +42,7 @@ export const levelDone = (lv: LevelId, p: Progress): boolean => openUnits(lv) ==
 export function levelLock(lv: LevelId, start: LevelId, all: AllProgress): Lock {
   if (at(lv) <= at(start)) return null;
   const prev = LEVEL_IDS[at(lv) - 1];
+  if (openUnits(prev) === 0) return levelLock(prev, start, all); // a level with no units yet can't hold anyone back
   return levelDone(prev, all[prev]) ? null : { en: `Finish ${LEVEL_CODE[prev]} first`, uz: `Avval ${LEVEL_CODE[prev]} ni tugating` };
 }
 

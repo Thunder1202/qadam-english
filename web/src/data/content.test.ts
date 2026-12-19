@@ -64,8 +64,10 @@ describe("levels", () => {
     expect(isSkipped("a1", "b1")).toBe(true);
     expect(isSkipped("b1", "b1")).toBe(false);
     expect(levelLock("a1", "b1", none())).toBeNull();
-    expect(levelLock("a2", "a1", none())!.en).toBe("Finish A1 first");
-    expect(levelLock("a2", "a1", none())!.uz).toBe("Avval A1 ni tugating");
+    if (openUnits("a1") > 0) { // holds once A1 has units; until then A1 can't hold anyone back (next test)
+      expect(levelLock("a2", "a1", none())!.en).toBe("Finish A1 first");
+      expect(levelLock("a2", "a1", none())!.uz).toBe("Avval A1 ni tugating");
+    }
   });
   it("a starting level with no units yet doesn't trap the student", () => {
     expect(UNITS.a1).toHaveLength(18);
@@ -73,6 +75,7 @@ describe("levels", () => {
     expect(GRAMMAR_TITLES.a1).toHaveLength(18);
     expect(GRAMMAR_TITLES.a2).toHaveLength(18);
     if (openUnits("a1") === 0) expect(currentLevel("a1", none())).toBe(openUnits("a2") ? "a2" : "b1");
+    if (openUnits("a1") === 0 && openUnits("a2") === 0) expect(levelLock("b1", "a1", none())).toBeNull();
   });
   it("each level has one state for the menu and home page", () => {
     expect(levelState("a1", "b1", none())).toBe(openUnits("a1") ? "skipped" : "soon");

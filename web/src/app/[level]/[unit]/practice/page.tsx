@@ -8,7 +8,8 @@ import { Prompt, QuestionInput } from "@/components/practice/QuestionInput";
 import { Feedback, type Fb } from "@/components/practice/Feedback";
 import { Rich } from "@/components/lesson/Rich";
 import { lessonFor } from "@/data/content";
-import { useProgress, useUserValue, useLevel } from "@/lib/hooks";
+import { shortLesson, usesShortTest } from "@/lib/shortTest";
+import { useCourse, useProgress, useUserValue, useLevel } from "@/lib/hooks";
 import { answer, attempts, current, firstTryScore, goTo, passesMark, practiseOnly, restart, startSession, type Session } from "@/lib/practice";
 import { withStep } from "@/lib/progress";
 import type { Attempt, Block } from "@/lib/types";
@@ -17,7 +18,9 @@ const PASS_PCT = 90;
 
 function Practice({ n }: { n: number }) {
   const lv = useLevel();
-  const l = lessonFor(lv, n)!;
+  const course = useCourse();
+  const full = lessonFor(lv, n)!;
+  const l = useMemo(() => (usesShortTest(lv, n, course.start) ? shortLesson(full) : full), [lv, n, course.start, full]);
   const all = useMemo(() => l.exercises.flatMap(e => e.questions), [l]);
   const [saved, save, ready] = useUserValue<Attempt[]>(lk(lv, `grammar-u${n}`), []);
   const [p, setP] = useProgress(lv);
@@ -29,11 +32,11 @@ function Practice({ n }: { n: number }) {
   useEffect(() => { if (fb) (nextBtn.current ?? document.querySelector(".fb"))?.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, [fb]);
 
   useEffect(() => {
-    if (!ready || s) return;
+    if (!ready || !course.ready || s) return; // wait for the starting level: it decides full or short test
     const st = startSession(l.exercises, saved);
     setS(st);
     if (st.queues.every(q => !q.length)) setView("results");
-  }, [ready, saved, s, l]);
+  }, [ready, course.ready, saved, s, l]);
 
   const scored = s ? Object.values(s.scored) : [];
   const decided = scored.filter(a => a.result !== "pending");

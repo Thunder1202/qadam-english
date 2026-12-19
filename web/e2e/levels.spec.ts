@@ -46,3 +46,20 @@ test("the Supervisor picks a student's starting level and sees the level test re
   await pick.selectOption("b2");
   expect(await page.evaluate(() => localStorage.getItem("qd:QD-AZIZ:level-start"))).toBe('"b2"');
 });
+
+const pass = { passed: true, score: 10, total: 10, tries: 1, at: 1 };
+const done = { units: Object.fromEntries(Array.from({ length: 18 }, (_, i) => [i + 1, { grammar: pass, words: pass, listen: pass, writing: pass }])), reviews: Object.fromEntries([1, 2, 3, 4, 5, 6].map(n => [n, pass])), checkpoint: pass, checkpoint2: pass, checkpoint3: pass };
+
+test("a student who came up from A2 gets the short test on B1 grammar A2 already taught", async ({ page }) => {
+  // A1 and A2 finished; started at A1.
+  await signInAs(page, "QD-AZIZ", { units: {}, reviews: {} }, { "QD-AZIZ:level-start": "a1", "QD-AZIZ:a1-progress": done, "QD-AZIZ:a2-progress": done });
+  await page.goto("/b1/1/grammar");
+  await expect(page.getByText("You learned this in A1/A2").first()).toBeVisible();
+  await expect(page.getByText("(short test)").first()).toBeVisible();
+});
+
+test("a student who started at B1 sees the full B1 lesson", async ({ page }) => {
+  await signInAs(page, "QD-AZIZ", { units: {}, reviews: {} });
+  await page.goto("/b1/1/grammar");
+  await expect(page.getByText("You learned this in A1/A2")).toHaveCount(0);
+});

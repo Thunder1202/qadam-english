@@ -1,5 +1,6 @@
 "use client";
-import { lk } from "@/lib/level";
+import { lk, LEVEL_CODE } from "@/lib/level";
+import { shortLesson, usesShortTest, uzOpenByDefault } from "@/lib/shortTest";
 import Link from "next/link";
 import { use, useEffect, useRef, useState } from "react";
 import { Shell } from "@/components/Shell";
@@ -9,12 +10,14 @@ import { GlossaryCtx } from "@/components/lesson/Rich";
 import { AllUzCtx } from "@/components/lesson/Uz";
 import { lessonFor } from "@/data/content";
 import { UNITS } from "@/data/content";
-import { useProgress, useUserValue, useLevel } from "@/lib/hooks";
+import { useCourse, useProgress, useUserValue, useLevel } from "@/lib/hooks";
 
 function Lesson({ n }: { n: number }) {
   const lv = useLevel();
   const l = lessonFor(lv, n)!;
-  const [allUz, setAllUz] = useState({ on: false, n: 0 });
+  const [allUz, setAllUz] = useState({ on: uzOpenByDefault(lv), n: 0 });
+  const course = useCourse();
+  const short = usesShortTest(lv, n, course.start);
   const [active, setActive] = useState(l.sections[0].id);
   const [seen, setSeen] = useUserValue<string[]>(lk(lv, `lesson-seen-u${n}`), []);
   const [pop, setPop] = useState<{ w: string; x: number; y: number } | null>(null);
@@ -52,17 +55,18 @@ function Lesson({ n }: { n: number }) {
       <AllUzCtx.Provider value={allUz}>
         <div className="lesson-hero">
           <div className="girih" />
-          <div className="crumbs"><Link href={`/${lv}/${n}`} style={{ color: "inherit" }}>B1 · Unit {n}: {UNITS[lv][n - 1].title}</Link> · Grammar</div>
+          <div className="crumbs"><Link href={`/${lv}/${n}`} style={{ color: "inherit" }}>{LEVEL_CODE[lv]} · Unit {n}: {UNITS[lv][n - 1].title}</Link> · Grammar</div>
           <h1>{l.title[0]}</h1>
           <div className="uzname" lang="uz">{l.title[1]}</div>
           <p style={{ position: "relative", color: "#C9D3F2", maxWidth: 640, margin: "14px 0 0" }}>{l.summary[0]}<br /><span lang="uz" style={{ color: "#8FE9E2" }}>{l.summary[1]}</span></p>
           <div className="row">
-            <span className="pill">{l.sections.length} parts · {l.exercises.reduce((a, e) => a + e.questions.length, 0)} questions</span>
+            <span className="pill">{l.sections.length} parts · {(short ? shortLesson(l) : l).exercises.reduce((a, e) => a + e.questions.length, 0)} questions{short ? " (short test)" : ""}</span>
             <button type="button" className="switch" aria-pressed={allUz.on} onClick={() => setAllUz(a => ({ on: !a.on, n: a.n + 1 }))}>
               <span className="knob" />Show all Uzbek · Hammasini oʻzbekcha
             </button>
             {g && <span className="pill">{g.passed ? "✓ Practice passed" : "Practice started"}</span>}
           </div>
+          {short && <p className="pill" style={{ position: "relative", marginTop: 12, whiteSpace: "normal" }}>You learned this in A1/A2 – read the summary if you like, then take the short test. · Buni A1/A2 da oʻrgangansiz – xohlasangiz xulosani oʻqing, keyin qisqa testni topshiring.</p>}
         </div>
 
         <div className="lesson">
