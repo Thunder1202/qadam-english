@@ -6,12 +6,13 @@ import { Shell } from "@/components/Shell";
 import { UnitGate } from "@/components/units/UnitGate";
 import { TypedBox } from "@/components/TypedBox";
 import { WRITING_TYPES } from "@/data/b1";
-import { UNITS, minWords } from "@/data/content";
+import { A1_WRITING_TYPES } from "@/data/a1";
+import { UNITS, minWords, unitWordsNeeded } from "@/data/content";
 import { useProgress, useUserValue, useLevel } from "@/lib/hooks";
 import { withStep } from "@/lib/progress";
 import { emptyWriting, type WritingRecord } from "@/lib/steps";
 import { finalSnapshot, typingReport } from "@/lib/typing";
-import { writingReady, MIN_UNIT_WORDS } from "@/lib/writing";
+import { writingReady } from "@/lib/writing";
 
 const CHECKS: [string, string][] = [
   ["I answered every point in the task.", "Topshiriqdagi har bir savolga javob berdim."],
@@ -23,7 +24,7 @@ const CHECKS: [string, string][] = [
 
 function Writing({ n }: { n: number }) {
   const lv = useLevel();
-  const u = UNITS[lv][n - 1], w = u.writing!, T = WRITING_TYPES[w.type];
+  const u = UNITS[lv][n - 1], w = u.writing!, T = WRITING_TYPES[w.type] ?? A1_WRITING_TYPES[w.type];
   const [rec, setRec, ready] = useUserValue<WritingRecord>(lk(lv, `writing-u${n}`), emptyWriting());
   const [p, setP] = useProgress(lv);
   const [text, setText] = useState<string | null>(null);
@@ -36,7 +37,7 @@ function Writing({ n }: { n: number }) {
   useEffect(() => { if (ready && text == null) { setText(rec.text); setStats(rec.stats); } }, [ready, rec, text]);
   if (!ready || text == null) return <div aria-busy="true" />;
 
-  const r = writingReady(text, u.words ?? [], minWords(lv, n));
+  const r = writingReady(text, u.words ?? [], minWords(lv, n), unitWordsNeeded(lv));
   const sent = !!rec.submitted && rec.verdict !== "redo";
   const s = stats;
 
@@ -59,7 +60,7 @@ function Writing({ n }: { n: number }) {
   return (
     <>
       <Link className="back-link" href={`/${lv}/${n}`}>← Unit {n}: {u.title}</Link>
-      <div className="pr-top"><div><h1>Writing: {T.name}</h1><p>{T.nameUz} · at least {minWords(lv, n)} words, with {MIN_UNIT_WORDS} words from this unit.</p></div>
+      <div className="pr-top"><div><h1>Writing: {T.name}</h1><p>{T.nameUz} · at least {minWords(lv, n)} words, with {unitWordsNeeded(lv)} words from this unit.</p></div>
         {rec.submitted && <span className={`tag ${rec.verdict === "ok" ? "f" : rec.verdict === "redo" ? "a" : "s"}`}>{rec.verdict === "ok" ? "✓ Checked: good" : rec.verdict === "redo" ? "Write it again" : "Sent · waiting for the Supervisor"}</span>}</div>
 
       <div className="pr-layout">
@@ -76,7 +77,7 @@ function Writing({ n }: { n: number }) {
             <TypedBox value={text} stats={s} rows={14} label="Your text" placeholder="Start typing here. Pasting is turned off." onChange={change} />
             <div className="counters" style={{ marginTop: 12 }}>
               <div className={`cnt ${r.need.words ? "x" : "r"}`}>Words <b>{r.n}/{minWords(lv, n)}</b></div>
-              <div className={`cnt ${r.need.unitWords ? "x" : "r"}`}>Unit words <b>{Math.min(r.used.length, 99)}/{MIN_UNIT_WORDS}</b></div>
+              <div className={`cnt ${r.need.unitWords ? "x" : "r"}`}>Unit words <b>{Math.min(r.used.length, 99)}/{unitWordsNeeded(lv)}</b></div>
               <div className="cnt">Minutes <b>{Math.round((s?.ms ?? 0) / 60000)}</b></div>
               <div className="cnt">Corrections <b>{s?.dels ?? 0}</b></div>
             </div>

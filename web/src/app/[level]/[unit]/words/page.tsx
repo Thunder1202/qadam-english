@@ -125,7 +125,7 @@ function Words({ n }: { n: number }) {
   return (
     <>
       <Link className="back-link" href={`/${lv}/${n}`}>← Unit {n}: {u.title}</Link>
-      <div className="pr-top"><div><h1>Words · Soʻzlar</h1><p>25 new words → a 10-question quiz ({WORDS_PASS}/10 to pass) → {SENTENCES} sentences of your own.</p></div>
+      <div className="pr-top"><div><h1>Words · Soʻzlar</h1><p>{u.words?.length} new words → a 10-question quiz ({WORDS_PASS}/10 to pass) → {SENTENCES} sentences of your own.</p></div>
         {rec.rounds.length > 0 && <span className="tag">{rec.rounds.length} {rec.rounds.length === 1 ? "round" : "rounds"} · best {best}/10</span>}</div>
 
       {stage === "cards" && <>

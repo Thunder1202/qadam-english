@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { UNITS, openUnits, lessonFor, levelLock, currentLevel, startLevel, isSkipped, levelState, minWords, MIN_WORDS, GRAMMAR_TITLES, type AllProgress } from "./content";
+import { UNITS, openUnits, lessonFor, levelLock, currentLevel, startLevel, isSkipped, levelState, minWords, unitWordsNeeded, MIN_WORDS, GRAMMAR_TITLES, type AllProgress } from "./content";
 import { lk, isLevelId, LEVEL_IDS } from "@/lib/level";
 import { emptyProgress, withReview, withStep, withCheckpoint, STEPS, REVIEW_AFTER, type Progress } from "@/lib/progress";
 
@@ -95,5 +95,11 @@ describe("levels", () => {
     expect(minWords("a2", 1)).toBeGreaterThan(minWords("a1", 18));
     expect(minWords("b1", 5)).toBe(MIN_WORDS.b1);
     expect(minWords("b1", 1)).toBeGreaterThan(minWords("a2", 18));
+  });
+  it("a short A1/A2 text needs fewer unit words than a B1 text", () => {
+    expect(unitWordsNeeded("a1")).toBe(3);
+    expect(unitWordsNeeded("a2")).toBe(4);
+    expect(unitWordsNeeded("b1")).toBe(5);
+    expect(unitWordsNeeded("b2")).toBe(5);
   });
 });

@@ -12,7 +12,7 @@ be have do can will would shall should could may might must
 in on at to from of for with about by up down out off over under into after before near next behind between round
 all some any many much more most lot lots few little other another every each both one two three four five six seven eight nine ten
 eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand
-first second third last next now today tonight tomorrow yesterday always usually often sometimes never again just only still well
+else first second third last next now today tonight tomorrow yesterday always usually often sometimes never again just only still well
 mr mrs ms o'clock
 `);
 
@@ -32,6 +32,7 @@ fruit vegetable potato tomato carrot onion salad soup cake chocolate ice cream s
 shop market supermarket money price buy sell pay cheap expensive dollar sum
 cat dog horse cow sheep bird animal pet rabbit mouse lion tiger elephant monkey bear
 head face eye ear nose mouth hair hand arm leg foot tooth body back
+key umbrella toy glasses map doctor nurse driver farmer police far
 shirt t-shirt dress skirt trousers jeans jacket coat hat shoe shoes sock clothes
 car bus train plane bike bicycle taxi metro boat ticket station airport
 park cinema museum hospital bank cafe restaurant hotel library shop mosque bazaar

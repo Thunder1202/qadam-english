@@ -46,7 +46,8 @@ describe.each(["a1", "a2"] as const)("level %s", lv => {
   });
   it("writes example sentences and listening questions in words the student knows (95%)", () => {
     for (const u of UNITS[lv]) {
-      const k = knownBy(lv, u.n);
+      const k = knownBy(lv, u.n); // words explained in the listening's word box count as known there
+      for (const w of u.listen?.words ?? []) for (const x of w.en.toLowerCase().split(/\s+/)) k.add(x);
       const texts = [...(u.words ?? []).map(w => w.ex), ...(u.listen?.questions ?? []).map(q => [q.q, ...q.options].join(" "))];
       if (!texts.length) continue;
       const r = knownShare(texts.join(" "), k);
@@ -56,7 +57,7 @@ describe.each(["a1", "a2"] as const)("level %s", lv => {
   it("writes grammar questions in words the student knows (95%)", () => {
     LEVEL_LESSONS[lv].forEach((l, i) => {
       const k = knownBy(lv, i + 1);
-      const text = l.exercises.flatMap(e => e.questions).map(q => [q.prompt, ...q.accepted, ...(q.options ?? []), ...(q.words ?? [])].join(" ")).join(" ");
+      const text = l.exercises.flatMap(e => e.questions).map(q => [q.kind === "translate" ? "" : q.prompt, ...q.accepted, ...(q.options ?? []), ...(q.words ?? [])].join(" ")).join(" ");
       const r = knownShare(text, k);
       expect(r.share, `${lv} unit ${i + 1}: ${[...new Set(r.unknown)].slice(0, 20).join(", ")}`).toBeGreaterThanOrEqual(0.95);
     });

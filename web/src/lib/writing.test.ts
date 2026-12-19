@@ -14,4 +14,10 @@ describe("unit words in a writing", () => {
     expect(writingReady(five + "word ".repeat(40), words, 100)).toMatchObject({ ready: false, need: { words: expect.any(Number) } });
     expect(writingReady("word ".repeat(120) + "inherit", words, 100)).toMatchObject({ ready: false, need: { unitWords: 4 } });
   });
+  it("takes a smaller unit-word minimum for short A1 texts", () => {
+    const ws = [{ en: "name" }, { en: "friend" }, { en: "country" }, { en: "city" }];
+    const text = "My name is Aziz. My friend is Bobur. Our country is Uzbekistan and it is nice.";
+    expect(writingReady(text, ws, 15).ready).toBe(false);
+    expect(writingReady(text, ws, 15, 3).ready).toBe(true);
+  });
 });
