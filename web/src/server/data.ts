@@ -10,6 +10,12 @@ export async function canAccess(q: Q, me: Me, personId: number): Promise<boolean
   return (r.rowCount ?? 0) > 0;
 }
 
+/** Saved values only a Supervisor may write, even for their own row: the starting level they pick for a student. */
+const SUPERVISOR_ONLY = new Set(["level-start"]);
+export function mayWriteKey(me: { id: number; role: string }, personId: number, key: string): boolean {
+  return !SUPERVISOR_ONLY.has(key) || me.role === "supervisor";
+}
+
 export async function getAll(q: Q, personId: number): Promise<Record<string, unknown>> {
   const r = await q(`select key, value from web.kv where person_id = $1`, [personId]);
   return Object.fromEntries(r.rows.map(x => [x.key, x.value]));
