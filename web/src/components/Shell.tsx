@@ -83,9 +83,12 @@ export function Shell({ role, children }: { role?: Role; children: React.ReactNo
     <div className="shell">
       <aside className="side" aria-label="Main menu">
         <div className="girih" />
-        <Link href={user.role === "supervisor" ? "/supervisor" : "/home"} className="wordmark" style={{ textDecoration: "none" }}>
-          <span className="mk star" />Qadam
-        </Link>
+        <div className="side-top">
+          <Link href={user.role === "supervisor" ? "/supervisor" : "/home"} className="wordmark" style={{ textDecoration: "none" }}>
+            <span className="mk star" />Qadam
+          </Link>
+          <ThemeToggle className="theme-btn on-dark" />
+        </div>
         <nav className="snav">
           {nav.map(n => (
             <Link key={n.href} href={n.href} className={n.match(path) ? "on" : ""}><Icon name={n.icon} />{n.label}</Link>
@@ -109,17 +112,23 @@ export function Shell({ role, children }: { role?: Role; children: React.ReactNo
             <b>{user.name}</b>
             <small>{user.role === "supervisor" ? "Supervisor · Nazoratchi" : `${LEVEL_CODE[lv]}: ${done} of 18 units done`}</small>
           </div>
-          <ThemeToggle className="signout" />
           <button type="button" className="signout" aria-label="Sign out" title="Sign out"
             onClick={out}><Icon name="out" size={18} /></button>
         </div>
       </aside>
-      <main className="main" id="main">{children}</main>
+      <main className="main" id="main">
+        <header className="mtop">
+          <Link href={user.role === "supervisor" ? "/supervisor" : "/home"} className="wordmark" style={{ textDecoration: "none" }}>
+            <span className="mk star" />Qadam
+          </Link>
+          <ThemeToggle className="theme-btn" />
+        </header>
+        {children}
+      </main>
       <nav className="bottom" aria-label="Main menu">
         {nav.map(n => (
           <Link key={n.href} href={n.href} className={n.match(path) ? "on" : ""}><Icon name={n.icon} />{n.label.replace("Irregular verbs", "Verbs")}</Link>
         ))}
-        <ThemeToggle className="bottom-out" label size={20} />
         <button type="button" className="bottom-out" onClick={out}><Icon name="out" />Sign out</button>
       </nav>
     </div>
