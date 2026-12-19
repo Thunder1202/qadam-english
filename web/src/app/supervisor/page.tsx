@@ -10,7 +10,7 @@ import { ManageStudents, PendingSignIns, Tutors } from "@/components/supervisor/
 import { DEMO_USERS } from "@/data/demo";
 import { seedDemoStudents } from "@/data/supervisor";
 import { UNITS, LEVEL_LESSONS, openUnits } from "@/data/content";
-import { lk, LEVEL_CODE, LEVEL_IDS, type LevelId } from "@/lib/level";
+import { lk, LEVEL_CODE, LEVEL_IDS, START_KEY, type LevelId } from "@/lib/level";
 import { VERBS } from "@/data/verbs";
 import { store } from "@/lib/store";
 import { useCourse, useStoreTick, useUser } from "@/lib/hooks";
@@ -200,6 +200,22 @@ function needsChecking(s: Student, checked: string[]) {
   return items.filter(i => !checked.includes(i.id));
 }
 
+type Placement = { at: number; parts: number[]; suggest: LevelId };
+
+/** The Supervisor picks where a student starts; the level test (if taken) suggests one. A level with no units yet can't be picked. */
+function StartLevel({ code, start }: { code: string; start: LevelId }) {
+  const test = store.get<Placement | null>(`${code}:placement`, null);
+  return (
+    <div className="panel" style={{ marginBottom: 14, display: "flex", gap: 14, flexWrap: "wrap", alignItems: "center" }}>
+      <label htmlFor={`start-${code}`} style={{ fontWeight: 600 }}>Starting level · Boshlangʻich daraja</label>
+      <select id={`start-${code}`} value={start} onChange={e => store.set(`${code}:${START_KEY}`, e.target.value)}>
+        {LEVEL_IDS.map(id => <option key={id} value={id} disabled={openUnits(id) === 0}>{LEVEL_CODE[id]}{openUnits(id) === 0 ? " (not ready yet)" : ""}</option>)}
+      </select>
+      {test && <small className="muted">Level test: suggests {LEVEL_CODE[test.suggest]} ({test.parts.map((n, i) => `${LEVEL_CODE[LEVEL_IDS[i]]} ${n}/8`).join(", ")})</small>}
+    </div>
+  );
+}
+
 function StudentView({ code }: { code: string }) {
   useStoreTick();
   const me = useUser();
@@ -217,6 +233,7 @@ function StudentView({ code }: { code: string }) {
   const last = times.length ? Math.max(...times) : 0;
 
   return <>
+    <StartLevel code={code} start={course.start} />
     <div className="kids" role="tablist" aria-label="Level" style={{ marginBottom: 14 }}>{LEVEL_IDS.map(id => <button key={id} type="button" role="tab" aria-selected={id === lv} className={id === lv ? "on" : ""} onClick={() => { setPick(id); setSel(null); }}>{LEVEL_CODE[id]}</button>)}</div>
     <div className="u-grid">
       <div className="panel"><div className="kpi">{done}/18</div><small>{LEVEL_CODE[lv]} units finished</small></div>
