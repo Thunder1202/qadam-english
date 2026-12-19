@@ -21,11 +21,13 @@ const STUDENT_NAV = (lv: LevelId): NavItem[] => [
   { href: "/home", label: "Home", icon: "home", match: p => p === "/home" },
   { href: `/${lv}`, label: `${LEVEL_CODE[lv]} units`, icon: "grid", match: inLevel },
   { href: "/verbs", label: "Irregular verbs", icon: "verbs", match: p => p.startsWith("/verbs") },
+  { href: "/placement", label: "Level test", icon: "target", match: p => p.startsWith("/placement") },
 ];
 const SUPERVISOR_NAV: NavItem[] = [
   { href: "/supervisor", label: "Students", icon: "eye", match: p => p.startsWith("/supervisor") },
   { href: "/b1", label: "Lessons", icon: "grid", match: inLevel },
   { href: "/verbs", label: "Irregular verbs", icon: "verbs", match: p => p.startsWith("/verbs") },
+  { href: "/placement", label: "Level test", icon: "target", match: p => p.startsWith("/placement") },
 ];
 
 /** Wraps every signed-in page. Sends signed-out visitors to sign-in, and keeps each role on its own pages. */
