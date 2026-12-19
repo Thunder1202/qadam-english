@@ -2,12 +2,12 @@
 import Link from "next/link";
 import { Shell } from "@/components/Shell";
 import { MyCode } from "@/components/MyCode";
-import { useProgress, useUser } from "@/lib/hooks";
+import { useCourse, useUser } from "@/lib/hooks";
 import { nextTodo, unitDone, STEPS, STEP_NAME, type Progress, checkpointName, checkpointUnits } from "@/lib/progress";
 import { todoHref } from "@/lib/links";
-import { UNITS, GRAMMAR_TITLES, currentLevel, openUnits } from "@/data/content";
+import { UNITS, GRAMMAR_TITLES, levelState, openUnits } from "@/data/content";
 import { LEVELS } from "@/data/levels";
-import { LEVEL_CODE } from "@/lib/level";
+import { LEVEL_CODE, LEVEL_IDS, type LevelId } from "@/lib/level";
 
 const DAY = 86_400_000;
 const dayKey = (t: number) => new Date(t).toDateString();
@@ -24,11 +24,10 @@ function addDays(s: Set<string>, p: Progress) {
 
 function Home() {
   const user = useUser();
-  const [b1] = useProgress("b1");
-  const [b2] = useProgress("b2");
-  const lv = currentLevel(b1), p = lv === "b1" ? b1 : b2, open = openUnits(lv), code = LEVEL_CODE[lv];
+  const course = useCourse();
+  const lv = course.current, p = course.all[lv], open = openUnits(lv), code = LEVEL_CODE[lv];
   const todo = nextTodo(p, open);
-  const days = activityDays(b1, b2);
+  const days = activityDays(...LEVEL_IDS.map(id => course.all[id]));
   const week = Array.from({ length: 7 }, (_, i) => new Date(Date.now() - (6 - i) * DAY));
   let streak = 0;
   for (let i = 0; ; i++) { if (days.has(dayKey(Date.now() - i * DAY))) streak++; else if (i > 0) break; if (i > 365) break; }
@@ -36,9 +35,9 @@ function Home() {
   const done = doneIn(p);
   const cur = todo.kind === "step" ? todo.unit : null;
   const curUnit = cur ? UNITS[lv][cur - 1] : null;
-  const doneText = lv === "b2" && open < 18
-    ? `You finished B1! B2 units ${open + 1}–18 are coming soon. · B1 tugadi! B2 unitlari tez orada.`
-    : "You finished B2! Well done. · B2 tugadi! Barakalla.";
+  const doneText = open < 18
+    ? `${code} units ${open + 1}–18 are coming soon. · ${code} unitlari tez orada.`
+    : `You finished ${code}! Well done. · ${code} tugadi! Barakalla.`;
   const grammarFirst = Object.values(p.units).map(u => u.grammar).filter(Boolean);
 
   return (
@@ -87,12 +86,13 @@ function Home() {
       </div>
 
       <div className="panel stairs-wrap">
-        <div className="head-row"><div><h2>Your levels</h2><p className="muted" style={{ margin: "4px 0 0" }}>{lv === "b1" ? "Each level is one step up. B1 is open now, B2 opens after it, the rest are coming." : "Each level is one step up. B1 is finished, B2 is open now, the rest are coming."}</p></div></div>
+        <div className="head-row"><div><h2>Your levels</h2><p className="muted" style={{ margin: "4px 0 0" }}>{`Each level is one step up. You are on ${code} now. · Har bir daraja bir qadam yuqori. Hozir ${code} darajasidasiz.`}</p></div></div>
         <div className="stairs">
           {LEVELS.map((l, i) => {
-            const here = l.code === code, isOpen = l.status !== "soon";
-            const fill = l.code === "B1" ? doneIn(b1) : l.code === "B2" ? doneIn(b2) : 0;
-            const label = l.status === "soon" ? "Coming soon" : l.status === "after-b1" && lv === "b1" ? "Opens after B1" : l.code === "B1" && lv === "b2" ? "Finished" : l.name;
+            const id = l.code.toLowerCase() as LevelId, here = l.code === code;
+            const st = l.status === "soon" ? "soon" : levelState(id, course.start, course.all), isOpen = st !== "soon" && st !== "locked";
+            const fill = l.status === "soon" ? 0 : doneIn(course.all[id]);
+            const label = st === "soon" ? "Coming soon" : st === "locked" ? course.lock(id)!.en.replace("Finish ", "Opens after ").replace(" first", "") : st === "done" ? "Finished" : st === "skipped" ? "Skipped" : l.name;
             const body = <>{here && <span className="pin">You are here</span>}<b>{l.code}</b><small>{label}</small>{isOpen && <span className="fill"><i style={{ width: `${(fill / 18) * 100}%` }} /></span>}</>;
             const style = { height: 110 + i * 24, ["--indent" as string]: `${i * 2}%` } as React.CSSProperties;
             return here ? <Link key={l.code} href={`/${lv}`} className="stair here" style={style}>{body}</Link> : <div key={l.code} className={`stair ${isOpen ? "open" : ""}`} style={style}>{body}</div>;

@@ -4,3 +4,9 @@ export const LESSON_IDS = ["to-be", "present-simple", "present-continuous", "sim
 
 /** Grammar topic of each B2 unit (from the old app's B2 grammar list). */
 export const B2_GRAMMAR = ["Present perfect continuous", "Past perfect and narrative tenses", "Modals of deduction", "Third conditional and wish", "have / get something done", "Future continuous and future perfect", "Reporting verbs", "Verb + -ing or to + verb", "The passive: all tenses", "Relative clauses", "Contrast: although, despite, however", "should have / needn't have", "Mixed conditionals", "Phrasal verbs", "so / such … that, too / enough", "Participle clauses", "Emphasis and cleft sentences", "Discourse markers"];
+
+/** Grammar topic of each A1 unit (design: docs/superpowers/specs/2026-12-19-a1-a2-levels-design.md). */
+export const A1_GRAMMAR = ["to be: am / is / are", "have got / has got, possessive 's", "a / an, plurals, this / that / these / those", "there is / there are, in / on / under", "Present simple: I / you / we / they", "Present simple: he / she / it", "like, some / any", "do / does questions, always / never", "can / can't", "love / like / hate + -ing", "Imperatives and object pronouns", "Present continuous", "Adjectives, very / really", "in / on / at for time, 1st / 2nd / 3rd", "was / were", "Past simple: regular verbs", "Past simple: irregular verbs", "be going to"];
+
+/** Grammar topic of each A2 unit. */
+export const A2_GRAMMAR = ["Present simple or present continuous", "Comparatives", "Superlatives", "Past continuous and past simple", "Countable and uncountable: much / many / a few / a little", "Present perfect: ever / never", "will / won't", "must / have to", "should / shouldn't", "want to / would like to, will or going to", "Adverbs, too / enough", "Verb + -ing or to + verb", "Present continuous for plans", "First conditional", "-ed / -ing adjectives, mine / yours", "Basic phrasal verbs, Could I…?", "who / which / that", "Present perfect: just / already / yet"];

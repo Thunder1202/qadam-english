@@ -1,18 +1,20 @@
 /* Everything a page needs to know about a level's content, in one place. */
-import type { LevelId } from "@/lib/level";
+import { LEVEL_IDS, LEVEL_CODE, isLevelId, type LevelId } from "@/lib/level";
 import type { Lesson } from "@/lib/types";
 import type { B1Unit } from "./content-types";
 import { nextTodo, OPEN_UNITS, type Lock, type Progress } from "@/lib/progress";
+import { A1 } from "./a1";
+import { A2 } from "./a2";
 import { B1, B1_MIN_WORDS } from "./b1";
 import { B2, B2_MIN_WORDS } from "./b2";
 import { LESSONS } from "./lessons";
 import { LESSONS_B2 } from "./lessons/b2";
-import { B1_GRAMMAR, B2_GRAMMAR } from "./grammar-titles";
+import { A1_GRAMMAR, A2_GRAMMAR, B1_GRAMMAR, B2_GRAMMAR } from "./grammar-titles";
 
-export const UNITS: Record<LevelId, B1Unit[]> = { b1: B1, b2: B2 };
-export const LEVEL_LESSONS: Record<LevelId, Lesson[]> = { b1: LESSONS, b2: LESSONS_B2 };
-export const GRAMMAR_TITLES: Record<LevelId, string[]> = { b1: B1_GRAMMAR, b2: B2_GRAMMAR };
-export const MIN_WORDS: Record<LevelId, number> = { b1: B1_MIN_WORDS, b2: B2_MIN_WORDS };
+export const UNITS: Record<LevelId, B1Unit[]> = { a1: A1, a2: A2, b1: B1, b2: B2 };
+export const LEVEL_LESSONS: Record<LevelId, Lesson[]> = { a1: [], a2: [], b1: LESSONS, b2: LESSONS_B2 };
+export const GRAMMAR_TITLES: Record<LevelId, string[]> = { a1: A1_GRAMMAR, a2: A2_GRAMMAR, b1: B1_GRAMMAR, b2: B2_GRAMMAR };
+export const MIN_WORDS: Record<LevelId, number> = { a1: 15, a2: 40, b1: B1_MIN_WORDS, b2: B2_MIN_WORDS };
 
 export const lessonFor = (lv: LevelId, unit: number): Lesson | undefined => LEVEL_LESSONS[lv][unit - 1];
 
@@ -23,11 +25,39 @@ export function openUnits(lv: LevelId): number {
   return n;
 }
 
-/** B2 opens only when B1 is finished: every unit, review test and checkpoint. */
-export function levelLock(lv: LevelId, b1: Progress): Lock {
-  if (lv === "b2" && nextTodo(b1, OPEN_UNITS).kind !== "done") return { en: "Finish B1 first", uz: "Avval B1 ni tugating" };
-  return null;
+/** Each level's progress, as saved for one student. */
+export type AllProgress = Record<LevelId, Progress>;
+
+/** The starting level the Supervisor picked; none (or a bad value) means B1, where everyone started before A1/A2 existed. */
+export const startLevel = (v: unknown): LevelId => (isLevelId(v) ? v : "b1");
+
+const at = (lv: LevelId) => LEVEL_IDS.indexOf(lv);
+/** A level before the student's starting level: not required, but open for practice. */
+export const isSkipped = (lv: LevelId, start: LevelId): boolean => at(lv) < at(start);
+
+/** Every unit, review test and checkpoint of a fully written level is passed. */
+export const levelDone = (lv: LevelId, p: Progress): boolean => openUnits(lv) === UNITS[lv].length && nextTodo(p, openUnits(lv)).kind === "done";
+
+/** A level after the starting level opens only when the level before it is finished. */
+export function levelLock(lv: LevelId, start: LevelId, all: AllProgress): Lock {
+  if (at(lv) <= at(start)) return null;
+  const prev = LEVEL_IDS[at(lv) - 1];
+  return levelDone(prev, all[prev]) ? null : { en: `Finish ${LEVEL_CODE[prev]} first`, uz: `Avval ${LEVEL_CODE[prev]} ni tugating` };
 }
 
-/** The level a student is working on now: B2 once all of B1 is finished, else B1. */
-export const currentLevel = (b1: Progress): LevelId => (levelLock("b2", b1) ? "b1" : "b2");
+/** The level a student is working on: the first level from their starting level on that has units and isn't finished.
+    A level with no units yet is passed over, so a starting level picked too early can't trap anyone. */
+export function currentLevel(start: LevelId, all: AllProgress): LevelId {
+  const ahead = LEVEL_IDS.slice(at(start)).filter(lv => openUnits(lv) > 0);
+  return ahead.find(lv => !levelDone(lv, all[lv])) ?? ahead[ahead.length - 1] ?? "b1";
+}
+
+export type LevelState = "soon" | "skipped" | "current" | "done" | "locked";
+/** How a level shows in the menu and on the home page, for one student. */
+export function levelState(lv: LevelId, start: LevelId, all: AllProgress): LevelState {
+  if (openUnits(lv) === 0) return "soon";
+  if (lv === currentLevel(start, all)) return "current";
+  if (isSkipped(lv, start)) return "skipped";
+  if (levelDone(lv, all[lv])) return "done";
+  return levelLock(lv, start, all) ? "locked" : "current";
+}

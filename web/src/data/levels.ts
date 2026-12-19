@@ -1,10 +1,10 @@
-export interface Level { code: string; name: string; nameUz: string; status: "open" | "after-b1" | "soon" }
+export interface Level { code: string; name: string; nameUz: string; status: "course" | "soon" } // "course": built into the site (A1–B2); the menu works out locks from the student's starting level
 
 export const LEVELS: Level[] = [
-  { code: "A1", name: "Beginner", nameUz: "Boshlangʻich", status: "soon" },
-  { code: "A2", name: "Elementary", nameUz: "Elementar", status: "soon" },
-  { code: "B1", name: "Intermediate", nameUz: "Oʻrta", status: "open" },
-  { code: "B2", name: "Upper-intermediate", nameUz: "Oʻrtadan yuqori", status: "after-b1" },
+  { code: "A1", name: "Beginner", nameUz: "Boshlangʻich", status: "course" },
+  { code: "A2", name: "Elementary", nameUz: "Elementar", status: "course" },
+  { code: "B1", name: "Intermediate", nameUz: "Oʻrta", status: "course" },
+  { code: "B2", name: "Upper-intermediate", nameUz: "Oʻrtadan yuqori", status: "course" },
   { code: "C1", name: "Advanced", nameUz: "Yuqori", status: "soon" },
   { code: "C2", name: "Proficient", nameUz: "Mukammal", status: "soon" },
   { code: "Pre-IELTS", name: "Pre-IELTS", nameUz: "IELTSga tayyorgarlik", status: "soon" },

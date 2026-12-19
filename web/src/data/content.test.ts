@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { UNITS, openUnits, lessonFor, levelLock, MIN_WORDS, GRAMMAR_TITLES } from "./content";
-import { lk, isLevelId } from "@/lib/level";
+import { UNITS, openUnits, lessonFor, levelLock, currentLevel, startLevel, isSkipped, levelState, MIN_WORDS, GRAMMAR_TITLES, type AllProgress } from "./content";
+import { lk, isLevelId, LEVEL_IDS } from "@/lib/level";
 import { emptyProgress, withReview, withStep, withCheckpoint, STEPS, REVIEW_AFTER, type Progress } from "@/lib/progress";
 
 const pass = { passed: true, score: 10, total: 10, tries: 1, at: 1 };
@@ -19,7 +19,9 @@ describe("levels", () => {
     expect(lk("b2", "progress")).toBe("b2-progress");
     expect(lk("b2", "words-u3")).toBe("b2-words-u3");
   });
-  it("knows only b1 and b2", () => {
+  it("knows a1, a2, b1 and b2, in that order", () => {
+    expect(LEVEL_IDS).toEqual(["a1", "a2", "b1", "b2"]);
+    expect(isLevelId("a1")).toBe(true);
     expect(isLevelId("b1")).toBe(true);
     expect(isLevelId("b2")).toBe(true);
     expect(isLevelId("c1")).toBe(false);
@@ -44,12 +46,40 @@ describe("levels", () => {
     for (let u = 1; u <= n; u++) expect(lessonFor("b2", u), `b2 unit ${u}`).toBeTruthy();
     expect(lessonFor("b2", n + 1)).toBeUndefined();
   });
-  it("B2 stays locked until all of B1 is finished", () => {
-    expect(levelLock("b1", emptyProgress())).toBeNull();
-    expect(levelLock("b2", emptyProgress())!.en).toBe("Finish B1 first");
+  const none = (): AllProgress => ({ a1: emptyProgress(), a2: emptyProgress(), b1: emptyProgress(), b2: emptyProgress() });
+  it("a student with no starting level starts at B1, and B2 stays locked until all of B1 is finished", () => {
+    expect(startLevel(undefined)).toBe("b1");
+    expect(startLevel("zz")).toBe("b1");
+    expect(startLevel("a2")).toBe("a2");
+    expect(levelLock("b1", "b1", none())).toBeNull();
+    expect(levelLock("b2", "b1", none())!.en).toBe("Finish B1 first");
     const almost = finishedB1();
     delete almost.checkpoint3;
-    expect(levelLock("b2", almost)!.en).toBe("Finish B1 first");
-    expect(levelLock("b2", finishedB1())).toBeNull();
+    expect(levelLock("b2", "b1", { ...none(), b1: almost })!.en).toBe("Finish B1 first");
+    expect(levelLock("b2", "b1", { ...none(), b1: finishedB1() })).toBeNull();
+    expect(currentLevel("b1", none())).toBe("b1");
+    expect(currentLevel("b1", { ...none(), b1: finishedB1() })).toBe("b2");
+  });
+  it("levels before the starting level are skipped but open; the one after waits for the one before", () => {
+    expect(isSkipped("a1", "b1")).toBe(true);
+    expect(isSkipped("b1", "b1")).toBe(false);
+    expect(levelLock("a1", "b1", none())).toBeNull();
+    expect(levelLock("a2", "a1", none())!.en).toBe("Finish A1 first");
+    expect(levelLock("a2", "a1", none())!.uz).toBe("Avval A1 ni tugating");
+  });
+  it("a starting level with no units yet doesn't trap the student", () => {
+    expect(UNITS.a1).toHaveLength(18);
+    expect(UNITS.a2).toHaveLength(18);
+    expect(GRAMMAR_TITLES.a1).toHaveLength(18);
+    expect(GRAMMAR_TITLES.a2).toHaveLength(18);
+    if (openUnits("a1") === 0) expect(currentLevel("a1", none())).toBe(openUnits("a2") ? "a2" : "b1");
+  });
+  it("each level has one state for the menu and home page", () => {
+    expect(levelState("a1", "b1", none())).toBe(openUnits("a1") ? "skipped" : "soon");
+    expect(levelState("b1", "b1", none())).toBe("current");
+    expect(levelState("b2", "b1", none())).toBe("locked");
+    expect(levelState("b1", "b1", { ...none(), b1: finishedB1() })).toBe("done");
+    expect(levelState("b2", "b1", { ...none(), b1: finishedB1() })).toBe("current");
+    expect(levelState("b1", "b2", none())).toBe("skipped");
   });
 });

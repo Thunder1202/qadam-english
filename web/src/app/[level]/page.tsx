@@ -6,9 +6,9 @@ import { Shell } from "@/components/Shell";
 import { Icon } from "@/components/Icon";
 import { LockBox } from "@/components/LockBox";
 import { UnitSteps } from "@/components/units/UnitSteps";
-import { useProgress, useUser, useLevel } from "@/lib/hooks";
+import { useCourse, useProgress, useUser, useLevel } from "@/lib/hooks";
 import { unitLock, unitDone, reviewLock, checkpointLock, checkpointName, checkpointResult, nextTodo, STEPS, REVIEW_AFTER } from "@/lib/progress";
-import { UNITS, GRAMMAR_TITLES, openUnits, levelLock } from "@/data/content";
+import { UNITS, GRAMMAR_TITLES, openUnits, isSkipped } from "@/data/content";
 import { LEVEL_CODE, LEVEL_NAME } from "@/lib/level";
 
 function Map() {
@@ -16,8 +16,8 @@ function Map() {
   const user = useUser();
   const sup = user?.role === "supervisor";
   const [p] = useProgress(lv);
-  const [b1] = useProgress("b1");
-  const open = openUnits(lv), lvLock = levelLock(lv, b1);
+  const course = useCourse();
+  const open = openUnits(lv), lvLock = course.lock(lv), skipped = isSkipped(lv, course.start);
   const todo = nextTodo(p, open);
   const cur = todo.kind === "step" ? todo.unit : null;
   const [sel, setSel] = useState<number>(cur ?? 1);
@@ -36,7 +36,7 @@ function Map() {
         <div style={{ position: "relative" }}><span className="tag s">{lvLock && !sup ? "Locked" : "Open"}</span><h1>{LEVEL_CODE[lv]} {LEVEL_NAME[lv]}</h1>
           <p>18 units. Each opens only when every step of the one before is passed. A review test comes after every 3 units, and a checkpoint after every 6.</p>
           <p className="uzt" style={{ color: "#CBD5F5" }}>Har bir unit oldingi unitning hamma bosqichlari tugagandan keyin ochiladi.</p>
-          {lv === "b2" && <p style={{ color: "#CBD5F5" }}>B2 opens when all of B1 is finished.{open < 18 ? ` Units ${open + 1}–18 are coming soon.` : ""} · B2 butun B1 tugagach ochiladi.</p>}</div>
+          {(lvLock || skipped || open < 18) && <p style={{ color: "#CBD5F5" }}>{lvLock ? `${lvLock.en}. · ${lvLock.uz}.` : skipped ? "Skipped: open for practice. · Oʻtkazib yuborilgan: mashq uchun ochiq." : ""}{open < 18 ? ` Units ${open + 1}–18 are coming soon. · ${open + 1}–18-unitlar tez orada.` : ""}</p>}</div>
         <div className="nums"><div><b>{done}/18</b>units done</div><div><b>{REVIEW_AFTER.filter((_, i) => p.reviews[i + 1]?.passed).length}/{REVIEW_AFTER.length}</b>review tests</div><div><b>90%</b>to pass</div></div>
       </div>
       <div className="level-body">

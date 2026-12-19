@@ -3,14 +3,14 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { Icon } from "./Icon";
-import { useProgress, useUser } from "@/lib/hooks";
+import { useCourse, useUser } from "@/lib/hooks";
 import { signOut } from "@/lib/session";
 import { LIVE } from "@/lib/config";
 import { liveLoad, liveMe, liveSignOut, type LiveUser } from "@/lib/live";
 import { flushAll } from "@/lib/sync";
 import { LEVELS } from "@/data/levels";
 import { nextTodo, unitDone } from "@/lib/progress";
-import { currentLevel, openUnits } from "@/data/content";
+import { levelState, openUnits } from "@/data/content";
 import { LEVEL_CODE, type LevelId } from "@/lib/level";
 import type { Role } from "@/data/demo";
 
@@ -33,8 +33,7 @@ export function Shell({ role, children }: { role?: Role; children: React.ReactNo
   const user = useUser();
   const router = useRouter();
   const path = usePathname();
-  const [b1] = useProgress("b1");
-  const [b2] = useProgress("b2");
+  const course = useCourse();
 
   useEffect(() => {
     if (user === null) router.replace("/");
@@ -70,7 +69,7 @@ export function Shell({ role, children }: { role?: Role; children: React.ReactNo
 
   if (!user || (role && user.role !== role)) return <div className="main" aria-busy="true" />;
 
-  const lv = currentLevel(b1), progress = lv === "b1" ? b1 : b2, open = openUnits(lv);
+  const lv = course.current, progress = course.all[lv], open = openUnits(lv);
   const sup = user.role === "supervisor";
   const nav = sup ? SUPERVISOR_NAV : STUDENT_NAV(lv);
   const done = Array.from({ length: open }, (_, i) => unitDone(progress, i + 1)).filter(Boolean).length;
@@ -93,10 +92,10 @@ export function Shell({ role, children }: { role?: Role; children: React.ReactNo
           <h5>Levels</h5>
           <div className="lvls">
             {LEVELS.map(l => {
-              const id = l.code.toLowerCase();
-              const reachable = l.status === "open" || (l.status === "after-b1" && (sup || lv === "b2"));
-              if (!reachable) return <span key={l.code}>{l.code}<small>{l.status === "after-b1" ? "Opens after B1" : "Soon"}</small></span>;
-              const note = sup ? "Open" : id === lv ? where : "Finished";
+              const id = l.code.toLowerCase() as LevelId;
+              const st = l.status === "soon" ? "soon" : levelState(id, course.start, course.all);
+              if (st === "soon" || (st === "locked" && !sup)) return <span key={l.code}>{l.code}<small>{st === "soon" ? "Soon" : course.lock(id)?.en.replace("Finish ", "Opens after ").replace(" first", "")}</small></span>;
+              const note = sup ? "Open" : st === "current" ? where : st === "skipped" ? "Skipped" : "Finished";
               return <Link key={l.code} href={`/${id}`} className={path.startsWith(`/${id}`) ? "on" : ""}>{l.code}<small>{note}</small></Link>;
             })}
           </div>

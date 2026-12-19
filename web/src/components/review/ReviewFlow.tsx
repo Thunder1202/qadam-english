@@ -4,8 +4,8 @@ import { useMemo, useState } from "react";
 import { LockBox } from "../LockBox";
 import { Runner } from "../practice/Runner";
 import { TypedBox } from "../TypedBox";
-import { UNITS, levelLock } from "@/data/content";
-import { useLevel, useProgress, useUser, useUserValue } from "@/lib/hooks";
+import { UNITS } from "@/data/content";
+import { useCourse, useLevel, useProgress, useUser, useUserValue } from "@/lib/hooks";
 import { lk, LEVEL_CODE, type LevelId } from "@/lib/level";
 import { checkpointLock, checkpointName, checkpointResult, checkpointUnits, reviewLock, withCheckpoint, withReview, REVIEW_AFTER } from "@/lib/progress";
 import { buildCheckpoint, buildReview, REVIEW_PASS, topicScores, weakRound, weakTopics, type TopicScore } from "@/lib/review";
@@ -58,7 +58,7 @@ export function ReviewFlow({ kind, n }: { kind: "review" | "checkpoint"; n?: num
   const lv = useLevel();
   const user = useUser();
   const [p, setP] = useProgress(lv);
-  const [b1] = useProgress("b1");
+  const course = useCourse();
   const cn = n ?? 1;
   const key = lk(lv, kind === "review" ? `review-${n}` : cn === 1 ? "checkpoint" : `checkpoint-${cn}`);
   const [rec, setRec, ready] = useUserValue<ReviewRecord>(key, empty());
@@ -70,7 +70,7 @@ export function ReviewFlow({ kind, n }: { kind: "review" | "checkpoint"; n?: num
     [kind, n, rec.round, lv]);
   const questions = exercises.flatMap(e => e.questions);
   const title = kind === "review" ? `Review test ${n}` : checkpointName(cn);
-  const lock = user?.role === "supervisor" ? null : levelLock(lv, b1) ?? (kind === "review" ? reviewLock(p, n!) : checkpointLock(p, cn));
+  const lock = user?.role === "supervisor" ? null : course.lock(lv) ?? (kind === "review" ? reviewLock(p, n!) : checkpointLock(p, cn));
 
   if (!ready) return <div aria-busy="true" />;
   const passedBefore = kind === "review" ? p.reviews[n!]?.passed : checkpointResult(p, cn)?.passed;
