@@ -24,6 +24,9 @@ describe("known words (the 95% rule)", () => {
     const k = new Set(["i", "can", "will", "swim", "he"]);
     expect(knownShare("I can't swim. He cannot swim. I won't swim.", k).unknown).toEqual([]);
   });
+  it("reads 1st, 22nd, 3rd and 5th as numbers", () => {
+    expect(knownShare("It's on 1st, 22nd, 3rd or 5th May.", new Set(["it", "is", "on", "or", "may"])).unknown).toEqual([]);
+  });
   it("lists the unknown words", () => {
     const r = knownShare("The children are running in the garden.", known);
     expect(r.unknown).toEqual(["garden"]);

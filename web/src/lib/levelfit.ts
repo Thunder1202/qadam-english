@@ -31,11 +31,11 @@ export function baseForms(word: string): string[] {
 
 /** The share of words in a text that are known (names and numbers count as known), and the unknown words. */
 export function knownShare(text: string, known: Set<string>): { share: number; unknown: string[] } {
-  const tokens = text.replace(/[’ʼ]/g, "'").match(/[A-Za-z]+(?:'[A-Za-z]+)?|\d+/g) ?? [];
+  const tokens = text.replace(/[’ʼ]/g, "'").match(/\d+(?:st|nd|rd|th)?\b|[A-Za-z]+(?:'[A-Za-z]+)?/g) ?? [];
   let total = 0;
   const unknown: string[] = [];
   for (const t of tokens) {
-    if (/^\d+$/.test(t)) { total++; continue; }
+    if (/^\d/.test(t)) { total++; continue; }
     const word = t.replace(/^can't$/i, "can").replace(/^cannot$/i, "can").replace(/^won't$/i, "will").replace(/n't$/i, "").replace(/'(s|re|m|ll|ve|d)$/i, "");
     if (!word) continue;
     total++;
