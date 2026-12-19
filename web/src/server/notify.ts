@@ -1,12 +1,12 @@
 /* When a student sends work, or a Supervisor checks it, the bot tells the other person in Telegram.
    workEvents compares a saved value before and after; notifyBot passes the news to the bot. */
-export type Level = "B1" | "B2";
+export type Level = "A1" | "A2" | "B1" | "B2";
 export type WorkEvent =
   | { kind: "sent"; what: "writing" | "sentences"; level: Level; unit: number }
   | { kind: "checked"; what: "writing"; level: Level; unit: number; verdict: "ok" | "redo"; note?: string }
   | { kind: "checked"; what: "sentence"; level: Level; unit: number; word: string; verdict: "ok" | "redo"; note?: string };
 
-const KEY = /^(b2-)?(writing|words)-u(\d{1,2})$/;
+const KEY = /^(?:(a1|a2|b2)-)?(writing|words)-u(\d{1,2})$/; // B1 keys have no prefix
 const obj = (v: unknown): Record<string, unknown> => (v && typeof v === "object" && !Array.isArray(v) ? v as Record<string, unknown> : {});
 type Sent = { word?: unknown; status?: unknown; note?: unknown };
 const sentences = (v: unknown): Sent[] => { const s = obj(v).sentences; return Array.isArray(s) ? s.filter(x => x && typeof x === "object") as Sent[] : []; };
@@ -17,7 +17,7 @@ const noteOf = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim().sli
 export function workEvents(key: string, before: unknown, after: unknown, bySelf: boolean): WorkEvent[] {
   const m = KEY.exec(key);
   if (!m) return [];
-  const level: Level = m[1] ? "B2" : "B1", unit = Number(m[3]);
+  const level = (m[1] ?? "b1").toUpperCase() as Level, unit = Number(m[3]);
   if (m[2] === "writing") {
     const a = obj(after), b = obj(before), aSub = obj(a.submitted), bSub = obj(b.submitted);
     if (bySelf && typeof aSub.at === "number" && aSub.at !== bSub.at) return [{ kind: "sent", what: "writing", level, unit }];

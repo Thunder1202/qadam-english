@@ -10,6 +10,10 @@ describe("what the bot should tell people", () => {
     expect(workEvents("writing-u3", wr(), wr({ submitted: sent }), true)).toEqual([{ kind: "sent", what: "writing", level: "B1", unit: 3 }]);
     expect(workEvents("b2-writing-u12", null, wr({ submitted: sent }), true)).toEqual([{ kind: "sent", what: "writing", level: "B2", unit: 12 }]);
   });
+  it("A1 and A2 work is announced with its level too", () => {
+    expect(workEvents("a1-writing-u4", null, wr({ submitted: sent }), true)).toEqual([{ kind: "sent", what: "writing", level: "A1", unit: 4 }]);
+    expect(workEvents("a2-words-u2", { sentences: [] }, { sentences: [sen("busy", "pending")] }, true)).toEqual([{ kind: "sent", what: "sentences", level: "A2", unit: 2 }]);
+  });
   it("saving a draft or the same sent text again tells nobody", () => {
     expect(workEvents("writing-u3", wr(), wr({ text: "draft" }), true)).toEqual([]);
     expect(workEvents("writing-u3", wr({ submitted: sent }), wr({ submitted: sent }), true)).toEqual([]);
