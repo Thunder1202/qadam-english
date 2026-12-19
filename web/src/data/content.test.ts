@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { UNITS, openUnits, lessonFor, levelLock, currentLevel, startLevel, isSkipped, levelState, MIN_WORDS, GRAMMAR_TITLES, type AllProgress } from "./content";
+import { UNITS, openUnits, lessonFor, levelLock, currentLevel, startLevel, isSkipped, levelState, minWords, MIN_WORDS, GRAMMAR_TITLES, type AllProgress } from "./content";
 import { lk, isLevelId, LEVEL_IDS } from "@/lib/level";
 import { emptyProgress, withReview, withStep, withCheckpoint, STEPS, REVIEW_AFTER, type Progress } from "@/lib/progress";
 
@@ -84,5 +84,16 @@ describe("levels", () => {
     expect(levelState("b1", "b1", { ...none(), b1: finishedB1() })).toBe("done");
     expect(levelState("b2", "b1", { ...none(), b1: finishedB1() })).toBe("current");
     expect(levelState("b1", "b2", none())).toBe("skipped");
+  });
+  it("the writing minimum rises unit by unit at A1 and A2, and stays fixed at B1/B2", () => {
+    expect(minWords("a1", 1)).toBe(15);
+    expect(minWords("a1", 18)).toBe(35);
+    expect(minWords("a2", 1)).toBe(40);
+    expect(minWords("a2", 18)).toBe(70);
+    for (let u = 2; u <= 18; u++) expect(minWords("a1", u)).toBeGreaterThanOrEqual(minWords("a1", u - 1));
+    for (const u of [1, 18]) expect(minWords("a1", u) % 5).toBe(0);
+    expect(minWords("a2", 1)).toBeGreaterThan(minWords("a1", 18));
+    expect(minWords("b1", 5)).toBe(MIN_WORDS.b1);
+    expect(minWords("b1", 1)).toBeGreaterThan(minWords("a2", 18));
   });
 });

@@ -1,15 +1,19 @@
 import { describe, it, expect } from "vitest";
-import { LESSONS } from "./index";
-import { LESSONS_B2 } from "./b2";
+import { LEVEL_LESSONS } from "@/data/content";
+import { LEVEL_IDS, type LevelId } from "@/lib/level";
 import { isRight } from "@/lib/check";
 
 const SECTIONS = ["what", "built", "forms", "more", "exceptions", "use", "signals", "uzbek", "mistakes", "summary"];
 
-describe.each([...LESSONS, ...LESSONS_B2].map(l => [l.id, l] as const))("lesson %s", (_id, l) => {
+/** The fewest questions a lesson may have: fewer at the start, where every question is new (design: "Load per unit"). */
+const MIN_QUESTIONS: Record<LevelId, number> = { a1: 30, a2: 35, b1: 40, b2: 40 };
+const ALL = LEVEL_IDS.flatMap(lv => LEVEL_LESSONS[lv].map(l => [`${lv} ${l.id}`, l, lv] as const));
+
+describe.each(ALL)("lesson %s", (_id, l, lv) => {
   const qs = l.exercises.flatMap(e => e.questions);
   it("has the 10 sections in order", () => expect(l.sections.map(s => s.id)).toEqual(SECTIONS));
-  it("has at least 40 questions with unique ids", () => {
-    expect(qs.length).toBeGreaterThanOrEqual(40);
+  it("has enough questions for its level, with unique ids", () => {
+    expect(qs.length).toBeGreaterThanOrEqual(MIN_QUESTIONS[lv]);
     expect(new Set(qs.map(q => q.id)).size).toBe(qs.length);
   });
   it("every question has prompt, answer, EN+UZ hint and why, and Uzbek translation", () => {

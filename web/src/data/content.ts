@@ -15,6 +15,13 @@ export const UNITS: Record<LevelId, B1Unit[]> = { a1: A1, a2: A2, b1: B1, b2: B2
 export const LEVEL_LESSONS: Record<LevelId, Lesson[]> = { a1: [], a2: [], b1: LESSONS, b2: LESSONS_B2 };
 export const GRAMMAR_TITLES: Record<LevelId, string[]> = { a1: A1_GRAMMAR, a2: A2_GRAMMAR, b1: B1_GRAMMAR, b2: B2_GRAMMAR };
 export const MIN_WORDS: Record<LevelId, number> = { a1: 15, a2: 40, b1: B1_MIN_WORDS, b2: B2_MIN_WORDS };
+/** At A1 and A2 the writing minimum grows unit by unit (A1 15 → 35, A2 40 → 70), rounded to 5; B1 and B2 stay fixed. */
+const GROWS: Partial<Record<LevelId, [number, number]>> = { a1: [15, 35], a2: [40, 70] };
+export function minWords(lv: LevelId, unit: number): number {
+  const g = GROWS[lv];
+  if (!g) return MIN_WORDS[lv];
+  return Math.round((g[0] + ((g[1] - g[0]) * (unit - 1)) / 17) / 5) * 5;
+}
 
 export const lessonFor = (lv: LevelId, unit: number): Lesson | undefined => LEVEL_LESSONS[lv][unit - 1];
 

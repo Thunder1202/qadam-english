@@ -6,7 +6,7 @@ import { Shell } from "@/components/Shell";
 import { UnitGate } from "@/components/units/UnitGate";
 import { TypedBox } from "@/components/TypedBox";
 import { WRITING_TYPES } from "@/data/b1";
-import { UNITS, MIN_WORDS } from "@/data/content";
+import { UNITS, minWords } from "@/data/content";
 import { useProgress, useUserValue, useLevel } from "@/lib/hooks";
 import { withStep } from "@/lib/progress";
 import { emptyWriting, type WritingRecord } from "@/lib/steps";
@@ -36,7 +36,7 @@ function Writing({ n }: { n: number }) {
   useEffect(() => { if (ready && text == null) { setText(rec.text); setStats(rec.stats); } }, [ready, rec, text]);
   if (!ready || text == null) return <div aria-busy="true" />;
 
-  const r = writingReady(text, u.words ?? [], MIN_WORDS[lv]);
+  const r = writingReady(text, u.words ?? [], minWords(lv, n));
   const sent = !!rec.submitted && rec.verdict !== "redo";
   const s = stats;
 
@@ -53,13 +53,13 @@ function Writing({ n }: { n: number }) {
     const rep = typingReport(st, r.n);
     setRec({ text, stats: st, submitted: { at: Date.now(), words: r.n, flags: rep.flags, line: rep.line } });
     const old = p.units[n]?.writing;
-    setP(withStep(p, n, "writing", { passed: true, score: r.n, total: MIN_WORDS[lv], tries: (old?.tries ?? 0) + 1, at: Date.now(), minutes: Math.round(st.ms / 60000), sittings: st.sittings, detail: { flags: rep.flags, unitWords: r.used.length } }));
+    setP(withStep(p, n, "writing", { passed: true, score: r.n, total: minWords(lv, n), tries: (old?.tries ?? 0) + 1, at: Date.now(), minutes: Math.round(st.ms / 60000), sittings: st.sittings, detail: { flags: rep.flags, unitWords: r.used.length } }));
   }
 
   return (
     <>
       <Link className="back-link" href={`/${lv}/${n}`}>← Unit {n}: {u.title}</Link>
-      <div className="pr-top"><div><h1>Writing: {T.name}</h1><p>{T.nameUz} · at least {MIN_WORDS[lv]} words, with {MIN_UNIT_WORDS} words from this unit.</p></div>
+      <div className="pr-top"><div><h1>Writing: {T.name}</h1><p>{T.nameUz} · at least {minWords(lv, n)} words, with {MIN_UNIT_WORDS} words from this unit.</p></div>
         {rec.submitted && <span className={`tag ${rec.verdict === "ok" ? "f" : rec.verdict === "redo" ? "a" : "s"}`}>{rec.verdict === "ok" ? "✓ Checked: good" : rec.verdict === "redo" ? "Write it again" : "Sent · waiting for the Supervisor"}</span>}</div>
 
       <div className="pr-layout">
@@ -75,7 +75,7 @@ function Writing({ n }: { n: number }) {
           : <>
             <TypedBox value={text} stats={s} rows={14} label="Your text" placeholder="Start typing here. Pasting is turned off." onChange={change} />
             <div className="counters" style={{ marginTop: 12 }}>
-              <div className={`cnt ${r.need.words ? "x" : "r"}`}>Words <b>{r.n}/{MIN_WORDS[lv]}</b></div>
+              <div className={`cnt ${r.need.words ? "x" : "r"}`}>Words <b>{r.n}/{minWords(lv, n)}</b></div>
               <div className={`cnt ${r.need.unitWords ? "x" : "r"}`}>Unit words <b>{Math.min(r.used.length, 99)}/{MIN_UNIT_WORDS}</b></div>
               <div className="cnt">Minutes <b>{Math.round((s?.ms ?? 0) / 60000)}</b></div>
               <div className="cnt">Corrections <b>{s?.dels ?? 0}</b></div>
