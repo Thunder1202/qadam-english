@@ -20,6 +20,10 @@ describe("known words (the 95% rule)", () => {
     expect(knownShare("Aziz lives in Tashkent.", known).share).toBe(1);
     expect(knownShare("She's 12.", known).share).toBe(1);
   });
+  it("reads can't, cannot and won't as can and will", () => {
+    const k = new Set(["i", "can", "will", "swim", "he"]);
+    expect(knownShare("I can't swim. He cannot swim. I won't swim.", k).unknown).toEqual([]);
+  });
   it("lists the unknown words", () => {
     const r = knownShare("The children are running in the garden.", known);
     expect(r.unknown).toEqual(["garden"]);

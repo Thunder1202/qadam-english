@@ -36,7 +36,7 @@ export function knownShare(text: string, known: Set<string>): { share: number; u
   const unknown: string[] = [];
   for (const t of tokens) {
     if (/^\d+$/.test(t)) { total++; continue; }
-    const word = t.replace(/n't$/i, "").replace(/'(s|re|m|ll|ve|d)$/i, "");
+    const word = t.replace(/^can't$/i, "can").replace(/^cannot$/i, "can").replace(/^won't$/i, "will").replace(/n't$/i, "").replace(/'(s|re|m|ll|ve|d)$/i, "");
     if (!word) continue;
     total++;
     const isKnown = baseForms(word).some(f => known.has(f));
