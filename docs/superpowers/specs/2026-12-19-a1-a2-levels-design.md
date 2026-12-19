@@ -144,7 +144,15 @@ Automatic tests that run with the other tests:
    - A2 is checked the same way, counting A1 words too. The test prints any unknown words, so they get fixed or taught.
 2. **Grammar order:** a list of grammar markers must not appear in a unit's examples before the unit that teaches it. For example: no *will*, *have + V3* or *if … will* in A1; no *would have* in A2.
 3. **Length and load:** average question length, word count and writing minimums must follow the ladder table.
-4. **Hand check:** I read each finished level against the curriculum's "At the end of A1, he can…" list. I also read A1 unit 18 next to A2 unit 1, and A2 unit 18 next to B1 unit 1, to check there's no jump.
+4. **Word level (owner's request: no hard words in A1):**
+   - A reference list of A1 words and A2 words is saved in the project, based on the Oxford 3000 levels and the words already chosen in `content-map/`.
+   - A test fails if an A1 unit teaches a word that isn't on the A1 list, or an A2 unit teaches a word above A2.
+   - Words must also be useful for a 10–14-year-old, as `plan/02-quality-rules.md` says: concrete at A1, no *mortgage* or *festival*-type words. The same list feeds the 95% known-words check above.
+5. **Listening level:** every chosen episode must meet the quality rules for its level before it's used:
+   - A1: at most 4 minutes and about 110 words a minute, with subtitles.
+   - A2: at most 6 minutes and about 130 words a minute.
+   - The episode's transcript must also pass the 95% known-words check against the level's word list. Words it needs that aren't on the list are taught before the listening, as the teaching plan says. An episode that fails is swapped for another.
+6. **Hand check:** I read each finished level against the curriculum's "At the end of A1, he can…" list. I also read A1 unit 18 next to A2 unit 1, and A2 unit 18 next to B1 unit 1, to check there's no jump.
 
 ## Build order
 1. Level groundwork:
@@ -161,6 +169,13 @@ Automatic tests that run with the other tests:
 
 Each step is tested, committed, pushed and deployed when it's done, as in the rest of this project.
 
+## Reading section later (not built now, owner's plan)
+A reading step per unit is planned later. This design keeps it easy to add:
+- Each unit's word list is the single source of truth.
+- A reading text would be written only with that unit's words, earlier units' words and the common-word list, and pass the same 95% known-words test.
+- That way reading practises the words the student is learning, at their level.
+- Text length would grow by level, following the teaching plan: A1 80–150 words, A2 150–250.
+
 ## Notes for C1 and C2 later (not built now)
 - The built B2 already teaches three points `curriculum/06-C1.md` puts at C1: cleft sentences (B2 unit 17), participle clauses (B2 unit 16) and discourse markers (B2 unit 18). C1 units 3, 5 and 15 must therefore go deeper (inversion, fronting, academic cohesion), not repeat them.
 - `curriculum/06-C1.md` has 16 units and `07-C2.md` has 14. The site has 18 per level. Decide when C1 starts: either add C1/C2 units to reach 18, or make the unit count per level flexible.
@@ -170,7 +185,7 @@ Each step is tested, committed, pushed and deployed when it's done, as in the re
 - Exact placement test questions.
 - Picking each A2 episode from the Real Easy English list.
 - The VOA lesson for each A1 unit where the content map doesn't give one.
-- The 300-word common list.
+- The 300-word common list, and the A1/A2 reference word lists.
 - Small layout details of the level picker, the test page and the B1 banner.
 
 ## Risks
