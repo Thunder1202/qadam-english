@@ -6,7 +6,6 @@ import { DEMO, LIVE } from "@/lib/config";
 import { liveLoad, liveMe, liveSignIn, liveTelegramLink, liveTelegramSignIn } from "@/lib/live";
 import { inTelegram, telegramInitData } from "@/lib/telegram";
 import { store } from "@/lib/store";
-import { ThemeToggle } from "@/components/ThemeToggle";
 
 const BOT = process.env.NEXT_PUBLIC_BOT_USERNAME;
 type Wait = null | { telegram: boolean; botAsked: boolean; denied?: boolean; link?: string };
@@ -90,7 +89,7 @@ export default function SignIn() {
     <div className="signin">
       <div className="art">
         <div className="girih" />
-        <div className="art-top"><div className="wordmark"><span className="mk star" />Qadam</div><ThemeToggle className="theme-art" /></div>
+        <div className="wordmark"><span className="mk star" />Qadam</div>
         <div className="big">One step<em>every day.</em></div>
         <p>Free English for students in Uzbekistan. Words, grammar, listening and writing, from A1 up to IELTS.<br />
           <span style={{ color: "#8FE9E2" }}>Har kuni bir qadam.</span></p>

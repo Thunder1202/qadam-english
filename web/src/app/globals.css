@@ -53,10 +53,6 @@ h1,h2,h3,h4{font-family:var(--display);font-variation-settings:"wdth" 82;letter-
 .signin{min-height:calc(100vh - var(--banner));display:grid;grid-template-columns:1.1fr 1fr}
 .signin .art{position:relative;overflow:hidden;background:var(--lapis-deep);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:space-between}
 .signin .art .girih{opacity:.14}
-.signin .art-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.theme-art{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#F5C542;transition:background .15s,border-color .15s}
-.theme-art:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4)}
-.theme-art:focus-visible{outline:2px solid #7EE6DF;outline-offset:2px}
 .wordmark{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:800;font-size:26px;font-variation-settings:"wdth" 78;letter-spacing:-.02em;position:relative}
 .wordmark .mk{width:34px;height:34px;background:var(--saffron)}
 .signin .big{position:relative;font-family:var(--display);font-weight:800;font-variation-settings:"wdth" 75;font-size:clamp(52px,7.4vw,112px);line-height:.92;letter-spacing:-.03em}
