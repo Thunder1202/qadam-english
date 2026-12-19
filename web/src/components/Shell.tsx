@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { ThemeToggle } from "./ThemeToggle";
 import { Icon } from "./Icon";
 import { useCourse, useUser } from "@/lib/hooks";
 import { signOut } from "@/lib/session";
@@ -108,6 +109,7 @@ export function Shell({ role, children }: { role?: Role; children: React.ReactNo
             <b>{user.name}</b>
             <small>{user.role === "supervisor" ? "Supervisor · Nazoratchi" : `${LEVEL_CODE[lv]}: ${done} of 18 units done`}</small>
           </div>
+          <ThemeToggle className="signout" />
           <button type="button" className="signout" aria-label="Sign out" title="Sign out"
             onClick={out}><Icon name="out" size={18} /></button>
         </div>
@@ -117,6 +119,7 @@ export function Shell({ role, children }: { role?: Role; children: React.ReactNo
         {nav.map(n => (
           <Link key={n.href} href={n.href} className={n.match(path) ? "on" : ""}><Icon name={n.icon} />{n.label.replace("Irregular verbs", "Verbs")}</Link>
         ))}
+        <ThemeToggle className="bottom-out" label size={20} />
         <button type="button" className="bottom-out" onClick={out}><Icon name="out" />Sign out</button>
       </nav>
     </div>

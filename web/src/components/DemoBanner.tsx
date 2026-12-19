@@ -1,12 +1,11 @@
 import { DEMO } from "@/lib/config";
-import { ThemeToggle } from "./ThemeToggle";
 
+/** The demo build only: a strip saying nothing is sent. The live site shows nothing here. */
 export function DemoBanner() {
+  if (!DEMO) return null;
   return (
     <div className="mock" role="note">
-      {DEMO && <span className="msg">Demo: sample content, nothing is sent</span>}
-      <span style={{ flex: 1 }} />
-      <ThemeToggle />
+      <span className="msg">Demo: sample content, nothing is sent</span>
     </div>
   );
 }
