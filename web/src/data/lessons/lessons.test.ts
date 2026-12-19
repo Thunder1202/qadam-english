@@ -32,6 +32,9 @@ describe.each(ALL)("lesson %s", (_id, l, lv) => {
       if (q.kind === "mistake") { expect(q.badIndex, q.id).toBeGreaterThanOrEqual(0); expect(q.badIndex!, q.id).toBeLessThan(q.prompt.split(" ").length); }
     }
   });
+  it("no choose question has two options the checker counts as the same answer (they're = they are)", () => {
+    for (const q of qs.filter(x => x.kind === "choose")) expect(q.options!.filter(o => isRight(o, q.accepted)), q.id).toHaveLength(1);
+  });
   it("twinIds point at real questions", () => {
     const ids = new Set(qs.map(q => q.id));
     for (const q of qs) if (q.twinId) expect(ids.has(q.twinId), q.id).toBe(true);

@@ -99,7 +99,7 @@ export const lesson: Lesson = {
     exercise("a1tb-e5", 5, ["Short answers", "Qisqa javoblar"], ["Pick the right answer.", "Toʻgʻri javobni tanlang."], [
       c("a1tb-e5-q1", "Are you hungry? – Yes, ___.", ["I am", "you are", "I is"], ["You answer about yourself.", "Oʻzingiz haqingizda javob berasiz."], ["*Yes, I am.* The short form never comes at the end.", "*Yes, I am.* Qisqa shakl oxirida kelmaydi."], "Ochmisiz? – Ha."),
       c("a1tb-e5-q2", "Is Malika your sister? – No, ___.", ["she isn't", "she not", "I'm not"], ["Malika = she.", "Malika = she."], ["*No, she isn't.*", "*No, she isn't.*"], "Malika singlingizmi? – Yoʻq."),
-      c("a1tb-e5-q3", "Are they from Khiva? – Yes, ___.", ["they are", "they're", "it is"], ["*they* + the same word.", "*they* + oʻsha soʻz."], ["*Yes, they are.*", "*Yes, they are.*"], "Ular Xivadanmi? – Ha."),
+      c("a1tb-e5-q3", "Are they from Khiva? – Yes, ___.", ["they are", "they is", "it is"], ["*they* + the same word.", "*they* + oʻsha soʻz."], ["*Yes, they are.*", "*Yes, they are.*"], "Ular Xivadanmi? – Ha."),
       c("a1tb-e5-q4", "Is it cold? – No, ___.", ["it isn't", "it not", "is not it"], ["*it* + *is* + *not*.", "*it* + *is* + *not*."], ["*No, it isn't.*", "*No, it isn't.*"], "Sovuqmi? – Yoʻq."),
     ]),
     exercise("a1tb-e6", 6, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
