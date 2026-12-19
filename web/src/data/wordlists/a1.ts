@@ -32,7 +32,7 @@ fruit vegetable potato tomato carrot onion salad soup cake chocolate ice cream s
 shop market supermarket money price buy sell pay cheap expensive dollar sum
 cat dog horse cow sheep bird animal pet rabbit mouse lion tiger elephant monkey bear
 head face eye ear nose mouth hair hand arm leg foot tooth body back
-key umbrella toy glasses map doctor nurse driver farmer police far
+key umbrella toy glasses map doctor nurse driver farmer police far cup dish brush piano university upstairs downstairs office job relax teach
 shirt t-shirt dress skirt trousers jeans jacket coat hat shoe shoes sock clothes
 car bus train plane bike bicycle taxi metro boat ticket station airport
 park cinema museum hospital bank cafe restaurant hotel library shop mosque bazaar
