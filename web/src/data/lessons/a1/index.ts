@@ -14,9 +14,12 @@ import { lesson as presentContinuous } from "./present-continuous";
 import { lesson as adjectives } from "./adjectives";
 import { lesson as timePrepositions } from "./time-prepositions";
 import { lesson as wasWere } from "./was-were";
+import { lesson as pastSimpleEd } from "./past-simple-ed";
+import { lesson as pastSimpleIrregular } from "./past-simple-irregular";
+import { lesson as goingTo } from "./going-to";
 
 /** Every question gets its lesson's title as its topic, so reviews can report results by topic. */
 const withTopics = (l: Lesson): Lesson => ({ ...l, exercises: l.exercises.map(e => ({ ...e, questions: e.questions.map(q => ({ ...q, topic: q.topic ?? l.title[0] })) })) });
 
 /** A1 lessons, index = unit - 1. */
-export const LESSONS_A1: Lesson[] = [toBe, haveGot, articlesPlurals, thereIs, presentSimple1, presentSimple2, likeSomeAny, questionsFrequency, can, likeIng, imperatives, presentContinuous, adjectives, timePrepositions, wasWere].map(withTopics);
+export const LESSONS_A1: Lesson[] = [toBe, haveGot, articlesPlurals, thereIs, presentSimple1, presentSimple2, likeSomeAny, questionsFrequency, can, likeIng, imperatives, presentContinuous, adjectives, timePrepositions, wasWere, pastSimpleEd, pastSimpleIrregular, goingTo].map(withTopics);
