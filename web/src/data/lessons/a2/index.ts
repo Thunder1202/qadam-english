@@ -5,9 +5,15 @@ import { lesson as superlatives } from "./superlatives";
 import { lesson as pastContinuous } from "./past-continuous";
 import { lesson as quantities } from "./quantities";
 import { lesson as presentPerfectEver } from "./present-perfect-ever";
+import { lesson as will } from "./will";
+import { lesson as mustHaveTo } from "./must-have-to";
+import { lesson as should } from "./should";
+import { lesson as wantWouldLike } from "./want-would-like";
+import { lesson as adverbsTooEnough } from "./adverbs-too-enough";
+import { lesson as ingOrTo } from "./ing-or-to";
 
 /** Every question gets its lesson's title as its topic, so reviews can report results by topic. */
 const withTopics = (l: Lesson): Lesson => ({ ...l, exercises: l.exercises.map(e => ({ ...e, questions: e.questions.map(q => ({ ...q, topic: q.topic ?? l.title[0] })) })) });
 
 /** A2 lessons, index = unit - 1. */
-export const LESSONS_A2: Lesson[] = [simpleContinuous, comparatives, superlatives, pastContinuous, quantities, presentPerfectEver].map(withTopics);
+export const LESSONS_A2: Lesson[] = [simpleContinuous, comparatives, superlatives, pastContinuous, quantities, presentPerfectEver, will, mustHaveTo, should, wantWouldLike, adverbsTooEnough, ingOrTo].map(withTopics);
