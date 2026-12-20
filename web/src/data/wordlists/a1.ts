@@ -12,7 +12,7 @@ be have do can will would shall should could may might must
 in on at to from of for with about by up down out off over under into after before near next behind between round
 all some any many much more most lot lots few little other another every each both one two three four five six seven eight nine ten
 eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand
-else first second third last next now today tonight tomorrow yesterday always usually often sometimes never again just only still well
+else as first second third last next now today tonight tomorrow yesterday always usually often sometimes never again just only still well
 mr mrs ms o'clock
 `);
 

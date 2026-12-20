@@ -1,5 +1,6 @@
 /* Everything a page needs to know about a level's content, in one place. */
 import { LESSONS_A1 } from "./lessons/a1";
+import { LESSONS_A2 } from "./lessons/a2";
 import { LEVEL_IDS, LEVEL_CODE, isLevelId, type LevelId } from "@/lib/level";
 import type { Lesson } from "@/lib/types";
 import type { B1Unit, WritingType } from "./content-types";
@@ -13,7 +14,7 @@ import { LESSONS_B2 } from "./lessons/b2";
 import { A1_GRAMMAR, A2_GRAMMAR, B1_GRAMMAR, B2_GRAMMAR } from "./grammar-titles";
 
 export const UNITS: Record<LevelId, B1Unit[]> = { a1: A1, a2: A2, b1: B1, b2: B2 };
-export const LEVEL_LESSONS: Record<LevelId, Lesson[]> = { a1: LESSONS_A1, a2: [], b1: LESSONS, b2: LESSONS_B2 };
+export const LEVEL_LESSONS: Record<LevelId, Lesson[]> = { a1: LESSONS_A1, a2: LESSONS_A2, b1: LESSONS, b2: LESSONS_B2 };
 export const GRAMMAR_TITLES: Record<LevelId, string[]> = { a1: A1_GRAMMAR, a2: A2_GRAMMAR, b1: B1_GRAMMAR, b2: B2_GRAMMAR };
 export const MIN_WORDS: Record<LevelId, number> = { a1: 15, a2: 40, b1: B1_MIN_WORDS, b2: B2_MIN_WORDS };
 /** At A1 and A2 the writing minimum grows unit by unit (A1 15 → 35, A2 40 → 70), rounded to 5; B1 and B2 stay fixed. */
