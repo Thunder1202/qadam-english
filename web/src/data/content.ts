@@ -2,11 +2,11 @@
 import { LESSONS_A1 } from "./lessons/a1";
 import { LEVEL_IDS, LEVEL_CODE, isLevelId, type LevelId } from "@/lib/level";
 import type { Lesson } from "@/lib/types";
-import type { B1Unit } from "./content-types";
+import type { B1Unit, WritingType } from "./content-types";
 import { nextTodo, OPEN_UNITS, type Lock, type Progress } from "@/lib/progress";
-import { A1 } from "./a1";
-import { A2 } from "./a2";
-import { B1, B1_MIN_WORDS } from "./b1";
+import { A1, A1_WRITING_TYPES } from "./a1";
+import { A2, A2_WRITING_TYPES } from "./a2";
+import { B1, B1_MIN_WORDS, WRITING_TYPES } from "./b1";
 import { B2, B2_MIN_WORDS } from "./b2";
 import { LESSONS } from "./lessons";
 import { LESSONS_B2 } from "./lessons/b2";
@@ -19,6 +19,10 @@ export const MIN_WORDS: Record<LevelId, number> = { a1: 15, a2: 40, b1: B1_MIN_W
 /** At A1 and A2 the writing minimum grows unit by unit (A1 15 → 35, A2 40 → 70), rounded to 5; B1 and B2 stay fixed. */
 const GROWS: Partial<Record<LevelId, [number, number]>> = { a1: [15, 35], a2: [40, 70] };
 /** How many of the unit's words a writing task must use: fewer in the short A1/A2 texts. */
+/** The writing type for a unit: the level's own types first, then B1's. */
+const OWN_WRITING_TYPES: Partial<Record<LevelId, Record<string, WritingType>>> = { a1: A1_WRITING_TYPES, a2: A2_WRITING_TYPES };
+export const writingType = (lv: LevelId, type: string): WritingType | undefined => OWN_WRITING_TYPES[lv]?.[type] ?? WRITING_TYPES[type];
+
 export const unitWordsNeeded = (lv: LevelId): number => ({ a1: 3, a2: 4 } as Partial<Record<LevelId, number>>)[lv] ?? 5;
 export function minWords(lv: LevelId, unit: number): number {
   const g = GROWS[lv];

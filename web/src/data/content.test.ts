@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { UNITS, openUnits, lessonFor, levelLock, currentLevel, startLevel, isSkipped, levelState, minWords, unitWordsNeeded, MIN_WORDS, GRAMMAR_TITLES, type AllProgress } from "./content";
+import { UNITS, openUnits, lessonFor, levelLock, currentLevel, startLevel, isSkipped, levelState, minWords, unitWordsNeeded, writingType, MIN_WORDS, GRAMMAR_TITLES, type AllProgress } from "./content";
 import { lk, isLevelId, LEVEL_IDS } from "@/lib/level";
 import { emptyProgress, withReview, withStep, withCheckpoint, STEPS, REVIEW_AFTER, type Progress } from "@/lib/progress";
 
@@ -101,5 +101,15 @@ describe("levels", () => {
     expect(unitWordsNeeded("a2")).toBe(4);
     expect(unitWordsNeeded("b1")).toBe(5);
     expect(unitWordsNeeded("b2")).toBe(5);
+  });
+});
+
+describe("writing types", () => {
+  it("every unit's writing type exists", () => {
+    for (const lv of LEVEL_IDS) for (const u of UNITS[lv]) if (u.writing) expect(writingType(lv, u.writing.type), `${lv} unit ${u.n}`).toBeDefined();
+  });
+  it("a level's own type wins over B1's type of the same name (A1 story is the short A1 story)", () => {
+    expect(writingType("a1", "story")?.name).toBe("A short story");
+    expect(writingType("b1", "story")?.name).not.toBe("A short story");
   });
 });

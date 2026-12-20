@@ -5,9 +5,7 @@ import { use, useEffect, useRef, useState } from "react";
 import { Shell } from "@/components/Shell";
 import { UnitGate } from "@/components/units/UnitGate";
 import { TypedBox } from "@/components/TypedBox";
-import { WRITING_TYPES } from "@/data/b1";
-import { A1_WRITING_TYPES } from "@/data/a1";
-import { UNITS, minWords, unitWordsNeeded } from "@/data/content";
+import { UNITS, minWords, unitWordsNeeded, writingType } from "@/data/content";
 import { useProgress, useUserValue, useLevel } from "@/lib/hooks";
 import { withStep } from "@/lib/progress";
 import { emptyWriting, type WritingRecord } from "@/lib/steps";
@@ -24,7 +22,7 @@ const CHECKS: [string, string][] = [
 
 function Writing({ n }: { n: number }) {
   const lv = useLevel();
-  const u = UNITS[lv][n - 1], w = u.writing!, T = WRITING_TYPES[w.type] ?? A1_WRITING_TYPES[w.type];
+  const u = UNITS[lv][n - 1], w = u.writing!, T = writingType(lv, w.type)!;
   const [rec, setRec, ready] = useUserValue<WritingRecord>(lk(lv, `writing-u${n}`), emptyWriting());
   const [p, setP] = useProgress(lv);
   const [text, setText] = useState<string | null>(null);
