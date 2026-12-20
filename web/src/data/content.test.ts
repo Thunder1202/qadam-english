@@ -41,6 +41,26 @@ describe("levels", () => {
     expect(GRAMMAR_TITLES.b2).toHaveLength(18);
     expect(MIN_WORDS.b2).toBeGreaterThan(MIN_WORDS.b1);
   });
+  it("C1 has 18 units; each finished one has 20 words, an embedded talk with 5 questions, and its own C1 writing type", () => {
+    expect(UNITS.c1).toHaveLength(18);
+    expect(GRAMMAR_TITLES.c1).toHaveLength(18);
+    expect(MIN_WORDS.c1).toBe(220);
+    const done = UNITS.c1.filter(u => u.words);
+    expect(done.length).toBeGreaterThanOrEqual(4);
+    for (const u of done) {
+      expect(u.words, `c1 unit ${u.n}`).toHaveLength(20);
+      for (const w of u.words!) expect(w.exUz, `${u.n} ${w.en}`).toBeTruthy();
+      expect(u.listen?.video, `c1 unit ${u.n}`).toMatch(/^https:\/\/(embed\.ted\.com\/talks\/|www\.youtube-nocookie\.com\/embed\/)/);
+      expect(u.listen?.questions).toHaveLength(5);
+      for (const q of u.listen!.questions) { expect(q.options).toHaveLength(3); expect(q.qUz).toBeTruthy(); }
+      expect(u.listen?.words).toHaveLength(6);
+      expect(writingType("c1", u.writing!.type), `c1 unit ${u.n}`).toBeTruthy();
+      expect(u.writing?.promptUz.length).toBeGreaterThan(20);
+    }
+    const uz = done.flatMap(u => [...u.words!.flatMap(w => [w.uz, w.exUz ?? ""]), u.writing!.promptUz, ...u.listen!.words.map(w => w.uz), ...u.listen!.questions.map(q => q.qUz ?? "")]);
+    expect(uz.filter(s => /[og]'/i.test(s))).toEqual([]);
+    expect(openUnits("c1")).toBe(done.length);
+  });
   it("a unit is open only when its grammar is written, counting from unit 1", () => {
     expect(openUnits("b1")).toBe(18);
     const n = openUnits("b2");
