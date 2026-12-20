@@ -3,12 +3,12 @@ import { signInAs } from "./helpers";
 
 /* Levels A1 → B2 from each student's starting level (design: docs/superpowers/specs/2026-12-19-a1-a2-levels-design.md). */
 
-test("a student with no starting level is on B1 as before; A1 (has units) is skipped, A2 is coming", async ({ page }) => {
+test("a student with no starting level is on B1 as before; A1 and A2 (both have units) are skipped", async ({ page }) => {
   await signInAs(page, "QD-AZIZ", { units: {}, reviews: {} });
   await page.goto("/home");
   // The side menu is folded away on phones, so read its text rather than ask for it to be visible.
   await expect(page.locator('.lvls a[href="/a1"]')).toContainText("Skipped");
-  await expect(page.locator(".lvls span", { hasText: "A2" })).toContainText("Soon");
+  await expect(page.locator('.lvls a[href="/a2"]')).toContainText("Skipped");
   await page.goto("/b1");
   await expect(page.getByRole("heading", { name: "B1 Intermediate" })).toBeVisible();
   await page.goto("/b1/1/grammar");
