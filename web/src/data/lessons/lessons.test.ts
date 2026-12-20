@@ -6,7 +6,7 @@ import { isRight } from "@/lib/check";
 const SECTIONS = ["what", "built", "forms", "more", "exceptions", "use", "signals", "uzbek", "mistakes", "summary"];
 
 /** The fewest questions a lesson may have: fewer at the start, where every question is new (design: "Load per unit"). */
-const MIN_QUESTIONS: Record<LevelId, number> = { a1: 30, a2: 35, b1: 40, b2: 40 };
+const MIN_QUESTIONS: Record<LevelId, number> = { a1: 30, a2: 35, b1: 40, b2: 40, c1: 40 };
 const ALL = LEVEL_IDS.flatMap(lv => LEVEL_LESSONS[lv].map(l => [`${lv} ${l.id}`, l, lv] as const));
 
 describe.each(ALL)("lesson %s", (_id, l, lv) => {

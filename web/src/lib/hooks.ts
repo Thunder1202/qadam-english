@@ -55,9 +55,10 @@ export function useCourse(forCode?: string): { start: LevelId; all: AllProgress;
   const [a2, , r2] = useProgress("a2", forCode);
   const [b1, , r3] = useProgress("b1", forCode);
   const [b2, , r4] = useProgress("b2", forCode);
+  const [c1, , r5] = useProgress("c1", forCode);
   const start = startLevel(raw);
-  const all: AllProgress = { a1, a2, b1, b2 };
-  return { start, all, current: currentLevel(start, all), lock: lv => levelLock(lv, start, all), ready: r0 && r1 && r2 && r3 && r4 };
+  const all: AllProgress = { a1, a2, b1, b2, c1 };
+  return { start, all, current: currentLevel(start, all), lock: lv => levelLock(lv, start, all), ready: r0 && r1 && r2 && r3 && r4 && r5 };
 }
 
 /** The level of the page being shown: /a1/ … /b2/ by address; pages outside a level count as B1. */

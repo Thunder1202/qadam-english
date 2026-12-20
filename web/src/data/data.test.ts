@@ -13,9 +13,9 @@ describe("demo users", () => {
 });
 
 describe("levels and B1 content", () => {
-  it("lists the 8 levels in order, only B1 and B2 open", () => {
+  it("lists the 8 levels in order; A1 to C1 are built into the site", () => {
     expect(LEVELS.map(l => l.code)).toEqual(["A1", "A2", "B1", "B2", "C1", "C2", "Pre-IELTS", "IELTS"]);
-    expect(LEVELS.filter(l => l.status !== "soon").map(l => l.code)).toEqual(["A1", "A2", "B1", "B2"]);
+    expect(LEVELS.filter(l => l.status !== "soon").map(l => l.code)).toEqual(["A1", "A2", "B1", "B2", "C1"]);
   });
   it("has 18 B1 units, all complete with 25 words, listening and Uzbek writing prompt", () => {
     expect(B1).toHaveLength(18);

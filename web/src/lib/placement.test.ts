@@ -10,10 +10,10 @@ describe("level test scoring", () => {
     expect(placementResult([8, 8, 6, 2]).suggest).toBe("b1");
     expect(PART_PASS).toBe(6);
   });
-  it("passing everything suggests B2 and says C1 isn't ready", () => {
+  it("passing everything suggests B2 and says the Supervisor may move them to C1", () => {
     const r = placementResult([8, 8, 8, 8]);
     expect(r.suggest).toBe("b2");
-    expect(r.note).toMatch(/C1 is not ready yet/);
+    expect(r.note).toMatch(/may move you to C1/);
   });
   it("keeps each part's score", () => {
     expect(placementResult([8, 6, 3, 1]).parts).toEqual([8, 6, 3, 1]);

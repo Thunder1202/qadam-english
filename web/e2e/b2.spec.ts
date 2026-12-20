@@ -39,9 +39,9 @@ test("after B1, B2 unit 1 grammar opens; all 18 units have grammar, later units 
   await expect(page.getByText("Coming soon")).toHaveCount(0);
 });
 
-test("there is no C1 level page", async ({ page }) => {
+test("there is no C2 level page yet", async ({ page }) => {
   await signInAs(page, "QD-AZIZ", { units: {}, reviews: {} });
-  const res = await page.goto("/c1");
+  const res = await page.goto("/c2");
   expect(res?.status()).toBe(404);
 });
 

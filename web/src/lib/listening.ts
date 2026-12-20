@@ -26,3 +26,15 @@ export function listenedPct(seg: Seg[], duration: number): number {
   const sum = mergeSegs(seg).reduce((acc, [a, b]) => acc + (Math.min(b, duration) - Math.max(a, 0)), 0);
   return Math.min(100, Math.round((sum / duration) * 1000) / 10);
 }
+
+export interface ListenSource { name: string; site: string; kind: "episode" | "talk" | "video" }
+/** Where a listening comes from, worked out from its page address: shown on the page instead of a fixed "BBC". */
+export function listenSource(page: string): ListenSource {
+  const host = (() => { try { return new URL(page).hostname; } catch { return ""; } })();
+  if (host.endsWith("voanews.com")) return { name: "VOA Learning English", site: "VOA", kind: "episode" };
+  if (host === "ed.ted.com") return { name: "TED-Ed", site: "TED-Ed", kind: "video" };
+  if (host.endsWith("ted.com")) return { name: "TED", site: "TED", kind: "talk" };
+  if (host.endsWith("youtube.com") || host === "youtu.be") return { name: "YouTube", site: "YouTube", kind: "video" };
+  if (page.includes("real-easy-english")) return { name: "BBC Real Easy English", site: "BBC", kind: "episode" };
+  return { name: "BBC 6 Minute English", site: "BBC", kind: "episode" };
+}

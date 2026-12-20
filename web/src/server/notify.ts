@@ -1,12 +1,12 @@
 /* When a student sends work, or a Supervisor checks it, the bot tells the other person in Telegram.
    workEvents compares a saved value before and after; notifyBot passes the news to the bot. */
-export type Level = "A1" | "A2" | "B1" | "B2";
+export type Level = "A1" | "A2" | "B1" | "B2" | "C1";
 export type WorkEvent =
   | { kind: "sent"; what: "writing" | "sentences"; level: Level; unit: number }
   | { kind: "checked"; what: "writing"; level: Level; unit: number; verdict: "ok" | "redo"; note?: string }
   | { kind: "checked"; what: "sentence"; level: Level; unit: number; word: string; verdict: "ok" | "redo"; note?: string };
 
-const KEY = /^(?:(a1|a2|b2)-)?(writing|words)-u(\d{1,2})$/; // B1 keys have no prefix
+const KEY = /^(?:(a1|a2|b2|c1)-)?(writing|words)-u(\d{1,2})$/; // B1 keys have no prefix
 const obj = (v: unknown): Record<string, unknown> => (v && typeof v === "object" && !Array.isArray(v) ? v as Record<string, unknown> : {});
 type Sent = { word?: unknown; status?: unknown; note?: unknown };
 const sentences = (v: unknown): Sent[] => { const s = obj(v).sentences; return Array.isArray(s) ? s.filter(x => x && typeof x === "object") as Sent[] : []; };

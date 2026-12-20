@@ -6,7 +6,7 @@ import { Shell } from "@/components/Shell";
 import { UnitGate } from "@/components/units/UnitGate";
 import { UNITS } from "@/data/content";
 import { useProgress, useUserValue, useLevel } from "@/lib/hooks";
-import { addPlayed, listenedPct, mergeSegs } from "@/lib/listening";
+import { addPlayed, listenedPct, listenSource, mergeSegs } from "@/lib/listening";
 import { withStep } from "@/lib/progress";
 import { emptyListen, type ListenRecord } from "@/lib/steps";
 
@@ -14,7 +14,7 @@ const NEED_PCT = 85;
 
 function Listen({ n }: { n: number }) {
   const lv = useLevel();
-  const u = UNITS[lv][n - 1], v = u.listen!;
+  const u = UNITS[lv][n - 1], v = u.listen!, src = listenSource(v.page);
   const [rec, setRec, ready] = useUserValue<ListenRecord & { outside?: boolean }>(lk(lv, `listen-u${n}`), emptyListen());
   const [p, setP] = useProgress(lv);
   const recRef = useRef(rec); recRef.current = rec;
@@ -53,9 +53,16 @@ function Listen({ n }: { n: number }) {
   return (
     <>
       <Link className="back-link" href={`/${lv}/${n}`}>← Unit {n}: {u.title}</Link>
-      <div className="pr-top"><div><h1>Listening · Tinglash</h1><p>BBC 6 Minute English: “{v.title}”. Listen to at least {NEED_PCT}%, then answer. All answers must be right.</p></div></div>
+      <div className="pr-top"><div><h1>Listening · Tinglash</h1><p>{src.name}: “{v.title}”. {v.video ? `Watch the whole ${src.kind}, then answer.` : `Listen to at least ${NEED_PCT}%, then answer.`} All answers must be right.</p></div></div>
       <div className="panel" style={{ marginBottom: 18 }}>
-        {v.mp3 && !audioErr ? <>
+        {v.video ? <>
+          <div style={{ position: "relative", paddingTop: "56.25%", borderRadius: 12, overflow: "hidden", background: "#000" }}>
+            <iframe src={v.video} title={v.title} allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowFullScreen loading="lazy"
+              style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }} />
+          </div>
+          <p className="muted" style={{ margin: "12px 0 8px", fontSize: 14.5 }}>Turn on English subtitles if you need them. Watch it all, then tick the box. · Kerak boʻlsa, inglizcha subtitrni yoqing. Oxirigacha koʻring va belgini qoʻying.</p>
+          <label style={{ display: "flex", gap: 10, alignItems: "center", fontWeight: 600 }}><input type="checkbox" checked={!!rec.outside} onChange={e => setRec({ ...rec, outside: e.target.checked })} />I watched the whole {src.kind}</label>
+        </> : v.mp3 && !audioErr ? <>
           <audio ref={audio} controls preload="metadata" src={v.mp3} style={{ width: "100%" }}
             onPlay={() => setRec({ ...recRef.current, plays: recRef.current.plays + 1 })}
             onSeeking={() => { last.current = null; }}
@@ -69,15 +76,15 @@ function Listen({ n }: { n: number }) {
           <div className="bar" style={{ margin: "14px 0 6px", height: 10 }}><i style={{ width: `${rec.pct}%` }} /></div>
           <p className="muted" style={{ margin: 0, fontSize: 14.5 }} aria-live="polite">Listened: {Math.round(rec.pct)}% · the questions open at {NEED_PCT}%. Skipping ahead doesnʼt count. · Oldinga oʻtkazish hisoblanmaydi.</p>
         </> : <>
-          <p style={{ marginTop: 0 }}>The audio didnʼt load here. Listen on the BBC page, then tick the box. Your Supervisor will see that you listened outside the site.</p>
-          <p lang="uz" className="uzt">Audio yuklanmadi. BBC sahifasida tinglang va belgini qoʻying.</p>
-          <label style={{ display: "flex", gap: 10, alignItems: "center", fontWeight: 600 }}><input type="checkbox" checked={!!rec.outside} onChange={e => setRec({ ...rec, outside: e.target.checked })} />I listened to the whole episode on BBC</label>
+          <p style={{ marginTop: 0 }}>The audio didnʼt load here. Listen on the {src.site} page, then tick the box. Your Supervisor will see that you listened outside the site.</p>
+          <p lang="uz" className="uzt">Audio yuklanmadi. {src.site} sahifasida tinglang va belgini qoʻying.</p>
+          <label style={{ display: "flex", gap: 10, alignItems: "center", fontWeight: 600 }}><input type="checkbox" checked={!!rec.outside} onChange={e => setRec({ ...rec, outside: e.target.checked })} />I listened to the whole {src.kind} on {src.site}</label>
         </>}
-        <p style={{ margin: "12px 0 0" }}><a href={v.page} target="_blank" rel="noopener noreferrer">Open the episode on BBC (transcript too) ↗</a></p>
+        <p style={{ margin: "12px 0 0" }}><a href={v.page} target="_blank" rel="noopener noreferrer">Open the {src.kind} on {src.site} (transcript too) ↗</a></p>
       </div>
 
       <div className="panel" style={{ marginBottom: 18 }}>
-        <h3 style={{ marginBottom: 6 }}>Words from the episode · Epizoddagi soʻzlar</h3>
+        <h3 style={{ marginBottom: 6 }}>Words from the {src.kind} · Undagi soʻzlar</h3>
         <p className="muted" style={{ margin: 0, fontSize: 14.5 }}>Learn them before you listen. Tap a word when you hear it: {heard.length}/{v.words.length} heard. · Soʻzni eshitganingizda ustiga bosing.</p>
         <div className="chips">{v.words.map(w => { const on = heard.includes(w.en); return <button type="button" className={`chip ${on ? "heard" : ""}`} key={w.en} aria-pressed={on}
           onClick={() => setHeard(on ? heard.filter(x => x !== w.en) : [...heard, w.en])}>{on ? "✓ " : ""}{w.en}<small lang="uz">{w.uz}</small></button>; })}</div>

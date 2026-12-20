@@ -19,12 +19,13 @@ describe("levels", () => {
     expect(lk("b2", "progress")).toBe("b2-progress");
     expect(lk("b2", "words-u3")).toBe("b2-words-u3");
   });
-  it("knows a1, a2, b1 and b2, in that order", () => {
-    expect(LEVEL_IDS).toEqual(["a1", "a2", "b1", "b2"]);
+  it("knows a1, a2, b1, b2 and c1, in that order", () => {
+    expect(LEVEL_IDS).toEqual(["a1", "a2", "b1", "b2", "c1"]);
     expect(isLevelId("a1")).toBe(true);
     expect(isLevelId("b1")).toBe(true);
     expect(isLevelId("b2")).toBe(true);
-    expect(isLevelId("c1")).toBe(false);
+    expect(isLevelId("c1")).toBe(true);
+    expect(isLevelId("c2")).toBe(false);
     expect(isLevelId(undefined)).toBe(false);
   });
   it("B2 has 18 units with 25 words, listening and an Uzbek writing task, and its own grammar list", () => {
@@ -46,7 +47,7 @@ describe("levels", () => {
     for (let u = 1; u <= n; u++) expect(lessonFor("b2", u), `b2 unit ${u}`).toBeTruthy();
     expect(lessonFor("b2", n + 1)).toBeUndefined();
   });
-  const none = (): AllProgress => ({ a1: emptyProgress(), a2: emptyProgress(), b1: emptyProgress(), b2: emptyProgress() });
+  const none = (): AllProgress => ({ a1: emptyProgress(), a2: emptyProgress(), b1: emptyProgress(), b2: emptyProgress(), c1: emptyProgress() });
   it("a student with no starting level starts at B1, and B2 stays locked until all of B1 is finished", () => {
     expect(startLevel(undefined)).toBe("b1");
     expect(startLevel("zz")).toBe("b1");

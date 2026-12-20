@@ -7,6 +7,7 @@ export interface WritingType {
 }
 export interface Listen {
   title: string; page: string; mp3: string | null;
+  video?: string; // an embed address (TED, YouTube): shown instead of audio; the student ticks that they watched it all
   questions: { q: string; qUz?: string; options: string[] }[]; // options[0] is the right answer; qUz = the question in Uzbek
   words: { en: string; uz: string }[];
 }

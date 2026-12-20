@@ -3,6 +3,8 @@
 import { LEVEL_IDS, type LevelId } from "./level";
 
 export const PART_PASS = 6; // of 8
+/** The test has 4 parts (A1-B2); C1 has no part, so the highest suggestion is B2. */
+export const PARTS = 4;
 export const PLACEMENT_KEY = "placement";
 
 export interface PlacementResult { parts: number[]; suggest: LevelId; note?: string }
@@ -13,5 +15,5 @@ export function placementResult(right: number[]): PlacementResult {
   let passed = 0;
   while (passed < right.length && right[passed] >= PART_PASS) passed++;
   const suggest = LEVEL_IDS[Math.max(passed - 1, 0)];
-  return { parts: right, suggest, ...(passed === LEVEL_IDS.length ? { note: "You passed every part. C1 is not ready yet, so start at B2. · Hamma qismdan oʻtdingiz. C1 hali tayyor emas, B2 dan boshlang." } : {}) };
+  return { parts: right, suggest, ...(passed === PARTS ? { note: "You passed every part. Start at B2, or your Supervisor may move you to C1. · Hamma qismdan oʻtdingiz. B2 dan boshlang yoki Supervisor sizni C1 ga oʻtkazishi mumkin." } : {}) };
 }
