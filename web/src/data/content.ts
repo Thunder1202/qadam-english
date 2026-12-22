@@ -19,8 +19,8 @@ export const UNITS: Record<LevelId, B1Unit[]> = { a1: A1, a2: A2, b1: B1, b2: B2
 export const LEVEL_LESSONS: Record<LevelId, Lesson[]> = { a1: LESSONS_A1, a2: LESSONS_A2, b1: LESSONS, b2: LESSONS_B2, c1: LESSONS_C1 };
 export const GRAMMAR_TITLES: Record<LevelId, string[]> = { a1: A1_GRAMMAR, a2: A2_GRAMMAR, b1: B1_GRAMMAR, b2: B2_GRAMMAR, c1: C1_GRAMMAR };
 export const MIN_WORDS: Record<LevelId, number> = { a1: 15, a2: 40, b1: B1_MIN_WORDS, b2: B2_MIN_WORDS, c1: C1_MIN_WORDS };
-/** At A1 and A2 the writing minimum grows unit by unit (A1 15 → 35, A2 40 → 70), rounded to 5; B1 and B2 stay fixed. */
-const GROWS: Partial<Record<LevelId, [number, number]>> = { a1: [15, 35], a2: [40, 70] };
+/** At A1 and A2 the writing minimum grows unit by unit (A1 15 → 35, A2 40 → 70, B1 75 → 100), rounded to 5; B2 and C1 stay fixed. */
+const GROWS: Partial<Record<LevelId, [number, number]>> = { a1: [15, 35], a2: [40, 70], b1: [75, 100] };
 /** How many of the unit's words a writing task must use: fewer in the short A1/A2 texts. */
 /** The writing type for a unit: the level's own types first, then B1's. */
 const OWN_WRITING_TYPES: Partial<Record<LevelId, Record<string, WritingType>>> = { a1: A1_WRITING_TYPES, a2: A2_WRITING_TYPES, c1: C1_WRITING_TYPES };

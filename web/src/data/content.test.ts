@@ -114,7 +114,9 @@ describe("levels", () => {
     for (let u = 2; u <= 18; u++) expect(minWords("a1", u)).toBeGreaterThanOrEqual(minWords("a1", u - 1));
     for (const u of [1, 18]) expect(minWords("a1", u) % 5).toBe(0);
     expect(minWords("a2", 1)).toBeGreaterThan(minWords("a1", 18));
-    expect(minWords("b1", 5)).toBe(MIN_WORDS.b1);
+    expect(minWords("b1", 1)).toBe(75);
+    expect(minWords("b1", 18)).toBe(MIN_WORDS.b1);
+    expect(minWords("b2", 5)).toBe(MIN_WORDS.b2);
     expect(minWords("b1", 1)).toBeGreaterThan(minWords("a2", 18));
   });
   it("a short A1/A2 text needs fewer unit words than a B1 text", () => {

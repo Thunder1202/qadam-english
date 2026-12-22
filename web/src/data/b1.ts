@@ -243,28 +243,88 @@ export const B1: B1Unit[] = [
   "open": true,
   "words": [
    {
-    "en": "inherit",
-    "uz": "meros qilib olmoq",
-    "ex": "I inherited my grandfather's name.",
-    "exUz": "Menga bobomning ismi meros boʻlib qolgan."
+    "en": "grow up",
+    "uz": "ulgʻaymoq, voyaga yetmoq",
+    "ex": "I grew up in a small village near Bukhara.",
+    "exUz": "Men Buxoro yaqinidagi kichik qishloqda ulgʻayganman."
+   },
+   {
+    "en": "be named after",
+    "uz": "(kimningdir) ismi bilan atalmoq",
+    "ex": "I was named after my grandfather.",
+    "exUz": "Menga bobomning ismini qoʻyishgan."
+   },
+   {
+    "en": "surname",
+    "uz": "familiya",
+    "ex": "How do you spell your surname?",
+    "exUz": "Familiyangiz qanday yoziladi?"
+   },
+   {
+    "en": "middle name",
+    "uz": "otasining ismi, ikkinchi ism",
+    "ex": "Many British people have a middle name.",
+    "exUz": "Koʻp britaniyaliklarning ikkinchi ismi bor."
+   },
+   {
+    "en": "nickname",
+    "uz": "laqab",
+    "ex": "His friends gave him a funny nickname.",
+    "exUz": "Doʻstlari unga kulgili laqab qoʻyishgan."
+   },
+   {
+    "en": "get married",
+    "uz": "turmush qurmoq, uylanmoq",
+    "ex": "My parents got married in 2001.",
+    "exUz": "Ota-onam 2001-yilda turmush qurishgan."
+   },
+   {
+    "en": "be proud of",
+    "uz": "faxrlanmoq",
+    "ex": "My grandmother is proud of her name.",
+    "exUz": "Buvim oʻz ismi bilan faxrlanadi."
+   },
+   {
+    "en": "belong to",
+    "uz": "tegishli boʻlmoq",
+    "ex": "This old house belongs to my grandparents.",
+    "exUz": "Bu eski uy buvim va bobomga tegishli."
+   },
+   {
+    "en": "move abroad",
+    "uz": "chet elga koʻchmoq",
+    "ex": "Her family moved abroad when she was five.",
+    "exUz": "U besh yoshligida oilasi chet elga koʻchgan."
+   },
+   {
+    "en": "generation",
+    "uz": "avlod",
+    "ex": "Three generations live in our house.",
+    "exUz": "Uyimizda uch avlod yashaydi."
+   },
+   {
+    "en": "childhood",
+    "uz": "bolalik",
+    "ex": "My father often talks about his childhood.",
+    "exUz": "Dadam bolaligi haqida koʻp gapiradi."
+   },
+   {
+    "en": "only child",
+    "uz": "oilada yagona farzand",
+    "ex": "She has no brothers or sisters: she is an only child.",
+    "exUz": "Uning aka-uka va opa-singillari yoʻq: u oilada yagona farzand."
+   },
+   {
+    "en": "at first",
+    "uz": "boshida, avvaliga",
+    "ex": "At first, I didn't like my name.",
+    "exUz": "Avvaliga ismim menga yoqmasdi."
    },
    {
     "en": "settle down",
     "uz": "oʻrnashib qolmoq",
     "ex": "They settled down in Tashkent in 1995.",
     "exUz": "Ular 1995-yilda Toshkentda oʻrnashib qolishdi."
-   },
-   {
-    "en": "emigrate",
-    "uz": "boshqa mamlakatga koʻchib ketmoq",
-    "ex": "His uncle emigrated to Canada.",
-    "exUz": "Uning amakisi Kanadaga koʻchib ketgan."
-   },
-   {
-    "en": "originate",
-    "uz": "kelib chiqmoq",
-    "ex": "The name originates from Arabic.",
-    "exUz": "Bu ism arab tilidan kelib chiqqan."
    },
    {
     "en": "bring up",
@@ -279,46 +339,16 @@ export const B1: B1Unit[] = [
     "exUz": "Bolaligimni quvonch bilan eslayman."
    },
    {
-    "en": "trace",
-    "uz": "izini topmoq",
-    "ex": "She traced her family back 200 years.",
-    "exUz": "U oilasining 200 yillik tarixini izlab topdi."
-   },
-   {
-    "en": "reveal",
-    "uz": "ochib bermoq",
-    "ex": "The old letter revealed a family secret.",
-    "exUz": "Eski xat oilaviy sirni ochib berdi."
-   },
-   {
     "en": "pronounce",
     "uz": "talaffuz qilmoq",
     "ex": "How do you pronounce your surname?",
     "exUz": "Familiyangiz qanday talaffuz qilinadi?"
    },
    {
-    "en": "adapt",
-    "uz": "moslashmoq",
-    "ex": "It took years to adapt to a new country.",
-    "exUz": "Yangi mamlakatga moslashish uchun yillar kerak boʻldi."
-   },
-   {
     "en": "roots",
     "uz": "kelib chiqish, ildiz",
     "ex": "My roots are in Khorezm.",
     "exUz": "Mening ildizlarim Xorazmdan."
-   },
-   {
-    "en": "heritage",
-    "uz": "meros",
-    "ex": "We are proud of our heritage.",
-    "exUz": "Biz merosimiz bilan faxrlanamiz."
-   },
-   {
-    "en": "descendant",
-    "uz": "avlod, zurriyot",
-    "ex": "He is a descendant of a famous poet.",
-    "exUz": "U mashhur shoirning avlodi."
    },
    {
     "en": "migration",
@@ -339,22 +369,10 @@ export const B1: B1Unit[] = [
     "exUz": "Bu yerda turli millat va kelib chiqishdagi odamlar yashaydi."
    },
    {
-    "en": "upbringing",
-    "uz": "tarbiya",
-    "ex": "She had a strict upbringing.",
-    "exUz": "U qattiqqoʻl tarbiya koʻrgan."
-   },
-   {
     "en": "ancestor",
     "uz": "ajdod",
     "ex": "Our ancestors were farmers.",
     "exUz": "Ajdodlarimiz dehqon boʻlgan."
-   },
-   {
-    "en": "anglicised",
-    "uz": "inglizchalashtirilgan",
-    "ex": "His name was anglicised in London.",
-    "exUz": "Londonda uning ismi inglizchalashtirildi."
    },
    {
     "en": "memorable",
@@ -363,34 +381,16 @@ export const B1: B1Unit[] = [
     "exUz": "Bu esda qolarli kun edi."
    },
    {
-    "en": "distinctive",
-    "uz": "oʻziga xos",
-    "ex": "She has a distinctive name.",
-    "exUz": "Uning ismi oʻziga xos."
-   },
-   {
     "en": "significant",
     "uz": "muhim",
     "ex": "It was a significant moment in my life.",
     "exUz": "Bu hayotimdagi muhim lahza edi."
    },
    {
-    "en": "in honour of",
-    "uz": "…ning sharafiga",
-    "ex": "He was named in honour of his grandfather.",
-    "exUz": "Unga bobosi sharafiga ism qoʻyishgan."
-   },
-   {
     "en": "take after",
     "uz": "…ga oʻxshamoq (oila aʼzosiga)",
     "ex": "I take after my father.",
     "exUz": "Men dadamga oʻxshayman."
-   },
-   {
-    "en": "for the first time in ages",
-    "uz": "uzoq vaqtdan beri birinchi marta",
-    "ex": "I saw my cousins for the first time in ages.",
-    "exUz": "Amakivachchalarimni uzoq vaqtdan beri birinchi marta koʻrdim."
    }
   ],
   "listen": {
@@ -446,6 +446,18 @@ export const B1: B1Unit[] = [
     {
      "en": "tricky",
      "uz": "chalkash"
+    },
+    {
+     "en": "originate",
+     "uz": "kelib chiqmoq"
+    },
+    {
+     "en": "reveal",
+     "uz": "ochib bermoq"
+    },
+    {
+     "en": "adapt",
+     "uz": "moslashmoq"
     }
    ]
   },
@@ -461,10 +473,64 @@ export const B1: B1Unit[] = [
   "open": true,
   "words": [
    {
-    "en": "procrastinate",
+    "en": "waste time",
+    "uz": "vaqtni bekor oʻtkazmoq",
+    "ex": "I waste time on my phone every evening.",
+    "exUz": "Har oqshom telefonda vaqtimni bekor oʻtkazaman."
+   },
+   {
+    "en": "plan ahead",
+    "uz": "oldindan rejalashtirmoq",
+    "ex": "If you plan ahead, exams are easier.",
+    "exUz": "Oldindan rejalashtirsangiz, imtihonlar osonroq boʻladi."
+   },
+   {
+    "en": "finish off",
+    "uz": "oxiriga yetkazmoq",
+    "ex": "I need to finish off my homework tonight.",
+    "exUz": "Bugun kechqurun uy vazifamni oxiriga yetkazishim kerak."
+   },
+   {
+    "en": "avoid",
+    "uz": "qochmoq, oʻzini olib qochmoq",
+    "ex": "He avoids difficult tasks.",
+    "exUz": "U qiyin vazifalardan qochadi."
+   },
+   {
+    "en": "delay",
     "uz": "paysalga solmoq",
-    "ex": "I always procrastinate before exams.",
-    "exUz": "Imtihonlardan oldin doim ishni paysalga solaman."
+    "ex": "Don't delay: start today.",
+    "exUz": "Paysalga solmang: bugun boshlang."
+   },
+   {
+    "en": "focus on",
+    "uz": "diqqatni qaratmoq",
+    "ex": "I can't focus on my work when the TV is on.",
+    "exUz": "Televizor yoniq boʻlsa, diqqatimni ishga qarata olmayman."
+   },
+   {
+    "en": "succeed",
+    "uz": "muvaffaqiyat qozonmoq",
+    "ex": "You will succeed if you study every day.",
+    "exUz": "Har kuni oʻqisangiz, muvaffaqiyat qozonasiz."
+   },
+   {
+    "en": "make an excuse",
+    "uz": "bahona qilmoq",
+    "ex": "She made an excuse and didn't come.",
+    "exUz": "U bahona qilib, kelmadi."
+   },
+   {
+    "en": "on time",
+    "uz": "oʻz vaqtida",
+    "ex": "Try to finish your work on time.",
+    "exUz": "Ishingizni oʻz vaqtida tugatishga harakat qiling."
+   },
+   {
+    "en": "in advance",
+    "uz": "oldindan",
+    "ex": "Tell me in advance if you can't come.",
+    "exUz": "Kela olmasangiz, menga oldindan ayting."
    },
    {
     "en": "postpone",
@@ -477,12 +543,6 @@ export const B1: B1Unit[] = [
     "uz": "keyinga qoldirmoq",
     "ex": "Stop putting off your homework!",
     "exUz": "Uy vazifangni keyinga qoldirishni bas qil!"
-   },
-   {
-    "en": "get round to",
-    "uz": "nihoyat qoʻl urmoq",
-    "ex": "I finally got round to cleaning my room.",
-    "exUz": "Nihoyat xonamni yigʻishtirishga qoʻl urdim."
    },
    {
     "en": "give in to",
@@ -503,12 +563,6 @@ export const B1: B1Unit[] = [
     "exUz": "Eng muhim vazifalarni birinchi oʻringa qoʻying."
    },
    {
-    "en": "tackle",
-    "uz": "hal qilishga kirishmoq",
-    "ex": "Let's tackle the hardest problem first.",
-    "exUz": "Keling, avval eng qiyin muammoni hal qilishga kirishaylik."
-   },
-   {
     "en": "break a habit",
     "uz": "odatni tashlamoq",
     "ex": "It takes time to break a bad habit.",
@@ -527,22 +581,10 @@ export const B1: B1Unit[] = [
     "exUz": "Motivatsiyamni yoʻqotib qoʻydim."
    },
    {
-    "en": "willpower",
-    "uz": "iroda kuchi",
-    "ex": "You need willpower to study every day.",
-    "exUz": "Har kuni oʻqish uchun iroda kuchi kerak."
-   },
-   {
     "en": "distraction",
     "uz": "chalgʻituvchi narsa",
     "ex": "My phone is my biggest distraction.",
     "exUz": "Eng katta chalgʻituvchi narsam – telefonim."
-   },
-   {
-    "en": "workload",
-    "uz": "ish hajmi",
-    "ex": "My workload is heavy this week.",
-    "exUz": "Bu hafta ishim juda koʻp."
    },
    {
     "en": "deadline",
@@ -557,40 +599,10 @@ export const B1: B1Unit[] = [
     "exUz": "Oqibatlari haqida oʻylang."
    },
    {
-    "en": "tendency",
-    "uz": "moyillik",
-    "ex": "I have a tendency to leave things to the last minute.",
-    "exUz": "Ishlarni oxirgi daqiqaga qoldirishga moyilligim bor."
-   },
-   {
-    "en": "impulsive",
-    "uz": "oʻylamasdan qiladigan",
-    "ex": "Impulsive decisions can be expensive.",
-    "exUz": "Oʻylamasdan qilingan qarorlar qimmatga tushishi mumkin."
-   },
-   {
-    "en": "overwhelmed",
-    "uz": "(ishga) koʻmilib qolgan",
-    "ex": "I felt overwhelmed by all the homework.",
-    "exUz": "Shuncha uy vazifasidan koʻmilib qolgandek his qildim."
-   },
-   {
     "en": "productive",
     "uz": "samarali",
     "ex": "I'm most productive in the morning.",
     "exUz": "Ertalab eng samarali ishlayman."
-   },
-   {
-    "en": "reluctant",
-    "uz": "istamaydigan, ikkilanayotgan",
-    "ex": "He was reluctant to start.",
-    "exUz": "U boshlashni istamadi."
-   },
-   {
-    "en": "gratification",
-    "uz": "qoniqish",
-    "ex": "Games give instant gratification.",
-    "exUz": "Oʻyinlar tezkor qoniqish beradi."
    },
    {
     "en": "under pressure",
@@ -664,13 +676,17 @@ export const B1: B1Unit[] = [
     {
      "en": "gratification",
      "uz": "qoniqish"
+    },
+    {
+     "en": "workload",
+     "uz": "ish hajmi"
     }
    ]
   },
   "writing": {
    "type": "article",
-   "prompt": "Your school website wants articles called “How I beat procrastination”. Write an article: explain why students put things off, describe one of your own bad habits, and give readers three practical tips.",
-   "promptUz": "Maktab saytingiz “Ishni keyinga qoldirishni qanday yengdim” nomli maqolalar yigʻyapti. Maqola yozing: oʻquvchilar nega ishni keyinga qoldirishini tushuntiring, oʻzingizning bitta yomon odatingizni yozing va oʻquvchilarga uchta foydali maslahat bering."
+   "prompt": "Your school website wants articles called “How I stopped putting things off”. Write an article: explain why students put things off, describe one of your own bad habits, and give readers three practical tips.",
+   "promptUz": "Maktab saytingiz “Ishni keyinga qoldirishni qanday tashladim” nomli maqolalar yigʻyapti. Maqola yozing: oʻquvchilar nega ishni keyinga qoldirishini tushuntiring, oʻzingizning bitta yomon odatingizni yozing va oʻquvchilarga uchta foydali maslahat bering."
   }
  },
  {
@@ -678,6 +694,54 @@ export const B1: B1Unit[] = [
   "title": "Screen Time",
   "open": true,
   "words": [
+   {
+    "en": "allow",
+    "uz": "ruxsat bermoq",
+    "ex": "My parents don't allow phones at dinner.",
+    "exUz": "Ota-onam kechki ovqatda telefonga ruxsat berishmaydi."
+   },
+   {
+    "en": "limit",
+    "uz": "cheklamoq",
+    "ex": "We limit screen time to one hour a day.",
+    "exUz": "Biz ekran vaqtini kuniga bir soat bilan cheklaymiz."
+   },
+   {
+    "en": "spend time",
+    "uz": "vaqt oʻtkazmoq",
+    "ex": "I want to spend more time with my friends.",
+    "exUz": "Doʻstlarim bilan koʻproq vaqt oʻtkazmoqchiman."
+   },
+   {
+    "en": "argue",
+    "uz": "janjallashmoq, tortishmoq",
+    "ex": "They argue about the phone every day.",
+    "exUz": "Ular har kuni telefon ustida tortishishadi."
+   },
+   {
+    "en": "set a rule",
+    "uz": "qoida oʻrnatmoq",
+    "ex": "Mum set a rule: no phones after ten.",
+    "exUz": "Oyim qoida oʻrnatdi: oʻndan keyin telefon yoʻq."
+   },
+   {
+    "en": "pay attention to",
+    "uz": "eʼtibor bermoq",
+    "ex": "Pay attention to your teacher, not your phone.",
+    "exUz": "Telefoningizga emas, oʻqituvchingizga eʼtibor bering."
+   },
+   {
+    "en": "eyesight",
+    "uz": "koʻrish qobiliyati",
+    "ex": "Too much screen time is bad for your eyesight.",
+    "exUz": "Ekranga koʻp qarash koʻzingizga zarar."
+   },
+   {
+    "en": "face to face",
+    "uz": "yuzma-yuz",
+    "ex": "I like talking to people face to face.",
+    "exUz": "Men odamlar bilan yuzma-yuz gaplashishni yoqtiraman."
+   },
    {
     "en": "scroll through",
     "uz": "aylantirib koʻrib chiqmoq",
@@ -715,24 +779,6 @@ export const B1: B1Unit[] = [
     "exUz": "Barcha trendlardan ortda qolmaslik qiyin."
    },
    {
-    "en": "restrict",
-    "uz": "cheklamoq",
-    "ex": "Some parents restrict screen time.",
-    "exUz": "Baʼzi ota-onalar ekran vaqtini cheklaydi."
-   },
-   {
-    "en": "monitor",
-    "uz": "kuzatib bormoq",
-    "ex": "The app monitors how long you use your phone.",
-    "exUz": "Ilova telefoningizdan qancha vaqt foydalanishingizni kuzatib boradi."
-   },
-   {
-    "en": "interfere with",
-    "uz": "xalaqit bermoq",
-    "ex": "Phones interfere with sleep.",
-    "exUz": "Telefonlar uyquga xalaqit beradi."
-   },
-   {
     "en": "go viral",
     "uz": "tez tarqalmoq",
     "ex": "The video went viral in one day.",
@@ -763,22 +809,10 @@ export const B1: B1Unit[] = [
     "exUz": "Tengdoshlar bosimi bolalarni erta telefon xohlashga undaydi."
    },
    {
-    "en": "well-being",
-    "uz": "farovonlik, salomatlik",
-    "ex": "Sleep is important for your well-being.",
-    "exUz": "Uyqu salomatligingiz uchun muhim."
-   },
-   {
     "en": "device",
     "uz": "qurilma",
     "ex": "How many devices are there in your home?",
     "exUz": "Uyingizda nechta qurilma bor?"
-   },
-   {
-    "en": "attention span",
-    "uz": "diqqat davomiyligi",
-    "ex": "Short videos shorten our attention span.",
-    "exUz": "Qisqa videolar diqqatimizni qisqartiradi."
    },
    {
     "en": "drawback",
@@ -793,12 +827,6 @@ export const B1: B1Unit[] = [
     "exUz": "Ekran oldida haddan tashqari koʻp vaqt oʻtkazish zararli."
    },
    {
-    "en": "compulsive",
-    "uz": "oʻzini tutolmaydigan",
-    "ex": "Compulsive checking of the phone is a sign of addiction.",
-    "exUz": "Telefonni oʻzini tutolmay tekshiraverish – qaramlik belgisi."
-   },
-   {
     "en": "anxious",
     "uz": "xavotirli",
     "ex": "I feel anxious without my phone.",
@@ -811,22 +839,10 @@ export const B1: B1Unit[] = [
     "exUz": "Telefoni boʻlmagani uchun u oʻzini chetda qolgandek his qildi."
    },
    {
-    "en": "torn between",
-    "uz": "ikki narsa orasida ikkilangan",
-    "ex": "I'm torn between two phones.",
-    "exUz": "Ikkita telefon orasida ikkilanib turibman."
-   },
-   {
     "en": "at the end of the day",
     "uz": "oxir-oqibat",
     "ex": "At the end of the day, it's your choice.",
     "exUz": "Oxir-oqibat, tanlov sizniki."
-   },
-   {
-    "en": "screen-free",
-    "uz": "ekransiz",
-    "ex": "We have a screen-free day every Sunday.",
-    "exUz": "Har yakshanba bizda ekransiz kun boʻladi."
    }
   ],
   "listen": {
@@ -897,6 +913,72 @@ export const B1: B1Unit[] = [
   "open": true,
   "words": [
    {
+    "en": "appear",
+    "uz": "paydo boʻlmoq",
+    "ex": "A bright light appeared in the sky.",
+    "exUz": "Osmonda yorugʻ nur paydo boʻldi."
+   },
+   {
+    "en": "disappear",
+    "uz": "koʻrinmay qolmoq",
+    "ex": "Then it disappeared behind the clouds.",
+    "exUz": "Keyin u bulutlar ortida koʻrinmay qoldi."
+   },
+   {
+    "en": "believe in",
+    "uz": "(biror narsa borligiga) ishonmoq",
+    "ex": "Do you believe in life on other planets?",
+    "exUz": "Boshqa sayyoralarda hayot borligiga ishonasizmi?"
+   },
+   {
+    "en": "describe",
+    "uz": "tasvirlamoq",
+    "ex": "Can you describe what you saw?",
+    "exUz": "Koʻrgan narsangizni tasvirlab bera olasizmi?"
+   },
+   {
+    "en": "shine",
+    "uz": "porlamoq, nur sochmoq",
+    "ex": "The moon was shining over the river.",
+    "exUz": "Oy daryo uzra porlab turardi."
+   },
+   {
+    "en": "fly over",
+    "uz": "ustidan uchib oʻtmoq",
+    "ex": "A plane flew over our house.",
+    "exUz": "Uyimiz ustidan samolyot uchib oʻtdi."
+   },
+   {
+    "en": "prove",
+    "uz": "isbotlamoq",
+    "ex": "He can't prove his story.",
+    "exUz": "U hikoyasini isbotlay olmaydi."
+   },
+   {
+    "en": "proof",
+    "uz": "isbot",
+    "ex": "There is no proof that it was a UFO.",
+    "exUz": "Bu NUJ boʻlganiga hech qanday isbot yoʻq."
+   },
+   {
+    "en": "bright",
+    "uz": "yorqin",
+    "ex": "We saw three bright lights.",
+    "exUz": "Biz uchta yorqin nurni koʻrdik."
+   },
+   {
+    "en": "ordinary",
+    "uz": "oddiy",
+    "ex": "It was just an ordinary plane.",
+    "exUz": "Bu shunchaki oddiy samolyot edi."
+   },
+   {
+    "en": "alien",
+    "uz": "oʻzga sayyoralik",
+    "ex": "The film is about a friendly alien.",
+    "exUz": "Film doʻstona oʻzga sayyoralik haqida."
+   },
+   {
     "en": "spot",
     "uz": "koʻrib qolmoq",
     "ex": "I spotted a strange light over the hills.",
@@ -921,28 +1003,10 @@ export const B1: B1Unit[] = [
     "exUz": "U NUJ koʻrganini daʼvo qilyapti."
    },
    {
-    "en": "dismiss",
-    "uz": "rad etmoq, eʼtiborsiz qoldirmoq",
-    "ex": "Scientists dismissed the story.",
-    "exUz": "Olimlar bu hikoyani rad etishdi."
-   },
-   {
     "en": "vanish",
     "uz": "gʻoyib boʻlmoq",
     "ex": "The object vanished in seconds.",
     "exUz": "Obyekt bir necha soniyada gʻoyib boʻldi."
-   },
-   {
-    "en": "hover",
-    "uz": "havoda muallaq turmoq",
-    "ex": "It hovered above the trees.",
-    "exUz": "U daraxtlar ustida havoda muallaq turdi."
-   },
-   {
-    "en": "capture",
-    "uz": "(kameraga) tushirmoq",
-    "ex": "She captured it on her phone.",
-    "exUz": "U buni telefoniga tushirib oldi."
    },
    {
     "en": "figure out",
@@ -963,40 +1027,16 @@ export const B1: B1Unit[] = [
     "exUz": "Oʻtgan oy uchta kuzatuv qayd etildi."
    },
    {
-    "en": "phenomenon",
-    "uz": "hodisa",
-    "ex": "It's a natural phenomenon.",
-    "exUz": "Bu tabiiy hodisa."
-   },
-   {
     "en": "evidence",
     "uz": "dalil",
     "ex": "There's no evidence of aliens.",
     "exUz": "Oʻzga sayyoraliklar borligiga hech qanday dalil yoʻq."
    },
    {
-    "en": "testimony",
-    "uz": "guvohlik",
-    "ex": "Their testimony was very detailed.",
-    "exUz": "Ularning guvohligi juda batafsil edi."
-   },
-   {
     "en": "explanation",
     "uz": "izoh, tushuntirish",
     "ex": "There must be a simple explanation.",
     "exUz": "Buning oddiy izohi boʻlsa kerak."
-   },
-   {
-    "en": "hoax",
-    "uz": "soxta xabar, aldov",
-    "ex": "The photo turned out to be a hoax.",
-    "exUz": "Rasm soxta boʻlib chiqdi."
-   },
-   {
-    "en": "integrity",
-    "uz": "halollik",
-    "ex": "The pilots are people of integrity.",
-    "exUz": "Uchuvchilar – halol odamlar."
    },
    {
     "en": "suspicion",
@@ -1011,40 +1051,16 @@ export const B1: B1Unit[] = [
     "exUz": "Sirli shovqin bizni uygʻotib yubordi."
    },
    {
-    "en": "unidentified",
-    "uz": "aniqlanmagan",
-    "ex": "It was an unidentified flying object.",
-    "exUz": "Bu aniqlanmagan uchuvchi obyekt edi."
-   },
-   {
     "en": "reliable",
     "uz": "ishonchli",
     "ex": "Is this source reliable?",
     "exUz": "Bu manba ishonchlimi?"
    },
    {
-    "en": "sceptical",
-    "uz": "shubha bilan qaraydigan",
-    "ex": "Most scientists are sceptical.",
-    "exUz": "Olimlarning koʻpchiligi bunga shubha bilan qaraydi."
-   },
-   {
     "en": "out of nowhere",
     "uz": "qayerdandir paydo boʻlib",
     "ex": "A light appeared out of nowhere.",
     "exUz": "Qayerdandir yorugʻlik paydo boʻldi."
-   },
-   {
-    "en": "get a handle on",
-    "uz": "tushunib olmoq",
-    "ex": "Scientists are trying to get a handle on the data.",
-    "exUz": "Olimlar maʼlumotlarni tushunib olishga harakat qilyapti."
-   },
-   {
-    "en": "extra-terrestrial",
-    "uz": "oʻzga sayyoralik",
-    "ex": "Is it extra-terrestrial life?",
-    "exUz": "Bu oʻzga sayyoralik hayotmi?"
    }
   ],
   "listen": {
@@ -1100,6 +1116,14 @@ export const B1: B1Unit[] = [
     {
      "en": "extra-terrestrial",
      "uz": "oʻzga sayyoralik"
+    },
+    {
+     "en": "unidentified",
+     "uz": "aniqlanmagan"
+    },
+    {
+     "en": "get a handle on",
+     "uz": "tushunib olmoq"
     }
    ]
   },
@@ -1114,6 +1138,60 @@ export const B1: B1Unit[] = [
   "title": "Robots and Me",
   "open": true,
   "words": [
+   {
+    "en": "control",
+    "uz": "boshqarmoq",
+    "ex": "You can control this robot with your phone.",
+    "exUz": "Bu robotni telefoningiz bilan boshqarishingiz mumkin."
+   },
+   {
+    "en": "solve",
+    "uz": "yechmoq, hal qilmoq",
+    "ex": "Robots can solve some problems very quickly.",
+    "exUz": "Robotlar baʼzi masalalarni juda tez hal qila oladi."
+   },
+   {
+    "en": "carry out",
+    "uz": "bajarmoq",
+    "ex": "The robot carries out simple jobs.",
+    "exUz": "Robot oddiy ishlarni bajaradi."
+   },
+   {
+    "en": "switch on",
+    "uz": "yoqmoq",
+    "ex": "Switch on the robot and wait a minute.",
+    "exUz": "Robotni yoqing va bir daqiqa kuting."
+   },
+   {
+    "en": "plug in",
+    "uz": "tokka ulamoq",
+    "ex": "Plug in the robot at night.",
+    "exUz": "Kechasi robotni tokka ulab qoʻying."
+   },
+   {
+    "en": "task",
+    "uz": "vazifa",
+    "ex": "Cleaning the floor is an easy task for a robot.",
+    "exUz": "Pol tozalash robot uchun oson vazifa."
+   },
+   {
+    "en": "advantage",
+    "uz": "afzallik",
+    "ex": "One advantage of robots is that they never get tired.",
+    "exUz": "Robotlarning bir afzalligi – ular hech qachon charchamaydi."
+   },
+   {
+    "en": "human",
+    "uz": "inson",
+    "ex": "A robot can't love like a human.",
+    "exUz": "Robot inson kabi seva olmaydi."
+   },
+   {
+    "en": "helpful",
+    "uz": "foydali, yordam beradigan",
+    "ex": "A robot is very helpful in a hospital.",
+    "exUz": "Robot kasalxonada juda foydali."
+   },
    {
     "en": "assist",
     "uz": "yordam bermoq",
@@ -1151,12 +1229,6 @@ export const B1: B1Unit[] = [
     "exUz": "Uni raqsga tushadigan qilib dasturlashingiz mumkin."
    },
    {
-    "en": "malfunction",
-    "uz": "nosoz ishlamoq",
-    "ex": "The robot malfunctioned and stopped.",
-    "exUz": "Robot nosoz ishlab, toʻxtab qoldi."
-   },
-   {
     "en": "rely on",
     "uz": "tayanmoq",
     "ex": "Old people may rely on robot helpers.",
@@ -1179,12 +1251,6 @@ export const B1: B1Unit[] = [
     "uz": "hamroh",
     "ex": "A pet is a great companion.",
     "exUz": "Uy hayvoni – ajoyib hamroh."
-   },
-   {
-    "en": "humanoid",
-    "uz": "odamsimon",
-    "ex": "Humanoid robots look like people.",
-    "exUz": "Odamsimon robotlar odamlarga oʻxshaydi."
    },
    {
     "en": "artificial intelligence",
@@ -1211,58 +1277,16 @@ export const B1: B1Unit[] = [
     "exUz": "Uning eng yaxshi xususiyati – kamerasi."
    },
    {
-    "en": "capability",
-    "uz": "imkoniyat, qobiliyat",
-    "ex": "The robot's capabilities are amazing.",
-    "exUz": "Robotning imkoniyatlari ajoyib."
-   },
-   {
-    "en": "expressive",
-    "uz": "ifodali",
-    "ex": "It has an expressive face.",
-    "exUz": "Uning yuzi juda ifodali."
-   },
-   {
-    "en": "sassy",
-    "uz": "dadil, shoʻx",
-    "ex": "The robot gave a sassy answer.",
-    "exUz": "Robot shoʻx javob berdi."
-   },
-   {
     "en": "realistic",
     "uz": "haqiqatga yaqin",
     "ex": "The robot's voice is very realistic.",
     "exUz": "Robotning ovozi haqiqiyga juda yaqin."
    },
    {
-    "en": "obedient",
-    "uz": "itoatkor",
-    "ex": "A robot is always obedient.",
-    "exUz": "Robot doim itoatkor."
-   },
-   {
-    "en": "be taken aback",
-    "uz": "hayratga tushmoq",
-    "ex": "I was taken aback when it said my name.",
-    "exUz": "U ismimni aytganda hayratga tushdim."
-   },
-   {
-    "en": "have a mind of its own",
-    "uz": "oʻz bilganini qilmoq",
-    "ex": "My old printer has a mind of its own!",
-    "exUz": "Eski printerim oʻz bilganini qiladi!"
-   },
-   {
     "en": "would rather",
     "uz": "afzal koʻrardim",
     "ex": "I would rather have a real dog.",
     "exUz": "Men haqiqiy itni afzal koʻrardim."
-   },
-   {
-    "en": "it's only a matter of time",
-    "uz": "faqat vaqt masalasi",
-    "ex": "It's only a matter of time before robots drive our cars.",
-    "exUz": "Robotlar mashinalarimizni haydashi faqat vaqt masalasi."
    }
   ],
   "listen": {
@@ -1318,6 +1342,10 @@ export const B1: B1Unit[] = [
     {
      "en": "expressive",
      "uz": "ifodali"
+    },
+    {
+     "en": "have a mind of its own",
+     "uz": "oʻz bilganini qilmoq"
     }
    ]
   },
@@ -1333,34 +1361,100 @@ export const B1: B1Unit[] = [
   "open": true,
   "words": [
    {
+    "en": "carve",
+    "uz": "oʻymoq (yogʻochga naqsh)",
+    "ex": "He carves patterns on wooden doors.",
+    "exUz": "U yogʻoch eshiklarga naqsh oʻyadi."
+   },
+   {
+    "en": "sew",
+    "uz": "tikmoq (igna bilan)",
+    "ex": "My grandmother sews beautiful dresses.",
+    "exUz": "Buvim chiroyli koʻylaklar tikadi."
+   },
+   {
+    "en": "print",
+    "uz": "bosib chiqarmoq",
+    "ex": "This machine can print a small house.",
+    "exUz": "Bu mashina kichik uyni bosib chiqara oladi."
+   },
+   {
+    "en": "factory",
+    "uz": "fabrika, zavod",
+    "ex": "My father works in a car factory.",
+    "exUz": "Dadam avtomobil zavodida ishlaydi."
+   },
+   {
+    "en": "material",
+    "uz": "material",
+    "ex": "What material is this bag made from?",
+    "exUz": "Bu sumka qanday materialdan qilingan?"
+   },
+   {
+    "en": "tool",
+    "uz": "asbob",
+    "ex": "You need the right tools for this job.",
+    "exUz": "Bu ish uchun toʻgʻri asboblar kerak."
+   },
+   {
+    "en": "handmade",
+    "uz": "qoʻlda yasalgan",
+    "ex": "Tourists love handmade carpets.",
+    "exUz": "Sayyohlar qoʻlda toʻqilgan gilamlarni yaxshi koʻradi."
+   },
+   {
+    "en": "silk",
+    "uz": "ipak",
+    "ex": "Margilan is famous for its silk.",
+    "exUz": "Margʻilon ipagi bilan mashhur."
+   },
+   {
+    "en": "cotton",
+    "uz": "paxta",
+    "ex": "This shirt is made from cotton.",
+    "exUz": "Bu koʻylak paxtadan qilingan."
+   },
+   {
+    "en": "wood",
+    "uz": "yogʻoch",
+    "ex": "The door is made from old wood.",
+    "exUz": "Eshik eski yogʻochdan yasalgan."
+   },
+   {
+    "en": "leather",
+    "uz": "charm",
+    "ex": "He bought a leather bag in Khiva.",
+    "exUz": "U Xivada charm sumka sotib oldi."
+   },
+   {
+    "en": "metal",
+    "uz": "metall",
+    "ex": "Knives are made from metal.",
+    "exUz": "Pichoqlar metalldan yasaladi."
+   },
+   {
+    "en": "quality",
+    "uz": "sifat",
+    "ex": "The quality of this plate is very good.",
+    "exUz": "Bu likopchaning sifati juda yaxshi."
+   },
+   {
+    "en": "pattern",
+    "uz": "naqsh",
+    "ex": "I love the blue pattern on this plate.",
+    "exUz": "Bu likopchadagi koʻk naqsh menga juda yoqadi."
+   },
+   {
     "en": "manufacture",
     "uz": "ishlab chiqarmoq",
     "ex": "The company manufactures phones.",
     "exUz": "Kompaniya telefonlar ishlab chiqaradi."
    },
    {
-    "en": "assemble",
-    "uz": "yigʻmoq",
-    "ex": "The cars are assembled in Asaka.",
-    "exUz": "Mashinalar Asakada yigʻiladi."
-   },
-   {
     "en": "design",
     "uz": "loyihalamoq",
     "ex": "She designed a new chair.",
     "exUz": "U yangi stul loyihalab chiqdi."
-   },
-   {
-    "en": "mould",
-    "uz": "qolipga solmoq",
-    "ex": "The plastic is moulded into shape.",
-    "exUz": "Plastik qolipga solinib, shaklga keltiriladi."
-   },
-   {
-    "en": "customise",
-    "uz": "buyurtmaga moslashtirmoq",
-    "ex": "You can customise your trainers online.",
-    "exUz": "Krossovkangizni internetda oʻzingizga moslashtirishingiz mumkin."
    },
    {
     "en": "develop",
@@ -1373,42 +1467,6 @@ export const B1: B1Unit[] = [
     "uz": "sinab koʻrmoq",
     "ex": "We tested out the prototype.",
     "exUz": "Biz sinov nusxasini sinab koʻrdik."
-   },
-   {
-    "en": "mass-produce",
-    "uz": "ommaviy ishlab chiqarmoq",
-    "ex": "These toys are mass-produced in China.",
-    "exUz": "Bu oʻyinchoqlar Xitoyda ommaviy ishlab chiqariladi."
-   },
-   {
-    "en": "muck about with",
-    "uz": "ermak qilib oʻynamoq",
-    "ex": "We mucked about with the printer all day.",
-    "exUz": "Butun kun printer bilan ermak qilib oʻynadik."
-   },
-   {
-    "en": "replace",
-    "uz": "almashtirmoq",
-    "ex": "You can replace a broken part easily.",
-    "exUz": "Singan qismni osongina almashtirish mumkin."
-   },
-   {
-    "en": "prototype",
-    "uz": "sinov nusxasi",
-    "ex": "This is only a prototype.",
-    "exUz": "Bu faqat sinov nusxasi."
-   },
-   {
-    "en": "prosthetics",
-    "uz": "protezlar",
-    "ex": "3D printers make cheap prosthetics.",
-    "exUz": "3D printerlar arzon protezlar yasaydi."
-   },
-   {
-    "en": "component",
-    "uz": "qism, detal",
-    "ex": "Each component is tested.",
-    "exUz": "Har bir detal tekshiriladi."
    },
    {
     "en": "layer",
@@ -1429,18 +1487,6 @@ export const B1: B1Unit[] = [
     "exUz": "U konveyerda ishlaydi."
    },
    {
-    "en": "invention",
-    "uz": "ixtiro",
-    "ex": "The printing press was a great invention.",
-    "exUz": "Kitob bosish dastgohi buyuk ixtiro edi."
-   },
-   {
-    "en": "durable",
-    "uz": "pishiq, chidamli",
-    "ex": "This bag is very durable.",
-    "exUz": "Bu sumka juda pishiq."
-   },
-   {
     "en": "time-consuming",
     "uz": "koʻp vaqt oladigan",
     "ex": "Making it by hand is time-consuming.",
@@ -1457,24 +1503,6 @@ export const B1: B1Unit[] = [
     "uz": "hamyonbop",
     "ex": "3D printers are now affordable.",
     "exUz": "Hozir 3D printerlar hamyonbop."
-   },
-   {
-    "en": "precise",
-    "uz": "aniq",
-    "ex": "The machine is very precise.",
-    "exUz": "Bu mashina juda aniq ishlaydi."
-   },
-   {
-    "en": "innovative",
-    "uz": "innovatsion",
-    "ex": "It's an innovative idea.",
-    "exUz": "Bu innovatsion gʻoya."
-   },
-   {
-    "en": "hold on a minute",
-    "uz": "bir daqiqa, toʻxta",
-    "ex": "Hold on a minute – you printed a house?",
-    "exUz": "Bir daqiqa toʻxta – sen uyni bosib chiqardingmi?"
    },
    {
     "en": "made from",
@@ -1540,6 +1568,10 @@ export const B1: B1Unit[] = [
     {
      "en": "time-consuming",
      "uz": "koʻp vaqt oladigan"
+    },
+    {
+     "en": "replace",
+     "uz": "almashtirmoq"
     }
    ]
   },
@@ -1555,28 +1587,82 @@ export const B1: B1Unit[] = [
   "open": true,
   "words": [
    {
-    "en": "dispose of",
-    "uz": "yoʻq qilmoq, tashlamoq",
-    "ex": "How do you dispose of old batteries?",
-    "exUz": "Eski batareyalarni qanday tashlaysiz?"
+    "en": "throw away",
+    "uz": "tashlab yubormoq",
+    "ex": "Don't throw away that bottle: use it again.",
+    "exUz": "Bu idishni tashlab yubormang: undan yana foydalaning."
    },
    {
-    "en": "break down",
-    "uz": "parchalanmoq",
-    "ex": "Plastic takes centuries to break down.",
-    "exUz": "Plastik parchalanishi uchun asrlar kerak."
+    "en": "collect",
+    "uz": "yigʻmoq",
+    "ex": "We collect old paper at school.",
+    "exUz": "Biz maktabda eski qogʻoz yigʻamiz."
    },
    {
-    "en": "decompose",
-    "uz": "chirimoq",
-    "ex": "Food waste decomposes quickly.",
-    "exUz": "Oziq-ovqat chiqindilari tez chiriydi."
+    "en": "clean up",
+    "uz": "tozalamoq, yigʻishtirmoq",
+    "ex": "Our class cleaned up the park on Saturday.",
+    "exUz": "Sinfimiz shanba kuni parkni tozaladi."
    },
    {
-    "en": "recycle",
-    "uz": "qayta ishlamoq",
-    "ex": "We recycle paper and glass.",
-    "exUz": "Biz qogʻoz va shishani qayta ishlaymiz."
+    "en": "pick up litter",
+    "uz": "axlat termoq",
+    "ex": "Volunteers pick up litter by the river.",
+    "exUz": "Koʻngillilar daryo boʻyida axlat teradi."
+   },
+   {
+    "en": "fill",
+    "uz": "toʻldirmoq",
+    "ex": "Fill your bottle with water at school.",
+    "exUz": "Idishingizni maktabda suv bilan toʻldiring."
+   },
+   {
+    "en": "damage",
+    "uz": "zarar yetkazmoq",
+    "ex": "Plastic damages rivers and seas.",
+    "exUz": "Plastik daryo va dengizlarga zarar yetkazadi."
+   },
+   {
+    "en": "cause",
+    "uz": "sabab boʻlmoq",
+    "ex": "Rubbish causes many problems in the city.",
+    "exUz": "Axlat shaharda koʻp muammolarga sabab boʻladi."
+   },
+   {
+    "en": "run out of",
+    "uz": "(biror narsasi) tugab qolmoq",
+    "ex": "We have run out of clean water.",
+    "exUz": "Toza suvimiz tugab qoldi."
+   },
+   {
+    "en": "look after",
+    "uz": "gʻamxoʻrlik qilmoq, asramoq",
+    "ex": "We should look after nature.",
+    "exUz": "Biz tabiatni asrashimiz kerak."
+   },
+   {
+    "en": "plastic bag",
+    "uz": "plastik paket",
+    "ex": "I take my own bag, so I don't need a plastic bag.",
+    "exUz": "Men oʻz sumkamni olib yuraman, shuning uchun menga plastik paket kerak emas."
+   },
+   {
+    "en": "bin",
+    "uz": "axlat qutisi",
+    "ex": "Put the bottle in the bin, please.",
+    "exUz": "Iltimos, idishni axlat qutisiga tashlang."
+   },
+   {
+    "en": "sea animal",
+    "uz": "dengiz hayvoni",
+    "ex": "Many sea animals eat plastic by mistake.",
+    "exUz": "Koʻp dengiz hayvonlari plastikni adashib yeb qoʻyadi."
+   },
+   {
+    "en": "natural",
+    "uz": "tabiiy",
+    "ex": "Cotton is a natural material.",
+    "exUz": "Paxta – tabiiy material."
    },
    {
     "en": "reuse",
@@ -1589,12 +1675,6 @@ export const B1: B1Unit[] = [
     "uz": "ifloslantirmoq",
     "ex": "Factories pollute the rivers.",
     "exUz": "Zavodlar daryolarni ifloslantiradi."
-   },
-   {
-    "en": "contaminate",
-    "uz": "zaharlamoq, ifloslantirmoq",
-    "ex": "Plastic contaminates our food.",
-    "exUz": "Plastik oziq-ovqatimizni zaharlaydi."
    },
    {
     "en": "ban",
@@ -1621,22 +1701,10 @@ export const B1: B1Unit[] = [
     "exUz": "Bir martalik stakanlardan foydalanmang."
    },
    {
-    "en": "microplastics",
-    "uz": "mikroplastik",
-    "ex": "Microplastics have been found in fish.",
-    "exUz": "Baliqlarda mikroplastik topilgan."
-   },
-   {
     "en": "packaging",
     "uz": "qadoq",
     "ex": "There's too much packaging on food.",
     "exUz": "Oziq-ovqatda qadoq juda koʻp."
-   },
-   {
-    "en": "landfill",
-    "uz": "chiqindi poligoni",
-    "ex": "Most plastic ends up in landfill.",
-    "exUz": "Plastikning koʻp qismi chiqindi poligoniga tushadi."
    },
    {
     "en": "waste",
@@ -1645,52 +1713,16 @@ export const B1: B1Unit[] = [
     "exUz": "Biz juda koʻp chiqindi chiqaramiz."
    },
    {
-    "en": "marine life",
-    "uz": "dengiz hayvonlari",
-    "ex": "Plastic kills marine life.",
-    "exUz": "Plastik dengiz hayvonlarini oʻldiradi."
-   },
-   {
     "en": "alternative",
     "uz": "muqobil",
     "ex": "Paper bags are an alternative to plastic.",
     "exUz": "Qogʻoz paketlar – plastikka muqobil."
    },
    {
-    "en": "biodegradable",
-    "uz": "tabiiy parchalanadigan",
-    "ex": "These cups are biodegradable.",
-    "exUz": "Bu stakanlar tabiiy ravishda parchalanadi."
-   },
-   {
-    "en": "synthetic",
-    "uz": "sunʼiy",
-    "ex": "Many clothes are made of synthetic fibres.",
-    "exUz": "Koʻp kiyimlar sunʼiy toladan tikilgan."
-   },
-   {
-    "en": "unsightly",
-    "uz": "xunuk",
-    "ex": "Rubbish makes the park unsightly.",
-    "exUz": "Axlat bogʻni xunuk qilib qoʻyadi."
-   },
-   {
-    "en": "sustainable",
-    "uz": "barqaror",
-    "ex": "We need a sustainable way of living.",
-    "exUz": "Bizga barqaror turmush tarzi kerak."
-   },
-   {
     "en": "toxic",
     "uz": "zaharli",
     "ex": "Burning plastic is toxic.",
     "exUz": "Plastikni yoqish zaharli."
-   },
-   {
-    "en": "few and far between",
-    "uz": "juda kam",
-    "ex": "Recycling bins are few and far between in my town.",
-    "exUz": "Shahrimizda qayta ishlash qutilari juda kam."
    },
    {
     "en": "in the long run",
@@ -1762,6 +1794,10 @@ export const B1: B1Unit[] = [
     {
      "en": "unsightly",
      "uz": "xunuk"
+    },
+    {
+     "en": "microplastics",
+     "uz": "mikroplastik"
     }
    ]
   },
@@ -1777,10 +1813,64 @@ export const B1: B1Unit[] = [
   "open": true,
   "words": [
    {
-    "en": "confide in",
-    "uz": "ishonib sirini aytmoq",
-    "ex": "I confide in my older sister.",
-    "exUz": "Men opamga ishonib sirlarimni aytaman."
+    "en": "keep a secret",
+    "uz": "sir saqlamoq",
+    "ex": "Can you keep a secret?",
+    "exUz": "Sir saqlay olasizmi?"
+   },
+   {
+    "en": "tell the truth",
+    "uz": "rostini aytmoq",
+    "ex": "You should always tell the truth.",
+    "exUz": "Har doim rostini aytish kerak."
+   },
+   {
+    "en": "tell a lie",
+    "uz": "yolgʻon gapirmoq",
+    "ex": "He told a lie and felt bad.",
+    "exUz": "U yolgʻon gapirdi va oʻzini yomon his qildi."
+   },
+   {
+    "en": "keep a promise",
+    "uz": "vaʼdada turmoq",
+    "ex": "Good friends keep their promises.",
+    "exUz": "Yaxshi doʻstlar vaʼdasida turadi."
+   },
+   {
+    "en": "blame",
+    "uz": "ayblamoq",
+    "ex": "Don't blame me: I didn't tell anyone.",
+    "exUz": "Meni ayblamang: men hech kimga aytmadim."
+   },
+   {
+    "en": "guess",
+    "uz": "taxmin qilmoq, topmoq",
+    "ex": "Can you guess who told me?",
+    "exUz": "Menga kim aytganini topa olasizmi?"
+   },
+   {
+    "en": "laugh at",
+    "uz": "(kimningdir) ustidan kulmoq",
+    "ex": "They laughed at my secret.",
+    "exUz": "Ular mening sirim ustidan kulishdi."
+   },
+   {
+    "en": "private",
+    "uz": "shaxsiy",
+    "ex": "This is my private diary.",
+    "exUz": "Bu mening shaxsiy kundaligim."
+   },
+   {
+    "en": "disappointed",
+    "uz": "hafsalasi pir boʻlgan",
+    "ex": "She was disappointed because I told her secret.",
+    "exUz": "Sirini aytib qoʻyganim uchun uning hafsalasi pir boʻldi."
+   },
+   {
+    "en": "in the end",
+    "uz": "oxir-oqibat",
+    "ex": "In the end, everybody knew the secret.",
+    "exUz": "Oxir-oqibat, sirni hamma bildi."
    },
    {
     "en": "reveal",
@@ -1793,12 +1883,6 @@ export const B1: B1Unit[] = [
     "uz": "sirni ochib qoʻymoq",
     "ex": "My brother spilled the beans about the party.",
     "exUz": "Ukam bazm haqidagi sirni ochib qoʻydi."
-   },
-   {
-    "en": "let slip",
-    "uz": "ogʻzidan chiqib ketmoq",
-    "ex": "She let slip that she was moving.",
-    "exUz": "Uning ogʻzidan koʻchib ketayotgani chiqib ketdi."
    },
    {
     "en": "keep quiet about",
@@ -1831,12 +1915,6 @@ export const B1: B1Unit[] = [
     "exUz": "U kundaligimni oʻqiganini tan oldi."
    },
    {
-    "en": "betray",
-    "uz": "xiyonat qilmoq",
-    "ex": "I felt betrayed when he told everyone.",
-    "exUz": "U hammaga aytib qoʻyganida, menga xiyonat qilgandek tuyuldi."
-   },
-   {
     "en": "trust",
     "uz": "ishonch",
     "ex": "Trust is hard to win back.",
@@ -1849,28 +1927,10 @@ export const B1: B1Unit[] = [
     "exUz": "Maktab yopilarmish, degan mish-mish bor."
    },
    {
-    "en": "burden",
-    "uz": "ogʻir yuk",
-    "ex": "Keeping a secret can be a burden.",
-    "exUz": "Sir saqlash ogʻir yuk boʻlishi mumkin."
-   },
-   {
     "en": "guilt",
     "uz": "aybdorlik hissi",
     "ex": "She felt guilt for lying.",
     "exUz": "U yolgʻon gapirgani uchun oʻzini aybdor his qildi."
-   },
-   {
-    "en": "superstition",
-    "uz": "irim",
-    "ex": "Not sharing good news early is a superstition.",
-    "exUz": "Yaxshi xabarni erta aytmaslik – irim."
-   },
-   {
-    "en": "confidential",
-    "uz": "maxfiy",
-    "ex": "This information is confidential.",
-    "exUz": "Bu maʼlumot maxfiy."
    },
    {
     "en": "trustworthy",
@@ -1879,28 +1939,10 @@ export const B1: B1Unit[] = [
     "exUz": "Yaxshi doʻst ishonchli boʻladi."
    },
    {
-    "en": "tempting",
-    "uz": "vasvasali",
-    "ex": "It was tempting to tell everyone.",
-    "exUz": "Hammaga aytib yuborish juda vasvasali edi."
-   },
-   {
     "en": "awkward",
     "uz": "noqulay",
     "ex": "There was an awkward silence.",
     "exUz": "Noqulay jimlik choʻkdi."
-   },
-   {
-    "en": "guilty pleasure",
-    "uz": "uyalsa ham yoqadigan narsa",
-    "ex": "Cartoons are my guilty pleasure.",
-    "exUz": "Multfilmlar – uyalsam ham yoqadigan narsam."
-   },
-   {
-    "en": "the whole point of",
-    "uz": "…ning asosiy maqsadi",
-    "ex": "The whole point of a surprise is that nobody knows.",
-    "exUz": "Syurprizning asosiy maqsadi – hech kim bilmasligi."
    },
    {
     "en": "behind someone's back",
@@ -1919,12 +1961,6 @@ export const B1: B1Unit[] = [
     "uz": "oshkor boʻlmoq",
     "ex": "In the end, the truth came out.",
     "exUz": "Oxir-oqibat haqiqat oshkor boʻldi."
-   },
-   {
-    "en": "find out",
-    "uz": "bilib qolmoq",
-    "ex": "How did you find out?",
-    "exUz": "Qanday bilib qolding?"
    }
   ],
   "listen": {
@@ -1984,6 +2020,10 @@ export const B1: B1Unit[] = [
     {
      "en": "burdensome",
      "uz": "ogʻir, tashvishli"
+    },
+    {
+     "en": "superstition",
+     "uz": "irim"
     }
    ]
   },
@@ -1998,6 +2038,66 @@ export const B1: B1Unit[] = [
   "title": "Mysteries of Mars",
   "open": true,
   "words": [
+   {
+    "en": "breathe",
+    "uz": "nafas olmoq",
+    "ex": "People can't breathe on Mars.",
+    "exUz": "Odamlar Marsda nafas ololmaydi."
+   },
+   {
+    "en": "solar system",
+    "uz": "Quyosh tizimi",
+    "ex": "There are eight planets in the solar system.",
+    "exUz": "Quyosh tizimida sakkizta sayyora bor."
+   },
+   {
+    "en": "moon",
+    "uz": "oy (osmondagi)",
+    "ex": "Mars has two small moons.",
+    "exUz": "Marsning ikkita kichik oyi bor."
+   },
+   {
+    "en": "oxygen",
+    "uz": "kislorod",
+    "ex": "Fire needs oxygen.",
+    "exUz": "Olov uchun kislorod kerak."
+   },
+   {
+    "en": "temperature",
+    "uz": "harorat",
+    "ex": "The temperature on Mars is very low.",
+    "exUz": "Marsda harorat juda past."
+   },
+   {
+    "en": "spacecraft",
+    "uz": "kosmik kema",
+    "ex": "The spacecraft will leave next year.",
+    "exUz": "Kosmik kema kelasi yili joʻnaydi."
+   },
+   {
+    "en": "distance",
+    "uz": "masofa",
+    "ex": "The distance from Earth to Mars is huge.",
+    "exUz": "Yerdan Marsgacha masofa juda katta."
+   },
+   {
+    "en": "freezing",
+    "uz": "juda sovuq, muzdek",
+    "ex": "Nights on Mars are freezing.",
+    "exUz": "Marsda tunlar juda sovuq."
+   },
+   {
+    "en": "possible",
+    "uz": "mumkin, imkoni bor",
+    "ex": "Is it possible to live on Mars?",
+    "exUz": "Marsda yashash mumkinmi?"
+   },
+   {
+    "en": "scientific",
+    "uz": "ilmiy",
+    "ex": "The rover carries scientific tools.",
+    "exUz": "Rover ilmiy asboblarni olib yuradi."
+   },
    {
     "en": "explore",
     "uz": "tadqiq qilmoq",
@@ -2033,30 +2133,6 @@ export const B1: B1Unit[] = [
     "uz": "moslashmoq",
     "ex": "Life can adapt to extreme places.",
     "exUz": "Hayot eng ogʻir sharoitlarga ham moslasha oladi."
-   },
-   {
-    "en": "colonise",
-    "uz": "oʻzlashtirmoq (mustamlaka qilmoq)",
-    "ex": "Some people want to colonise Mars.",
-    "exUz": "Baʼzi odamlar Marsni oʻzlashtirmoqchi."
-   },
-   {
-    "en": "detect",
-    "uz": "aniqlamoq",
-    "ex": "Scientists detected water ice.",
-    "exUz": "Olimlar suv muzini aniqlashdi."
-   },
-   {
-    "en": "analyse",
-    "uz": "tahlil qilmoq",
-    "ex": "The rover analyses rocks.",
-    "exUz": "Rover toshlarni tahlil qiladi."
-   },
-   {
-    "en": "evolve",
-    "uz": "rivojlanmoq, evolyutsiyalashmoq",
-    "ex": "Life may have evolved there long ago.",
-    "exUz": "U yerda hayot qadim zamonlarda rivojlangan boʻlishi mumkin."
    },
    {
     "en": "astronomer",
@@ -2099,42 +2175,6 @@ export const B1: B1Unit[] = [
     "uz": "tortishish kuchi",
     "ex": "Gravity on Mars is weaker than on Earth.",
     "exUz": "Marsda tortishish kuchi Yerdagidan kuchsizroq."
-   },
-   {
-    "en": "habitable",
-    "uz": "yashashga yaroqli",
-    "ex": "Is Mars habitable?",
-    "exUz": "Mars yashashga yaroqlimi?"
-   },
-   {
-    "en": "distinctive",
-    "uz": "oʻziga xos",
-    "ex": "Mars has a distinctive red colour.",
-    "exUz": "Marsning oʻziga xos qizil rangi bor."
-   },
-   {
-    "en": "immutable",
-    "uz": "oʻzgarmas",
-    "ex": "People thought the sky was immutable.",
-    "exUz": "Odamlar osmonni oʻzgarmas deb oʻylashgan."
-   },
-   {
-    "en": "adaptable",
-    "uz": "moslashuvchan",
-    "ex": "Life is amazingly adaptable.",
-    "exUz": "Hayot hayratlanarli darajada moslashuvchan."
-   },
-   {
-    "en": "hostile",
-    "uz": "noqulay, xavfli (muhit)",
-    "ex": "Mars is a hostile place for humans.",
-    "exUz": "Mars odamlar uchun xavfli joy."
-   },
-   {
-    "en": "remote",
-    "uz": "olis",
-    "ex": "It's a remote and empty planet.",
-    "exUz": "Bu olis va boʻm-boʻsh sayyora."
    },
    {
     "en": "must be",
@@ -2206,6 +2246,14 @@ export const B1: B1Unit[] = [
     {
      "en": "habitable",
      "uz": "yashashga yaroqli"
+    },
+    {
+     "en": "evolve",
+     "uz": "rivojlanmoq, evolyutsiyalashmoq"
+    },
+    {
+     "en": "remote",
+     "uz": "olis"
     }
    ]
   },
@@ -2220,6 +2268,48 @@ export const B1: B1Unit[] = [
   "title": "Why Prices Go Up",
   "open": true,
   "words": [
+   {
+    "en": "save money",
+    "uz": "pul tejamoq",
+    "ex": "I am saving money for a new phone.",
+    "exUz": "Yangi telefon uchun pul tejayapman."
+   },
+   {
+    "en": "waste money",
+    "uz": "pulni behuda sarflamoq",
+    "ex": "Don't waste money on things you don't need.",
+    "exUz": "Kerak boʻlmagan narsalarga pulni behuda sarflamang."
+   },
+   {
+    "en": "compare",
+    "uz": "solishtirmoq",
+    "ex": "Always compare prices before you buy.",
+    "exUz": "Sotib olishdan oldin doim narxlarni solishtiring."
+   },
+   {
+    "en": "pocket money",
+    "uz": "choʻntak puli",
+    "ex": "My parents give me pocket money every week.",
+    "exUz": "Ota-onam har hafta menga choʻntak puli berishadi."
+   },
+   {
+    "en": "bill",
+    "uz": "hisob, toʻlov qogʻozi",
+    "ex": "The electricity bill was high this month.",
+    "exUz": "Bu oy elektr toʻlovi katta boʻldi."
+   },
+   {
+    "en": "salary",
+    "uz": "oylik maosh",
+    "ex": "She gets her salary on the first of the month.",
+    "exUz": "U maoshini oyning birinchi kunida oladi."
+   },
+   {
+    "en": "on sale",
+    "uz": "chegirmada",
+    "ex": "These shoes are on sale today.",
+    "exUz": "Bu poyabzal bugun chegirmada."
+   },
    {
     "en": "afford",
     "uz": "qurbi yetmoq",
@@ -2239,12 +2329,6 @@ export const B1: B1Unit[] = [
     "exUz": "Yangi noutbuk uchun pul yigʻyapman."
    },
    {
-    "en": "splash out",
-    "uz": "pulni sovurmoq",
-    "ex": "He splashed out on expensive trainers.",
-    "exUz": "U qimmat krossovkaga pulni sovurdi."
-   },
-   {
     "en": "cut back on",
     "uz": "qisqartirmoq",
     "ex": "We need to cut back on spending.",
@@ -2255,18 +2339,6 @@ export const B1: B1Unit[] = [
     "uz": "qarzdor boʻlmoq",
     "ex": "I owe my brother 20,000 so'm.",
     "exUz": "Akamdan 20 000 soʻm qarzman."
-   },
-   {
-    "en": "borrow",
-    "uz": "qarz olmoq",
-    "ex": "Can I borrow some money?",
-    "exUz": "Biroz qarz bera olasanmi?"
-   },
-   {
-    "en": "lend",
-    "uz": "qarz bermoq",
-    "ex": "I never lend money to strangers.",
-    "exUz": "Men notanish odamlarga hech qachon qarz bermayman."
    },
    {
     "en": "invest",
@@ -2317,24 +2389,6 @@ export const B1: B1Unit[] = [
     "exUz": "Telefonlarga talab yuqori."
    },
    {
-    "en": "supply",
-    "uz": "taklif",
-    "ex": "When supply falls, prices rise.",
-    "exUz": "Taklif kamayganda narxlar oshadi."
-   },
-   {
-    "en": "volatile",
-    "uz": "beqaror",
-    "ex": "Prices are very volatile.",
-    "exUz": "Narxlar juda beqaror."
-   },
-   {
-    "en": "sustained",
-    "uz": "uzoq davom etgan",
-    "ex": "There has been a sustained rise in prices.",
-    "exUz": "Narxlar uzoq vaqtdan beri oshib bormoqda."
-   },
-   {
     "en": "effective",
     "uz": "samarali",
     "ex": "What is the most effective way to save?",
@@ -2345,12 +2399,6 @@ export const B1: B1Unit[] = [
     "uz": "yashash narxi",
     "ex": "The cost of living has gone up.",
     "exUz": "Yashash narxi oshdi."
-   },
-   {
-    "en": "hit in the pocket",
-    "uz": "choʻntakka urmoq",
-    "ex": "Families are being hit in the pocket.",
-    "exUz": "Oilalar choʻntagiga urilmoqda."
    },
    {
     "en": "value for money",
@@ -2428,6 +2476,10 @@ export const B1: B1Unit[] = [
     {
      "en": "interest rates",
      "uz": "foiz stavkalari"
+    },
+    {
+     "en": "supply",
+     "uz": "taklif"
     }
    ]
   },
@@ -2443,16 +2495,88 @@ export const B1: B1Unit[] = [
   "open": true,
   "words": [
    {
+    "en": "fall asleep",
+    "uz": "uyquga ketmoq",
+    "ex": "I fell asleep during the film.",
+    "exUz": "Film paytida uyquga ketdim."
+   },
+   {
+    "en": "wake up",
+    "uz": "uygʻonmoq",
+    "ex": "What time do you wake up?",
+    "exUz": "Soat nechada uygʻonasiz?"
+   },
+   {
+    "en": "stay up",
+    "uz": "kech yotmoq, uxlamay oʻtirmoq",
+    "ex": "He stays up late and plays games.",
+    "exUz": "U kechgacha uxlamay, oʻyin oʻynaydi."
+   },
+   {
+    "en": "snore",
+    "uz": "xurrak otmoq",
+    "ex": "My brother snores every night.",
+    "exUz": "Akam har kecha xurrak otadi."
+   },
+   {
+    "en": "go off",
+    "uz": "jiringlamoq (budilnik)",
+    "ex": "My alarm goes off at six.",
+    "exUz": "Budilnigim soat oltida jiringlaydi."
+   },
+   {
+    "en": "calm down",
+    "uz": "tinchlanmoq",
+    "ex": "Calm down and try to sleep.",
+    "exUz": "Tinchlaning va uxlashga harakat qiling."
+   },
+   {
+    "en": "alarm",
+    "uz": "budilnik",
+    "ex": "I didn't hear my alarm this morning.",
+    "exUz": "Bugun ertalab budilnigimni eshitmadim."
+   },
+   {
+    "en": "bedtime",
+    "uz": "uyqu vaqti",
+    "ex": "Don't drink coffee before bedtime.",
+    "exUz": "Uyqu vaqtidan oldin qahva ichmang."
+   },
+   {
+    "en": "midnight",
+    "uz": "yarim tun",
+    "ex": "She went to bed after midnight.",
+    "exUz": "U yarim tundan keyin yotdi."
+   },
+   {
+    "en": "pillow",
+    "uz": "yostiq",
+    "ex": "This pillow is too hard.",
+    "exUz": "Bu yostiq juda qattiq."
+   },
+   {
+    "en": "sleepy",
+    "uz": "uyqusi kelgan",
+    "ex": "I always feel sleepy after lunch.",
+    "exUz": "Tushlikdan keyin doim uyqum keladi."
+   },
+   {
+    "en": "relaxed",
+    "uz": "xotirjam, boʻshashgan",
+    "ex": "I feel relaxed after a warm bath.",
+    "exUz": "Issiq vannadan keyin oʻzimni xotirjam his qilaman."
+   },
+   {
+    "en": "comfortable",
+    "uz": "qulay",
+    "ex": "My bed is very comfortable.",
+    "exUz": "Karavotim juda qulay."
+   },
+   {
     "en": "doze off",
     "uz": "mudrab qolmoq",
     "ex": "I dozed off during the film.",
     "exUz": "Film paytida mudrab qoldim."
-   },
-   {
-    "en": "nod off",
-    "uz": "uxlab qolmoq (oʻtirib)",
-    "ex": "Grandpa nodded off in his chair.",
-    "exUz": "Bobom kreslosida oʻtirgancha uxlab qoldi."
    },
    {
     "en": "oversleep",
@@ -2467,34 +2591,16 @@ export const B1: B1Unit[] = [
     "exUz": "Tun boʻyi u yon-bu yonga agʻdarilib chiqdim."
    },
    {
-    "en": "wind down",
-    "uz": "tinchlanmoq (uxlashdan oldin)",
-    "ex": "Read a book to wind down.",
-    "exUz": "Uxlashdan oldin tinchlanish uchun kitob oʻqing."
-   },
-   {
     "en": "recharge",
     "uz": "kuch toʻplamoq",
     "ex": "Sleep helps your brain recharge.",
     "exUz": "Uyqu miyangizga kuch toʻplashga yordam beradi."
    },
    {
-    "en": "restore",
-    "uz": "tiklamoq",
-    "ex": "Sleep restores your energy.",
-    "exUz": "Uyqu kuchingizni tiklaydi."
-   },
-   {
     "en": "disturb",
     "uz": "bezovta qilmoq",
     "ex": "The noise disturbed my sleep.",
     "exUz": "Shovqin uyqumni buzdi."
-   },
-   {
-    "en": "deprive",
-    "uz": "mahrum qilmoq",
-    "ex": "Phones deprive teenagers of sleep.",
-    "exUz": "Telefonlar oʻsmirlarni uyqudan mahrum qiladi."
    },
    {
     "en": "sleep on it",
@@ -2509,12 +2615,6 @@ export const B1: B1Unit[] = [
     "exUz": "U uyqusizlikdan aziyat chekadi."
    },
    {
-    "en": "deprivation",
-    "uz": "yetishmovchilik",
-    "ex": "Sleep deprivation affects your memory.",
-    "exUz": "Uyqu yetishmasligi xotirangizga taʼsir qiladi."
-   },
-   {
     "en": "routine",
     "uz": "kun tartibi",
     "ex": "A bedtime routine helps you sleep.",
@@ -2525,12 +2625,6 @@ export const B1: B1Unit[] = [
     "uz": "qisqa uyqu",
     "ex": "I take a short nap after lunch.",
     "exUz": "Tushlikdan keyin biroz uxlab olaman."
-   },
-   {
-    "en": "fatigue",
-    "uz": "holsizlik",
-    "ex": "Fatigue makes it hard to concentrate.",
-    "exUz": "Holsizlik diqqatni jamlashni qiyinlashtiradi."
    },
    {
     "en": "concentration",
@@ -2549,48 +2643,6 @@ export const B1: B1Unit[] = [
     "uz": "holdan toygan",
     "ex": "I was exhausted after the exam.",
     "exUz": "Imtihondan keyin holdan toydim."
-   },
-   {
-    "en": "drowsy",
-    "uz": "uyqusiragan",
-    "ex": "This medicine can make you drowsy.",
-    "exUz": "Bu dori uyquni keltirishi mumkin."
-   },
-   {
-    "en": "restless",
-    "uz": "bezovta, tinim bilmaydigan",
-    "ex": "I had a restless night.",
-    "exUz": "Tunni bezovta oʻtkazdim."
-   },
-   {
-    "en": "vulnerable",
-    "uz": "zaif, himoyasiz",
-    "ex": "Tired people are more vulnerable to illness.",
-    "exUz": "Charchagan odamlar kasalliklarga zaifroq boʻladi."
-   },
-   {
-    "en": "knock-on effect",
-    "uz": "zanjir taʼsiri",
-    "ex": "Bad sleep has a knock-on effect on your mood.",
-    "exUz": "Yomon uyqu kayfiyatingizga zanjir taʼsir qiladi."
-   },
-   {
-    "en": "catch forty winks",
-    "uz": "mizgʻib olmoq",
-    "ex": "I caught forty winks on the bus.",
-    "exUz": "Avtobusda biroz mizgʻib oldim."
-   },
-   {
-    "en": "get some shut-eye",
-    "uz": "biroz uxlab olmoq",
-    "ex": "You should get some shut-eye.",
-    "exUz": "Biroz uxlab olishing kerak."
-   },
-   {
-    "en": "fight-or-flight response",
-    "uz": "kurash yoki qochish reaksiyasi",
-    "ex": "Stress triggers the fight-or-flight response.",
-    "exUz": "Stress kurash yoki qochish reaksiyasini uygʻotadi."
    }
   ],
   "listen": {
@@ -2650,6 +2702,14 @@ export const B1: B1Unit[] = [
     {
      "en": "knock-on effect",
      "uz": "zanjir taʼsiri"
+    },
+    {
+     "en": "vulnerable",
+     "uz": "zaif, himoyasiz"
+    },
+    {
+     "en": "get some shut-eye",
+     "uz": "biroz uxlab olmoq"
     }
    ]
   },
@@ -2664,6 +2724,66 @@ export const B1: B1Unit[] = [
   "title": "Social Media Then and Now",
   "open": true,
   "words": [
+   {
+    "en": "follow",
+    "uz": "kuzatmoq, obuna boʻlmoq",
+    "ex": "I follow three cooking pages.",
+    "exUz": "Men uchta pazandachilik sahifasini kuzataman."
+   },
+   {
+    "en": "join",
+    "uz": "qoʻshilmoq",
+    "ex": "Would you like to join our group?",
+    "exUz": "Guruhimizga qoʻshilishni xohlaysizmi?"
+   },
+   {
+    "en": "reply",
+    "uz": "javob bermoq",
+    "ex": "She replied to my message in a minute.",
+    "exUz": "U xabarimga bir daqiqada javob berdi."
+   },
+   {
+    "en": "delete",
+    "uz": "oʻchirib tashlamoq",
+    "ex": "I deleted the app last week.",
+    "exUz": "Oʻtgan hafta ilovani oʻchirib tashladim."
+   },
+   {
+    "en": "search",
+    "uz": "qidirmoq",
+    "ex": "You can search for old friends here.",
+    "exUz": "Bu yerda eski doʻstlarni qidirishingiz mumkin."
+   },
+   {
+    "en": "account",
+    "uz": "akkaunt",
+    "ex": "I have two accounts on this site.",
+    "exUz": "Bu saytda ikkita akkauntim bor."
+   },
+   {
+    "en": "profile",
+    "uz": "profil",
+    "ex": "There is no photo on his profile.",
+    "exUz": "Uning profilida rasm yoʻq."
+   },
+   {
+    "en": "user",
+    "uz": "foydalanuvchi",
+    "ex": "The app has a million users.",
+    "exUz": "Ilovaning bir million foydalanuvchisi bor."
+   },
+   {
+    "en": "opinion",
+    "uz": "fikr",
+    "ex": "Everybody has a different opinion about the app.",
+    "exUz": "Ilova haqida har kimning fikri har xil."
+   },
+   {
+    "en": "up to date",
+    "uz": "yangilangan, zamonaviy",
+    "ex": "Keep your phone up to date.",
+    "exUz": "Telefoningizni yangilab turing."
+   },
    {
     "en": "keep in touch",
     "uz": "aloqada boʻlmoq",
@@ -2695,36 +2815,6 @@ export const B1: B1Unit[] = [
     "exUz": "Sizga qoʻpollik qilgan har kimni bloklang."
    },
    {
-    "en": "gravitate towards",
-    "uz": "…ga intilmoq",
-    "ex": "Young people gravitate towards new apps.",
-    "exUz": "Yoshlar yangi ilovalarga intiladi."
-   },
-   {
-    "en": "take off",
-    "uz": "ommalashib ketmoq",
-    "ex": "The app really took off in 2020.",
-    "exUz": "Ilova 2020-yilda rosa ommalashib ketdi."
-   },
-   {
-    "en": "fade away",
-    "uz": "asta yoʻqolib ketmoq",
-    "ex": "Some platforms faded away.",
-    "exUz": "Baʼzi platformalar asta-sekin yoʻqolib ketdi."
-   },
-   {
-    "en": "upload",
-    "uz": "yuklamoq",
-    "ex": "She uploads a video every day.",
-    "exUz": "U har kuni video yuklaydi."
-   },
-   {
-    "en": "share",
-    "uz": "ulashmoq",
-    "ex": "Think before you share personal photos.",
-    "exUz": "Shaxsiy rasmlarni ulashishdan oldin oʻylang."
-   },
-   {
     "en": "platform",
     "uz": "platforma",
     "ex": "Which platform do you use most?",
@@ -2743,18 +2833,6 @@ export const B1: B1Unit[] = [
     "exUz": "U oʻyinlar haqida kontent yaratadi."
    },
    {
-    "en": "behemoth",
-    "uz": "ulkan kompaniya",
-    "ex": "The tech behemoths control our data.",
-    "exUz": "Ulkan texnologiya kompaniyalari maʼlumotlarimizni nazorat qiladi."
-   },
-   {
-    "en": "novelty",
-    "uz": "yangilik, gʻaroyib narsa",
-    "ex": "The novelty soon wears off.",
-    "exUz": "Yangilik zavqi tez oʻtib ketadi."
-   },
-   {
     "en": "privacy",
     "uz": "shaxsiy daxlsizlik",
     "ex": "Check your privacy settings.",
@@ -2771,12 +2849,6 @@ export const B1: B1Unit[] = [
     "uz": "lenta",
     "ex": "My feed is full of football videos.",
     "exUz": "Lentam futbol videolariga toʻla."
-   },
-   {
-    "en": "engagement",
-    "uz": "faollik (layk, izoh)",
-    "ex": "Funny videos get more engagement.",
-    "exUz": "Kulgili videolar koʻproq layk va izoh oladi."
    },
    {
     "en": "addictive",
@@ -2801,18 +2873,6 @@ export const B1: B1Unit[] = [
     "uz": "soxta",
     "ex": "Many accounts are fake.",
     "exUz": "Koʻp akkauntlar soxta."
-   },
-   {
-    "en": "shatter an illusion",
-    "uz": "xayolni puchga chiqarmoq",
-    "ex": "The news shattered the illusion that the app was safe.",
-    "exUz": "Bu yangilik ilova xavfsiz, degan xayolni puchga chiqardi."
-   },
-   {
-    "en": "cultural happening",
-    "uz": "madaniy hodisa",
-    "ex": "The video became a cultural happening.",
-    "exUz": "Video madaniy hodisaga aylandi."
    }
   ],
   "listen": {
@@ -2883,6 +2943,54 @@ export const B1: B1Unit[] = [
   "open": true,
   "words": [
    {
+    "en": "sail",
+    "uz": "suzmoq (kemada)",
+    "ex": "We sailed to a small island.",
+    "exUz": "Biz kichik orolga suzib bordik."
+   },
+   {
+    "en": "boat",
+    "uz": "qayiq",
+    "ex": "You can only get there by boat.",
+    "exUz": "U yerga faqat qayiqda borish mumkin."
+   },
+   {
+    "en": "view",
+    "uz": "manzara",
+    "ex": "The view from the mountain is beautiful.",
+    "exUz": "Togʻdan manzara juda chiroyli."
+   },
+   {
+    "en": "palm tree",
+    "uz": "palma daraxti",
+    "ex": "There are palm trees on the beach.",
+    "exUz": "Plyajda palma daraxtlari bor."
+   },
+   {
+    "en": "locals",
+    "uz": "mahalliy aholi",
+    "ex": "The locals are very friendly.",
+    "exUz": "Mahalliy aholi juda samimiy."
+   },
+   {
+    "en": "traditional",
+    "uz": "anʼanaviy",
+    "ex": "Visitors can try traditional food.",
+    "exUz": "Mehmonlar anʼanaviy taomlarni tatib koʻrishlari mumkin."
+   },
+   {
+    "en": "peaceful",
+    "uz": "tinch, osoyishta",
+    "ex": "Life on the island is slow and peaceful.",
+    "exUz": "Orolda hayot sokin va osoyishta."
+   },
+   {
+    "en": "surrounded by",
+    "uz": "(biror narsa bilan) oʻralgan",
+    "ex": "The lake is surrounded by mountains.",
+    "exUz": "Koʻl togʻlar bilan oʻralgan."
+   },
+   {
     "en": "recover",
     "uz": "tiklanmoq",
     "ex": "The island took years to recover.",
@@ -2893,12 +3001,6 @@ export const B1: B1Unit[] = [
     "uz": "qayta qurmoq",
     "ex": "They rebuilt their homes after the storm.",
     "exUz": "Boʻrondan keyin ular uylarini qayta qurishdi."
-   },
-   {
-    "en": "evacuate",
-    "uz": "evakuatsiya qilmoq",
-    "ex": "Thousands of people were evacuated.",
-    "exUz": "Minglab odamlar evakuatsiya qilindi."
    },
    {
     "en": "flood",
@@ -2919,28 +3021,10 @@ export const B1: B1Unit[] = [
     "exUz": "Orol turizmga bogʻliq."
    },
    {
-    "en": "export",
-    "uz": "eksport qilmoq",
-    "ex": "They export fish and fruit.",
-    "exUz": "Ular baliq va meva eksport qiladi."
-   },
-   {
-    "en": "preserve",
-    "uz": "saqlab qolmoq",
-    "ex": "They want to preserve their culture.",
-    "exUz": "Ular oʻz madaniyatini saqlab qolishni xohlaydi."
-   },
-   {
     "en": "struggle",
     "uz": "qiynalmoq, kurashmoq",
     "ex": "Many families struggle to find work.",
     "exUz": "Koʻp oilalar ish topishda qiynaladi."
-   },
-   {
-    "en": "get back on your feet",
-    "uz": "oyoqqa turib olmoq",
-    "ex": "It took them a year to get back on their feet.",
-    "exUz": "Ularga oyoqqa turib olish uchun bir yil kerak boʻldi."
    },
    {
     "en": "tsunami",
@@ -2961,12 +3045,6 @@ export const B1: B1Unit[] = [
     "exUz": "Sayyohlar mahalliy hunarmandchilik buyumlarini sotib oladi."
    },
    {
-    "en": "food security",
-    "uz": "oziq-ovqat xavfsizligi",
-    "ex": "Food security is a problem on remote islands.",
-    "exUz": "Olis orollarda oziq-ovqat xavfsizligi muammo hisoblanadi."
-   },
-   {
     "en": "sea level",
     "uz": "dengiz sathi",
     "ex": "Sea levels are rising.",
@@ -2985,28 +3063,10 @@ export const B1: B1Unit[] = [
     "exUz": "Turizm orolga pul olib keladi."
    },
    {
-    "en": "coastline",
-    "uz": "qirgʻoq chizigʻi",
-    "ex": "The coastline is beautiful.",
-    "exUz": "Qirgʻoq chizigʻi juda goʻzal."
-   },
-   {
     "en": "isolated",
     "uz": "ajralib qolgan",
     "ex": "The village is very isolated.",
     "exUz": "Qishloq dunyodan ancha ajralib qolgan."
-   },
-   {
-    "en": "vulnerable",
-    "uz": "zaif, himoyasiz",
-    "ex": "Small islands are vulnerable to storms.",
-    "exUz": "Kichik orollar boʻronlar oldida himoyasiz."
-   },
-   {
-    "en": "heartbreaking",
-    "uz": "yurakni ezadigan",
-    "ex": "The photos were heartbreaking.",
-    "exUz": "Rasmlar yurakni ezardi."
    },
    {
     "en": "remote",
@@ -3090,6 +3150,10 @@ export const B1: B1Unit[] = [
     {
      "en": "get back on your feet",
      "uz": "oyoqqa turib olmoq"
+    },
+    {
+     "en": "preserve",
+     "uz": "saqlab qolmoq"
     }
    ]
   },
@@ -3105,10 +3169,82 @@ export const B1: B1Unit[] = [
   "open": true,
   "words": [
    {
-    "en": "acquire",
-    "uz": "oʻzlashtirmoq",
-    "ex": "Children acquire languages quickly.",
-    "exUz": "Bolalar tillarni tez oʻzlashtiradi."
+    "en": "look up",
+    "uz": "lugʻatdan qaramoq",
+    "ex": "I look up new words on my phone.",
+    "exUz": "Yangi soʻzlarni telefonimda lugʻatdan qarayman."
+   },
+   {
+    "en": "make a mistake",
+    "uz": "xato qilmoq",
+    "ex": "Don't be afraid to make a mistake.",
+    "exUz": "Xato qilishdan qoʻrqmang."
+   },
+   {
+    "en": "correct",
+    "uz": "tuzatmoq",
+    "ex": "My teacher corrects my writing every week.",
+    "exUz": "Oʻqituvchim har hafta yozganlarimni tuzatadi."
+   },
+   {
+    "en": "mean",
+    "uz": "anglatmoq",
+    "ex": "What does this word mean?",
+    "exUz": "Bu soʻz nimani anglatadi?"
+   },
+   {
+    "en": "repeat",
+    "uz": "qayta aytmoq",
+    "ex": "Listen and repeat the sentence.",
+    "exUz": "Gapni tinglang va qayta ayting."
+   },
+   {
+    "en": "communicate",
+    "uz": "muloqot qilmoq",
+    "ex": "We can communicate in English.",
+    "exUz": "Biz ingliz tilida muloqot qila olamiz."
+   },
+   {
+    "en": "take notes",
+    "uz": "yozib olmoq, qayd qilmoq",
+    "ex": "I take notes in every lesson.",
+    "exUz": "Har darsda yozib boraman."
+   },
+   {
+    "en": "grammar",
+    "uz": "grammatika",
+    "ex": "English grammar is not so difficult.",
+    "exUz": "Ingliz tili grammatikasi unchalik qiyin emas."
+   },
+   {
+    "en": "spelling",
+    "uz": "imlo",
+    "ex": "My spelling is better than my speaking.",
+    "exUz": "Imloim gapirishimdan yaxshiroq."
+   },
+   {
+    "en": "level",
+    "uz": "daraja",
+    "ex": "What level is your English?",
+    "exUz": "Ingliz tilingiz qaysi darajada?"
+   },
+   {
+    "en": "beginner",
+    "uz": "yangi boshlovchi",
+    "ex": "This book is good for beginners.",
+    "exUz": "Bu kitob yangi boshlovchilar uchun yaxshi."
+   },
+   {
+    "en": "advanced",
+    "uz": "yuqori darajadagi",
+    "ex": "She is in the advanced group.",
+    "exUz": "U yuqori darajadagi guruhda."
+   },
+   {
+    "en": "confidence",
+    "uz": "oʻziga ishonch",
+    "ex": "Speaking every day gives you confidence.",
+    "exUz": "Har kuni gapirish oʻzingizga ishonch beradi."
    },
    {
     "en": "master",
@@ -3129,18 +3265,6 @@ export const B1: B1Unit[] = [
     "exUz": "Testlardan oldin grammatikani takrorlayman."
    },
    {
-    "en": "pick up",
-    "uz": "oʻrganib olmoq (oʻz-oʻzidan)",
-    "ex": "I picked up some Turkish from TV series.",
-    "exUz": "Seriallardan biroz turkcha oʻrganib oldim."
-   },
-   {
-    "en": "brush up on",
-    "uz": "bilimni yangilamoq",
-    "ex": "I need to brush up on my Russian.",
-    "exUz": "Rus tilimni yangilab olishim kerak."
-   },
-   {
     "en": "get by",
     "uz": "eplab ketmoq",
     "ex": "I can get by in English when I travel.",
@@ -3159,24 +3283,6 @@ export const B1: B1Unit[] = [
     "exUz": "Har bir soʻzni tarjima qilmaslikka harakat qiling."
    },
    {
-    "en": "immerse yourself",
-    "uz": "(tilga) shoʻngʻimoq",
-    "ex": "Immerse yourself in English films.",
-    "exUz": "Ingliz tilidagi filmlarga shoʻngʻing."
-   },
-   {
-    "en": "fluency",
-    "uz": "ravonlik",
-    "ex": "Reading improves fluency.",
-    "exUz": "Kitob oʻqish nutq ravonligini oshiradi."
-   },
-   {
-    "en": "immersion",
-    "uz": "til muhiti",
-    "ex": "Immersion is the fastest way to learn.",
-    "exUz": "Til muhitiga tushish – oʻrganishning eng tez yoʻli."
-   },
-   {
     "en": "native speaker",
     "uz": "ona tili sohibi",
     "ex": "I practise with a native speaker online.",
@@ -3187,36 +3293,6 @@ export const B1: B1Unit[] = [
     "uz": "talaffuz uslubi",
     "ex": "She has a British accent.",
     "exUz": "Uning talaffuzi britancha."
-   },
-   {
-    "en": "key finding",
-    "uz": "asosiy natija",
-    "ex": "The key finding surprised everyone.",
-    "exUz": "Asosiy natija hammani hayratda qoldirdi."
-   },
-   {
-    "en": "proficiency",
-    "uz": "bilim darajasi",
-    "ex": "You need B2 proficiency for this course.",
-    "exUz": "Bu kurs uchun B2 darajadagi bilim kerak."
-   },
-   {
-    "en": "implicit",
-    "uz": "bilvosita",
-    "ex": "Children learn grammar in an implicit way.",
-    "exUz": "Bolalar grammatikani bilvosita oʻrganadi."
-   },
-   {
-    "en": "explicit",
-    "uz": "aniq, ochiq",
-    "ex": "Adults need explicit grammar rules.",
-    "exUz": "Kattalarga aniq grammatika qoidalari kerak."
-   },
-   {
-    "en": "promising",
-    "uz": "umidli",
-    "ex": "The results are promising.",
-    "exUz": "Natijalar umidli."
    },
    {
     "en": "bilingual",
@@ -3231,12 +3307,6 @@ export const B1: B1Unit[] = [
     "exUz": "U uchta tilda ravon gapiradi."
    },
    {
-    "en": "one particular",
-    "uz": "aynan bitta",
-    "ex": "The study looked at one particular app.",
-    "exUz": "Tadqiqot aynan bitta ilovani oʻrgandi."
-   },
-   {
     "en": "make progress",
     "uz": "oʻsishga erishmoq",
     "ex": "I've made a lot of progress this year.",
@@ -3247,12 +3317,6 @@ export const B1: B1Unit[] = [
     "uz": "koʻnikib olmoq",
     "ex": "I'm getting the hang of English tenses.",
     "exUz": "Ingliz tili zamonlariga koʻnikib boryapman."
-   },
-   {
-    "en": "be fluent in",
-    "uz": "…ni ravon bilmoq",
-    "ex": "My aunt is fluent in German.",
-    "exUz": "Xolam nemis tilini ravon biladi."
    }
   ],
   "listen": {
@@ -3327,6 +3391,66 @@ export const B1: B1Unit[] = [
   "open": true,
   "words": [
    {
+    "en": "make friends",
+    "uz": "doʻst orttirmoq",
+    "ex": "I made friends with a boy from my class.",
+    "exUz": "Sinfimdagi bir bola bilan doʻst boʻldim."
+   },
+   {
+    "en": "cheer up",
+    "uz": "kayfiyatini koʻtarmoq",
+    "ex": "My friends always cheer me up.",
+    "exUz": "Doʻstlarim doim kayfiyatimni koʻtaradi."
+   },
+   {
+    "en": "care about",
+    "uz": "qaygʻurmoq",
+    "ex": "Real friends care about you.",
+    "exUz": "Haqiqiy doʻstlar siz haqingizda qaygʻuradi."
+   },
+   {
+    "en": "take care of",
+    "uz": "gʻamxoʻrlik qilmoq",
+    "ex": "He took care of me when I was ill.",
+    "exUz": "Kasal boʻlganimda u menga gʻamxoʻrlik qildi."
+   },
+   {
+    "en": "say sorry",
+    "uz": "kechirim soʻramoq",
+    "ex": "I said sorry, and we were friends again.",
+    "exUz": "Men kechirim soʻradim va biz yana doʻst boʻldik."
+   },
+   {
+    "en": "close friend",
+    "uz": "yaqin doʻst",
+    "ex": "I have only two close friends.",
+    "exUz": "Mening faqat ikkita yaqin doʻstim bor."
+   },
+   {
+    "en": "argument",
+    "uz": "janjal, tortishuv",
+    "ex": "We had an argument about football.",
+    "exUz": "Biz futbol ustida tortishib qoldik."
+   },
+   {
+    "en": "each other",
+    "uz": "bir-birini, bir-biriga",
+    "ex": "We help each other with homework.",
+    "exUz": "Uy vazifasida bir-birimizga yordam beramiz."
+   },
+   {
+    "en": "in trouble",
+    "uz": "qiyin ahvolda",
+    "ex": "Call me if you are in trouble.",
+    "exUz": "Qiyin ahvolda qolsangiz, menga qoʻngʻiroq qiling."
+   },
+   {
+    "en": "patient",
+    "uz": "sabrli",
+    "ex": "A good friend is patient.",
+    "exUz": "Yaxshi doʻst sabrli boʻladi."
+   },
+   {
     "en": "get on with",
     "uz": "til topishmoq",
     "ex": "I get on with my new classmates.",
@@ -3393,30 +3517,6 @@ export const B1: B1Unit[] = [
     "exUz": "Doʻstligimiz birinchi sinfda boshlangan."
    },
    {
-    "en": "acquaintance",
-    "uz": "tanish",
-    "ex": "He's an acquaintance, not a close friend.",
-    "exUz": "U yaqin doʻst emas, shunchaki tanish."
-   },
-   {
-    "en": "companionship",
-    "uz": "hamrohlik",
-    "ex": "Old people need companionship.",
-    "exUz": "Keksalarga hamrohlik kerak."
-   },
-   {
-    "en": "support network",
-    "uz": "qoʻllab-quvvatlovchi davra",
-    "ex": "Friends and family are my support network.",
-    "exUz": "Doʻstlarim va oilam – meni qoʻllab-quvvatlovchi davra."
-   },
-   {
-    "en": "wellbeing",
-    "uz": "farovonlik",
-    "ex": "Friends are good for your wellbeing.",
-    "exUz": "Doʻstlar farovonligingiz uchun foydali."
-   },
-   {
     "en": "outgoing",
     "uz": "kirishimli",
     "ex": "My sister is very outgoing.",
@@ -3435,46 +3535,10 @@ export const B1: B1Unit[] = [
     "exUz": "Ota-onam meni doim qoʻllab-quvvatlaydi."
    },
    {
-    "en": "dependable",
-    "uz": "ishonsa boʻladigan",
-    "ex": "He's a dependable friend.",
-    "exUz": "U ishonsa boʻladigan doʻst."
-   },
-   {
-    "en": "double-edged sword",
-    "uz": "ikki tomonlama qilich",
-    "ex": "Social media is a double-edged sword.",
-    "exUz": "Ijtimoiy tarmoqlar – ikki tomonlama qilich."
-   },
-   {
-    "en": "Billy No-Mates",
-    "uz": "doʻsti yoʻq odam",
-    "ex": "Don't be a Billy No-Mates – join a club!",
-    "exUz": "Doʻstsiz qolma – biror toʻgarakka yozil!"
-   },
-   {
-    "en": "times are tough",
-    "uz": "zamonlar ogʻir",
-    "ex": "When times are tough, friends help.",
-    "exUz": "Zamonlar ogʻir boʻlganda doʻstlar yordam beradi."
-   },
-   {
-    "en": "third space",
-    "uz": "uchinchi joy (uy va ishdan tashqari)",
-    "ex": "A sports club is a great third space.",
-    "exUz": "Sport klubi – ajoyib uchinchi joy."
-   },
-   {
     "en": "have a lot in common",
     "uz": "umumiy jihatlari koʻp boʻlmoq",
     "ex": "We have a lot in common.",
     "exUz": "Bizning umumiy jihatlarimiz koʻp."
-   },
-   {
-    "en": "on the same wavelength",
-    "uz": "fikrlari mos",
-    "ex": "We're always on the same wavelength.",
-    "exUz": "Fikrlarimiz doim bir-biriga mos keladi."
    }
   ],
   "listen": {
@@ -3534,6 +3598,18 @@ export const B1: B1Unit[] = [
     {
      "en": "outgoing",
      "uz": "kirishimli"
+    },
+    {
+     "en": "support network",
+     "uz": "qoʻllab-quvvatlovchi davra"
+    },
+    {
+     "en": "wellbeing",
+     "uz": "farovonlik"
+    },
+    {
+     "en": "third space",
+     "uz": "uchinchi joy (uy va ishdan tashqari)"
     }
    ]
   },
@@ -3549,10 +3625,70 @@ export const B1: B1Unit[] = [
   "open": true,
   "words": [
    {
-    "en": "discover",
-    "uz": "kashf qilmoq",
-    "ex": "They discovered a new planet.",
-    "exUz": "Ular yangi sayyora kashf qilishdi."
+    "en": "imagine",
+    "uz": "tasavvur qilmoq",
+    "ex": "Imagine life on another planet.",
+    "exUz": "Boshqa sayyoradagi hayotni tasavvur qiling."
+   },
+   {
+    "en": "exist",
+    "uz": "mavjud boʻlmoq",
+    "ex": "Does life exist on other planets?",
+    "exUz": "Boshqa sayyoralarda hayot mavjudmi?"
+   },
+   {
+    "en": "travel through",
+    "uz": "orqali sayohat qilmoq",
+    "ex": "Light travels through space very fast.",
+    "exUz": "Yorugʻlik koinotda juda tez harakatlanadi."
+   },
+   {
+    "en": "star",
+    "uz": "yulduz",
+    "ex": "You can see many stars in the desert.",
+    "exUz": "Choʻlda koʻp yulduzlarni koʻrish mumkin."
+   },
+   {
+    "en": "sunlight",
+    "uz": "quyosh nuri",
+    "ex": "Plants need sunlight.",
+    "exUz": "Oʻsimliklarga quyosh nuri kerak."
+   },
+   {
+    "en": "billion",
+    "uz": "milliard",
+    "ex": "There are billions of stars.",
+    "exUz": "Milliardlab yulduzlar bor."
+   },
+   {
+    "en": "signal",
+    "uz": "signal",
+    "ex": "Scientists are waiting for a signal from space.",
+    "exUz": "Olimlar koinotdan signal kutmoqda."
+   },
+   {
+    "en": "chance",
+    "uz": "imkoniyat, ehtimol",
+    "ex": "There is a small chance of finding life.",
+    "exUz": "Hayot topishning kichik ehtimoli bor."
+   },
+   {
+    "en": "intelligent",
+    "uz": "aqlli",
+    "ex": "Are there intelligent animals on other planets?",
+    "exUz": "Boshqa sayyoralarda aqlli hayvonlar bormi?"
+   },
+   {
+    "en": "similar to",
+    "uz": "oʻxshash",
+    "ex": "This planet is similar to Earth.",
+    "exUz": "Bu sayyora Yerga oʻxshash."
+   },
+   {
+    "en": "far away",
+    "uz": "olis joyda",
+    "ex": "The planet is too far away to visit.",
+    "exUz": "Sayyora borish uchun juda uzoqda."
    },
    {
     "en": "observe",
@@ -3565,12 +3701,6 @@ export const B1: B1Unit[] = [
     "uz": "qidirmoq",
     "ex": "Scientists are searching for signs of life.",
     "exUz": "Olimlar hayot belgilarini qidirmoqda."
-   },
-   {
-    "en": "rule out",
-    "uz": "istisno qilmoq",
-    "ex": "We can't rule out life on other planets.",
-    "exUz": "Boshqa sayyoralarda hayot borligini istisno qila olmaymiz."
    },
    {
     "en": "confirm",
@@ -3591,24 +3721,6 @@ export const B1: B1Unit[] = [
     "exUz": "Olam kengaymoqda."
    },
    {
-    "en": "transmit",
-    "uz": "uzatmoq",
-    "ex": "The rover transmits photos to Earth.",
-    "exUz": "Rover Yerga rasmlar uzatadi."
-   },
-   {
-    "en": "host",
-    "uz": "(hayotni) koʻtara olmoq",
-    "ex": "Could this planet host life?",
-    "exUz": "Bu sayyorada hayot boʻlishi mumkinmi?"
-   },
-   {
-    "en": "dominate",
-    "uz": "ustunlik qilmoq",
-    "ex": "Nitrogen dominates Earth's atmosphere.",
-    "exUz": "Yer atmosferasida azot ustunlik qiladi."
-   },
-   {
     "en": "universe",
     "uz": "olam",
     "ex": "The universe is 13.8 billion years old.",
@@ -3627,24 +3739,6 @@ export const B1: B1Unit[] = [
     "exUz": "Yangi teleskop kosmosda joylashgan."
    },
    {
-    "en": "exoplanet",
-    "uz": "ekzosayyora",
-    "ex": "Thousands of exoplanets have been found.",
-    "exUz": "Minglab ekzosayyoralar topilgan."
-   },
-   {
-    "en": "zone",
-    "uz": "hudud",
-    "ex": "It's in the habitable zone.",
-    "exUz": "U yashashga yaroqli hududda joylashgan."
-   },
-   {
-    "en": "potential",
-    "uz": "ehtimoliy",
-    "ex": "It's a potential home for life.",
-    "exUz": "Bu hayot uchun ehtimoliy makon."
-   },
-   {
     "en": "light-year",
     "uz": "yorugʻlik yili",
     "ex": "The planet is 40 light-years away.",
@@ -3655,12 +3749,6 @@ export const B1: B1Unit[] = [
     "uz": "kashfiyot",
     "ex": "It was an amazing discovery.",
     "exUz": "Bu ajoyib kashfiyot edi."
-   },
-   {
-    "en": "breakthrough",
-    "uz": "katta kashfiyot, yutuq",
-    "ex": "It could be a scientific breakthrough.",
-    "exUz": "Bu ilmiy yutuq boʻlishi mumkin."
    },
    {
     "en": "massive",
@@ -3675,12 +3763,6 @@ export const B1: B1Unit[] = [
     "exUz": "Ular uzoq yulduzni oʻrganishdi."
    },
    {
-    "en": "capable of",
-    "uz": "…ga qodir",
-    "ex": "Is the planet capable of supporting life?",
-    "exUz": "Sayyora hayotni saqlab turishga qodirmi?"
-   },
-   {
     "en": "fingers crossed",
     "uz": "omad tilaymiz",
     "ex": "Fingers crossed they find water!",
@@ -3691,12 +3773,6 @@ export const B1: B1Unit[] = [
     "uz": "nazariy jihatdan",
     "ex": "In theory, we could travel there.",
     "exUz": "Nazariy jihatdan u yerga sayohat qilishimiz mumkin."
-   },
-   {
-    "en": "has been discovered",
-    "uz": "kashf qilingan",
-    "ex": "Water has been discovered on Mars.",
-    "exUz": "Marsda suv kashf qilingan."
    }
   ],
   "listen": {
@@ -3756,6 +3832,14 @@ export const B1: B1Unit[] = [
     {
      "en": "fingers crossed",
      "uz": "omad tilaymiz"
+    },
+    {
+     "en": "host",
+     "uz": "(hayotni) koʻtara olmoq"
+    },
+    {
+     "en": "exoplanet",
+     "uz": "ekzosayyora"
     }
    ]
   },
@@ -3771,10 +3855,88 @@ export const B1: B1Unit[] = [
   "open": true,
   "words": [
    {
-    "en": "anticipate",
-    "uz": "oldindan sezmoq",
-    "ex": "Good goalkeepers anticipate the shot.",
-    "exUz": "Yaxshi darvozabonlar zarbani oldindan sezadi."
+    "en": "beat",
+    "uz": "yengmoq",
+    "ex": "Our team beat them 3–1.",
+    "exUz": "Jamoamiz ularni 3:1 hisobida yengdi."
+   },
+   {
+    "en": "attack",
+    "uz": "hujum qilmoq",
+    "ex": "They attacked for the last ten minutes.",
+    "exUz": "Ular oxirgi oʻn daqiqada hujum qilishdi."
+   },
+   {
+    "en": "warm up",
+    "uz": "badan qizdirmoq",
+    "ex": "Players warm up before the match.",
+    "exUz": "Oʻyinchilar oʻyindan oldin badan qizdiradi."
+   },
+   {
+    "en": "fail",
+    "uz": "uddalay olmamoq",
+    "ex": "He failed to score the penalty.",
+    "exUz": "U penaltini gol qila olmadi."
+   },
+   {
+    "en": "do your best",
+    "uz": "qoʻldan kelganini qilmoq",
+    "ex": "Don't worry, just do your best.",
+    "exUz": "Xavotir olmang, qoʻlingizdan kelganini qiling."
+   },
+   {
+    "en": "captain",
+    "uz": "sardor",
+    "ex": "The captain talked to his team.",
+    "exUz": "Sardor jamoasi bilan gaplashdi."
+   },
+   {
+    "en": "goalkeeper",
+    "uz": "darvozabon",
+    "ex": "The goalkeeper stopped the ball.",
+    "exUz": "Darvozabon toʻpni qaytardi."
+   },
+   {
+    "en": "defender",
+    "uz": "himoyachi",
+    "ex": "Two defenders ran after him.",
+    "exUz": "Ikki himoyachi uning ortidan yugurdi."
+   },
+   {
+    "en": "referee",
+    "uz": "hakam",
+    "ex": "The referee showed a red card.",
+    "exUz": "Hakam qizil kartochka koʻrsatdi."
+   },
+   {
+    "en": "crowd",
+    "uz": "olomon, tomoshabinlar",
+    "ex": "The crowd shouted his name.",
+    "exUz": "Tomoshabinlar uning ismini baqirdi."
+   },
+   {
+    "en": "stadium",
+    "uz": "stadion",
+    "ex": "The stadium was full.",
+    "exUz": "Stadion toʻla edi."
+   },
+   {
+    "en": "championship",
+    "uz": "chempionat",
+    "ex": "Our school won the championship.",
+    "exUz": "Maktabimiz chempionatda gʻolib boʻldi."
+   },
+   {
+    "en": "injury",
+    "uz": "jarohat",
+    "ex": "He can't play because of an injury.",
+    "exUz": "U jarohat tufayli oʻynay olmaydi."
+   },
+   {
+    "en": "practice",
+    "uz": "mashgʻulot",
+    "ex": "We have football practice on Mondays.",
+    "exUz": "Dushanba kunlari futbol mashgʻulotimiz bor."
    },
    {
     "en": "react",
@@ -3795,58 +3957,16 @@ export const B1: B1Unit[] = [
     "exUz": "U bosim ostida eng yaxshi natija koʻrsatadi."
    },
    {
-    "en": "score",
-    "uz": "gol urmoq",
-    "ex": "He scored in the last minute.",
-    "exUz": "U soʻnggi daqiqada gol urdi."
-   },
-   {
     "en": "defend",
     "uz": "himoya qilmoq",
     "ex": "We defended well in the second half.",
     "exUz": "Ikkinchi boʻlimda yaxshi himoyalandik."
    },
    {
-    "en": "intercept",
-    "uz": "(toʻpni) olib qolmoq",
-    "ex": "He intercepted the pass.",
-    "exUz": "U uzatmani olib qoldi."
-   },
-   {
     "en": "cope with",
     "uz": "eplamoq",
     "ex": "How do players cope with stress?",
     "exUz": "Futbolchilar stressni qanday eplaydi?"
-   },
-   {
-    "en": "choke",
-    "uz": "(hayajondan) eplay olmay qolmoq",
-    "ex": "He choked in the final.",
-    "exUz": "Finalda u hayajondan eplay olmay qoldi."
-   },
-   {
-    "en": "miss",
-    "uz": "oʻtkazib yubormoq",
-    "ex": "He missed an easy chance.",
-    "exUz": "U oson imkoniyatni boy berdi."
-   },
-   {
-    "en": "expertise",
-    "uz": "mahorat",
-    "ex": "Neymar's expertise is amazing.",
-    "exUz": "Neymarning mahorati ajoyib."
-   },
-   {
-    "en": "precision",
-    "uz": "aniqlik",
-    "ex": "Penalties need precision.",
-    "exUz": "Penaltilar aniqlikni talab qiladi."
-   },
-   {
-    "en": "composure",
-    "uz": "vazminlik",
-    "ex": "He showed great composure.",
-    "exUz": "U katta vazminlik koʻrsatdi."
    },
    {
     "en": "opponent",
@@ -3861,36 +3981,6 @@ export const B1: B1Unit[] = [
     "exUz": "Ular penaltilar seriyasida gʻalaba qozonishdi."
    },
    {
-    "en": "margin",
-    "uz": "kichik farq",
-    "ex": "Small margins decide big games.",
-    "exUz": "Katta oʻyinlarni kichik farqlar hal qiladi."
-   },
-   {
-    "en": "instinct",
-    "uz": "instinkt, ichki sezgi",
-    "ex": "Goalkeepers act on instinct.",
-    "exUz": "Darvozabonlar ichki sezgiga tayanib harakat qiladi."
-   },
-   {
-    "en": "conscious",
-    "uz": "ongli",
-    "ex": "Top players move without conscious effort.",
-    "exUz": "Eng yaxshi futbolchilar ongli harakat qilmasdan harakatlanadi."
-   },
-   {
-    "en": "driven by",
-    "uz": "…ga bogʻliq, …dan kuch olgan",
-    "ex": "Performance is driven by emotions.",
-    "exUz": "Natija hissiyotlarga bogʻliq."
-   },
-   {
-    "en": "all over the place",
-    "uz": "tartibsiz, sarosimada",
-    "ex": "After the goal, our defence was all over the place.",
-    "exUz": "Goldan keyin himoyamiz sarosimaga tushdi."
-   },
-   {
     "en": "confident",
     "uz": "oʻziga ishongan",
     "ex": "Confident players take penalties.",
@@ -3901,12 +3991,6 @@ export const B1: B1Unit[] = [
     "uz": "tarang",
     "ex": "The atmosphere was tense.",
     "exUz": "Muhit tarang edi."
-   },
-   {
-    "en": "something going on",
-    "uz": "nimadir boʻlyapti",
-    "ex": "There's something going on in his head.",
-    "exUz": "Uning boshida nimadir boʻlyapti."
    },
    {
     "en": "so … that",
@@ -3978,6 +4062,14 @@ export const B1: B1Unit[] = [
     {
      "en": "margin",
      "uz": "kichik farq"
+    },
+    {
+     "en": "precision",
+     "uz": "aniqlik"
+    },
+    {
+     "en": "instinct",
+     "uz": "instinkt, ichki sezgi"
     }
    ]
   },
@@ -3993,28 +4085,64 @@ export const B1: B1Unit[] = [
   "open": true,
   "words": [
    {
+    "en": "taste",
+    "uz": "taʼmi boʻlmoq; tatib koʻrmoq",
+    "ex": "This soup tastes great.",
+    "exUz": "Bu shoʻrvaning taʼmi ajoyib."
+   },
+   {
+    "en": "peel",
+    "uz": "poʻstini archmoq",
+    "ex": "Peel the potatoes first.",
+    "exUz": "Avval kartoshkaning poʻstini arching."
+   },
+   {
+    "en": "roll out",
+    "uz": "yoymoq (xamirni)",
+    "ex": "Roll out the dough with your hands.",
+    "exUz": "Xamirni qoʻlingiz bilan yoying."
+   },
+   {
+    "en": "melt",
+    "uz": "eritmoq, erimoq",
+    "ex": "Melt some butter in a pan.",
+    "exUz": "Tovada ozgina sariyogʻ eriting."
+   },
+   {
+    "en": "main course",
+    "uz": "asosiy taom",
+    "ex": "We had plov as the main course.",
+    "exUz": "Asosiy taomga palov yedik."
+   },
+   {
+    "en": "starter",
+    "uz": "asosiy taomdan oldingi yegulik",
+    "ex": "Our starter was a fresh salad.",
+    "exUz": "Asosiy taomdan oldin yangi salat yedik."
+   },
+   {
+    "en": "vegetarian",
+    "uz": "goʻsht yemaydigan",
+    "ex": "Is there a vegetarian dish on the menu?",
+    "exUz": "Menyuda goʻshtsiz taom bormi?"
+   },
+   {
+    "en": "sour",
+    "uz": "nordon",
+    "ex": "Lemons are sour.",
+    "exUz": "Limon nordon boʻladi."
+   },
+   {
+    "en": "bitter",
+    "uz": "achchiq (taxir)",
+    "ex": "Coffee without sugar is bitter.",
+    "exUz": "Shakarsiz qahva taxir boʻladi."
+   },
+   {
     "en": "steam",
     "uz": "bugʻda pishirmoq",
     "ex": "Manti are steamed for 40 minutes.",
     "exUz": "Manti 40 daqiqa bugʻda pishiriladi."
-   },
-   {
-    "en": "boil",
-    "uz": "qaynatmoq",
-    "ex": "Boil the chuchvara in salty water.",
-    "exUz": "Chuchvarani tuzli suvda qaynating."
-   },
-   {
-    "en": "fry",
-    "uz": "qovurmoq",
-    "ex": "Fry the onions until golden.",
-    "exUz": "Piyozni tilla rangga kirguncha qovuring."
-   },
-   {
-    "en": "knead",
-    "uz": "(xamir) qormoq",
-    "ex": "Knead the dough for ten minutes.",
-    "exUz": "Xamirni oʻn daqiqa qoring."
    },
    {
     "en": "stuff",
@@ -4033,12 +4161,6 @@ export const B1: B1Unit[] = [
     "uz": "toʻgʻramoq",
     "ex": "Chop the onions finely.",
     "exUz": "Piyozni mayda toʻgʻrang."
-   },
-   {
-    "en": "simmer",
-    "uz": "past olovda qaynatmoq",
-    "ex": "Let the soup simmer for an hour.",
-    "exUz": "Shoʻrva bir soat past olovda qaynab tursin."
    },
    {
     "en": "serve",
@@ -4083,34 +4205,10 @@ export const B1: B1Unit[] = [
     "exUz": "Palovga taʼmni zira beradi."
    },
    {
-    "en": "texture",
-    "uz": "tuzilish, mayinlik",
-    "ex": "I don't like the texture of jelly.",
-    "exUz": "Jeleyning mayinligi menga yoqmaydi."
-   },
-   {
     "en": "cuisine",
     "uz": "milliy taomlar, oshxona",
     "ex": "Uzbek cuisine is famous for plov.",
     "exUz": "Oʻzbek oshxonasi palovi bilan mashhur."
-   },
-   {
-    "en": "recipe",
-    "uz": "retsept",
-    "ex": "This is my grandmother's recipe.",
-    "exUz": "Bu buvimning retsepti."
-   },
-   {
-    "en": "savoury",
-    "uz": "shoʻr-achchiq (shirin emas)",
-    "ex": "I prefer savoury snacks to sweets.",
-    "exUz": "Shirinlikdan koʻra shoʻr gazaklarni afzal koʻraman."
-   },
-   {
-    "en": "bland",
-    "uz": "taʼmsiz",
-    "ex": "Hospital food is often bland.",
-    "exUz": "Kasalxona ovqati koʻpincha taʼmsiz boʻladi."
    },
    {
     "en": "mouth-watering",
@@ -4123,12 +4221,6 @@ export const B1: B1Unit[] = [
     "uz": "uyda tayyorlangan",
     "ex": "Homemade bread is the best.",
     "exUz": "Uyda yopilgan non eng mazalisi."
-   },
-   {
-    "en": "hit the spot",
-    "uz": "aynan kerakli boʻlmoq",
-    "ex": "A hot bowl of shurpa really hits the spot.",
-    "exUz": "Bir kosa issiq shoʻrva aynan kerakli narsa boʻladi."
    },
    {
     "en": "whereas",

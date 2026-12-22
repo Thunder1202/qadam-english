@@ -68,6 +68,10 @@ function Listen({ n }: { n: number }) {
             onSeeking={() => { last.current = null; }}
             onTimeUpdate={e => onTime(e.currentTarget.currentTime, e.currentTarget.duration || 0)}
             onError={() => setAudioErr(true)} />
+          {lv === "b1" && <div style={{ margin: "12px 0" }}>
+            <p style={{ margin: 0, fontSize: 15 }}><b>Is it fast? That is normal.</b> 1. Learn the words below. 2. Listen once for the main idea. 3. Listen again at 0.75× and read the transcript on the BBC page.</p>
+            <p lang="uz" className="uzt" style={{ margin: "4px 0 0", fontSize: 14.5 }}>Tez gapirishyaptimi? Bu normal holat. 1. Pastdagi soʻzlarni oʻrganing. 2. Bir marta asosiy fikrni tushunish uchun tinglang. 3. Keyin 0.75× tezlikda, BBC sahifasidagi matnni oʻqib, yana tinglang.</p>
+          </div>}
           <div className="speed" role="group" aria-label="Playback speed">
             <span className="muted">Speed · Tezlik:</span>
             {[0.75, 1, 1.25].map(s => <button key={s} type="button" className={`btn small ${rate === s ? "" : "ghost"}`} aria-pressed={rate === s}

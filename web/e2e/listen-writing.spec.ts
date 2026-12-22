@@ -46,7 +46,7 @@ test("listening: speed buttons work and episode words can be ticked as heard", a
   await expect(page.getByRole("button", { name: "0.75×" })).toHaveAttribute("aria-pressed", "true");
   expect(await page.locator("audio").evaluate(a => (a as HTMLAudioElement).playbackRate)).toBe(0.75);
   await page.getByRole("button", { name: /typical/ }).click();
-  await expect(page.getByText("1/5 heard")).toBeVisible();
+  await expect(page.getByText(`1/${u.listen!.words.length} heard`)).toBeVisible();
 });
 
 test("writing: Uzbek plan, phrase meanings, an example answer and a checklist", async ({ page }) => {

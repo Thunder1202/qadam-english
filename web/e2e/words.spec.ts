@@ -49,10 +49,23 @@ test("quiz 10/10 opens own sentences; paste is blocked; a sentence is sent for c
 test("word cards show verb forms and a listen button for every word and example", async ({ page }) => {
   await signInAs(page);
   await page.goto("/b1/1/words");
-  await expect(page.getByText("inherit · inherited · inherited")).toBeVisible();
+  await expect(page.getByText("grow up · grew up · grown up")).toBeVisible();
   await expect(page.getByText("bring up · brought up · brought up")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Listen: inherit" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Listen: grow up" })).toBeVisible();
   await expect(page.locator(".wcard .speak")).toHaveCount(50);
-  await expect(page.getByText("Menga bobomning ismi meros boʻlib qolgan.")).toBeVisible();
+  await expect(page.getByText("Menga bobomning ismini qoʻyishgan.")).toBeVisible();
   await expect(page.locator(".wcard .exuz")).toHaveCount(25);
+});
+
+test("a student who finished the unit with the old word list stays finished", async ({ page }) => {
+  const at = 1, stats = { keys: 1, dels: 0, ms: 1, pastes: 0, events: [] };
+  const step = { passed: true, score: 9, total: 10, tries: 1, at, detail: { sentences: 5 } };
+  await signInAs(page, "QD-AZIZ", { units: { 1: { words: step } }, reviews: {} }, {
+    "QD-AZIZ:words-u1": { rounds: [{ score: 9, at, missed: ["heritage"] }], sentences: ["inherit", "trace", "heritage", "originate", "reveal"].map(word => ({ word, text: `My own sentence with ${word}.`, status: "ok", stats, at })) },
+  });
+  await page.goto("/b1/1/words");
+  await expect(page.getByText("Words step done")).toBeVisible();
+  await expect(page.getByText("My own sentence with heritage.")).toBeVisible();
+  const p = await page.evaluate(() => JSON.parse(localStorage.getItem("qd:QD-AZIZ:progress")!));
+  expect(p.units[1].words.passed).toBe(true);
 });

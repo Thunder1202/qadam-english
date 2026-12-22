@@ -15,7 +15,7 @@ import { withStep } from "@/lib/progress";
 import { checkSentence, wordForms, MIN_WORDS } from "@/lib/sentence";
 import { emptyWords, type WordsRecord } from "@/lib/steps";
 import { emptyStats, type TypingStats } from "@/lib/typing";
-import { buildWordQuiz, pastAnswers, sentenceWords, SENTENCES, WORDS_PASS, type WordQ } from "@/lib/wordsQuiz";
+import { buildWordQuiz, pastAnswers, sentenceTasks, SENTENCES, WORDS_PASS, type WordQ } from "@/lib/wordsQuiz";
 import type { Word } from "@/data/content-types";
 
 const REASON: Record<string, [string, string]> = {
@@ -83,7 +83,7 @@ function SentenceTask({ w, rec, save }: { w: Word; rec?: WordsRecord["sentences"
         <div><h3 style={{ fontSize: 24 }}>{w.en}</h3><span className="uzt" lang="uz">{w.uz}</span></div>
         {rec && <span className={`tag ${rec.status === "ok" ? "f" : rec.status === "redo" ? "a" : "s"}`}>{rec.status === "ok" ? "✓ Checked: good" : rec.status === "redo" ? "Write it again" : "Sent · waiting for the Supervisor"}</span>}
       </div>
-      <p className="muted" style={{ margin: "8px 0 12px", fontSize: 15 }}>Example: <i>{w.ex}</i>{w.exUz && <span className="uzt" lang="uz" style={{ display: "block" }}>{w.exUz}</span>}</p>
+      <p className="muted" style={{ margin: "8px 0 12px", fontSize: 15 }}>{w.ex && <>Example: <i>{w.ex}</i></>}{w.exUz && <span className="uzt" lang="uz" style={{ display: "block" }}>{w.exUz}</span>}</p>
       {rec?.status === "redo" && rec.note && <p className="err">Supervisor: {rec.note}</p>}
       {sent ? <p style={{ fontSize: 18, margin: 0 }}>“{rec!.text}”</p> : <>
         <TypedBox value={text} stats={stats} label={`Your own sentence with ${w.en}`} placeholder={`Your own sentence with “${w.en}”`} onChange={(t, s) => { setText(t); setStats(s); }} />
@@ -106,7 +106,7 @@ function Words({ n }: { n: number }) {
   useEffect(() => { if (ready && stage == null) setStage(passedQuiz ? null : "cards"); }, [ready, passedQuiz, stage]);
   const qs = useMemo(() => buildWordQuiz(words, n * 100 + rec.rounds.length), [words, n, rec.rounds.length]);
   const passRound = rec.rounds.find(r => r.score >= WORDS_PASS);
-  const sw = useMemo(() => sentenceWords(words, passRound?.missed ?? [], n), [words, passRound, n]);
+  const sw = useMemo(() => sentenceTasks(words, passRound?.missed ?? [], n, rec.sentences), [words, passRound, n, rec.sentences]);
   const sentCount = sw.filter(w => rec.sentences.some(s => s.word === w.en && s.status !== "redo")).length;
   const done = passedQuiz && sentCount >= SENTENCES;
 

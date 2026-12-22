@@ -34,8 +34,8 @@ export function seedDemoStudents(): void {
   const ok = (o: object) => ({ passed: true, tries: 1, at: now - 3 * DAY, ...o });
   store.set("QD-MALI:grammar-u1", g1);
   store.set("QD-MALI:grammar-u2", g2);
-  store.set("QD-MALI:words-u1", { rounds: [{ score: 9, at: now - 3 * DAY, missed: ["surname"] }], sentences: B1[0].words!.slice(0, 5).map((w, i) => ({ word: w.en, text: [`My parents want me to ${w.en} the family business one day.`, `I was ${w.en} my aunt, she was born in Fergana.`][i % 2], status: i === 0 ? "ok" : "pending", stats: typed("x".repeat(50), now - 3 * DAY), at: now - 3 * DAY })) });
-  store.set("QD-MALI:words-u2", { rounds: [{ score: 7, at: now - 2 * DAY, missed: ["procrastinate", "deadline", "distraction"] }, { score: 10, at: now - 2 * DAY, missed: [] }], sentences: [] });
+  store.set("QD-MALI:words-u1", { rounds: [{ score: 9, at: now - 3 * DAY, missed: ["surname"] }], sentences: [["grow up", "I grew up in a small town near Fergana."], ["be named after", "I was named after my grandmother."], ["surname", "My surname comes from my great-grandfather."], ["nickname", "My brother has a very funny nickname."], ["be proud of", "My parents are proud of our family name."]].map(([word, text], i) => ({ word, text, status: i === 0 ? "ok" : "pending", stats: typed("x".repeat(50), now - 3 * DAY), at: now - 3 * DAY })) });
+  store.set("QD-MALI:words-u2", { rounds: [{ score: 7, at: now - 2 * DAY, missed: ["postpone", "deadline", "distraction"] }, { score: 10, at: now - 2 * DAY, missed: [] }], sentences: [] });
   store.set("QD-MALI:listen-u1", { seg: [[0, 372]], duration: 372, pct: 100, plays: 2, rounds: [{ score: 3, total: 3, at: now - 3 * DAY }] });
   store.set("QD-MALI:writing-u1", { text: mal1, stats: typed(mal1, now - 3 * DAY, { sittings: 2 }), submitted: { at: now - 3 * DAY, words: 108, flags: [], line: "" }, verdict: "ok" });
   store.set("QD-MALI:verbs-learned", ["be", "become", "begin", "break", "bring", "build", "buy", "catch", "choose", "come", "cost", "cut", "do", "drink", "eat", "go", "have", "make", "see", "take"]);

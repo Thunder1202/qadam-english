@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { buildWordQuiz, sentenceWords, pastAnswers, WORDS_PASS } from "./wordsQuiz";
+import { buildWordQuiz, sentenceTasks, sentenceWords, pastAnswers, WORDS_PASS } from "./wordsQuiz";
 import { isVerbWord } from "./wordInfo";
 import { B1 } from "@/data/b1";
 
@@ -37,6 +37,15 @@ describe("word quiz", () => {
     const a = buildWordQuiz(words, 1).map(x => x.word.en).join();
     const b = buildWordQuiz(words, 2).map(x => x.word.en).join();
     expect(a).not.toBe(b);
+  });
+  it("sentences written before the word list changed still count, in the same five places", () => {
+    const written = ["inherit", "trace", "heritage", "originate", "reveal"].map(word => ({ word, text: "x" }));
+    expect(sentenceTasks(words, [], 1, written).map(w => w.en).sort()).toEqual(written.map(s => s.word).sort());
+    const two = sentenceTasks(words, [], 1, written.slice(0, 2));
+    expect(two).toHaveLength(5);
+    expect(two.slice(0, 2).map(w => w.en)).toEqual(["inherit", "trace"]);
+    const base = sentenceWords(words, [], 1);
+    expect(sentenceTasks(words, [], 1, [{ word: base[2].en, text: "x" }])).toEqual(base); // order doesn't jump
   });
   it("pass mark is 9 of 10", () => expect(WORDS_PASS).toBe(9));
   it("sentence words: the 5 missed first, then others, always 5 different", () => {

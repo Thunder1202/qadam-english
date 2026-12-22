@@ -47,3 +47,14 @@ export function sentenceWords(words: Word[], missed: string[], seed: number): Wo
   const rest = shuffle(words.filter(w => !missed.includes(w.en)), rng(seed + 99));
   return [...first, ...rest].slice(0, SENTENCES);
 }
+
+/** The unit's words can change after a student wrote sentences. Sentences already written always keep their place
+    (instead of a word not written yet), so a finished words step never opens again because of a new word list. */
+export function sentenceTasks(words: Word[], missed: string[], seed: number, written: { word: string; text: string }[]): Word[] {
+  const base = sentenceWords(words, missed, seed);
+  const old = written.filter(s => !base.some(w => w.en === s.word));
+  if (!old.length) return base;
+  const has = (w: Word) => written.some(s => s.word === w.en);
+  const kept = old.map(s => words.find(w => w.en === s.word) ?? { en: s.word, uz: "", ex: "" });
+  return [...base.filter(has), ...kept, ...base.filter(w => !has(w))].slice(0, SENTENCES);
+}
