@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { OPEN_UNITS, checkpointName, emptyProgress, unitLock, reviewLock, checkpointLock, checkpointResult, unitDone, nextTodo, withStep, withReview, withCheckpoint, type Progress } from "./progress";
+import { READING_SINCE, missingStep, OPEN_UNITS, checkpointName, emptyProgress, unitLock, reviewLock, checkpointLock, checkpointResult, unitDone, nextTodo, withStep, withReview, withCheckpoint, type Progress } from "./progress";
 
 const pass = { passed: true, score: 10, total: 10, tries: 1, at: 1 };
 const all4 = (p: Progress, n: number) =>
@@ -10,7 +10,7 @@ describe("strict order", () => {
 
   it("unit 2 stays locked until every step of unit 1 is passed, and says which one", () => {
     let p = emptyProgress();
-    p = withStep(p, 1, "grammar", pass); p = withStep(p, 1, "words", pass); p = withStep(p, 1, "listen", pass);
+    p = withStep(p, 1, "grammar", pass); p = withStep(p, 1, "words", pass); p = withStep(p, 1, "read", pass); p = withStep(p, 1, "listen", pass);
     const lock = unitLock(p, 2)!;
     expect(lock.en).toBe("Finish Writing in Unit 1 first");
     expect(lock.uz).toBe("Avval 1-unitdagi Writing ni tugating");
@@ -127,5 +127,35 @@ describe("strict order", () => {
     expect(nextTodo(p)).toEqual({ kind: "step", unit: 1, step: "words" });
     p = [1, 2, 3].reduce(all4, emptyProgress());
     expect(nextTodo(p)).toEqual({ kind: "review", n: 1 });
+  });
+});
+
+describe("Reading, added later", () => {
+  const at = (t: number) => ({ ...pass, at: t });
+  const four = (t: number) => (["grammar", "words", "listen", "writing"] as const).reduce((acc, s) => withStep(acc, 1, s, at(t)), emptyProgress());
+  const before = READING_SINCE - 1000, after = READING_SINCE + 1000;
+
+  it("never locks a unit that was finished before Reading existed", () => {
+    expect(unitDone(four(before), 1)).toBe(true);
+    expect(unitLock(four(before), 2)).toBeNull();
+    expect(nextTodo(four(before))).toEqual({ kind: "step", unit: 2, step: "grammar" });
+  });
+  it("still holds after an old step is practised and passed again", () => {
+    const p = withStep(four(before), 1, "words", at(after));
+    expect(p.units[1].words!.first).toBe(before);
+    expect(unitDone(p, 1)).toBe(true);
+  });
+  it("is needed in every unit finished from now on", () => {
+    expect(missingStep(four(after), 1)).toBe("read");
+    expect(unitLock(four(after), 2)!.en).toBe("Finish Reading in Unit 1 first");
+    expect(unitDone(withStep(four(after), 1, "read", at(after)), 1)).toBe(true);
+  });
+  it("is needed when the unit was only partly finished before", () => {
+    const p = withStep(four(before), 1, "writing", { ...at(before), passed: false });
+    expect(missingStep(withStep(emptyProgress(), 1, "words", at(before)), 1)).toBe("grammar");
+    expect(unitDone(p, 1)).toBe(true); // a pass is never undone
+  });
+  it("never locks a unit again once the next one was started", () => {
+    expect(unitDone(withStep(four(after), 2, "grammar", { ...at(after), passed: false }), 1)).toBe(true);
   });
 });

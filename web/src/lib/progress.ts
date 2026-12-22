@@ -3,10 +3,10 @@
    comes after every 6 units (1–6, 7–12, 13–18), after that block's last review test, and
    locks the next unit too. A pass is never undone by a later, worse retry. */
 
-export type StepId = "grammar" | "words" | "listen" | "writing";
-export const STEPS: StepId[] = ["grammar", "words", "listen", "writing"]; // Grammar first: the other steps use it
-export const STEP_NAME: Record<StepId, string> = { grammar: "Grammar", words: "Words", listen: "Listening", writing: "Writing" };
-export const STEP_NAME_UZ: Record<StepId, string> = { grammar: "Grammatika", words: "Soʻzlar", listen: "Tinglash", writing: "Yozish" };
+export type StepId = "grammar" | "words" | "read" | "listen" | "writing";
+export const STEPS: StepId[] = ["grammar", "words", "read", "listen", "writing"]; // Grammar first: the other steps use it
+export const STEP_NAME: Record<StepId, string> = { grammar: "Grammar", words: "Words", read: "Reading", listen: "Listening", writing: "Writing" };
+export const STEP_NAME_UZ: Record<StepId, string> = { grammar: "Grammatika", words: "Soʻzlar", read: "Oʻqish", listen: "Tinglash", writing: "Yozish" };
 
 export const OPEN_UNITS = 18; // B1; a level's open units come from src/data/content.ts openUnits()
 export const REVIEW_AFTER = [3, 6, 9, 12, 15, 18]; // review test n comes after unit REVIEW_AFTER[n-1]
@@ -21,6 +21,7 @@ export interface StepResult {
   total: number;
   tries: number;      // how many times this step was attempted
   at: number;
+  first?: number;     // when it was first passed, if it was passed again later
   minutes?: number;
   sittings?: number;
   detail?: unknown;   // step-specific record for the Supervisor (attempts, typing stats, …)
@@ -43,7 +44,8 @@ const passed = (r?: StepResult) => !!r?.passed;
 /** Record a step result. Keeps an earlier pass if the new attempt failed. */
 export function withStep(p: Progress, unit: number, step: StepId, r: StepResult): Progress {
   const old = p.units[unit]?.[step];
-  const keep = passed(old) && !r.passed ? { ...old!, tries: r.tries } : r;
+  const first = old?.first ?? (passed(old) ? old!.at : undefined);
+  const keep = passed(old) && !r.passed ? { ...old!, tries: r.tries } : first ? { ...r, first } : r;
   return { ...p, units: { ...p.units, [unit]: { ...p.units[unit], [step]: keep } } };
 }
 
@@ -63,15 +65,28 @@ export function withCheckpoint(p: Progress, r: StepResult, n = 1): Progress {
   return { ...p, [k]: passed(old) && !r.passed ? { ...old!, tries: r.tries } : r };
 }
 
+/** Reading went live at this time (UTC). A unit finished before it stays finished: its Reading is extra practice there. */
+export const READING_SINCE = Date.UTC(2026, 11, 22, 9, 26);
+function readingOptional(p: Progress, n: number): boolean {
+  const u = p.units[n], rest = STEPS.filter(s => s !== "read").map(s => u?.[s]);
+  if (!rest.every(passed)) return false;
+  return rest.every(r => (r!.first ?? r!.at) < READING_SINCE) || Object.keys(p.units[n + 1] ?? {}).length > 0;
+}
+
+/** The first step still to pass in a unit, or undefined when the unit is finished. */
+export function missingStep(p: Progress, n: number): StepId | undefined {
+  return STEPS.find(s => !passed(p.units[n]?.[s]) && !(s === "read" && readingOptional(p, n)));
+}
+
 export function unitDone(p: Progress, n: number): boolean {
-  return STEPS.every(s => passed(p.units[n]?.[s]));
+  return !missingStep(p, n);
 }
 
 export function unitLock(p: Progress, n: number, open = OPEN_UNITS): Lock {
   if (n > open) return { en: "Coming soon", uz: "Tez orada" };
   if (n === 1) return null;
   const prev = n - 1;
-  const missing = STEPS.find(s => !passed(p.units[prev]?.[s]));
+  const missing = missingStep(p, prev);
   if (missing) return { en: `Finish ${STEP_NAME[missing]} in Unit ${prev} first`, uz: `Avval ${prev}-unitdagi ${STEP_NAME[missing]} ni tugating` };
   const r = REVIEW_AFTER.indexOf(prev);
   if (r >= 0 && !passed(p.reviews[r + 1])) return { en: `Pass Review test ${r + 1} first`, uz: `Avval ${r + 1}-takrorlash testidan oʻting` };
@@ -100,7 +115,7 @@ export type Todo = { kind: "step"; unit: number; step: StepId } | { kind: "revie
 /** The next thing to do, in the strict order. */
 export function nextTodo(p: Progress, open = OPEN_UNITS): Todo {
   for (let u = 1; u <= open; u++) {
-    const s = STEPS.find(st => !passed(p.units[u]?.[st]));
+    const s = missingStep(p, u);
     if (s) return { kind: "step", unit: u, step: s };
     const r = REVIEW_AFTER.indexOf(u);
     if (r >= 0 && !passed(p.reviews[r + 1])) return { kind: "review", n: r + 1 };

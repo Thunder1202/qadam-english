@@ -82,7 +82,7 @@ function Map() {
           <h3>{selUnit.title}</h3>
           <p className="muted" style={{ margin: 0 }}>Grammar: {GRAMMAR_TITLES[lv][sel - 1]}</p>
           {selLock ? <div style={{ marginTop: 16 }}><LockBox lock={selLock} /></div> : <UnitSteps unit={sel} p={p} locked={false} />}
-          {!selLock && <p className="muted" style={{ fontSize: 13.5, margin: "14px 0 0" }}>All four steps are open. Do Grammar first: the other steps use it.</p>}
+          {!selLock && <p className="muted" style={{ fontSize: 13.5, margin: "14px 0 0" }}>All five steps are open. Do Grammar first: the other steps use it.</p>}
         </aside>
       </div>
     </>

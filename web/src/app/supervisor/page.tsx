@@ -18,6 +18,7 @@ import { emptyProgress, unitDone, STEPS, STEP_NAME, type Progress, type StepId, 
 import { emptyListen, emptyWords, emptyWriting, type ListenRecord, type WordsRecord, type WritingRecord } from "@/lib/steps";
 import { typingReport } from "@/lib/typing";
 import { usedUnitWords } from "@/lib/writing";
+import { emptyRead, type ReadRecord } from "@/lib/reading";
 import type { Attempt } from "@/lib/types";
 import type { ReviewRecord } from "@/components/review/ReviewFlow";
 
@@ -29,7 +30,7 @@ function readStudent(code: string, lv: LevelId) {
   const g = <T,>(k: string, fb: T) => store.get<T>(`${code}:${lk(lv, k)}`, fb);
   const units = Array.from({ length: openUnits(lv) }, (_, i) => {
     const n = i + 1;
-    return { n, grammar: g<Attempt[]>(`grammar-u${n}`, []), words: g<WordsRecord>(`words-u${n}`, emptyWords()), listen: g<ListenRecord & { outside?: boolean }>(`listen-u${n}`, emptyListen()), writing: g<WritingRecord>(`writing-u${n}`, emptyWriting()) };
+    return { n, grammar: g<Attempt[]>(`grammar-u${n}`, []), words: g<WordsRecord>(`words-u${n}`, emptyWords()), listen: g<ListenRecord & { outside?: boolean }>(`listen-u${n}`, emptyListen()), read: g<ReadRecord>(`read-u${n}`, emptyRead()), writing: g<WritingRecord>(`writing-u${n}`, emptyWriting()) };
   });
   return {
     lv, progress: g<Progress>("progress", emptyProgress()), units,
@@ -46,6 +47,8 @@ function grammarCounts(a: Attempt[]) {
   return { first: s.filter(x => x.result === "first").length, second: s.filter(x => x.result === "second").length, shown: s.filter(x => x.result === "shown").length, done: s.length };
 }
 
+const readMinutes = (r: ReadRecord) => { const ms = r.rounds.reduce((a, x) => a + (x.ms ?? 0), 0); return ms ? `${Math.max(1, Math.round(ms / 60000))} min` : ""; };
+
 function Cell({ s, n, step, sel, onSel }: { s: Student; n: number; step: StepId; sel: Sel; onSel: (x: Sel) => void }) {
   const r: StepResult | undefined = s.progress.units[n]?.[step];
   const u = s.units[n - 1];
@@ -59,6 +62,11 @@ function Cell({ s, n, step, sel, onSel }: { s: Student; n: number; step: StepId;
     main = `${best}/10`; if (u.words.rounds.length > 1) tag = `try ${u.words.rounds.length}`;
     const ok = u.words.sentences.filter(x => x.status === "ok").length, pend = u.words.sentences.filter(x => x.status === "pending").length;
     sub = `sentences: ${ok} ✅ ${pend} ⏳`;
+  } else if (step === "read" && u.read.rounds.length) {
+    const last = u.read.rounds[u.read.rounds.length - 1];
+    main = `${last.score}/${last.total}`;
+    if (u.read.rounds.length > 1) tag = `try ${u.read.rounds.length}`;
+    sub = readMinutes(u.read);
   } else if (step === "listen" && (u.listen.rounds.length || u.listen.pct)) {
     const last = u.listen.rounds[u.listen.rounds.length - 1];
     main = last ? `${last.score}/${last.total}` : "listening";
@@ -138,6 +146,17 @@ function Detail({ s, code, sel }: { s: Student; code: string; sel: NonNullable<S
           </div>}
         </div>;
       })}
+    </div>;
+  }
+
+  if (sel.step === "read") {
+    return <div className="panel">
+      <h3>Unit {sel.n} · Reading</h3>
+      <div className="stat-list" style={{ margin: "12px 0" }}>
+        <div><span className="muted">Question rounds</span><b>{u.read.rounds.map(r => `${r.score}/${r.total}`).join(" · ") || "–"}</b></div>
+        <div><span className="muted">Time on the text and questions</span><b>{readMinutes(u.read) || "–"}</b></div>
+      </div>
+      <p className="muted" style={{ fontSize: 14 }}>All answers must be right. A very short time with many rounds can mean guessing.</p>
     </div>;
   }
 
@@ -265,12 +284,12 @@ function StudentView({ code }: { code: string }) {
                 const rows = [<tr key={n}><td><b>{n}</b> <small className="muted">{UNITS[lv][n - 1].title}</small></td>{STEPS.map(st => <td key={st}><Cell s={s} n={n} step={st} sel={sel} onSel={setSel} /></td>)}</tr>];
                 if (REVIEW_AFTER.includes(n)) {
                   const k = REVIEW_AFTER.indexOf(n) + 1, r = s.progress.reviews[k], rec = s.reviews[k - 1];
-                  rows.push(<tr key={`r${k}`}><td><b>Review {k}</b></td><td colSpan={4}>{r ? `${r.passed ? "✓ passed" : "not passed"} · ${Math.round((r.score / r.total) * 100)}% on the 1st try · attempt ${r.tries}` : rec ? "in progress" : "–"}
+                  rows.push(<tr key={`r${k}`}><td><b>Review {k}</b></td><td colSpan={STEPS.length}>{r ? `${r.passed ? "✓ passed" : "not passed"} · ${Math.round((r.score / r.total) * 100)}% on the 1st try · attempt ${r.tries}` : rec ? "in progress" : "–"}
                     {rec?.done && <small className="muted"> · {rec.done.topics.map(t => `${t.topic} ${t.pct}%`).join(" · ")}</small>}</td></tr>);
                 }
                 if (CHECKPOINT_AFTER.includes(n)) {
                   const c = CHECKPOINT_AFTER.indexOf(n) + 1, r = checkpointResult(s.progress, c), rec = s.checkpoints[c - 1];
-                  rows.push(<tr key={`c${c}`}><td><b>{checkpointName(c).replace(" checkpoint", "")}</b> <small className="muted">checkpoint</small></td><td colSpan={4}>{r ? `${r.passed ? "✓ passed" : "not passed"} · ${Math.round((r.score / r.total) * 100)}%` : rec ? "in progress" : "–"}
+                  rows.push(<tr key={`c${c}`}><td><b>{checkpointName(c).replace(" checkpoint", "")}</b> <small className="muted">checkpoint</small></td><td colSpan={STEPS.length}>{r ? `${r.passed ? "✓ passed" : "not passed"} · ${Math.round((r.score / r.total) * 100)}%` : rec ? "in progress" : "–"}
                     {rec?.done && <small className="muted"> · weak: {rec.done.topics.filter(t => t.pct < 80).map(t => `${t.topic} ${t.pct}%`).join(", ") || "none"}</small>}</td></tr>);
                 }
                 return rows;
