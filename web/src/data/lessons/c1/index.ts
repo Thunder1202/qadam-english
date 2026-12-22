@@ -11,6 +11,12 @@ import { lesson as theMore } from "./the-more";
 import { lesson as invertedConditionals } from "./inverted-conditionals";
 import { lesson as ellipsis } from "./ellipsis";
 import { lesson as nounPhrases } from "./noun-phrases";
+import { lesson as futureInPast } from "./future-in-past";
+import { lesson as fronting } from "./fronting";
+import { lesson as cohesion } from "./cohesion";
+import { lesson as boundTo } from "./bound-to";
+import { lesson as concession } from "./concession";
+import { lesson as idiomsReview } from "./idioms-review";
 
 const withTopics = (l: Lesson): Lesson => ({ ...l, exercises: l.exercises.map(e => ({ ...e, questions: e.questions.map(q => ({ ...q, topic: q.topic ?? l.title[0] })) })) });
-export const LESSONS_C1: Lesson[] = [narrativeTenses, inversion, cleftSentences, hedging, participleClauses, speculation, passiveReporting, subjunctive, theMore, invertedConditionals, ellipsis, nounPhrases].map(withTopics);
+export const LESSONS_C1: Lesson[] = [narrativeTenses, inversion, cleftSentences, hedging, participleClauses, speculation, passiveReporting, subjunctive, theMore, invertedConditionals, ellipsis, nounPhrases, futureInPast, fronting, cohesion, boundTo, concession, idiomsReview].map(withTopics);
