@@ -94,7 +94,7 @@ export const lesson: Lesson = {
       c("a1hg-e5-q3", "We live in Andijan. ___ house is big.", ["Our", "We", "Their"], ["*we* → ?", "*we* → ?"], ["*we* → **our**.", "*we* → **our**."], "Biz Andijonda yashaymiz. Uyimiz katta."),
       c("a1hg-e5-q4", "My parents are teachers. ___ school is near.", ["Their", "They", "Our"], ["*my parents* = they.", "*my parents* = they."], ["*they* → **their**.", "*they* → **their**."], "Ota-onam oʻqituvchi. Ularning maktabi yaqin."),
     ]),
-    exercise("a1hg-e6", 6, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("a1hg-e6", 6, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("a1hg-e6-q1", "My brother have got a bike.", 2, ["has"], hint("my brother"), why("My brother", "has"), "Akamning velosipedi bor."),
       m("a1hg-e6-q2", "They has got a garden.", 1, ["have"], hint("they"), why("They", "have"), "Ularning bogʻi bor."),
       m("a1hg-e6-q3", "This is Aziz. Her bag is red.", 3, ["His"], ["Aziz is a boy.", "Aziz – oʻgʻil bola."], ["A boy → *his*.", "Oʻgʻil bola → *his*."], "Bu Aziz. Uning sumkasi qizil."),
@@ -102,10 +102,10 @@ export const lesson: Lesson = {
       rw("a1hg-e6-q5", "She hasn't got not a pet.", false, ["How many *not*s?", "Nechta *not* bor?"], ["One *not* is enough: *She hasn't got a pet.*", "Bitta *not* yetadi: *She hasn't got a pet.*"], "Uning uy hayvoni yoʻq."),
     ]),
     exercise("a1hg-e7", 7, ["Say it in English", "Inglizcha ayting"], ["Write the sentence in English.", "Gapni inglizcha yozing."], [
-      tl("a1hg-e7-q1", "Mening ikkita akam bor.", ["I have got two brothers.", "I've got two brothers."], ["The person comes first: *I …*", "Avval odam: *I …*"], ["*I have got two brothers.*", "*I have got two brothers.*"], "I have got two brothers."),
-      tl("a1hg-e7-q2", "Uning (qizning) mushugi bor.", ["She has got a cat.", "She's got a cat."], ["A girl → *she*.", "Qiz → *she*."], ["*She has got a cat.*", "*She has got a cat.*"], "She has got a cat."),
+      tl("a1hg-e7-q1", "Mening ikkita akam bor.", ["I have got two brothers.", "I've got two brothers.", "I have two brothers."], ["The person comes first: *I …*", "Avval odam: *I …*"], ["*I have got two brothers.*", "*I have got two brothers.*"], "I have got two brothers."),
+      tl("a1hg-e7-q2", "Uning (qizning) mushugi bor.", ["She has got a cat.", "She's got a cat.", "She has a cat."], ["A girl → *she*.", "Qiz → *she*."], ["*She has got a cat.*", "*She has got a cat.*"], "She has got a cat."),
       tl("a1hg-e7-q3", "Bu dadamning telefoni.", ["This is my dad's phone.", "It is my dad's phone.", "It's my dad's phone."], POSS, ["*my dad's phone*.", "*my dad's phone*."], "This is my dad's phone."),
-      tl("a1hg-e7-q4", "Bizda kompyuter yoʻq.", ["We haven't got a computer.", "We have not got a computer."], NEG, ["*We haven't got a computer.*", "*We haven't got a computer.*"], "We haven't got a computer."),
+      tl("a1hg-e7-q4", "Bizda kompyuter yoʻq.", ["We haven't got a computer.", "We have not got a computer.", "We don't have a computer."], NEG, ["*We haven't got a computer.*", "*We haven't got a computer.*"], "We haven't got a computer."),
     ]),
   ],
 };

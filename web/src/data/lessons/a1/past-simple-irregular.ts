@@ -78,7 +78,7 @@ export const lesson: Lesson = {
       o("a1pi-e3-q3", ["you", "Did", "any photos", "take", "?"], ["Did you take any photos?"], DID, ["*Did you take any photos?*", "*Did you take any photos?*"], "Rasmga oldingmi?"),
       o("a1pi-e3-q4", ["came", "we", "Finally", "home"], ["Finally we came home.", "Finally, we came home."], ["*Finally* ends the story.", "*Finally* hikoyani tugatadi."], ["*Finally we came home.*", "*Finally we came home.*"], "Oxirida uyga qaytdik."),
     ]),
-    exercise("a1pi-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("a1pi-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("a1pi-e4-q1", "We goed to the park on Sunday.", 1, ["went"], IRR, irr("go", "went"), "Yakshanba kuni parkka bordik."),
       m("a1pi-e4-q2", "I didn't saw the film.", 2, ["see"], DID, ["After *didn't*: *see*.", "*didn't* dan keyin: *see*."], "Men filmni koʻrmadim."),
       m("a1pi-e4-q3", "Did you bought a present?", 2, ["buy"], DID, ["After *did*: *buy*.", "*did* dan keyin: *buy*."], "Sovgʻa sotib oldingmi?"),

@@ -84,7 +84,7 @@ export const lesson: Lesson = {
       c("c1np-e2-q7", "Her son is ten ___ old.", ["years", "year", "-year"], COMP, ["After *be* → plural **years**.", "*be* dan keyin → koʻplik **years**."], "Uning oʻgʻli oʻn yoshda."),
       c("c1np-e2-q8", "Curitiba's bus system was copied by 83 cities ___ the world.", ["around", "of", "at"], POST, ["*cities **around** the world*.", "*cities around the world*."], "Kuritibaning avtobus tizimi dunyo boʻylab 83 shaharda takrorlandi."),
     ]),
-    exercise("c1np-e3", 3, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("c1np-e3", 3, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("c1np-e3-q1", "It's a five-minutes walk from here.", 2, ["five-minute"], COMP, ["*a **five-minute** walk*.", "*a five-minute walk*."], "Bu yerdan besh daqiqalik yoʻl."),
       m("c1np-e3-q2", "We need more buses lanes in the centre.", 3, ["bus"], NN, ["*bus lanes*.", "*bus lanes*."], "Markazda koʻproq avtobus yoʻlaklari kerak."),
       m("c1np-e3-q3", "There has been a rise of prices this year.", 5, ["in"], PREP, ["*a rise **in***.", "*a rise in*."], "Bu yil narxlar oshdi."),

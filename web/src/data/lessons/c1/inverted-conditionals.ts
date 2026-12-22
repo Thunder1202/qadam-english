@@ -84,7 +84,7 @@ export const lesson: Lesson = {
       c("c1ic-e2-q7", "Should you ___ the manager, give her this letter.", ["see", "saw", "will see"], SHOULD, ["*Should* + base verb.", "*Should* + oddiy feʼl."], "Menejerni koʻrsangiz, unga bu xatni bering."),
       c("c1ic-e2-q8", "The treatment is safe ___ it is used correctly.", ["as long as", "otherwise", "but for"], LINK, ["**as long as** = only if.", "**as long as** = faqat … boʻlsa."], "Toʻgʻri ishlatilsa, davolash xavfsiz."),
     ]),
-    exercise("c1ic-e3", 3, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("c1ic-e3", 3, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("c1ic-e3-q1", "Should you needs help, call me.", 2, ["need"], SHOULD, ["*Should you **need***.", "*Should you need*."], "Yordam kerak boʻlsa, menga qoʻngʻiroq qiling."),
       m("c1ic-e3-q2", "Had I know the answer, I would have told you.", 2, ["known"], HAD, ["*Had I **known***.", "*Had I known*."], "Javobni bilganimda, sizga aytgan boʻlardim."),
       m("c1ic-e3-q3", "Were we to banned it, research would move abroad.", 3, ["ban"], WERE, ["*Were we to **ban***.", "*Were we to ban*."], "Uni taqiqlasak, tadqiqotlar chet elga koʻchardi."),

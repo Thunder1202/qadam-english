@@ -83,9 +83,9 @@ export const lesson: Lesson = {
       c("c1el-e2-q7", "Is the shop open on Sunday? – I expect ___ . Most shops are.", ["so", "it", "yes"], SONOT, ["*I expect **so***.", "*I expect so*."], "Doʻkon yakshanba kuni ochiqmi? – Menimcha, ha. Koʻp doʻkonlar ochiq."),
       c("c1el-e2-q8", "You should apologise to her. – I know I ___ .", ["should", "should to", "do"], AUX, ["Keep the modal: *I know I **should***.", "Modal qoladi: *I know I should*."], "Undan kechirim soʻrashing kerak. – Bilaman."),
     ]),
-    exercise("c1el-e3", 3, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("c1el-e3", 3, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("c1el-e3-q1", "Will it be sunny? – I hope it.", 7, ["so"], SONOT, ["*I hope **so***.", "*I hope so*."], "Quyoshli boʻladimi? – Umid qilaman."),
-      m("c1el-e3-q2", "These apples are better than the green one.", 7, ["ones"], ONE, ["Plural → *ones*.", "Koʻplik → *ones*."], "Bu olmalar yashillaridan yaxshiroq."),
+      m("c1el-e3-q2", "The red apples are better than the green one.", 7, ["ones"], ONE, ["Plural → *ones*.", "Koʻplik → *ones*."], "Qizil olmalar yashillaridan yaxshiroq."),
       m("c1el-e3-q3", "She hasn't read the book, but I did.", 7, ["have"], AUX, ["*hasn't … but I **have***.", "*hasn't … but I have*."], "U kitobni oʻqimagan, lekin men oʻqiganman."),
       m("c1el-e3-q4", "Can you come? – I'm afraid no.", 6, ["not"], SONOT, ["*I'm afraid **not***.", "*I'm afraid not*."], "Kela olasanmi? – Afsuski, yoʻq."),
       m("c1el-e3-q5", "Schools could teach dance, but few make so.", 6, ["do"], DOSO, ["*few **do** so*.", "*few do so*."], "Maktablar raqs oʻrgatishi mumkin, lekin kamdan-kami shunday qiladi."),

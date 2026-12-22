@@ -73,15 +73,15 @@ export const lesson: Lesson = {
     exercise("a2pc-e3", 3, ["Pick the right words", "Toʻgʻri soʻzlarni tanlang"], ["Pick the right answer.", "Toʻgʻri javobni tanlang."], [
       c("a2pc-e3-q1", "What ___ you doing at 7 o'clock yesterday?", ["were", "did", "was"], WAS, ["*you* → **were**.", "*you* → **were**."], "Kecha soat 7 da nima qilayotgan eding?"),
       c("a2pc-e3-q2", "I ___ sleeping when you called.", ["wasn't", "weren't", "didn't"], WAS, ["*I* → **wasn't**.", "*I* → **wasn't**."], "Sen qoʻngʻiroq qilganingda uxlamayotgan edim."),
-      c("a2pc-e3-q3", "___ I was walking in the park, I met an old friend.", ["While", "When", "During"], WHILE, ["Long action → **While**.", "Uzun ish → **While**."], "Parkda sayr qilayotganimda eski doʻstimni uchratdim."),
+      c("a2pc-e3-q3", "___ I was walking in the park, I met an old friend.", ["While", "During", "Then"], WHILE, ["Long action → **While**.", "Uzun ish → **While**."], "Parkda sayr qilayotganimda eski doʻstimni uchratdim."),
       c("a2pc-e3-q4", "Suddenly the dog ___ at me.", ["barked", "was barking", "barking"], ["*Suddenly* = a short event.", "*Suddenly* = qisqa voqea."], ["**barked**.", "**barked**."], "Toʻsatdan it menga hurdi."),
       c("a2pc-e3-q5", "I ___ the answer, so I put up my hand.", ["knew", "was knowing", "know"], ["*know* is a state verb.", "*know* – holat feʼli."], ["**knew**.", "**knew**."], "Men javobni bilardim, shuning uchun qoʻl koʻtardim."),
       c("a2pc-e3-q6", "Were they waiting for us? – Yes, they ___ .", ["were", "did", "was"], WAS, ["*Yes, they were.*", "*Yes, they were.*"], "Ular bizni kutayotgan edimi? – Ha."),
     ]),
-    exercise("a2pc-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("a2pc-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("a2pc-e4-q1", "We was watching a match when Dad came home.", 1, ["were"], WAS, ["*We* → *were*.", "*We* → *were*."], "Dadam uyga kelganda biz oʻyin koʻrayotgan edik."),
       m("a2pc-e4-q2", "I was read a book when I fell asleep.", 2, ["reading"], PC, ["*was* + *reading*.", "*was* + *reading*."], "Kitob oʻqiyotganimda uxlab qoldim."),
-      rw("a2pc-e4-q3", "She was cooking when the guests were arriving.", false, WHEN, ["The short event → *…when the guests arrived.*", "Qisqa voqea → *…when the guests arrived.*"], "Mehmonlar kelganda u ovqat pishirayotgan edi."),
+      rw("a2pc-e4-q3", "She cooking when the guests arrived.", false, WHEN, ["*was* is missing: *She **was** cooking when the guests arrived.*", "*was* tushib qolgan: *She **was** cooking when the guests arrived.*"], "Mehmonlar kelganda u ovqat pishirayotgan edi."),
       rw("a2pc-e4-q4", "While I was waving at the children, I saw their dad behind me.", true, WHILE, ["*While* + long action; *saw* = short event. Right!", "*While* + uzun ish; *saw* = qisqa voqea. Toʻgʻri!"], "Bolalarga qoʻl siltayotganimda orqamda ularning dadasini koʻrdim."),
       rw("a2pc-e4-q5", "What did you doing when the teacher came in?", false, WAS, ["*What **were** you doing…?*", "*What **were** you doing…?*"], "Oʻqituvchi kirganda nima qilayotgan eding?"),
       m("a2pc-e4-q6", "My brothers wasn't listening to the teacher.", 2, ["weren't"], WAS, ["*My brothers* (they) → *weren't*.", "*My brothers* (they) → *weren't*."], "Akalarim oʻqituvchini tinglamayotgan edi."),

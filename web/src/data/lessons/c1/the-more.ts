@@ -69,7 +69,7 @@ export const lesson: Lesson = {
       t("c1tm-e1-q3", "Norway is twice ___ rich as Portugal.", ["as"], TIMES, ["*twice **as** rich as*.", "*twice as rich as*."], "Norvegiya Portugaliyadan ikki baravar boy."),
       t("c1tm-e1-q4", "This is ___ far the most unequal region in the country.", ["by"], BYFAR, ["**by** far the most.", "**by** far the most."], "Bu mamlakatdagi eng tengsiz hudud."),
       t("c1tm-e1-q5", "We are nowhere ___ as equal as Sweden.", ["near"], NEAR, ["*nowhere **near***.", "*nowhere near*."], "Biz Shvetsiyaga tenglik jihatidan yaqin ham emasmiz."),
-      t("c1tm-e1-q6", "Wages are ___ higher than last year – only by 1%. (small difference)", ["slightly", "marginally"], MOD, ["Small → **slightly**.", "Kichik → **slightly**."], "Maoshlar oʻtgan yilgidan biroz yuqori – atigi 1%."),
+      t("c1tm-e1-q6", "Wages are ___ higher than last year – only by 1%. (small difference)", ["slightly", "marginally", "a little", "a bit"], MOD, ["Small → **slightly**.", "Kichik → **slightly**."], "Maoshlar oʻtgan yilgidan biroz yuqori – atigi 1%."),
       t("c1tm-e1-q7", "The sooner, the ___ . (good)", ["better"], MORE, ["*The sooner, the **better***.", "*The sooner, the better*."], "Qanchalik tez boʻlsa, shunchalik yaxshi."),
       t("c1tm-e1-q8", "Rents are three times as high ___ they were in 2010.", ["as"], TIMES, ["*as high **as***.", "*as high as*."], "Ijara narxlari 2010-yildagidan uch baravar yuqori."),
     ]),
@@ -83,7 +83,7 @@ export const lesson: Lesson = {
       c("c1tm-e2-q7", "The ___ equal the society, the healthier the people.", ["more", "most", "much"], MORE, ["*The **more** equal…*", "*The more equal…*"], "Jamiyat qanchalik teng boʻlsa, odamlar shunchalik sogʻlom."),
       c("c1tm-e2-q8", "This year's results are ___ better than last year's.", ["far", "very", "by far"], MOD, ["**far** better.", "**far** better."], "Bu yilgi natijalar oʻtgan yilgidan ancha yaxshi."),
     ]),
-    exercise("c1tm-e3", 3, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("c1tm-e3", 3, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("c1tm-e3-q1", "Prices are very higher this year.", 2, ["much", "far", "considerably"], MOD, ["*much higher*.", "*much higher*."], "Bu yil narxlar ancha yuqori."),
       m("c1tm-e3-q2", "The more you practise, the best you become.", 5, ["better"], MORE, ["Comparative → *better*.", "Qiyosiy → *better*."], "Qancha koʻp mashq qilsang, shuncha yaxshi boʻlasan."),
       m("c1tm-e3-q3", "It is by far the richer country in the region.", 5, ["richest"], BYFAR, ["*by far the richest*.", "*by far the richest*."], "Bu mintaqadagi eng boy mamlakat."),

@@ -80,7 +80,7 @@ export const lesson: Lesson = {
       c("a2wd-e4-q2", "I think you ___ be a great teacher.", ["'ll", "'re going", "'d like"], GOING, ["A prediction → **'ll**.", "Bashorat → **'ll**."], "Menimcha, sen ajoyib oʻqituvchi boʻlasan."),
       c("a2wd-e4-q3", "I don't know my plans, but I ___ to work abroad one day.", ["'d like", "'ll", "'m going"], WOULD, ["A wish → **'d like** to.", "Istak → **'d like** to."], "Rejalarimni bilmayman, lekin bir kun chet elda ishlashni xohlardim."),
     ]),
-    exercise("a2wd-e5", 5, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("a2wd-e5", 5, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("a2wd-e5-q1", "My brother want to be a pilot.", 2, ["wants"], WANTS, ["*He* → *wants*.", "*He* → *wants*."], "Akam uchuvchi boʻlmoqchi."),
       m("a2wd-e5-q2", "I'd like to working with children.", 3, ["work"], WOULD, ["*to* + *work*.", "*to* + *work*."], "Bolalar bilan ishlashni xohlardim."),
       m("a2wd-e5-q3", "Do you like to come with us tonight?", 0, ["Would"], WOULD, ["An invitation → *Would you like to…?*", "Taklif → *Would you like to…?*"], "Bu kecha biz bilan borishni xohlaysanmi?"),

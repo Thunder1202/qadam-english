@@ -102,7 +102,7 @@ export const lesson: Lesson = {
       c("a1tb-e5-q3", "Are they from Khiva? – Yes, ___.", ["they are", "they is", "it is"], ["*they* + the same word.", "*they* + oʻsha soʻz."], ["*Yes, they are.*", "*Yes, they are.*"], "Ular Xivadanmi? – Ha."),
       c("a1tb-e5-q4", "Is it cold? – No, ___.", ["it isn't", "it not", "is not it"], ["*it* + *is* + *not*.", "*it* + *is* + *not*."], ["*No, it isn't.*", "*No, it isn't.*"], "Sovuqmi? – Yoʻq."),
     ]),
-    exercise("a1tb-e6", 6, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("a1tb-e6", 6, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("a1tb-e6-q1", "I is twelve years old.", 1, ["am"], hint("I"), why("I", "am"), "Men oʻn ikki yoshdaman."),
       m("a1tb-e6-q2", "My friends is at the park.", 2, ["are"], hint("my friends"), why("My friends", "are"), "Doʻstlarim parkda."),
       m("a1tb-e6-q3", "You is very nice.", 1, ["are"], hint("you"), why("You", "are"), "Sen juda yoqimlisan."),

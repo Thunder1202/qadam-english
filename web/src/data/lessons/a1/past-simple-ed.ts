@@ -83,7 +83,7 @@ export const lesson: Lesson = {
       c("a1pe-e3-q4", "My sister ___ tired after school.", ["was", "did", "tired"], ["*tired* is an adjective: use *was*.", "*tired* – sifat: *was* ishlating."], ["**was** tired (unit 15).", "**was** tired (15-dars)."], "Singlim maktabdan keyin charchagan edi."),
       c("a1pe-e3-q5", "He ___ Russian at university.", ["studied", "studyed", "studed"], ED, ed("study", "studied", Y), "U universitetda rus tilini oʻrgandi."),
     ]),
-    exercise("a1pe-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("a1pe-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("a1pe-e4-q1", "I didn't watched the news.", 2, ["watch"], DID, ["After *didn't*: *watch*.", "*didn't* dan keyin: *watch*."], "Men yangiliklarni koʻrmadim."),
       m("a1pe-e4-q2", "Did she cooked dinner?", 2, ["cook"], DID, ["After *did*: *cook*.", "*did* dan keyin: *cook*."], "U kechki ovqat pishirdimi?"),
       m("a1pe-e4-q3", "We play tennis last Sunday.", 1, ["played"], ED, ["*last Sunday* → *played*.", "*last Sunday* → *played*."], "Oʻtgan yakshanba tennis oʻynadik."),

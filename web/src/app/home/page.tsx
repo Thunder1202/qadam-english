@@ -2,7 +2,8 @@
 import Link from "next/link";
 import { Shell } from "@/components/Shell";
 import { MyCode } from "@/components/MyCode";
-import { useCourse, useUser } from "@/lib/hooks";
+import { useCourse, useUser, useUserValue } from "@/lib/hooks";
+import { PLACEMENT_KEY, type SavedPlacement } from "@/lib/placement";
 import { nextTodo, unitDone, STEPS, STEP_NAME, type Progress, checkpointName, checkpointUnits } from "@/lib/progress";
 import { todoHref } from "@/lib/links";
 import { UNITS, GRAMMAR_TITLES, levelState, openUnits } from "@/data/content";
@@ -25,9 +26,11 @@ function addDays(s: Set<string>, p: Progress) {
 function Home() {
   const user = useUser();
   const course = useCourse();
+  const [test, , testReady] = useUserValue<SavedPlacement | null>(PLACEMENT_KEY, null);
   const lv = course.current, p = course.all[lv], open = openUnits(lv), code = LEVEL_CODE[lv];
   const todo = nextTodo(p, open);
   const days = activityDays(...LEVEL_IDS.map(id => course.all[id]));
+  const isNew = course.ready && testReady && !course.chosen && !test && days.size === 0; // nobody has chosen this student's level yet
   const week = Array.from({ length: 7 }, (_, i) => new Date(Date.now() - (6 - i) * DAY));
   let streak = 0;
   for (let i = 0; ; i++) { if (days.has(dayKey(Date.now() - i * DAY))) streak++; else if (i > 0) break; if (i > 365) break; }
@@ -42,6 +45,12 @@ function Home() {
 
   return (
     <>
+      {isNew && <div className="panel" style={{ marginBottom: 18 }}>
+        <h2 style={{ fontSize: 22, marginBottom: 6 }}>New here? Find your level first</h2>
+        <p style={{ margin: "0 0 8px" }}>You are on B1 now, and that is hard for a beginner. Take the 15-minute level test. Then your Supervisor chooses the right level for you.</p>
+        <p lang="uz" className="uzt" style={{ margin: "0 0 14px" }}>Avval darajangizni aniqlang. Hozir siz B1 darajasidasiz, bu yangi boshlovchi uchun qiyin. 15 daqiqalik testni topshiring, keyin Nazoratchingiz sizga mos darajani tanlaydi.</p>
+        <Link className="btn ghost" href="/placement">Level test · Daraja testi</Link>
+      </div>}
       <div className="hero">
         <div className="girih" />
         <h1 style={{ position: "relative" }}>Salom, {user?.name}.

@@ -39,7 +39,7 @@ export const lesson: Lesson = {
       warn("*one of the* + plural: *one of the best **cities***, not *one of the best city*.", "*one of the* + koʻplik: *one of the best **cities***, *one of the best city* emas."),
       p("Don't use *more* and *most* together, or *most* with *-est*: *the biggest*, not *the most biggest*.", "*most* ni *-est* bilan birga ishlatmang: *the biggest*, *the most biggest* emas.")),
     sec("use",
-      table(["Uzbekistan's top places", "Oʻzbekistonning eng mashhur joylari"], ["Fact", "Uzbek"], [["Khazret Sultan is the highest mountain.", "Hazrati Sulton – eng baland togʻ."], ["Tashkent is the biggest city.", "Toshkent – eng katta shahar."], ["The Registan is the most famous square.", "Registon – eng mashhur maydon."], ["Termez is one of the hottest places.", "Termiz – eng issiq joylardan biri."]])),
+      table(["Uzbekistan's top places", "Oʻzbekistonning eng mashhur joylari"], ["Fact", "Uzbek"], [["Khazret Sultan is one of the highest mountains.", "Hazrati Sulton – eng baland togʻ."], ["Tashkent is the biggest city.", "Toshkent – eng katta shahar."], ["The Registan is the most famous square.", "Registon – eng mashhur maydon."], ["Termez is one of the hottest places.", "Termiz – eng issiq joylardan biri."]])),
     sec("signals",
       words(["the", "eng (orttirma bilan)"], ["in the world", "dunyoda"], ["in my class", "sinfimda"], ["of all", "hammasidan"], ["one of the…", "…lardan biri"], ["ever", "hech qachon (savolda)"])),
     sec("uzbek",
@@ -87,7 +87,7 @@ export const lesson: Lesson = {
       c("a2sp-e4-q3", "Is a train ___ than a bus?", ["faster", "the fastest", "fastest"], ["Two things → comparative.", "Ikki narsa → qiyosiy."], ["**faster** than.", "**faster** than."], "Poyezd avtobusdan tezroqmi?"),
       c("a2sp-e4-q4", "What's ___ way to learn English?", ["the best", "better", "the better"], IRR, ["All the ways → **the best**.", "Barcha yoʻllar → **the best**."], "Ingliz tilini oʻrganishning eng yaxshi yoʻli qanday?"),
     ]),
-    exercise("a2sp-e5", 5, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("a2sp-e5", 5, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("a2sp-e5-q1", "It's the bigest mosque in the city.", 2, ["biggest"], EST, sup("big", "biggest"), "Bu shahardagi eng katta masjid."),
       m("a2sp-e5-q2", "This is the most expensivest phone in the shop.", 4, ["expensive"], MOST, ["*the most expensive* – no *-est*.", "*the most expensive* – *-est* siz."], "Bu doʻkondagi eng qimmat telefon."),
       m("a2sp-e5-q3", "He is the goodest player in the team.", 3, ["best"], IRR, sup("good", "best"), "U jamoadagi eng yaxshi oʻyinchi."),

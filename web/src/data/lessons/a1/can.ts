@@ -84,7 +84,7 @@ export const lesson: Lesson = {
       o("a1cn-e4-q3", ["your pen", "Can I", "use", "?"], ["Can I use your pen?"], Q, ["*Can I use your pen?*", "*Can I use your pen?*"], "Ruchkangizdan foydalansam boʻladimi?"),
       o("a1cn-e4-q4", ["the door", "Can you", "close", "please", "?"], ["Can you close the door please?", "Can you close the door, please?"], Q, ["*Can you close the door, please?*", "*Can you close the door, please?*"], "Eshikni yopib qoʻya olasizmi, iltimos?"),
     ]),
-    exercise("a1cn-e5", 5, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("a1cn-e5", 5, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("a1cn-e5-q1", "My brother cans swim.", 2, ["can"], CAN, ["No *-s* on *can*.", "*can* ga *-s* qoʻshilmaydi."], "Akam suza oladi."),
       m("a1cn-e5-q2", "She can speaks English.", 2, ["speak"], CAN, ["*can* + *speak* (no *-s*).", "*can* + *speak* (*-s* siz)."], "U inglizcha gapira oladi."),
       rw("a1cn-e5-q3", "We can to cook plov.", false, CAN, ["No *to*: *We can cook plov.*", "*to* yoʻq: *We can cook plov.*"], "Biz palov pishira olamiz."),

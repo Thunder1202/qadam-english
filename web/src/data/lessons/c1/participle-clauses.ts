@@ -84,7 +84,7 @@ export const lesson: Lesson = {
       c("c1pc-e2-q7", "___ by her teacher, she entered the competition.", ["Encouraged", "Encouraging", "Having encouraged"], PASS, ["Her teacher encouraged her → **Encouraged**.", "Oʻqituvchisi ragʻbatlantirgan → **Encouraged**."], "Oʻqituvchisi ragʻbatlantirgani uchun u tanlovda qatnashdi."),
       c("c1pc-e2-q8", "___ , employees are more creative.", ["Given more autonomy", "Giving more autonomy", "Having given more autonomy"], PASS, ["They are given autonomy → **Given**.", "Ularga erkinlik beriladi → **Given**."], "Koʻproq mustaqillik berilsa, xodimlar ijodkorroq boʻladi."),
     ]),
-    exercise("c1pc-e3", 3, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("c1pc-e3", 3, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("c1pc-e3-q1", "Having finish the report, she sent it to her boss.", 1, ["finished"], HAVING, ["*Having finished*.", "*Having finished*."], "Hisobotni tugatib, u uni boshligʻiga yubordi."),
       m("c1pc-e3-q2", "Giving the choice, most people choose freedom.", 0, ["Given"], PASS, ["Passive → *Given*.", "Majhul → *Given*."], "Tanlash imkoni berilsa, koʻpchilik erkinlikni tanlaydi."),
       m("c1pc-e3-q3", "Having being told the news, he called his mother.", 1, ["been"], PASS, ["*Having been told*.", "*Having been told*."], "Yangilik aytilgach, u onasiga qoʻngʻiroq qildi."),

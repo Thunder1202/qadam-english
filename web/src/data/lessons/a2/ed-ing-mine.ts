@@ -79,7 +79,7 @@ export const lesson: Lesson = {
       t("a2ei-e3-q5", "That car belongs to my neighbours. It's ___ .", ["theirs"], PRON, ["*their* → **theirs**.", "*their* → **theirs**."], "U mashina qoʻshnilarimga tegishli. U ularniki."),
       t("a2ei-e3-q6", "That's Bobur's ball. It's ___ .", ["his"], PRON, ["*his* → **his**.", "*his* → **his**."], "Bu Boburning toʻpi. U uniki."),
     ]),
-    exercise("a2ei-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("a2ei-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("a2ei-e4-q1", "I'm not interesting in cars.", 2, ["interested"], ED, ["How I feel → *interested*.", "Qanday his qilaman → *interested*."], "Men mashinalarga qiziqmayman."),
       m("a2ei-e4-q2", "The trip was very tired.", 4, ["tiring"], ING, ["The trip → *tiring*.", "Safar → *tiring*."], "Safar juda charchatuvchi boʻldi."),
       m("a2ei-e4-q3", "Is this pen your's?", 3, ["yours"], PRON, ["No apostrophe: *yours*.", "Apostrofsiz: *yours*."], "Bu ruchka senikimi?"),

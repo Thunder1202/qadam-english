@@ -81,7 +81,7 @@ export const lesson: Lesson = {
       c("a1ap-e3-q4", "(far, more) ___ are my friends.", ["Those", "That", "These"], NEAR, ["Far + more → **those**.", "Uzoq + koʻp → **those**."], "Ana ular mening doʻstlarim."),
       c("a1ap-e3-q5", "___ shoes are new.", ["These", "This", "That"], ["*shoes* is one or more?", "*shoes* bittami yoki koʻpmi?"], ["*shoes* = more → **these**.", "*shoes* = koʻp → **these**."], "Bu poyabzallar yangi."),
     ]),
-    exercise("a1ap-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("a1ap-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("a1ap-e4-q1", "I've got three sister.", 3, ["sisters"], ["After *three*…", "*three* dan keyin…"], ["After a number: plural → *sisters*.", "Sondan keyin koʻplik → *sisters*."], "Mening uchta opam bor."),
       m("a1ap-e4-q2", "It's a orange.", 1, ["an"], AN, an("orange"), "Bu apelsin."),
       m("a1ap-e4-q3", "This are my keys.", 0, ["These"], NEAR, ["*keys* = more → *These*.", "*keys* = koʻp → *These*."], "Bular mening kalitlarim."),
@@ -96,7 +96,7 @@ export const lesson: Lesson = {
     ]),
     exercise("a1ap-e6", 6, ["Say it in English", "Inglizcha ayting"], ["Write the sentence in English.", "Gapni inglizcha yozing."], [
       tl("a1ap-e6-q1", "Bu olma.", ["This is an apple.", "It is an apple.", "It's an apple."], AN, ["*This is an apple.*", "*This is an apple.*"], "This is an apple."),
-      tl("a1ap-e6-q2", "Mening ikkita mushugim bor.", ["I have got two cats.", "I've got two cats."], PL, ["*I've got two cats.*", "*I've got two cats.*"], "I've got two cats."),
+      tl("a1ap-e6-q2", "Mening ikkita mushugim bor.", ["I have got two cats.", "I've got two cats.", "I have two cats."], PL, ["*I've got two cats.*", "*I've got two cats.*"], "I've got two cats."),
       tl("a1ap-e6-q3", "Ana ular mening kitoblarim.", ["Those are my books."], NEAR, ["Far + more → *Those are my books.*", "Uzoq + koʻp → *Those are my books.*"], "Those are my books."),
     ]),
   ],

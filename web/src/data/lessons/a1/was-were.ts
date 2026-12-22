@@ -78,7 +78,7 @@ export const lesson: Lesson = {
       c("a1ww-e3-q5", "Where ___ you yesterday?", ["were", "was", "did"], WERE, ["*you* → **were**.", "*you* → **were**."], "Kecha qayerda eding?"),
       c("a1ww-e3-q6", "How ___ your holiday? – It was amazing!", ["was", "were", "did"], WAS, ["*your holiday* (= it) → **was**.", "*your holiday* (= it) → **was**."], "Taʼtiling qanday oʻtdi? – Ajoyib!"),
     ]),
-    exercise("a1ww-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("a1ww-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("a1ww-e4-q1", "We was at the cinema last night.", 1, ["were"], WERE, ww("We", "were"), "Kecha kechqurun kinoteatrda edik."),
       m("a1ww-e4-q2", "I were very hungry.", 1, ["was"], WAS, ww("I", "was"), "Men juda och edim."),
       m("a1ww-e4-q3", "My brothers wasn't at home.", 2, ["weren't"], NOT, ["*My brothers* (= they) → *weren't*.", "*My brothers* (= they) → *weren't*."], "Akalarim uyda emas edi."),

@@ -78,7 +78,7 @@ export const lesson: Lesson = {
       c("a1aj-e3-q5", "My uncle ___ very funny.", ["is", "has", "–"], ["be + adjective.", "be + sifat."], ["*is* + *very funny*.", "*is* + *very funny*."], "Togʻam juda kulgili."),
       c("a1aj-e3-q6", "He's got a long ___ .", ["beard", "eyes", "tall"], ["Something on a man's face…", "Erkakning yuzidagi narsa…"], ["*a long beard* = uzun soqol.", "*a long beard* = uzun soqol."], "Uning uzun soqoli bor."),
     ]),
-    exercise("a1aj-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("a1aj-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("a1aj-e4-q1", "My sisters are very talls.", 4, ["tall"], NO_S, ["No *-s* on adjectives.", "Sifatga *-s* qoʻshilmaydi."], "Opalarim juda baland boʻyli."),
       m("a1aj-e4-q2", "She has got three smalls dogs.", 4, ["small"], NO_S, ["No *-s* on adjectives: *three small dogs*.", "Sifatga *-s* qoʻshilmaydi: *three small dogs*."], "Uning uchta kichkina iti bor."),
       rw("a1aj-e4-q3", "She has got hair long and black.", false, BEFORE, ["*She has got long black hair.*", "*She has got long black hair.*"], "Uning sochi uzun va qora."),

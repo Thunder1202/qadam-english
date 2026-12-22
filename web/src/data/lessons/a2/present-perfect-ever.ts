@@ -84,9 +84,9 @@ export const lesson: Lesson = {
       c("a2pp-e4-q2", "I ___ to Bukhara three times.", ["have been", "went", "was going"], PP, ["No time, experience → **have been**.", "Vaqtsiz, tajriba → **have been**."], "Buxoroda uch marta boʻlganman."),
       c("a2pp-e4-q3", "She ___ that book in 2024.", ["read", "has read", "have read"], WHEN, ["*in 2024* → **read** (past).", "*in 2024* → **read** (oʻtgan)."], "U bu kitobni 2024-yilda oʻqigan."),
       c("a2pp-e4-q4", "Have you ever been to Turkey? – Yes, I ___ there in 2023.", ["went", "have gone", "have been"], WHEN, ["Details with a time → **went**.", "Vaqtli tafsilot → **went**."], "Hech Turkiyada boʻlganmisan? – Ha, 2023-yilda borganman."),
-      c("a2pp-e4-q5", "Dad isn't here. He ___ to the shop.", ["has gone", "has been", "went"], ["*gone* = he is there now.", "*gone* = hozir oʻsha yerda."], ["**has gone**.", "**has gone**."], "Dadam bu yerda emas. U doʻkonga ketgan."),
+      c("a2pp-e4-q5", "Dad isn't here. He ___ to the shop.", ["has gone", "has been", "have gone"], ["*gone* = he is there now.", "*gone* = hozir oʻsha yerda."], ["**has gone**.", "**has gone**."], "Dadam bu yerda emas. U doʻkonga ketgan."),
     ]),
-    exercise("a2pp-e5", 5, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("a2pp-e5", 5, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("a2pp-e5-q1", "Have you ever saw a camel?", 3, ["seen"], PART, ["*saw* → *seen*.", "*saw* → *seen*."], "Hech tuya koʻrganmisan?"),
       m("a2pp-e5-q2", "She have never been to the mountains.", 1, ["has"], HAS, ["*She* → *has*.", "*She* → *has*."], "U hech qachon togʻda boʻlmagan."),
       m("a2pp-e5-q3", "We have eat plov in Samarkand.", 2, ["eaten"], PART, ["*eat* → *eaten*.", "*eat* → *eaten*."], "Biz Samarqandda palov yeganmiz."),

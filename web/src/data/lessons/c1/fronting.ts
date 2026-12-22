@@ -84,7 +84,7 @@ export const lesson: Lesson = {
       c("c1fr-e2-q7", "He ___ want to win, but he was too tired.", ["did", "does", "was"], DO, ["Past emphasis → **did**.", "Oʻtgan taʼkid → **did**."], "U haqiqatan yutishni xohlardi, lekin juda charchagan edi."),
       c("c1fr-e2-q8", "Spiders ___ ; heights I can't.", ["I can handle", "can I handle", "handle I can"], FRONT, ["Fronted object + subject + verb.", "Oldingi toʻldiruvchi + ega + feʼl."], "Oʻrgimchaklarga chidayman; balandlikka chiday olmayman."),
     ]),
-    exercise("c1fr-e3", 3, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("c1fr-e3", 3, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("c1fr-e3-q1", "I did felt afraid, but I kept going.", 2, ["feel"], DO, ["*did **feel***.", "*did feel*."], "Men haqiqatan qoʻrqdim, lekin davom etdim."),
       m("c1fr-e3-q2", "So strong were the wind that the flight was cancelled.", 2, ["was"], SOSUCH, ["Singular → *was*.", "Birlik → *was*."], "Shamol shunchalik kuchli ediki, reys bekor qilindi."),
       m("c1fr-e3-q3", "It was so a risky mission that few volunteered.", 2, ["such"], SOSUCH, ["*such a* + noun.", "*such a* + ot."], "Bu shunday xavfli vazifa ediki, oz odam koʻngilli boʻldi."),

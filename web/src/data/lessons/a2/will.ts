@@ -49,7 +49,7 @@ export const lesson: Lesson = {
     sec("mistakes",
       mistake("She will goes to university.", "She will **go** to university.", WILL),
       mistake("I will to help you.", "I will **help** you.", WILL),
-      mistake("I think it won't rain.", "I **don't think** it **will** rain.", PRED)),
+      mistake("I think it not will rain.", "I **don't think** it **will** rain.", PRED)),
     sec("summary",
       rule("will / won't + verb: predictions (I think it will…), promises, offers and decisions now. Plans made before → going to.",
         "will / won't + feʼl: bashorat (I think it will…), vaʼda, taklif va hozirgi qaror. Oldindan reja → going to.")),
@@ -79,12 +79,12 @@ export const lesson: Lesson = {
       c("a2wl-e3-q4", "My sister ___ study in Tashkent. She decided last year.", ["is going to", "will", "won't"], GOING, ["A plan → **is going to**.", "Reja → **is going to**."], "Opam Toshkentda oʻqimoqchi. U oʻtgan yili qaror qilgan."),
       c("a2wl-e3-q5", "I think Uzbekistan ___ win the next match.", ["will", "is going", "going to"], PRED, ["Opinion about the future → **will**.", "Kelajak haqida fikr → **will**."], "Menimcha, Oʻzbekiston keyingi oʻyinda yutadi."),
     ]),
-    exercise("a2wl-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("a2wl-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("a2wl-e4-q1", "Robots will cooks our dinner.", 2, ["cook"], WILL, ["*will* + *cook*.", "*will* + *cook*."], "Robotlar kechki ovqatimizni pishiradi."),
-      m("a2wl-e4-q2", "I will to call you tomorrow.", 2, ["call"], WILL, ["No *to* after *will*: *I will call*.", "*will* dan keyin *to* yoʻq: *I will call*."], "Ertaga senga qoʻngʻiroq qilaman."),
+      rw("a2wl-e4-q2", "I will to call you tomorrow.", false, WILL, ["No *to* after *will*: *I will call*.", "*will* dan keyin *to* yoʻq: *I will call*."], "Ertaga senga qoʻngʻiroq qilaman."),
       m("a2wl-e4-q3", "She willn't be at school tomorrow.", 1, ["won't"], WONT, ["*will not* → *won't*.", "*will not* → *won't*."], "U ertaga maktabda boʻlmaydi."),
       rw("a2wl-e4-q4", "I'll probably stay at home this evening.", true, PRED, ["*will probably*. Right!", "*will probably*. Toʻgʻri!"], "Ehtimol, bu kecha uyda qolaman."),
-      rw("a2wl-e4-q5", "I think it won't be cold tomorrow.", false, PRED, ["*I don't think it will be cold tomorrow.*", "*I don't think it will be cold tomorrow.*"], "Ertaga sovuq boʻladi deb oʻylamayman."),
+      rw("a2wl-e4-q5", "I don't think it will to be cold tomorrow.", false, PRED, ["No *to* after *will*: *I don't think it will be cold tomorrow.*", "*will* dan keyin *to* yoʻq: *I don't think it will be cold tomorrow.*"], "Ertaga sovuq boʻladi deb oʻylamayman."),
       rw("a2wl-e4-q6", "He probably won't come to the party.", true, PRED, ["*probably* before *won't*. Right!", "*won't* dan oldin *probably*. Toʻgʻri!"], "U ehtimol bazmga kelmaydi."),
     ]),
     exercise("a2wl-e5", 5, ["Make a sentence", "Gap tuzing"], ["Put the words in order.", "Soʻzlarni tartib bilan qoʻying."], [

@@ -83,13 +83,13 @@ export const lesson: Lesson = {
       c("c1cn-e2-q7", "Some people eat meat every day, ___ others are vegan.", ["whereas", "despite", "albeit"], ALTH, ["Contrast → **whereas**.", "Solishtirish → **whereas**."], "Baʼzilar har kuni goʻsht yeydi, boshqalar esa vegan."),
       c("c1cn-e2-q8", "Although the strike started small, ___ grew into a global movement.", ["it", "but it", "however it"], ALTH, ["No *but* after *although*.", "*although* dan keyin *but* yoʻq."], "Ish tashlash kichikdan boshlangan boʻlsa ham, u global harakatga aylandi."),
     ]),
-    exercise("c1cn-e3", 3, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("c1cn-e3", 3, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("c1cn-e3-q1", "Although the cold, she sat outside every day.", 0, ["Despite", "In spite of"], DESP, ["Noun → *Despite the cold*.", "Ot → *Despite the cold*."], "Sovuqqa qaramay, u har kuni tashqarida oʻtirdi."),
       m("c1cn-e3-q2", "Despite she was young, she inspired millions.", 0, ["Although", "Though", "Even though"], ALTH, ["Clause → *Although she was young*.", "Gap → *Although she was young*."], "Yosh boʻlsa ham, u millionlab odamlarni ilhomlantirdi."),
       m("c1cn-e3-q3", "Progress is slow. Albeit, it is real.", 3, ["Nonetheless", "Nevertheless"], NONE, ["New sentence → *Nonetheless*.", "Yangi gap → *Nonetheless*."], "Taraqqiyot sekin. Shunga qaramay, u haqiqiy."),
       m("c1cn-e3-q4", "In spite of feel tired, she finished the march.", 3, ["feeling"], DESP, ["*of **feeling***.", "*of feeling*."], "Charchaganiga qaramay, u yurishni yakunladi."),
       m("c1cn-e3-q5", "It was a small, despite important, step.", 4, ["albeit"], ALBEIT, ["*a small, **albeit** important, step*.", "*albeit important*."], "Bu kichik, garchi muhim boʻlsa-da, qadam edi."),
-      m("c1cn-e3-q6", "Much though I love flying, I try to fly less.", 1, ["as"], MUCH, ["*Much **as***.", "*Much as*."], "Uchishni juda yaxshi koʻrsam ham, kamroq uchishga harakat qilaman."),
+      m("c1cn-e3-q6", "Much so I love flying, I try to fly less.", 1, ["as", "though"], MUCH, ["*Much **as** I love flying…*", "*Much as I love flying…*"], "Uchishni juda yaxshi koʻrsam ham, kamroq uchishga harakat qilaman."),
       rw("c1cn-e3-q7", "Although it was hard, but she continued.", false, ALTH, ["*Although it was hard, she continued.*", "*Although it was hard, she continued.*"], "Qiyin boʻlsa ham, u davom etdi."),
       rw("c1cn-e3-q8", "The change has been real, albeit slow.", true, ALBEIT, ["Right!", "Toʻgʻri!"], "Oʻzgarish haqiqiy boʻldi, garchi sekin boʻlsa-da."),
     ]),

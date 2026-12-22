@@ -80,7 +80,7 @@ export const lesson: Lesson = {
       o("a1im-e4-q3", ["go", "Let's", "to the library"], ["Let's go to the library."], ["*Let's* first.", "*Let's* birinchi."], ["*Let's go to the library.*", "*Let's go to the library.*"], "Keling, kutubxonaga boraylik."),
       o("a1im-e4-q4", ["me", "Tell", "please", "your name"], ["Tell me your name please.", "Please tell me your name."], OBJ, ["*Tell me your name, please.*", "*Tell me your name, please.*"], "Ismingizni ayting, iltimos."),
     ]),
-    exercise("a1im-e5", 5, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("a1im-e5", 5, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("a1im-e5-q1", "Please help I with my homework.", 2, ["me"], OBJ, ["After *help*: *me*.", "*help* dan keyin: *me*."], "Iltimos, uy vazifamga yordam bering."),
       m("a1im-e5-q2", "Not touch the cake!", 0, ["Don't"], DONT, ["*Don't touch the cake!*", "*Don't touch the cake!*"], "Tortga tegmang!"),
       m("a1im-e5-q3", "I like my teacher. I often talk to she.", 8, ["her"], OBJ, ["After *to*: *her*.", "*to* dan keyin: *her*."], "Men oʻqituvchimni yaxshi koʻraman. U bilan tez-tez gaplashaman."),

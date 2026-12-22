@@ -951,7 +951,7 @@ export const lesson: Lesson = {
         {
           id: "ff-e8-q5", kind: "choose",
           prompt: "Hurry up! The bus ___ in five minutes.",
-          options: ["leaves", "is going to leave", "will leaving"], accepted: ["leaves"],
+          options: ["leaves", "leave", "will leaving"], accepted: ["leaves"],
           hint: ["Buses have a timetable.", "Avtobuslarning jadvali bor."],
           why: ["Timetable → present simple **leaves**.", "Jadval → Present Simple **leaves**."],
           tr: "Tezroq! Avtobus besh daqiqadan keyin joʻnaydi.",

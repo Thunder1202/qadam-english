@@ -57,7 +57,7 @@ export function answer(s: Session, given: string): { s: Session; outcome: Outcom
     ? (s.live?.qid === item.qid ? s.live.tries : [])
     : (s.scored[item.qid]?.result === "pending" ? s.scored[item.qid].tries : []);
   const tries = [...prior, given];
-  const ok = isRight(given, q.accepted);
+  const ok = isRight(given, q.accepted, q);
   const outcome: Outcome = ok ? "right" : tries.length === 1 ? "tryAgain" : "shown";
   const result: Attempt["result"] = ok ? (tries.length === 1 ? "first" : "second") : tries.length === 1 ? "pending" : "shown";
   const attempt: Attempt = { qid: item.qid, tries, result, practiceOnly: item.practiceOnly, at: Date.now() };

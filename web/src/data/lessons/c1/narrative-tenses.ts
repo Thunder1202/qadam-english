@@ -87,7 +87,7 @@ export const lesson: Lesson = {
       c("c1nt-e2-q7", "He didn't recognise me because I ___ my hair.", ["had cut", "have cut", "was cutting"], PP, ["Earlier, finished → **had cut**.", "Oldinroq, tugagan → **had cut**."], "U meni tanimadi, chunki men sochimni kaltalatgan edim."),
       c("c1nt-e2-q8", "We ___ in a small flat before we bought this house.", ["used to live", "would live", "were living"], WOULD, ["*live* is a state → **used to**, not *would*.", "*live* – holat → **used to**, *would* emas."], "Bu uyni sotib olishdan oldin kichik kvartirada yashardik."),
     ]),
-    exercise("c1nt-e3", 3, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("c1nt-e3", 3, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("c1nt-e3-q1", "When I arrived, everyone has gone home.", 4, ["had"], PP, ["Before *arrived* → *had gone*.", "*arrived* dan oldin → *had gone*."], "Men kelganimda, hamma uyga ketib boʻlgan edi."),
       m("c1nt-e3-q2", "She had been worked there for ten years.", 3, ["working"], PPC, ["*had been* + *working*.", "*had been* + *working*."], "U u yerda oʻn yil ishlagan edi."),
       m("c1nt-e3-q3", "He was out of breath because he had been run.", 9, ["running"], PPC, ["*had been* + *running*.", "*had been* + *running*."], "U nafasi tiqilib qolgan edi, chunki yugurgan edi."),

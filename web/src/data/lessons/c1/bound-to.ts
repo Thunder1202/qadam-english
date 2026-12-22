@@ -85,7 +85,7 @@ export const lesson: Lesson = {
       c("c1bt-e2-q7", "He was on the verge ___ tears when he heard the news.", ["of", "to", "for"], VERGE, ["*on the verge **of** tears*.", "*on the verge of tears*."], "Yangilikni eshitib, u yigʻlab yuborishiga oz qoldi."),
       c("c1bt-e2-q8", "Our team is ___ win – we're much weaker.", ["unlikely to", "bound to", "on the verge of"], LIKELY, ["Not probable → **unlikely to**.", "Ehtimoli yoʻq → **unlikely to**."], "Jamoamiz yutishi dargumon – biz ancha kuchsizmiz."),
     ]),
-    exercise("c1bt-e3", 3, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("c1bt-e3", 3, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("c1bt-e3-q1", "Something is bound to going wrong.", 4, ["go"], BOUND, ["*bound to **go***.", "*bound to go*."], "Albatta biror narsa notoʻgʻri ketadi."),
       m("c1bt-e3-q2", "Scientists are on the verge to finding water.", 5, ["of"], VERGE, ["*on the verge **of***.", "*on the verge of*."], "Olimlar suv topish arafasida."),
       m("c1bt-e3-q3", "The rocket is set to launches on Friday.", 5, ["launch"], SET, ["*set to **launch***.", "*set to launch*."], "Raketa juma kuni uchirilishi kutilmoqda."),

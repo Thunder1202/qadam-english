@@ -80,7 +80,7 @@ export const lesson: Lesson = {
       c("a2cm-e3-q6", "My brother is older than ___ .", ["me", "I'm", "my"], ["After *than*: *me*.", "*than* dan keyin: *me*."], ["*than **me***.", "*than **me***."], "Akam mendan katta."),
       c("a2cm-e3-q7", "Living in the city is ___ than living in a village.", ["more convenient", "convenient", "most convenient"], MORE, ["**more convenient**.", "**more convenient**."], "Shaharda yashash qishloqda yashashdan qulayroq."),
     ]),
-    exercise("a2cm-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("a2cm-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("a2cm-e4-q1", "Summer is hoter than spring.", 2, ["hotter"], ["*hot* → *hotter* (double *t*).", "*hot* → *hotter* (*t* ikkilanadi)."], cmp("hot", "hotter"), "Yoz bahordan issiqroq."),
       rw("a2cm-e4-q2", "Your phone is more cheaper than mine.", false, ["Not *more* + *-er*.", "*more* + *-er* birga emas."], ["Just *cheaper than mine*.", "Faqat *cheaper than mine*."], "Telefoning menikidan arzonroq."),
       m("a2cm-e4-q3", "This exercise is easyer than the first one.", 3, ["easier"], Y, cmp("easy", "easier"), "Bu mashq birinchisidan osonroq."),

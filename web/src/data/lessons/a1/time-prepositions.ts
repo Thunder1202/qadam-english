@@ -41,8 +41,8 @@ export const lesson: Lesson = {
     sec("signals",
       words(["birthday", "tugʻilgan kun"], ["holiday", "bayram; taʼtil"], ["date", "sana"], ["month", "oy"], ["year", "yil"], ["invite", "taklif qilmoq"])),
     sec("uzbek",
-      diff(["Uzbek: *1-sentyabr* – a number and a dash.", "English: *1st September* – *st, nd, rd, th* after the number.", "Uzbek ending *-da* → English *in*, *on* or *at* before the word."],
-        ["Oʻzbekcha: *1-sentyabr* – son va chiziqcha.", "Inglizcha: *1st September* – sondan keyin *st, nd, rd, th*.", "Oʻzbekcha *-da* qoʻshimchasi → inglizcha soʻzdan oldin *in*, *on* yoki *at*."])),
+      diff(["Uzbek: *1-sentabr* – a number and a dash.", "English: *1st September* – *st, nd, rd, th* after the number.", "Uzbek ending *-da* → English *in*, *on* or *at* before the word."],
+        ["Oʻzbekcha: *1-sentabr* – son va chiziqcha.", "Inglizcha: *1st September* – sondan keyin *st, nd, rd, th*.", "Oʻzbekcha *-da* qoʻshimchasi → inglizcha soʻzdan oldin *in*, *on* yoki *at*."])),
     sec("mistakes",
       mistake("My birthday is in Monday.", "My birthday is **on** Monday.", ["Days → *on*.", "Kunlar → *on*."]),
       mistake("The lesson starts on 9 o'clock.", "The lesson starts **at** 9 o'clock.", ["Clock time → *at*.", "Soat → *at*."]),
@@ -55,7 +55,7 @@ export const lesson: Lesson = {
     exercise("a1tp-e1", 1, ["in, on or at", "in, on yoki at"], ["Write in, on or at.", "in, on yoki at ni yozing."], [
       t("a1tp-e1-q1", "The party is ___ Saturday.", ["on"], ON, ["A day → **on**.", "Kun → **on**."], "Bayram shanba kuni."),
       t("a1tp-e1-q2", "School starts ___ eight o'clock.", ["at"], AT, ["A clock time → **at**.", "Soat → **at**."], "Maktab soat sakkizda boshlanadi."),
-      t("a1tp-e1-q3", "Navruz is ___ March.", ["in"], IN, ["A month → **in**.", "Oy → **in**."], "Navruz martda."),
+      t("a1tp-e1-q3", "Navruz is ___ March.", ["in"], IN, ["A month → **in**.", "Oy → **in**."], "Navroʻz martda."),
       t("a1tp-e1-q4", "My birthday is ___ 5th May.", ["on"], ON, ["A date → **on**.", "Sana → **on**."], "Tugʻilgan kunim 5-mayda."),
       t("a1tp-e1-q5", "We go to the mountains ___ summer.", ["in"], IN, ["A season → **in**.", "Fasl → **in**."], "Biz yozda togʻlarga boramiz."),
       t("a1tp-e1-q6", "I do my homework ___ the evening.", ["in"], IN, ["*in the evening*.", "*in the evening*."], "Men uy vazifamni kechqurun qilaman."),
@@ -68,7 +68,7 @@ export const lesson: Lesson = {
       t("a1tp-e2-q2", "2nd = ___", ["second"], ORD, ["2nd = **second**.", "2nd = **second**."], "ikkinchi"),
       t("a1tp-e2-q3", "3rd = ___", ["third"], ORD, ["3rd = **third**.", "3rd = **third**."], "uchinchi"),
       t("a1tp-e2-q4", "5th = ___", ["fifth"], ORD, ["5th = **fifth** (not *fiveth*).", "5th = **fifth** (*fiveth* emas)."], "beshinchi"),
-      c("a1tp-e2-q5", "Independence Day in Uzbekistan is on the ___ of September.", ["1st", "1th", "1nd"], ORD, ["**1st** = first.", "**1st** = first."], "Oʻzbekistonda Mustaqillik kuni 1-sentyabrda."),
+      c("a1tp-e2-q5", "Independence Day in Uzbekistan is on the ___ of September.", ["1st", "1th", "1nd"], ORD, ["**1st** = first.", "**1st** = first."], "Oʻzbekistonda Mustaqillik kuni 1-sentabrda."),
       c("a1tp-e2-q6", "Today is the ___ of May.", ["22nd", "22th", "22st"], ORD, ["twenty-second → **22nd**.", "twenty-second → **22nd**."], "Bugun 22-may."),
     ]),
     exercise("a1tp-e3", 3, ["Pick the right words", "Toʻgʻri soʻzlarni tanlang"], ["Pick the right answer.", "Toʻgʻri javobni tanlang."], [
@@ -79,7 +79,7 @@ export const lesson: Lesson = {
       c("a1tp-e3-q5", "It's very cold ___ winter.", ["in", "on", "at"], IN, ["A season → **in**.", "Fasl → **in**."], "Qishda juda sovuq."),
       c("a1tp-e3-q6", "What's the date today? – It's the ___ of October.", ["third", "three", "thirty"], ORD, ["Dates → **third**.", "Sana → **third**."], "Bugun nechanchi sana? – 3-oktabr."),
     ]),
-    exercise("a1tp-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("a1tp-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("a1tp-e4-q1", "The concert is in Friday.", 3, ["on"], ON, ["A day → *on*.", "Kun → *on*."], "Konsert juma kuni."),
       m("a1tp-e4-q2", "My lesson starts on 3 o'clock.", 3, ["at"], AT, ["Clock time → *at*.", "Soat → *at*."], "Darsim soat uchda boshlanadi."),
       m("a1tp-e4-q3", "We go to the sea at July.", 5, ["in"], IN, ["A month → *in*.", "Oy → *in*."], "Biz iyulda dengizga boramiz."),
@@ -89,7 +89,7 @@ export const lesson: Lesson = {
     exercise("a1tp-e5", 5, ["Say it in English", "Inglizcha ayting"], ["Write the sentence in English.", "Gapni inglizcha yozing."], [
       tl("a1tp-e5-q1", "Bayram shanba kuni soat oltida.", ["The party is on Saturday at six.", "The party is on Saturday at 6.", "The party is at six on Saturday.", "The party is on Saturday at six o'clock."], ON, ["*on Saturday at six*.", "*on Saturday at six*."], "The party is on Saturday at six."),
       tl("a1tp-e5-q2", "Tugʻilgan kuning qachon?", ["When is your birthday?", "When's your birthday?"], ON, ["*When is your birthday?*", "*When is your birthday?*"], "When is your birthday?"),
-      tl("a1tp-e5-q3", "Navruz martda.", ["Navruz is in March."], IN, ["*Navruz is in March.*", "*Navruz is in March.*"], "Navruz is in March."),
+      tl("a1tp-e5-q3", "Navroʻz martda.", ["Navruz is in March."], IN, ["*Navruz is in March.*", "*Navruz is in March.*"], "Navruz is in March."),
       tl("a1tp-e5-q4", "Men kechasi uxlayman.", ["I sleep at night."], AT, ["*at night*.", "*at night*."], "I sleep at night."),
     ]),
   ],

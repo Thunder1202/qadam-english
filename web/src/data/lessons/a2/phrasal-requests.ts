@@ -78,7 +78,7 @@ export const lesson: Lesson = {
       c("a2pr-e3-q5", "Can I borrow your pen? – Yes, ___ .", ["here you are", "I can borrow", "you could"], ANS, ["Giving something → **here you are**.", "Biror narsa berish → **here you are**."], "Ruchkangni olib tursam boʻladimi? – Ha, mana."),
       c("a2pr-e3-q6", "___ you send me the order number?", ["Could", "Do", "Are"], COULD, ["**Could** you…?", "**Could** you…?"], "Buyurtma raqamini yubora olasizmi?"),
     ]),
-    exercise("a2pr-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("a2pr-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("a2pr-e4-q1", "Could you turning on the light?", 2, ["turn"], COULD, ["*Could you* + *turn*.", "*Could you* + *turn*."], "Chiroqni yoqib yubora olasizmi?"),
       m("a2pr-e4-q2", "I'm looking at my glasses. I can't find them.", 2, ["for"], LOOK, ["*look for* = qidirmoq.", "*look for* = qidirmoq."], "Koʻzoynagimni qidiryapman. Topa olmayapman."),
       m("a2pr-e4-q3", "Put off your coat, it's cold!", 1, ["on"], PV, ["*put on* = kiymoq.", "*put on* = kiymoq."], "Paltongni kiy, sovuq!"),

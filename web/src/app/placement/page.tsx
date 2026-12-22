@@ -18,7 +18,7 @@ function LevelTest() {
 
   function submit(given: string) {
     const q = PLACEMENT[i!];
-    const next = right.map((n, k) => (k === q.part - 1 && isRight(given, q.accepted) ? n + 1 : n));
+    const next = right.map((n, k) => (k === q.part - 1 && isRight(given, q.accepted, q) ? n + 1 : n));
     setRight(next);
     if (i! + 1 < PLACEMENT.length) { setI(i! + 1); return; }
     const r: SavedPlacement = { ...placementResult(next), at: Date.now() };

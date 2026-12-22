@@ -914,7 +914,7 @@ const UNITS: Omit<B1Unit, "title" | "open">[] = [
       { en: "life", uz: "hayot", ex: "She helped people all her life.", exUz: "U butun umri davomida odamlarga yordam berdi." },
       { en: "history", uz: "tarix", ex: "He's one of the most famous people in our history.", exUz: "U tariximizdagi eng mashhur odamlardan biri." },
       { en: "war", uz: "urush", ex: "My great-grandfather fought in the war.", exUz: "Buvamning otasi urushda jang qilgan." },
-      { en: "king", uz: "qirol, shoh", ex: "Amir Temur was a king who built many cities.", exUz: "Amir Temur koʻp shaharlar qurgan hukmdor edi." },
+      { en: "king", uz: "qirol, shoh", ex: "The king lived in a big palace.", exUz: "Qirol katta saroyda yashagan." },
       { en: "queen", uz: "qirolicha, malika", ex: "The queen lived in a big palace.", exUz: "Qirolicha katta saroyda yashagan." },
       { en: "discover", uz: "kashf qilmoq", ex: "Who discovered this star?", exUz: "Bu yulduzni kim kashf qilgan?" },
       { en: "example", uz: "misol, namuna", ex: "My brother is a good example for me.", exUz: "Akam men uchun yaxshi namuna." },

@@ -76,8 +76,8 @@ export const lesson: Lesson = {
       f("a2rc-e3-q3", "That's the park. We play football there. (where)", ["That's the park where we play football.", "That is the park where we play football."], WHERE, ["*That's the park where we play football.*", "*That's the park where we play football.*"], "Bu biz futbol oʻynaydigan park."),
       f("a2rc-e3-q4", "He's the man. He fixed our car. (who)", ["He's the man who fixed our car.", "He is the man who fixed our car.", "He's the man that fixed our car.", "He is the man that fixed our car."], NOPRO, ["*He's the man who fixed our car.*", "*He's the man who fixed our car.*"], "U bizning mashinamizni tuzatgan odam."),
     ]),
-    exercise("a2rc-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
-      m("a2rc-e4-q1", "She's the teacher which taught me English.", 3, ["who"], WHO, ["A person → *who*.", "Odam → *who*."], "U menga ingliz tilini oʻrgatgan oʻqituvchi."),
+    exercise("a2rc-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
+      m("a2rc-e4-q1", "She's the teacher which taught me English.", 3, ["who", "that"], WHO, ["A person → *who*.", "Odam → *who*."], "U menga ingliz tilini oʻrgatgan oʻqituvchi."),
       m("a2rc-e4-q2", "I like books who have happy endings.", 3, ["which", "that"], WHICH, ["Things → *which / that*.", "Narsalar → *which / that*."], "Baxtli yakunli kitoblarni yoqtiraman."),
       m("a2rc-e4-q3", "This is the café which we always meet.", 4, ["where"], WHERE, ["A place + *we meet* → *where*.", "Joy + *we meet* → *where*."], "Bu biz doim uchrashadigan kafe."),
       rw("a2rc-e4-q4", "He's a singer who everybody knows.", true, WHO, ["Right!", "Toʻgʻri!"], "U hamma taniydigan xonanda."),

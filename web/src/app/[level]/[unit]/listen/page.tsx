@@ -92,7 +92,7 @@ function Listen({ n }: { n: number }) {
 
       <div className="qcard">
         <div className="qmeta"><h3>Questions · Savollar</h3>{passedRound ? <span className="tag f">✓ Passed</span> : <span className="tag">{rec.rounds.length ? `Round ${rec.rounds.length + (checked ? 0 : 1)}` : "All must be right"}</span>}</div>
-        {!open ? <p className="muted">Locked: Listen to {NEED_PCT}% first. Youʼre at {Math.round(rec.pct)}%. · Avval {NEED_PCT}% tinglang.</p> : <>
+        {!open && v.video ? <p className="muted">Locked: watch the whole {src.kind}, then tick “I watched the whole {src.kind}” above. · Avval oxirigacha koʻring va yuqoridagi belgini qoʻying.</p> : !open ? <p className="muted">Locked: Listen to {NEED_PCT}% first. Youʼre at {Math.round(rec.pct)}%. · Avval {NEED_PCT}% tinglang.</p> : <>
           {v.questions.map((q, i) => (
             <fieldset key={i} style={{ border: 0, padding: 0, margin: "0 0 18px" }}>
               <legend style={{ fontWeight: 700, fontSize: 17.5, marginBottom: 8 }}>{i + 1}. {q.q}{q.qUz && <span className="uzt" lang="uz" style={{ display: "block", fontWeight: 500, fontSize: 14.5, marginTop: 3 }}>{q.qUz}</span>}</legend>

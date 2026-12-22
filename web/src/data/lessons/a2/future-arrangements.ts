@@ -76,7 +76,7 @@ export const lesson: Lesson = {
       c("a2fa-e3-q5", "Oh, the door! – Don't get up. I ___ it.", ["'ll get", "'m getting", "get"], WILL, ["A decision now → **'ll get**.", "Hozirgi qaror → **'ll get**."], "Eshik! – Turma. Men ochaman."),
       c("a2fa-e3-q6", "This summer I ___ learn to swim. That's my plan.", ["'m going to", "'ll", "learn"], GOING, ["A plan → **'m going to**.", "Reja → **'m going to**."], "Bu yoz suzishni oʻrganmoqchiman. Bu mening rejam."),
     ]),
-    exercise("a2fa-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("a2fa-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("a2fa-e4-q1", "We are meet our friends at six.", 2, ["meeting"], ARR, ["*are* + *meeting*.", "*are* + *meeting*."], "Soat oltida doʻstlarimiz bilan uchrashamiz."),
       m("a2fa-e4-q2", "My parents is coming tomorrow.", 2, ["are"], BE, ["*My parents* → *are*.", "*My parents* → *are*."], "Ota-onam ertaga kelishadi."),
       m("a2fa-e4-q3", "What do you doing on Friday evening?", 1, ["are"], ARR, ["*What **are** you doing…?*", "*What **are** you doing…?*"], "Juma kuni kechqurun nima qilyapsan?"),

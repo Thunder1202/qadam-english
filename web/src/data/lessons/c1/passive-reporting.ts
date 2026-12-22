@@ -83,7 +83,7 @@ export const lesson: Lesson = {
       c("c1pr-e2-q7", "The ___ of the system worries many lawyers.", ["unfairness", "unfair", "unfairly"], NOUN, ["Noun → **unfairness**.", "Ot → **unfairness**."], "Tizimning adolatsizligi koʻp advokatlarni xavotirga solmoqda."),
       c("c1pr-e2-q8", "He is reported ___ in prison for 30 years.", ["to have been", "to be being", "having"], TOHAVE, ["**to have been**.", "**to have been**."], "Xabar qilinishicha, u 30 yil qamoqda boʻlgan."),
     ]),
-    exercise("c1pr-e3", 3, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("c1pr-e3", 3, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("c1pr-e3-q1", "He is said being very rich.", 3, ["to be"], TOBE, ["*is said to be*.", "*is said to be*."], "U juda boy ekan deyishadi."),
       m("c1pr-e3-q2", "It is thought what the system is unfair.", 3, ["that"], ITIS, ["*It is thought that*.", "*It is thought that*."], "Tizim adolatsiz deb hisoblanadi."),
       m("c1pr-e3-q3", "She is believed to have leave the country.", 5, ["left"], TOHAVE, ["*to have left*.", "*to have left*."], "U mamlakatni tark etgan deb taxmin qilinadi."),

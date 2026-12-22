@@ -71,7 +71,7 @@ export const lesson: Lesson = {
       t("c1cl-e1-q4", "What she did ___ start her own business.", ["was"], DO, ["*What she did **was** start…*", "*What she did was start…*"], "U nima qildi – oʻz biznesini boshladi."),
       t("c1cl-e1-q5", "It wasn't until I left home ___ I appreciated my parents.", ["that"], UNTIL, ["*It wasn't until … **that***.", "*It wasn't until … that*."], "Uydan ketgunimcha ota-onamning qadriga yetmagan ekanman."),
       t("c1cl-e1-q6", "The reason why I study English is ___ I want to work abroad.", ["that"], REASON, ["*The reason … is **that***.", "*The reason … is that*."], "Ingliz tilini oʻrganishimning sababi – chet elda ishlashni xohlayman."),
-      t("c1cl-e1-q7", "It is loneliness, not age, ___ harms our health most.", ["that"], ITC, ["Not a person → **that**.", "Odam emas → **that**."], "Sogʻligʻimizga eng koʻp zarar yetkazadigan narsa – yosh emas, yolgʻizlik."),
+      t("c1cl-e1-q7", "It is loneliness, not age, ___ harms our health most.", ["that", "which"], ITC, ["Not a person → **that**.", "Odam emas → **that**."], "Sogʻligʻimizga eng koʻp zarar yetkazadigan narsa – yosh emas, yolgʻizlik."),
       t("c1cl-e1-q8", "What happened ___ that the train broke down.", ["was"], WHAT, ["*What happened **was** that…*", "*What happened was that…*"], "Nima boʻldi – poyezd buzilib qoldi."),
     ]),
     exercise("c1cl-e2", 2, ["Choose the best cleft", "Eng yaxshi cleftni tanlang"], ["Pick the best answer.", "Eng toʻgʻri javobni tanlang."], [
@@ -84,9 +84,9 @@ export const lesson: Lesson = {
       c("c1cl-e2-q7", "All ___ is a little more time.", ["we need", "what we need", "we need it"], ALL, ["*All **we need** is…*", "*All we need is…*"], "Bizga kerak boʻlgan yagona narsa – biroz koʻproq vaqt."),
       c("c1cl-e2-q8", "It's not the money ___ matters, it's the experience.", ["that", "what", "who"], ITC, ["*It's not … **that** matters*.", "*It's not … that matters*."], "Muhimi pul emas, tajriba."),
     ]),
-    exercise("c1cl-e3", 3, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("c1cl-e3", 3, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("c1cl-e3-q1", "It was my sister which helped me most.", 4, ["who", "that"], ITC, ["A person → *who*.", "Odam → *who*."], "Menga eng koʻp yordam bergan – opam edi."),
-      m("c1cl-e3-q2", "The reason I left is because I wanted a change.", 5, ["that"], REASON, ["*The reason … is that*.", "*The reason … is that*."], "Ketishimning sababi – oʻzgarish xohlaganim edi."),
+      m("c1cl-e3-q2", "The reason I left is because I wanted a change. (formal English)", 5, ["that"], REASON, ["*The reason … is that*.", "*The reason … is that*."], "Ketishimning sababi – oʻzgarish xohlaganim edi."),
       m("c1cl-e3-q3", "What I did were call my parents.", 3, ["was"], DO, ["*What I did **was**…*", "*What I did was…*"], "Nima qildim – ota-onamga qoʻngʻiroq qildim."),
       m("c1cl-e3-q4", "It wasn't until midnight when she finally arrived.", 4, ["that"], UNTIL, ["*It wasn't until … that*.", "*It wasn't until … that*."], "U faqat yarim tunda yetib keldi."),
       m("c1cl-e3-q5", "Which I love about this city is its history.", 0, ["What"], WHAT, ["*What I love…*", "*What I love…*"], "Bu shaharda menga yoqadigan narsa – uning tarixi."),

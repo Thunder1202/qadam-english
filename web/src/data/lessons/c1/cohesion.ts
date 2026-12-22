@@ -68,7 +68,7 @@ export const lesson: Lesson = {
   exercises: [
     exercise("c1co-e1", 1, ["Complete with a linker", "Bogʻlovchi bilan toʻldiring"], ["Write the missing word.", "Tushib qolgan soʻzni yozing."], [
       t("c1co-e1-q1", "Fake news spreads fast. ___, it is hard to correct. (addition)", ["Moreover", "Furthermore", "Additionally"], ADD, ["**Moreover**.", "**Moreover**."], "Soxta yangiliklar tez tarqaladi. Bundan tashqari, ularni tuzatish qiyin."),
-      t("c1co-e1-q2", "The internet connects us. ___, it can also divide us. (contrast)", ["However", "Nevertheless"], CONTRAST, ["**However**.", "**However**."], "Internet bizni bogʻlaydi. Biroq u bizni ajratishi ham mumkin."),
+      t("c1co-e1-q2", "The internet connects us. ___, it can also divide us. (contrast)", ["However", "Nevertheless", "Nonetheless", "Yet", "Still"], CONTRAST, ["**However**.", "**However**."], "Internet bizni bogʻlaydi. Biroq u bizni ajratishi ham mumkin."),
       t("c1co-e1-q3", "We click on what we like. As a ___, we see more of it.", ["result"], RESULT, ["*As a **result***.", "*As a result*."], "Yoqqan narsamizni bosamiz. Natijada uni koʻproq koʻramiz."),
       t("c1co-e1-q4", "Older people read newspapers, ___ teenagers use TikTok.", ["whereas", "while"], CONTRAST, ["**whereas**.", "**whereas**."], "Keksalar gazeta oʻqiydi, oʻsmirlar esa TikTokdan foydalanadi."),
       t("c1co-e1-q5", "___ to personalisation, two people get different results.", ["Due", "Thanks", "Owing"], RESULT, ["**Due** to + noun.", "**Due** to + ot."], "Shaxsiylashtirish tufayli ikki kishi turli natijalar oladi."),
@@ -86,8 +86,8 @@ export const lesson: Lesson = {
       c("c1co-e2-q7", "___ being free, the app collects a lot of personal data.", ["Despite", "Although", "However"], CONTRAST, ["*Despite* + *-ing*.", "*Despite* + *-ing*."], "Bepul boʻlishiga qaramay, ilova koʻp shaxsiy maʼlumot yigʻadi."),
       c("c1co-e2-q8", "The data was unreliable; ___, the results were rejected.", ["therefore", "whereas", "despite"], RESULT, ["Result → **therefore**.", "Natija → **therefore**."], "Maʼlumotlar ishonchsiz edi; shuning uchun natijalar rad etildi."),
     ]),
-    exercise("c1co-e3", 3, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
-      m("c1co-e3-q1", "The app is free. Therefore, it collects your data. Despite, people love it.", 9, ["However", "Nevertheless", "Still"], CONTRAST, ["Contrast at the start → *However*.", "Boshida qarama-qarshilik → *However*."], "Ilova bepul. Shuning uchun u maʼlumotlaringizni yigʻadi. Biroq odamlar uni yaxshi koʻradi."),
+    exercise("c1co-e3", 3, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
+      m("c1co-e3-q1", "The app collects your data. Despite, people love it.", 5, ["However", "Nevertheless", "Still"], CONTRAST, ["Contrast at the start → *However*.", "Boshida qarama-qarshilik → *However*."], "Ilova maʼlumotlaringizni yigʻadi. Biroq odamlar uni yaxshi koʻradi."),
       m("c1co-e3-q2", "Because the rain, the match was cancelled.", 0, ["Because of", "Due to"], RESULT, ["*Because **of*** + noun.", "*Because of* + ot."], "Yomgʻir tufayli oʻyin bekor qilindi."),
       m("c1co-e3-q3", "Algorithms filter our news. These process is invisible.", 4, ["This"], THIS, ["Singular → *This process*.", "Birlik → *This process*."], "Algoritmlar yangiliklarimizni filtrlaydi. Bu jarayon koʻrinmas."),
       m("c1co-e3-q4", "Older people read newspapers, moreover teenagers use TikTok.", 4, ["whereas", "while"], CONTRAST, ["Contrast between clauses → *whereas*.", "Qismlar orasida → *whereas*."], "Keksalar gazeta oʻqiydi, oʻsmirlar esa TikTokdan foydalanadi."),

@@ -83,7 +83,7 @@ export const lesson: Lesson = {
       c("c1sp-e2-q7", "The company ___ well lose money this year.", ["could", "must", "can't"], WELL, ["*could **well***.", "*could well*."], "Kompaniya bu yil pul yoʻqotishi ancha ehtimol."),
       c("c1sp-e2-q8", "There's nothing else to do here. We ___ go home.", ["may as well", "may well", "must have"], WELL, ["No better option → **may as well**.", "Boshqa variant yoʻq → **may as well**."], "Bu yerda qiladigan boshqa ish yoʻq. Uyga ketaqolaylik."),
     ]),
-    exercise("c1sp-e3", 3, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("c1sp-e3", 3, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("c1sp-e3-q1", "He mustn't be serious – that's a crazy idea.", 1, ["can't", "cannot"], MUST, ["Sure not → *can't*.", "Aniq emas → *can't*."], "U jiddiy boʻlishi mumkin emas – bu telbalarcha gʻoya."),
       m("c1sp-e3-q2", "She must have been lie to us all along.", 4, ["lying"], CONT, ["*have been lying*.", "*have been lying*."], "U boshidan beri bizga yolgʻon gapirgan boʻlsa kerak."),
       m("c1sp-e3-q3", "They might have forget about the meeting.", 3, ["forgotten"], PERF, ["*have forgotten*.", "*have forgotten*."], "Ular uchrashuvni unutgan boʻlishi mumkin."),

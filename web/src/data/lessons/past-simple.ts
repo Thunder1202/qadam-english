@@ -1685,8 +1685,8 @@ export const lesson: Lesson = {
       id: "ps-e7",
       title: ["Find the mistake · Right or wrong?", "Xatoni toping · Toʻgʻrimi yoki notoʻgʻri?"],
       instr: [
-        "Questions 1–5: find the mistake. Tap the wrong word, then write the right one. Questions 6–7: is the sentence right or wrong?",
-        "1–5-savollar: xatoni toping. Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. 6–7-savollar: gap toʻgʻrimi yoki notoʻgʻri?",
+        "Questions 1–4: find the mistake. Tap the wrong word, then write the right one. Questions 5–7: is the sentence right or wrong?",
+        "1–4-savollar: xatoni toping. Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. 5–7-savollar: gap toʻgʻrimi yoki notoʻgʻri?",
       ],
       questions: [
         {
@@ -1752,10 +1752,9 @@ export const lesson: Lesson = {
         },
         {
           id: "ps-e7-q5",
-          kind: "mistake",
+          kind: "rightwrong",
           prompt: "I saw him before two days.",
-          badIndex: 3,
-          accepted: ["two days ago"],
+          accepted: ["wrong"],
           hint: [
             "Look at the time words. Is this how English says \"ikki kun oldin\"? Which little word goes after the time?",
             "Vaqt soʻzlariga qarang. Inglizchada \"ikki kun oldin\" shunday deyiladimi? Vaqtdan keyin qaysi kichik soʻz keladi?",

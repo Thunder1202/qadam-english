@@ -80,7 +80,7 @@ export const lesson: Lesson = {
       o("a1li-e3-q3", ["doesn't", "She", "getting up", "like", "early"], ["She doesn't like getting up early."], LIKE, ["*She doesn't like getting up early.*", "*She doesn't like getting up early.*"], "U erta turishni yoqtirmaydi."),
       o("a1li-e3-q4", ["you", "What", "about", "?"], ["What about you?"], ["A question to keep talking.", "Suhbatni davom ettiradigan savol."], ["*What about you?* = Siz-chi?", "*What about you?* = Siz-chi?"], "Siz-chi?"),
     ]),
-    exercise("a1li-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("a1li-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("a1li-e4-q1", "I like read comics.", 2, ["reading"], ING, ing("read", "reading", PLUS), "Men komiks oʻqishni yoqtiraman."),
       m("a1li-e4-q2", "My mum love cooking.", 2, ["loves"], LIKE, ["She → *loves*.", "She → *loves*."], "Onam ovqat pishirishni juda yaxshi koʻradi."),
       m("a1li-e4-q3", "We love swiming in the river.", 2, ["swimming"], ING, ing("swim", "swimming", DBL), "Biz daryoda suzishni juda yaxshi koʻramiz."),

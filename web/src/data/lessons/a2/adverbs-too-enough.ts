@@ -79,7 +79,7 @@ export const lesson: Lesson = {
       t("a2ad-e3-q5", "This bag is ___ expensive. I can't buy it.", ["too"], TOO, ["**too** expensive.", "**too** expensive."], "Bu sumka juda qimmat. Uni ololmayman."),
       t("a2ad-e3-q6", "Is the water warm ___ for swimming?", ["enough"], ENOUGH, ["*warm* **enough**.", "*warm* **enough**."], "Suv suzish uchun yetarlicha ilimi?"),
     ]),
-    exercise("a2ad-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("a2ad-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("a2ad-e4-q1", "She sings very beautiful.", 3, ["beautifully"], ADV, ["How she sings → *beautifully*.", "Qanday kuylaydi → *beautifully*."], "U juda chiroyli kuylaydi."),
       m("a2ad-e4-q2", "My dad drives very slow.", 4, ["slowly"], ADV, ["*slowly*.", "*slowly*."], "Dadam mashinani juda sekin haydaydi."),
       m("a2ad-e4-q3", "You did that very good!", 4, ["well"], IRR, ["*well*.", "*well*."], "Buni juda yaxshi bajarding!"),

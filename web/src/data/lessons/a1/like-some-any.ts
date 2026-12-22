@@ -85,7 +85,7 @@ export const lesson: Lesson = {
       f("a1ls-e4-q3", "There is some juice. (?)", ["Is there any juice?"], ["Question → *Is there* + *any*.", "Soʻroq → *Is there* + *any*."], ["*Is there any juice?*", "*Is there any juice?*"], "Sharbat bormi?"),
       f("a1ls-e4-q4", "Your friends like football. (?)", ["Do your friends like football?"], ["*your friends* = they → *Do*.", "*your friends* = they → *Do*."], ["*Do your friends like football?*", "*Do your friends like football?*"], "Doʻstlaringiz futbolni yoqtiradimi?"),
     ]),
-    exercise("a1ls-e5", 5, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("a1ls-e5", 5, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("a1ls-e5-q1", "My mum like green tea.", 2, ["likes"], LIKE, ["She → *likes*.", "She → *likes*."], "Onam koʻk choyni yoqtiradi."),
       m("a1ls-e5-q2", "We haven't got some bread.", 3, ["any"], SA, any, "Bizda non yoʻq."),
       m("a1ls-e5-q3", "Do she like rice?", 0, ["Does"], ["She → ?", "She → ?"], ["She → *Does*.", "She → *Does*."], "U guruchni yoqtiradimi?"),

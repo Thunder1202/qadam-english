@@ -86,7 +86,7 @@ export const lesson: Lesson = {
       c("a1p2-e4-q4", "Does he work in an office? – Yes, ___.", ["he does", "he works", "he is"], ["Answer with the word from the question.", "Savoldagi soʻz bilan javob bering."], ["*Yes, he does.*", "*Yes, he does.*"], "U ofisda ishlaydimi? – Ha."),
       c("a1p2-e4-q5", "Does your sister speak English? – No, ___.", ["she doesn't", "she don't", "she isn't"], ["She → does…", "She → does…"], ["*No, she doesn't.*", "*No, she doesn't.*"], "Opangiz inglizcha gapiradimi? – Yoʻq."),
     ]),
-    exercise("a1p2-e5", 5, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("a1p2-e5", 5, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("a1p2-e5-q1", "My brother play the piano.", 2, ["plays"], S, s("play", "plays", PLUS), "Akam pianino chaladi."),
       m("a1p2-e5-q2", "She doesn't likes coffee.", 2, ["like"], NEG, ["Only one *-s*: *doesn't like*.", "Faqat bitta *-s*: *doesn't like*."], "U qahvani yoqtirmaydi."),
       m("a1p2-e5-q3", "Do your dad work on Saturdays?", 0, ["Does"], Q, ["*your dad* = he → *Does*.", "*your dad* = he → *Does*."], "Dadangiz shanba kunlari ishlaydimi?"),

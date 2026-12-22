@@ -78,7 +78,7 @@ export const lesson: Lesson = {
       c("a2pj-e3-q5", "I ___ the cake yesterday.", ["made", "have made", "have just made"], ["*yesterday* → past simple.", "*yesterday* → past simple."], ["*yesterday* → **made**.", "*yesterday* → **made**."], "Tortni kecha tayyorladim."),
       c("a2pj-e3-q6", "Have you invited Malika? – Yes, I ___ .", ["have", "did", "has"], HAS, ["*Yes, I **have**.*", "*Yes, I **have**.*"], "Malikani taklif qildingmi? – Ha."),
     ]),
-    exercise("a2pj-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("a2pj-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("a2pj-e4-q1", "She have just called me.", 1, ["has"], HAS, ["*She* → *has*.", "*She* → *has*."], "U menga hozirgina qoʻngʻiroq qildi."),
       m("a2pj-e4-q2", "We haven't decorated the room already.", 5, ["yet"], YET, ["A negative → *yet*.", "Inkor → *yet*."], "Biz xonani hali bezamadik."),
       m("a2pj-e4-q3", "I've already buy the balloons.", 2, ["bought"], PART, ["*buy* → *bought*.", "*buy* → *bought*."], "Sharlarni allaqachon sotib oldim."),

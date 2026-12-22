@@ -77,7 +77,7 @@ export const lesson: Lesson = {
       c("a1gt-e3-q4", "My brother ___ going to study in Tashkent.", ["is", "are", "–"], GT, ["*My brother* → **is**.", "*My brother* → **is**."], "Akam Toshkentda oʻqimoqchi."),
       c("a1gt-e3-q5", "Look at the clouds! It's going to ___ .", ["rain", "rains", "raining"], GT, ["*to* + **rain**.", "*to* + **rain**."], "Bulutlarga qara! Yomgʻir yogʻadi."),
     ]),
-    exercise("a1gt-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("a1gt-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("a1gt-e4-q1", "She is going to visits her aunt.", 4, ["visit"], GT, ["After *to*: *visit*.", "*to* dan keyin: *visit*."], "U xolasinikiga bormoqchi."),
       m("a1gt-e4-q2", "We is going to play chess.", 1, ["are"], GT, gt("We", "are"), "Biz shaxmat oʻynamoqchimiz."),
       m("a1gt-e4-q3", "They are going to cooking dinner.", 4, ["cook"], GT, ["After *to*: *cook*.", "*to* dan keyin: *cook*."], "Ular kechki ovqat pishirmoqchi."),

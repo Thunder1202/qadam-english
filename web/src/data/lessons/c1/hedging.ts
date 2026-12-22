@@ -84,7 +84,7 @@ export const lesson: Lesson = {
       c("c1hd-e2-q7", "Social media is, ___, responsible for the problem.", ["to some extent", "to some extend", "for some extent"], DEGREE, ["**to some extent**.", "**to some extent**."], "Ijtimoiy tarmoqlar maʼlum darajada bu muammoga masʼul."),
       c("c1hd-e2-q8", "___, the new law has helped small businesses.", ["Apparently", "Apparent", "It apparently that"], SEEM, ["**Apparently** = from what people say.", "**Apparently** = aytishlaricha."], "Aytishlaricha, yangi qonun kichik bizneslarga yordam bergan."),
     ]),
-    exercise("c1hd-e3", 3, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("c1hd-e3", 3, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("c1hd-e3-q1", "Robots may replacing some workers.", 2, ["replace"], MODAL, ["*may* + *replace*.", "*may* + *replace*."], "Robotlar baʼzi ishchilarning oʻrnini egallashi mumkin."),
       m("c1hd-e3-q2", "Young people tend spending more online.", 3, ["to spend"], TEND, ["*tend to spend*.", "*tend to spend*."], "Yoshlar onlayn koʻproq pul sarflashga moyil."),
       m("c1hd-e3-q3", "It seems what the plan is working.", 2, ["that"], SEEM, ["*It seems that*.", "*It seems that*."], "Reja ishlayotganga oʻxshaydi."),

@@ -144,6 +144,7 @@ export const B2: B1Unit[] = [
    "questions": [
     {
      "q": "What proportion of British people describe themselves as optimistic?",
+     "qUz": "Britaniyaliklarning qancha qismi oʻzini optimist deb hisoblaydi?",
      "options": [
       "80 percent",
       "20 percent",
@@ -152,6 +153,7 @@ export const B2: B1Unit[] = [
     },
     {
      "q": "What is a “glass-half-full person”?",
+     "qUz": "“Glass-half-full person” kim?",
      "options": [
       "someone who expects good things to happen",
       "someone who is always thirsty",
@@ -160,6 +162,7 @@ export const B2: B1Unit[] = [
     },
     {
      "q": "What does “sugarcoat” mean?",
+     "qUz": "“Sugarcoat” nimani anglatadi?",
      "options": [
       "make something seem better than it really is",
       "add sugar to food",
@@ -338,6 +341,7 @@ export const B2: B1Unit[] = [
    "questions": [
     {
      "q": "What might someone from India do to say sorry?",
+     "qUz": "Hindistonlik kishi uzr soʻrash uchun nima qilishi mumkin?",
      "options": [
       "pull their earlobes",
       "offer a gift",
@@ -346,6 +350,7 @@ export const B2: B1Unit[] = [
     },
     {
      "q": "What does “be upfront about something” mean?",
+     "qUz": "“Be upfront about something” nimani anglatadi?",
      "options": [
       "be open and honest about it",
       "be first in the queue",
@@ -354,6 +359,7 @@ export const B2: B1Unit[] = [
     },
     {
      "q": "What does “honorific” mean?",
+     "qUz": "“Honorific” nimani anglatadi?",
      "options": [
       "showing respect and honour",
       "very funny",
@@ -532,6 +538,7 @@ export const B2: B1Unit[] = [
    "questions": [
     {
      "q": "In 2011, what did the council in Woolwich, London paint on shop windows to stop antisocial behaviour?",
+     "qUz": "2011-yilda Londonning Woolwich tumani kengashi yomon xulq-atvorning oldini olish uchun doʻkon oynalariga nimaning rasmini chizdirgan?",
      "options": [
       "babies' faces",
       "cute kittens",
@@ -540,6 +547,7 @@ export const B2: B1Unit[] = [
     },
     {
      "q": "Critics say nudging is “paternalistic”. What does that mean?",
+     "qUz": "Tanqidchilar “nudging”ni “paternalistic” deyishadi. Bu nimani anglatadi?",
      "options": [
       "making decisions for people instead of letting them decide",
       "very kind and caring",
@@ -548,6 +556,7 @@ export const B2: B1Unit[] = [
     },
     {
      "q": "What does “autonomy” mean?",
+     "qUz": "“Autonomy” nimani anglatadi?",
      "options": [
       "the ability to make your own decisions",
       "a type of car",
@@ -726,6 +735,7 @@ export const B2: B1Unit[] = [
    "questions": [
     {
      "q": "Poirot is Agatha Christie's most famous detective. Who is her other famous detective?",
+     "qUz": "Puaro – Agata Kristining eng mashhur izquvari. Uning yana bir mashhur izquvari kim?",
      "options": [
       "Miss Marple",
       "Jessica Fletcher",
@@ -734,6 +744,7 @@ export const B2: B1Unit[] = [
     },
     {
      "q": "How many copies of Agatha Christie's crime novels have been sold?",
+     "qUz": "Agata Kristining detektiv romanlaridan necha nusxa sotilgan?",
      "options": [
       "over 2 billion",
       "about 2 million",
@@ -742,6 +753,7 @@ export const B2: B1Unit[] = [
     },
     {
      "q": "In how many of her books does Hercule Poirot appear?",
+     "qUz": "Erkyul Puaro uning nechta kitobida uchraydi?",
      "options": [
       "33",
       "3",
@@ -920,6 +932,7 @@ export const B2: B1Unit[] = [
    "questions": [
     {
      "q": "What was the first home computer released in the UK?",
+     "qUz": "Buyuk Britaniyada chiqarilgan birinchi uy kompyuteri qaysi edi?",
      "options": [
       "the Sinclair ZX80",
       "the Commodore 64",
@@ -928,6 +941,7 @@ export const B2: B1Unit[] = [
     },
     {
      "q": "How long is one night on Venus?",
+     "qUz": "Venerada bir tun qancha davom etadi?",
      "options": [
       "about 60 days",
       "about 6 hours",
@@ -936,6 +950,7 @@ export const B2: B1Unit[] = [
     },
     {
      "q": "NASA's HAR-V rover is powered by…",
+     "qUz": "NASAning HAR-V roveri nimadan quvvat oladi?",
      "options": [
       "Venus's winds (clockwork)",
       "solar panels",
@@ -1114,6 +1129,7 @@ export const B2: B1Unit[] = [
    "questions": [
     {
      "q": "In the 2023 UK trial, what percentage of companies planned to keep the four-day working week?",
+     "qUz": "2023-yilgi Britaniya sinovida kompaniyalarning necha foizi toʻrt kunlik ish haftasini saqlab qolmoqchi boʻlgan?",
      "options": [
       "92%",
       "52%",
@@ -1122,6 +1138,7 @@ export const B2: B1Unit[] = [
     },
     {
      "q": "What does “take something with a pinch of salt” mean?",
+     "qUz": "“Take something with a pinch of salt” nimani anglatadi?",
      "options": [
       "not completely believe it",
       "add flavour to food",
@@ -1130,6 +1147,7 @@ export const B2: B1Unit[] = [
     },
     {
      "q": "What does “track record” mean?",
+     "qUz": "“Track record” nimani anglatadi?",
      "options": [
       "someone's past achievements and failures",
       "a sports race",
@@ -1308,6 +1326,7 @@ export const B2: B1Unit[] = [
    "questions": [
     {
      "q": "What is the name of the theory that says people respond to small prompts?",
+     "qUz": "Odamlar kichik turtkilarga javob beradi, degan nazariya qanday nomlanadi?",
      "options": [
       "nudge theory",
       "push theory",
@@ -1316,6 +1335,7 @@ export const B2: B1Unit[] = [
     },
     {
      "q": "What does “upsell” mean?",
+     "qUz": "“Upsell” nimani anglatadi?",
      "options": [
       "sell extra or more expensive products",
       "sell at a lower price",
@@ -1324,6 +1344,7 @@ export const B2: B1Unit[] = [
     },
     {
      "q": "What does “basket spend” mean?",
+     "qUz": "“Basket spend” nimani anglatadi?",
      "options": [
       "the money spent in one transaction",
       "the price of a basket",
@@ -1502,6 +1523,7 @@ export const B2: B1Unit[] = [
    "questions": [
     {
      "q": "How many words does Marcel Proust's very long novel contain?",
+     "qUz": "Marsel Prustning juda uzun romanida nechta soʻz bor?",
      "options": [
       "about 1.3 million",
       "about 130,000",
@@ -1510,6 +1532,7 @@ export const B2: B1Unit[] = [
     },
     {
      "q": "The book has one very long sentence. How many words does it have?",
+     "qUz": "Kitobda bitta juda uzun gap bor. Unda nechta soʻz bor?",
      "options": [
       "over 900",
       "over 90",
@@ -1518,6 +1541,7 @@ export const B2: B1Unit[] = [
     },
     {
      "q": "What does “intricate” mean?",
+     "qUz": "“Intricate” nimani anglatadi?",
      "options": [
       "having lots of detail",
       "very easy",
@@ -1696,6 +1720,7 @@ export const B2: B1Unit[] = [
    "questions": [
     {
      "q": "What is a modern use for clay, according to the quiz?",
+     "qUz": "Viktorinaga koʻra, loyning zamonaviy qoʻllanishlaridan biri qaysi?",
      "options": [
       "smoothing the skin on your face",
       "curing headaches",
@@ -1704,6 +1729,7 @@ export const B2: B1Unit[] = [
     },
     {
      "q": "What does Ole's team's liquid clay do to sandy desert soil?",
+     "qUz": "Ole jamoasining suyuq loyi qumli choʻl tuprogʻiga qanday taʼsir qiladi?",
      "options": [
       "turns it into a sponge that holds water",
       "turns it into glass",
@@ -1712,6 +1738,7 @@ export const B2: B1Unit[] = [
     },
     {
      "q": "What does “only time will tell” mean?",
+     "qUz": "“Only time will tell” nimani anglatadi?",
      "options": [
       "we won't know the results until the future",
       "time is very important",
@@ -1890,6 +1917,7 @@ export const B2: B1Unit[] = [
    "questions": [
     {
      "q": "According to a Forbes survey, what was voted the worst job in the UK?",
+     "qUz": "Forbes soʻroviga koʻra, Buyuk Britaniyada eng yomon ish deb qaysi kasb tanlangan?",
      "options": [
       "call centre worker",
       "bartender",
@@ -1898,6 +1926,7 @@ export const B2: B1Unit[] = [
     },
     {
      "q": "What is “presenteeism”?",
+     "qUz": "“Presenteeism” nima?",
      "options": [
       "going to work when ill or staying late to look hard-working",
       "being present at school",
@@ -1906,6 +1935,7 @@ export const B2: B1Unit[] = [
     },
     {
      "q": "What is “burnout”?",
+     "qUz": "“Burnout” nima?",
      "options": [
       "having no energy because of working too hard",
       "a kitchen fire",
@@ -2084,6 +2114,7 @@ export const B2: B1Unit[] = [
    "questions": [
     {
      "q": "How many decibels is the sound of a whisper?",
+     "qUz": "Shivirlash ovozi necha detsibel?",
      "options": [
       "30 decibels",
       "3 decibels",
@@ -2092,6 +2123,7 @@ export const B2: B1Unit[] = [
     },
     {
      "q": "What does “counterintuitive” mean?",
+     "qUz": "“Counterintuitive” nimani anglatadi?",
      "options": [
       "happening differently from what you would expect",
       "very loud",
@@ -2100,6 +2132,7 @@ export const B2: B1Unit[] = [
     },
     {
      "q": "What does “dress loud” mean?",
+     "qUz": "“Dress loud” nimani anglatadi?",
      "options": [
       "wear bright, bold clothes",
       "shout a lot",
@@ -2278,6 +2311,7 @@ export const B2: B1Unit[] = [
    "questions": [
     {
      "q": "What was the most common complaint from listeners about eating manners in their country?",
+     "qUz": "Tinglovchilar oʻz mamlakatidagi ovqatlanish odatlari haqida eng koʻp nimadan shikoyat qilishgan?",
      "options": [
       "people eating noisily",
       "people eating with their hands",
@@ -2286,6 +2320,7 @@ export const B2: B1Unit[] = [
     },
     {
      "q": "What does “a no-no” mean?",
+     "qUz": "“A no-no” nimani anglatadi?",
      "options": [
       "something socially unacceptable",
       "a double “no” answer",
@@ -2294,6 +2329,7 @@ export const B2: B1Unit[] = [
     },
     {
      "q": "What does “clink glasses” mean?",
+     "qUz": "“Clink glasses” nimani anglatadi?",
      "options": [
       "touch glasses together as a friendly gesture",
       "break glasses",
@@ -2472,6 +2508,7 @@ export const B2: B1Unit[] = [
    "questions": [
     {
      "q": "How many times did Lance Armstrong win the Tour de France before he was caught doping?",
+     "qUz": "Lens Armstrong doping bilan qoʻlga tushgunicha “Tur de Frans”da necha marta gʻolib boʻlgan?",
      "options": [
       "seven",
       "five",
@@ -2480,6 +2517,7 @@ export const B2: B1Unit[] = [
     },
     {
      "q": "Between which years did he win?",
+     "qUz": "U qaysi yillar oraligʻida gʻolib boʻlgan?",
      "options": [
       "1999 and 2005",
       "1990 and 1996",
@@ -2488,6 +2526,7 @@ export const B2: B1Unit[] = [
     },
     {
      "q": "What does “divisive” mean?",
+     "qUz": "“Divisive” nimani anglatadi?",
      "options": [
       "causing disagreement between people",
       "very fast",
@@ -2666,6 +2705,7 @@ export const B2: B1Unit[] = [
    "questions": [
     {
      "q": "According to nurse Bronnie Ware's book, what was the top regret of dying people?",
+     "qUz": "Hamshira Bronni Veyrning kitobiga koʻra, oʻlim oldidagi odamlar eng koʻp nimadan afsuslanadi?",
      "options": [
       "“I wish I had followed my dreams.”",
       "“I wish I hadn't worked so hard.”",
@@ -2674,6 +2714,7 @@ export const B2: B1Unit[] = [
     },
     {
      "q": "Where was Daisy, who lives in the Riverside community, born?",
+     "qUz": "Riverside jamoasida yashaydigan Deyzi qayerda tugʻilgan?",
      "options": [
       "East Germany",
       "Poland",
@@ -2682,6 +2723,7 @@ export const B2: B1Unit[] = [
     },
     {
      "q": "What does “outlandish” mean?",
+     "qUz": "“Outlandish” nimani anglatadi?",
      "options": [
       "strange and unusual",
       "outside the country",
@@ -2860,6 +2902,7 @@ export const B2: B1Unit[] = [
    "questions": [
     {
      "q": "According to a survey, what is the most popular breakfast in the UK as a whole?",
+     "qUz": "Soʻrovga koʻra, butun Buyuk Britaniyada eng ommabop nonushta qaysi?",
      "options": [
       "cereal",
       "toast",
@@ -2868,6 +2911,7 @@ export const B2: B1Unit[] = [
     },
     {
      "q": "Toast was the most popular breakfast in which city?",
+     "qUz": "Qaysi shaharda tost eng ommabop nonushta boʻlgan?",
      "options": [
       "London",
       "Manchester",
@@ -2876,6 +2920,7 @@ export const B2: B1Unit[] = [
     },
     {
      "q": "What does “skip” (a meal) mean?",
+     "qUz": "“Skip” (ovqat haqida) nimani anglatadi?",
      "options": [
       "deliberately miss it",
       "cook it quickly",
@@ -3054,6 +3099,7 @@ export const B2: B1Unit[] = [
    "questions": [
     {
      "q": "How old was Mozart when he composed his first piece of music?",
+     "qUz": "Motsart birinchi musiqa asarini yozganida necha yoshda edi?",
      "options": [
       "five",
       "ten",
@@ -3062,6 +3108,7 @@ export const B2: B1Unit[] = [
     },
     {
      "q": "By the age of six, who had Mozart performed for (twice)?",
+     "qUz": "Olti yoshgacha Motsart kimning oldida (ikki marta) chiqish qilgan?",
      "options": [
       "the Emperor of Austria",
       "the Pope",
@@ -3070,6 +3117,7 @@ export const B2: B1Unit[] = [
     },
     {
      "q": "What does “trainable” mean?",
+     "qUz": "“Trainable” nimani anglatadi?",
      "options": [
       "can be taught",
       "very tired",
@@ -3248,6 +3296,7 @@ export const B2: B1Unit[] = [
    "questions": [
     {
      "q": "In 2022, Singapore was top for reading. Which country came second?",
+     "qUz": "2022-yilda oʻqish boʻyicha Singapur birinchi oʻrinda edi. Qaysi davlat ikkinchi boʻlgan?",
      "options": [
       "Ireland",
       "the USA",
@@ -3256,6 +3305,7 @@ export const B2: B1Unit[] = [
     },
     {
      "q": "What does “contentious” mean?",
+     "qUz": "“Contentious” nimani anglatadi?",
      "options": [
       "argued about, controversial",
       "very happy",
@@ -3264,6 +3314,7 @@ export const B2: B1Unit[] = [
     },
     {
      "q": "What does “regardless” mean?",
+     "qUz": "“Regardless” nimani anglatadi?",
      "options": [
       "without being influenced by something",
       "with a lot of attention",
@@ -3442,6 +3493,7 @@ export const B2: B1Unit[] = [
    "questions": [
     {
      "q": "What did the Roman “argumentum ad baculum” mean?",
+     "qUz": "Qadimgi Rimdagi “argumentum ad baculum” nimani anglatgan?",
      "options": [
       "an argument based on the stick (hitting someone until they agree)",
       "an argument based on logic",
@@ -3450,6 +3502,7 @@ export const B2: B1Unit[] = [
     },
     {
      "q": "What is a “soundbite”?",
+     "qUz": "“Soundbite” nima?",
      "options": [
       "a short, memorable phrase used by politicians",
       "a sound effect in a film",
@@ -3458,6 +3511,7 @@ export const B2: B1Unit[] = [
     },
     {
      "q": "What does “pull the wool over someone's eyes” mean?",
+     "qUz": "“Pull the wool over someone's eyes” nimani anglatadi?",
      "options": [
       "trick or deceive someone",
       "knit a hat",

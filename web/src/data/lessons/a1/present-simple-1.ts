@@ -82,8 +82,8 @@ export const lesson: Lesson = {
       c("a1p1-e4-q4", "7:30 = ___", ["half past seven", "half to seven", "seven half"], ["*half* = 30 minutes. After the hour or before?", "*half* = 30 daqiqa. Soatdan keyinmi yoki oldinmi?"], ["30 minutes after seven → **half past seven**.", "Yettidan 30 daqiqa oʻtdi → **half past seven**."], "yetti yarim"),
       c("a1p1-e4-q5", "8:15 = ___", ["quarter past eight", "quarter to eight", "eight quarter"], ["*quarter* = 15 minutes.", "*quarter* = 15 daqiqa."], ["15 after eight → **quarter past eight**.", "Sakkizdan 15 oʻtdi → **quarter past eight**."], "sakkizdan chorak oʻtdi"),
     ]),
-    exercise("a1p1-e5", 5, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
-      m("a1p1-e5-q1", "I am live in Samarkand.", 1, ["live"], ["Is *am* needed here?", "Bu yerda *am* kerakmi?"], ["No *am*: *I live in Samarkand.*", "*am* kerak emas: *I live in Samarkand.*"], "Men Samarqandda yashayman."),
+    exercise("a1p1-e5", 5, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
+      rw("a1p1-e5-q1", "I am live in Samarkand.", false, ["Is *am* needed here?", "Bu yerda *am* kerakmi?"], ["No *am*: *I live in Samarkand.*", "*am* kerak emas: *I live in Samarkand.*"], "Men Samarqandda yashayman."),
       m("a1p1-e5-q2", "We not play chess.", 1, ["don't"], NEG, ["*We don't play chess.*", "*We don't play chess.*"], "Biz shaxmat oʻynamaymiz."),
       m("a1p1-e5-q3", "They go to bed in ten o'clock.", 4, ["at"], TIME, ["Clock time → *at*.", "Soat → *at*."], "Ular soat oʻnda uxlashga yotishadi."),
       rw("a1p1-e5-q4", "Do you walk to school?", true, Q, ["*Do* + *you* + verb. Right!", "*Do* + *you* + feʼl. Toʻgʻri!"], "Maktabga piyoda borasizmi?"),

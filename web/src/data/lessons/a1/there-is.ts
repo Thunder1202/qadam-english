@@ -89,7 +89,7 @@ export const lesson: Lesson = {
       o("a1ti-e4-q3", ["under", "is", "My bag", "the desk"], ["My bag is under the desk."], ["A known thing: start with it.", "Maʼlum narsa: undan boshlang."], ["*My bag is under the desk.*", "*My bag is under the desk.*"], "Sumkam parta tagida."),
       o("a1ti-e4-q4", ["a park", "there", "Is", "near your house", "?"], ["Is there a park near your house?"], ["*Is* first.", "*Is* birinchi."], ["*Is there* + thing + place?", "*Is there* + narsa + joy?"], "Uyingiz yaqinida park bormi?"),
     ]),
-    exercise("a1ti-e5", 5, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("a1ti-e5", 5, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("a1ti-e5-q1", "There is three bedrooms upstairs.", 1, ["are"], ONE, are("three bedrooms"), "Yuqori qavatda uchta yotoqxona bor."),
       m("a1ti-e5-q2", "There are a lamp on the desk.", 1, ["is"], ONE, is1("a lamp"), "Partada chiroq bor."),
       m("a1ti-e5-q3", "There aren't some pictures in my room.", 2, ["any"], ["Negative with more than one…", "Koʻp narsa bilan inkor…"], ["Negative → *any*.", "Inkor → *any*."], "Xonamda rasmlar yoʻq."),

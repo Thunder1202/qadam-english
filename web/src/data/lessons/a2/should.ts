@@ -81,8 +81,8 @@ export const lesson: Lesson = {
       c("a2sh-e4-q2", "You ___ try the plov here. It's really good!", ["should", "must not", "have to"], SH, ["Friendly advice → **should**.", "Doʻstona maslahat → **should**."], "Bu yerdagi palovni tatib koʻr. Juda mazali!"),
       c("a2sh-e4-q3", "Passengers ___ show their tickets.", ["must", "should not", "shouldn't"], ["A rule → *must*.", "Qoida → *must*."], ["A rule → **must**.", "Qoida → **must**."], "Yoʻlovchilar chiptalarini koʻrsatishi shart."),
     ]),
-    exercise("a2sh-e5", 5, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
-      m("a2sh-e5-q1", "You should to sleep more.", 2, ["sleep"], SH, ["No *to*: *should sleep*.", "*to* yoʻq: *should sleep*."], "Koʻproq uxlashing kerak."),
+    exercise("a2sh-e5", 5, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
+      rw("a2sh-e5-q1", "You should to sleep more.", false, SH, ["No *to*: *should sleep*.", "*to* yoʻq: *should sleep*."], "Koʻproq uxlashing kerak."),
       m("a2sh-e5-q2", "He shoulds eat breakfast.", 1, ["should"], SH, ["No *-s*: *should*.", "*-s* yoʻq: *should*."], "U nonushta qilishi kerak."),
       m("a2sh-e5-q3", "You shouldn't eats so much.", 2, ["eat"], SHNT, ["*shouldn't* + *eat*.", "*shouldn't* + *eat*."], "Buncha koʻp yemasliging kerak."),
       rw("a2sh-e5-q4", "I don't think you should go out in this rain.", true, THINK, ["Right!", "Toʻgʻri!"], "Menimcha, bu yomgʻirda tashqariga chiqmaganing maʼqul."),

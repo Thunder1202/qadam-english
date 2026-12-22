@@ -1695,7 +1695,7 @@ export const lesson: Lesson = {
           id: "pp-e9-q2",
           kind: "translate",
           prompt: "Biz bu yerda besh yildan beri yashaymiz.",
-          accepted: ["We have lived here for five years.", "We've lived here for five years.", "We have lived here for 5 years.", "We've lived here for 5 years."],
+          accepted: ["We have lived here for five years.", "We've lived here for five years.", "We have lived here for 5 years.", "We've lived here for 5 years.", "We have been living here for five years.", "We've been living here for five years."],
           hint: [
             "Careful: Uzbek uses the present here, but English doesn't. *besh yil* – for or since?",
             "Ehtiyot boʻling: oʻzbekcha bu yerda hozirgi zamon, inglizcha esa yoʻq. *besh yil* – for mi yoki since mi?",

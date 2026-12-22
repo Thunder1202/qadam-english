@@ -49,7 +49,7 @@ export function useProgress(lv: LevelId = "b1", forCode?: string) {
 
 /** A student's whole course: starting level, every level's progress, the level they're on now, and each level's lock.
     For the Supervisor, pass the student's code. */
-export function useCourse(forCode?: string): { start: LevelId; all: AllProgress; current: LevelId; lock: (lv: LevelId) => Lock; ready: boolean } {
+export function useCourse(forCode?: string): { start: LevelId; chosen: boolean; all: AllProgress; current: LevelId; lock: (lv: LevelId) => Lock; ready: boolean } {
   const [raw, , r0] = useUserValue<string | null>(START_KEY, null, forCode);
   const [a1, , r1] = useProgress("a1", forCode);
   const [a2, , r2] = useProgress("a2", forCode);
@@ -58,7 +58,7 @@ export function useCourse(forCode?: string): { start: LevelId; all: AllProgress;
   const [c1, , r5] = useProgress("c1", forCode);
   const start = startLevel(raw);
   const all: AllProgress = { a1, a2, b1, b2, c1 };
-  return { start, all, current: currentLevel(start, all), lock: lv => levelLock(lv, start, all), ready: r0 && r1 && r2 && r3 && r4 && r5 };
+  return { start, chosen: isLevelId(raw), all, current: currentLevel(start, all), lock: lv => levelLock(lv, start, all), ready: r0 && r1 && r2 && r3 && r4 && r5 };
 }
 
 /** The level of the page being shown: /a1/ … /b2/ by address; pages outside a level count as B1. */

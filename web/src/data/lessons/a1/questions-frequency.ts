@@ -80,7 +80,7 @@ export const lesson: Lesson = {
       c("a1qf-e4-q5", "I eat fish. (0%)", ["I never eat fish.", "I don't never eat fish.", "I eat never fish."], ["0% = ?", "0% = ?"], ["**never**, with no *don't*.", "**never**, *don't* siz."], "Men hech qachon baliq yemayman."),
       c("a1qf-e4-q6", "He is tired. (40%)", ["He is sometimes tired.", "He sometimes is tired.", "Sometimes is he tired."], POS, ["After *is*: *He is sometimes tired.*", "*is* dan keyin: *He is sometimes tired.*"], "U baʼzan charchaydi."),
     ]),
-    exercise("a1qf-e5", 5, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("a1qf-e5", 5, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("a1qf-e5-q1", "Where do your sister study?", 1, ["does"], DD, ["*your sister* = she → *does*.", "*your sister* = she → *does*."], "Singlingiz qayerda oʻqiydi?"),
       m("a1qf-e5-q2", "What time does the lesson starts?", 5, ["start"], ["After *does* the verb has no *-s*.", "*does* dan keyin feʼl *-s* siz."], ["*does* + *start*.", "*does* + *start*."], "Dars soat nechada boshlanadi?"),
       rw("a1qf-e5-q3", "I usually have breakfast at seven.", true, POS, ["*usually* before *have*. Right!", "*usually* *have* dan oldin. Toʻgʻri!"], "Men odatda soat yettida nonushta qilaman."),

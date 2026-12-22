@@ -83,13 +83,13 @@ export const lesson: Lesson = {
       c("c1sj-e2-q7", "My parents would rather I ___ medicine.", ["studied", "study", "will study"], RATHER, ["Another person → past **studied**.", "Boshqa odam → oʻtgan **studied**."], "Ota-onam tibbiyot oʻqishimni afzal koʻrardi."),
       c("c1sj-e2-q8", "They proposed that the meeting ___ postponed.", ["be", "is", "was being"], SUBJ, ["**be** postponed.", "**be** postponed."], "Ular yigʻilishni keyinga qoldirishni taklif qilishdi."),
     ]),
-    exercise("c1sj-e3", 3, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
-      m("c1sj-e3-q1", "They insisted that he is present.", 4, ["be"], SUBJ, ["Subjunctive → *be*.", "Subjunktiv → *be*."], "Ular uning hozir boʻlishini talab qilishdi."),
+    exercise("c1sj-e3", 3, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
+      m("c1sj-e3-q1", "They insisted that he is present. (formal English)", 4, ["be"], SUBJ, ["Subjunctive → *be*.", "Subjunktiv → *be*."], "Ular uning hozir boʻlishini talab qilishdi."),
       m("c1sj-e3-q2", "It's high time we learn more languages.", 4, ["learned", "learnt"], TIME, ["Past → *learned*.", "Oʻtgan → *learned*."], "Koʻproq til oʻrganish vaqti allaqachon keldi."),
-      m("c1sj-e3-q3", "It is vital that she learns to swim.", 5, ["learn"], ESS, ["No *-s* → *learn*.", "*-s* siz → *learn*."], "Uning suzishni oʻrganishi juda muhim."),
+      m("c1sj-e3-q3", "It is vital that she learns to swim. (formal English)", 5, ["learn"], ESS, ["No *-s* → *learn*.", "*-s* siz → *learn*."], "Uning suzishni oʻrganishi juda muhim."),
       m("c1sj-e3-q4", "I'd rather you don't smoke here.", 3, ["didn't"], RATHER, ["Past → *didn't*.", "Oʻtgan → *didn't*."], "Bu yerda chekmasligingizni afzal koʻrardim."),
-      m("c1sj-e3-q5", "If I was you, I'd take the job.", 2, ["were"], WERE, ["Formal → *were*.", "Rasmiy → *were*."], "Men sizning oʻrningizda boʻlsam, ishni olardim."),
-      m("c1sj-e3-q6", "The teacher recommended that he reads more.", 5, ["read"], SUBJ, ["Formal subjunctive, no *-s* → *read*.", "Rasmiy subjunktiv, *-s* siz → *read*."], "Oʻqituvchi unga koʻproq oʻqishni tavsiya qildi."),
+      m("c1sj-e3-q5", "If I was you, I'd take the job. (formal English)", 2, ["were"], WERE, ["Formal → *were*.", "Rasmiy → *were*."], "Men sizning oʻrningizda boʻlsam, ishni olardim."),
+      m("c1sj-e3-q6", "The teacher recommended that he reads more. (formal English)", 5, ["read"], SUBJ, ["Formal subjunctive, no *-s* → *read*.", "Rasmiy subjunktiv, *-s* siz → *read*."], "Oʻqituvchi unga koʻproq oʻqishni tavsiya qildi."),
       rw("c1sj-e3-q7", "It's time to go home.", true, TIME, ["Right!", "Toʻgʻri!"], "Uyga ketish vaqti boʻldi."),
       rw("c1sj-e3-q8", "It's time we go home.", false, TIME, ["*It's time we went home.*", "*It's time we went home.*"], "Uyga ketadigan vaqtimiz boʻldi."),
     ]),

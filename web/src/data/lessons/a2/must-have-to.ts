@@ -79,7 +79,7 @@ export const lesson: Lesson = {
       c("a2mh-e3-q5", "Does Aziz have to wear a tie? – No, he ___ .", ["doesn't", "mustn't", "don't"], HAS, ["*No, he **doesn't**.*", "*No, he **doesn't**.*"], "Aziz galstuk taqishi kerakmi? – Yoʻq."),
       c("a2mh-e3-q6", "My dad ___ work on Sundays. He's free.", ["doesn't have to", "mustn't", "don't have to"], HAS, ["Not necessary, *he* → **doesn't have to**.", "Shart emas, *he* → **doesn't have to**."], "Dadam yakshanba kunlari ishlashi shart emas. U boʻsh."),
     ]),
-    exercise("a2mh-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("a2mh-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("a2mh-e4-q1", "She have to clean her room every day.", 1, ["has"], HAS, ["*She* → *has*.", "*She* → *has*."], "U har kuni xonasini yigʻishtirishi kerak."),
       m("a2mh-e4-q2", "You must wearing a helmet on a bike.", 2, ["wear"], MUST, ["*must* + *wear*.", "*must* + *wear*."], "Velosipedda dubulgʻa kiyishing kerak."),
       m("a2mh-e4-q3", "Yesterday we must walk home because there was no bus.", 2, ["had to"], ["Past → *had to*.", "Oʻtgan zamon → *had to*."], ["*must* has no past: *had to*.", "*must* oʻtgan zamonga ega emas: *had to*."], "Kecha avtobus yoʻq edi, shuning uchun uyga piyoda borishimizga toʻgʻri keldi."),

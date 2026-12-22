@@ -83,7 +83,7 @@ export const lesson: Lesson = {
       f("a2sc-e4-q4", "My sister is wearing her new dress. (−)", ["My sister isn't wearing her new dress.", "My sister is not wearing her new dress.", "My sister's not wearing her new dress."], PC, ["*isn't* + *wearing*.", "*isn't* + *wearing*."], "Opam yangi koʻylagini kiymagan."),
       f("a2sc-e4-q5", "We need more chairs. (−)", ["We don't need more chairs.", "We do not need more chairs."], STATE, ["*don't* + *need*.", "*don't* + *need*."], "Bizga koʻproq stul kerak emas."),
     ]),
-    exercise("a2sc-e5", 5, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("a2sc-e5", 5, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       rw("a2sc-e5-q1", "I am liking my new school.", false, STATE, ["*like* is a state verb: *I like…*", "*like* – holat feʼli: *I like…*"], "Yangi maktabim menga yoqadi."),
       m("a2sc-e5-q2", "Listen! Somebody sings in the garden.", 2, ["is singing"], PC, ["*Listen!* → *is singing*.", "*Listen!* → *is singing*."], "Eshit! Bogʻda kimdir qoʻshiq aytyapti."),
       rw("a2sc-e5-q3", "My mum is cooking plov every Friday.", false, PS, ["*every Friday* → *cooks*.", "*every Friday* → *cooks*."], "Onam har juma palov pishiradi."),

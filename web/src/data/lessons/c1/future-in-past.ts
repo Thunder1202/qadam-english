@@ -83,7 +83,7 @@ export const lesson: Lesson = {
       c("c1fp-e2-q7", "Little did the merchants know that the route ___ soon disappear.", ["would", "will", "was"], WOULD, ["Past story → **would**.", "Oʻtgan hikoya → **would**."], "Savdogarlar bu yoʻl tez orada yoʻqolishini bilmas edi."),
       c("c1fp-e2-q8", "I was going to buy that book, but somebody ___ it first.", ["bought", "buys", "will buy"], GOING, ["Past → **bought**.", "Oʻtgan zamon → **bought**."], "Bu kitobni sotib olmoqchi edim, lekin kimdir oldinroq olib qoʻydi."),
     ]),
-    exercise("c1fp-e3", 3, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("c1fp-e3", 3, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("c1fp-e3-q1", "I knew she will win the competition.", 3, ["would"], WOULD, ["*I knew she **would** win*.", "*I knew she would win*."], "Uning musobaqada yutishini bilardim."),
       m("c1fp-e3-q2", "We were going to visited Khiva last summer.", 4, ["visit"], GOING, ["*going to **visit***.", "*going to visit*."], "Oʻtgan yozda Xivaga bormoqchi edik."),
       m("c1fp-e3-q3", "I was about to leaving when you called.", 4, ["leave"], ABOUT, ["*about to **leave***.", "*about to leave*."], "Siz qoʻngʻiroq qilganingizda endi chiqmoqchi edim."),

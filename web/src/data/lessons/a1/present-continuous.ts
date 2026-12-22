@@ -77,7 +77,7 @@ export const lesson: Lesson = {
       c("a1pc-e3-q4", "My mum usually ___ at six.", ["gets up", "is getting up", "get up"], NOW, ["*usually* → **gets up**.", "*usually* → **gets up**."], "Onam odatda soat oltida turadi."),
       c("a1pc-e3-q5", "I ___ an ice cream now.", ["want", "am wanting", "wanting"], ["*want* is a special verb.", "*want* – maxsus feʼl."], ["*want* doesn't take *-ing*: **want**.", "*want* *-ing* olmaydi: **want**."], "Men hozir muzqaymoq xohlayman."),
     ]),
-    exercise("a1pc-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("a1pc-e4", 4, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("a1pc-e4-q1", "She is write an email.", 2, ["writing"], BE, ["*is* + *writing*.", "*is* + *writing*."], "U email yozyapti."),
       m("a1pc-e4-q2", "We is waiting for you.", 1, ["are"], BE, be("We", "are"), "Biz seni kutyapmiz."),
       m("a1pc-e4-q3", "They are swiming in the river.", 2, ["swimming"], BE, ["*swim* → *swimming*.", "*swim* → *swimming*."], "Ular daryoda suzishyapti."),

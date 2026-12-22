@@ -6,7 +6,7 @@ import { use, useEffect, useRef, useState } from "react";
 import { Shell } from "@/components/Shell";
 import { UnitGate } from "@/components/units/UnitGate";
 import { BlockView } from "@/components/lesson/Blocks";
-import { GlossaryCtx } from "@/components/lesson/Rich";
+import { GlossaryCtx, Rich } from "@/components/lesson/Rich";
 import { AllUzCtx } from "@/components/lesson/Uz";
 import { lessonFor } from "@/data/content";
 import { UNITS } from "@/data/content";
@@ -58,7 +58,7 @@ function Lesson({ n }: { n: number }) {
           <div className="crumbs"><Link href={`/${lv}/${n}`} style={{ color: "inherit" }}>{LEVEL_CODE[lv]} · Unit {n}: {UNITS[lv][n - 1].title}</Link> · Grammar</div>
           <h1>{l.title[0]}</h1>
           <div className="uzname" lang="uz">{l.title[1]}</div>
-          <p style={{ position: "relative", color: "#C9D3F2", maxWidth: 640, margin: "14px 0 0" }}>{l.summary[0]}<br /><span lang="uz" style={{ color: "#8FE9E2" }}>{l.summary[1]}</span></p>
+          <p style={{ position: "relative", color: "#C9D3F2", maxWidth: 640, margin: "14px 0 0" }}><Rich text={l.summary[0]} /><br /><span lang="uz" style={{ color: "#8FE9E2" }}><Rich text={l.summary[1]} /></span></p>
           <div className="row">
             <span className="pill">{l.sections.length} parts · {(short ? shortLesson(l) : l).exercises.reduce((a, e) => a + e.questions.length, 0)} questions{short ? " (short test)" : ""}</span>
             <button type="button" className="switch" aria-pressed={allUz.on} onClick={() => setAllUz(a => ({ on: !a.on, n: a.n + 1 }))}>

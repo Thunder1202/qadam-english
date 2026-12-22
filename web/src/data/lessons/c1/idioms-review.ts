@@ -85,12 +85,12 @@ export const lesson: Lesson = {
       c("c1id-e2-q7", "Aziza ___ the lead in the group project.", ["took", "made", "did"], FIXED, ["*take the lead*.", "*take the lead*."], "Aziza guruh loyihasida yetakchilikni oʻz qoʻliga oldi."),
       c("c1id-e2-q8", "It's essential that every member ___ heard.", ["be", "is being", "will be"], MIX, ["Subjunctive → **be**.", "Subjunktiv → **be**."], "Har bir aʼzoning fikri tinglanishi shart."),
     ]),
-    exercise("c1id-e3", 3, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("c1id-e3", 3, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("c1id-e3-q1", "She always goes the additional mile.", 4, ["extra"], FIXED, ["*the **extra** mile*.", "*the extra mile*."], "U doim koʻproq harakat qiladi."),
       m("c1id-e3-q2", "In this project, the client calls the shot.", 7, ["shots"], FIXED, ["*call the **shots***.", "*call the shots*."], "Bu loyihada qarorni mijoz qabul qiladi."),
       m("c1id-e3-q3", "Our coach leads by examples.", 4, ["example"], FIXED, ["*lead by **example***.", "*lead by example*."], "Murabbiyimiz oʻrnak boʻlib yetaklaydi."),
       m("c1id-e3-q4", "Had I know about the meeting, I would have come.", 2, ["known"], MIX, ["*Had I **known***.", "*Had I known*."], "Majlis haqida bilganimda, kelgan boʻlardim."),
-      m("c1id-e3-q5", "Despite of the problems, the team kept going.", 0, ["In spite"], MIX, ["*Despite the problems* or *In spite of the problems*.", "*In spite of the problems*."], "Muammolarga qaramay, jamoa davom etdi."),
+      rw("c1id-e3-q5", "Despite of the problems, the team kept going.", false, MIX, ["*Despite the problems* or *In spite of the problems*.", "*In spite of the problems*."], "Muammolarga qaramay, jamoa davom etdi."),
       m("c1id-e3-q6", "Not only did she leads the team, but she also taught.", 4, ["lead"], INV, ["*Not only did she **lead** …*", "*Not only did she lead …*"], "U nafaqat jamoani boshqardi, balki dars ham berdi."),
       rw("c1id-e3-q7", "What great leaders do it is start with why.", false, CLEFT, ["*What great leaders do is start with why.*", "*What great leaders do is start with why.*"], "Buyuk yetakchilar \"nega\"dan boshlaydi."),
       rw("c1id-e3-q8", "Before we start, let's make sure we're on the same page.", true, IDIOM, ["Right!", "Toʻgʻri!"], "Boshlashdan oldin bir xil fikrda ekanimizga ishonch hosil qilaylik."),

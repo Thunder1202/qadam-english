@@ -65,7 +65,7 @@ export const lesson: Lesson = {
     ]),
     exercise("a2fc-e2", 2, ["Pick the right form", "Toʻgʻri shaklni tanlang"], ["Pick the right answer.", "Toʻgʻri javobni tanlang."], [
       c("a2fc-e2-q1", "If it ___ sunny, we'll go to the lake.", ["is", "will be", "be"], NOWILL, ["*if* + **is**.", "*if* + **is**."], "Havo quyoshli boʻlsa, koʻlga boramiz."),
-      c("a2fc-e2-q2", "If you don't wear a coat, you ___ cold.", ["'ll be", "are", "be"], IF, ["Result → **'ll be**.", "Natija → **'ll be**."], "Palto kiymasang, sovqotasan."),
+      c("a2fc-e2-q2", "If you don't wear a coat, you ___ cold.", ["'ll be", "being", "be"], IF, ["Result → **'ll be**.", "Natija → **'ll be**."], "Palto kiymasang, sovqotasan."),
       c("a2fc-e2-q3", "What will you do if you ___ the bus?", ["miss", "will miss", "missed"], NOWILL, ["*if* + **miss**.", "*if* + **miss**."], "Avtobusga kechiksang, nima qilasan?"),
       c("a2fc-e2-q4", "I'll call you ___ I arrive.", ["when", "will", "unless"], ["*when* + present simple, like *if*.", "*when* + present simple, *if* kabi."], ["**when** I arrive.", "**when** I arrive."], "Yetib kelganimda senga qoʻngʻiroq qilaman."),
       c("a2fc-e2-q5", "We'll go for a walk ___ it rains.", ["unless", "if", "when"], ["*unless* = if … not.", "*unless* = if … not."], ["**unless** it rains = if it doesn't rain.", "**unless** it rains = yomgʻir yogʻmasa."], "Yomgʻir yogʻmasa, sayrga chiqamiz."),
@@ -73,9 +73,9 @@ export const lesson: Lesson = {
       c("a2fc-e2-q7", "If you ___ any questions, ask the teacher.", ["have", "will have", "had"], NOWILL, ["*if* + **have**.", "*if* + **have**."], "Savolingiz boʻlsa, oʻqituvchidan soʻrang."),
       c("a2fc-e2-q8", "If the climate gets hotter, there ___ less water.", ["will be", "is", "be"], IF, ["Result → **will be**.", "Natija → **will be**."], "Iqlim isib borsa, suv kamroq boʻladi."),
     ]),
-    exercise("a2fc-e3", 3, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one.", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing."], [
+    exercise("a2fc-e3", 3, ["Find the mistake", "Xatoni toping"], ["Tap the wrong word and write the right one. In some questions, just choose: right or wrong?", "Notoʻgʻri soʻzni bosing va toʻgʻrisini yozing. Baʼzi savollarda faqat tanlang: toʻgʻrimi yoki notoʻgʻri?"], [
       m("a2fc-e3-q1", "If she study, she'll pass.", 2, ["studies"], S, ["*she* → *studies*.", "*she* → *studies*."], "U oʻqisa, oʻtadi."),
-      m("a2fc-e3-q2", "If we recycle, we saves energy.", 4, ["will save", "'ll save"], IF, ["Result → *will save*.", "Natija → *will save*."], "Qayta ishlasak, energiyani tejaymiz."),
+      m("a2fc-e3-q2", "If we recycle, we saves energy.", 4, ["will save", "'ll save", "save"], IF, ["Result → *will save*.", "Natija → *will save*."], "Qayta ishlasak, energiyani tejaymiz."),
       m("a2fc-e3-q3", "If you don't hurry, you are late.", 5, ["will be", "'ll be"], IF, ["Result → *will be*.", "Natija → *will be*."], "Shoshilmasang, kechikasan."),
       rw("a2fc-e3-q4", "If it will snow, we'll make a snowman.", false, NOWILL, ["*If it snows, we'll make a snowman.*", "*If it snows, we'll make a snowman.*"], "Qor yogʻsa, qorbobo yasaymiz."),
       rw("a2fc-e3-q5", "We'll plant more trees if we have time.", true, COMMA, ["*if* in the middle, no comma. Right!", "*if* oʻrtada, vergulsiz. Toʻgʻri!"], "Vaqtimiz boʻlsa, koʻproq daraxt ekamiz."),

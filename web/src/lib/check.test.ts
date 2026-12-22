@@ -23,4 +23,25 @@ describe("fair answer checking", () => {
 
   it("he's matches he is (the forms students meet in lessons 1–6)", () => expect(isRight("He's tired", ["He is tired."])).toBe(true));
   it("keeps a possessive 's as a word", () => expect(isRight("Aziz's book", ["Aziz's book"])).toBe(true));
+
+  it("'s and 'd are read as has / had / would where that fits", () => {
+    expect(isRight("She's never flown", ["She has never flown"])).toBe(true);
+    expect(isRight("If I'd known, I'd have come", ["If I had known, I would have come"])).toBe(true);
+    expect(isRight("I'd known", ["I had known"])).toBe(true);
+    expect(isRight("I'd like tea", ["I would like tea"])).toBe(true);
+    expect(isRight("She's a cat", ["She has a cat"])).toBe(false);
+    expect(isRight("She is seen it", ["She has seen it"])).toBe(false);
+  });
+  it("American spelling equals British spelling", () => {
+    expect(isRight("I realized my favorite color", ["I realised my favourite colour"])).toBe(true);
+    expect(isRight("They traveled", ["They travelled"])).toBe(true);
+  });
+  it("translations: mother = mum, 6 = six o'clock, aka = older brother (never younger)", () => {
+    const q = { kind: "translate" as const, prompt: "Akam soat oltida keladi." };
+    const ok = ["My brother comes at six o'clock."];
+    expect(isRight("My older brother comes at 6", ok, q)).toBe(true);
+    expect(isRight("My little brother comes at 6", ok, q)).toBe(false);
+    expect(isRight("My mother cooks", ["My mum cooks."], { kind: "translate", prompt: "Onam pishiradi." })).toBe(true);
+    expect(isRight("mother", ["mum"])).toBe(false);
+  });
 });
